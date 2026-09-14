@@ -1,0 +1,277 @@
+            <!-- ========================================================================= -->
+            <!-- TAB 5: היסק מתקדם, האחדה ורזולוציה ב-FOL                                  -->
+            <!-- ========================================================================= -->
+            <section id="tab-5" class="tab-content space-y-8">
+
+                <!-- Header Badge & Title -->
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold tracking-wide">
+                        <span>🧩 פרק 6.5</span>
+                        <span>•</span>
+                        <span>הוכחת משפטים אוטומטית (Automated Theorem Proving)</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                        היסק מתקדם ב-FOL: האחדה (MGU), סקולמיזציה ורזולוציה מלאה
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed max-w-4xl">
+                        כיצד אלגוריתם ההאחדה מגשר על פער המשתנים, משפט ארברנד וחידת חצי-הכריעות, 6 שלבי ההמרה ל-CNF, ועץ ההוכחה המפורסם של Criminal(West).
+                    </p>
+                </div>
+
+                <!-- Private Tutor Welcome Card -->
+                <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-violet-200 bg-gradient-to-br from-violet-50/70 to-indigo-50/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🧙‍♂️</span>
+                        <h3 class="text-xl font-black text-violet-950">דברי המורה הפרטי: השיא האלגוריתמי של הקורס</h3>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        הגענו לפסגת הלוגיקה בבינה מלאכותית! כאן נפגשים כל החוטים: כיצד מחשב יכול להוכיח משפטים מתמטיים מורכבים מבלי "להציב את כל האפשרויות בעולם"?
+                        הסוד טמון ב<strong>האחדה (Unification)</strong>: התאמה חכמה כמו מנעול ומפתח בין שתי נוסחאות המכילות משתנים. נלמד מהי פונקציית סקולם, מדוע אסור לשכוח את ה-Occurs Check, ואיך להרכיב עץ רזולוציה שלם שמפיל את הטענות בזו אחר זו עד לפסוקית הריקה $\square$. בואו נתחיל!
+                    </p>
+                </div>
+
+                <!-- Section 1: Propositionalization & Herbrand's Theorem -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-violet-600 rounded-full inline-block"></span>
+                        1. כללי הצבה, משפט ארברנד ובעיית חצי-הכריעות (Semi-Decidability)
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- UI -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="font-bold text-sm text-slate-900">הצבה לכמת כולל (Universal Instantiation - UI)</div>
+                            <div class="font-mono text-xs text-violet-800 bg-white p-2 rounded-lg border border-slate-200 font-bold">
+                                \[\frac{\forall v \; \alpha}{\text{SUBST}(\{v/g\}, \alpha)}\]
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                מאפשר להחליף את המשתנה $v$ בכל מונח קרקעי $g$ (קבוע מוכר). למשל, מתוך $\forall x \text{ King}(x) \Rightarrow \text{Evil}(x)$, בהצבה $\{x/\text{John}\}$ נקבל: $\text{King}(\text{John}) \Rightarrow \text{Evil}(\text{John})$.
+                            </p>
+                        </div>
+
+                        <!-- EI -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="font-bold text-sm text-slate-900">הצבה לכמת קיומי (Existential Instantiation - EI)</div>
+                            <div class="font-mono text-xs text-violet-800 bg-white p-2 rounded-lg border border-slate-200 font-bold">
+                                \[\frac{\exists v \; \alpha}{\text{SUBST}(\{v/k\}, \alpha)}\]
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                מחליפים את $v$ ב<strong>קבוע סקולם חדש ($k$)</strong> שאינו מופיע באף מקום אחר ב-$KB$ (זהות דמה זמנית). מבוצע פעם אחת בלבד.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Herbrand Theorem -->
+                    <div class="concept-box p-5 rounded-2xl space-y-2">
+                        <h4 class="text-base font-bold text-blue-950 flex items-center gap-2">
+                            <span>🌌</span>
+                            <span>משפט ארברנד (Herbrand's Theorem) וחצי-כריעות (Semi-Decidability)</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            אם בסיס הידע כולל פונקציות (למשל $\text{Father}(x)$), יקום המונחים הופך לאינסופי: $\text{John}, \text{Father}(\text{John}), \text{Father}(\text{Father}(\text{John})) \dots$ (מרחב ארברנד).
+                            המתמטיקאי ז'אק ארברנד הוכיח (1930): <strong>אם פסוק נובע לוגית מ-FOL, קיימת הוכחה המשתמשת בתת-קבוצה סופית מתוך מרחב זה!</strong>
+                        </p>
+                        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 mt-2">
+                            <strong>ההשלכה על חישוביות:</strong> לוגיקה מסדר ראשון היא <strong>חצי-כריעה (Semi-Decidable)</strong>. אם השאילתה נכונה – המחשב מובטח למצוא הוכחה ולעצור. אך אם היא אינה נובעת, האלגוריתם עלול להמשיך להרחיב פונקציות ולרוץ לנצח מבלי לעצור (בדומה לבעיית העצירה של טיורינג ובעיית PCP)!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Unification (MGU) & Occurs Check -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-violet-600 rounded-full inline-block"></span>
+                        2. אלגוריתם ההאחדה (Unification) ומבחן ה-Occurs Check
+                    </h3>
+
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        במקום לפרוס את כל ההצבות האפשריות, אלגוריתם ההאחדה מוצא הצבה $\theta$ (Substitution) שהופכת שני ביטויים שונים לזהים לחלוטין: $\text{Unify}(\alpha, \beta) = \theta \iff \text{SUBST}(\theta, \alpha) = \text{SUBST}(\theta, \beta)$.
+                        האלגוריתם מחזיר תמיד את <strong>המאחד הכללי ביותר (MGU - Most General Unifier)</strong>, ששומר על משתנים חופשיים ככל הניתן.
+                    </p>
+
+                    <!-- Unification Examples Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs md:text-sm font-mono border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <thead class="bg-slate-900 text-white font-bold text-center">
+                                <tr>
+                                    <th class="p-2.5 border border-slate-700">ביטוי ראשון (p)</th>
+                                    <th class="p-2.5 border border-slate-700">ביטוי שני (q)</th>
+                                    <th class="p-2.5 border border-slate-700 text-violet-400">תוצאת ההאחדה (θ)</th>
+                                    <th class="p-2.5 border border-slate-700 font-sans">הסבר</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 border border-slate-200">Knows(John, x)</td>
+                                    <td class="p-2.5 border border-slate-200">Knows(John, Jane)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-emerald-600">{ x / Jane }</td>
+                                    <td class="p-2.5 border border-slate-200 font-sans text-xs">הצבה ישירה של קבוע למשתנה.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 border border-slate-200">Knows(John, x)</td>
+                                    <td class="p-2.5 border border-slate-200">Knows(y, OJ)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-emerald-600">{ y / John, x / OJ }</td>
+                                    <td class="p-2.5 border border-slate-200 font-sans text-xs">הצבה צולבת של שני משתנים לשני קבועים.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 border border-slate-200">Knows(John, x)</td>
+                                    <td class="p-2.5 border border-slate-200">Knows(y, Mother(y))</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-emerald-600">{ y / John, x / Mother(John) }</td>
+                                    <td class="p-2.5 border border-slate-200 font-sans text-xs">הצבת פונקציה מקוננת לאחר שיערוך y.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 border border-slate-200">Knows(John, x)</td>
+                                    <td class="p-2.5 border border-slate-200">Knows(x, OJ)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-rose-600">FAIL (קריסה)</td>
+                                    <td class="p-2.5 border border-slate-200 font-sans text-xs text-rose-700">המשתנה x לא יכול להיות גם John וגם OJ.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 border border-slate-200">P(x)</td>
+                                    <td class="p-2.5 border border-slate-200">P(Father(x))</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-rose-600">FAIL (Occurs Check)</td>
+                                    <td class="p-2.5 border border-slate-200 font-sans text-xs text-rose-700">המשתנה x מופיע בתוך הביטוי שאליו הוא מוצב!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Generalized Modus Ponens (GMP) Callout -->
+                    <div class="math-box p-5 rounded-2xl space-y-2">
+                        <h4 class="text-base font-bold text-purple-950 flex items-center gap-2">
+                            <span>⚡</span>
+                            <span>מודוס פוננס המורחב (Generalized Modus Ponens - GMP)</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            מאפשר להסיק מסקנה ישירה בלוגיקה מסדר ראשון במכה אחת:
+                            \[\frac{p_1', p_2', \dots, p_n', \quad (p_1 \wedge p_2 \wedge \dots \wedge p_n \Rightarrow q)}{\text{SUBST}(\theta, q)} \quad \text{where } \text{Unify}(p_i', p_i) = \theta \text{ for all } i\]
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 3: 6 Steps of CNF Conversion in FOL -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-violet-600 rounded-full inline-block"></span>
+                        3. ששת שלבי ההמרה ל-CNF בלוגיקה מסדר ראשון (FOL CNF Conversion)
+                    </h3>
+
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        ב-FOL, ההמרה ל-CNF מורכבת יותר ודורשת טיפול ייחודי בכמתים ובשמות משתנים:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                            <span class="font-sans font-bold text-slate-800 text-sm">1. סילוק דו-גרירה וגרירה</span>
+                            <div class="text-slate-600 font-sans text-[11px]">החלפת $\alpha \Rightarrow \beta$ ב-$\neg\alpha \vee \beta$.</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                            <span class="font-sans font-bold text-slate-800 text-sm">2. הכנסת שלילה פנימה</span>
+                            <div class="text-slate-600 font-sans text-[11px]">שימוש בחוקי דה-מורגן לכמתים: $\neg\forall x P \equiv \exists x \neg P$.</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                            <span class="font-sans font-bold text-slate-800 text-sm">3. בידול שמות משתנים (Standardize Apart)</span>
+                            <div class="text-slate-600 font-sans text-[11px]">החלפת שמות כפולים ($x, y \to x_1, y_2$) כדי למנוע התנגשויות איחוד.</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-1">
+                            <span class="font-sans font-bold text-amber-900 text-sm">4. סקולמיזציה מורכבת (Skolemization)</span>
+                            <div class="text-amber-800 font-sans text-[11px]">סילוק $\exists$: אם הכמת הקיומי נמצא בתוך טווח השפעה של $\forall x$, מחליפים בפונקציית סקולם תלויה: $F(x)$!</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                            <span class="font-sans font-bold text-slate-800 text-sm">5. השמטת כמתים כוללים</span>
+                            <div class="text-slate-600 font-sans text-[11px]">הנחה גלובלית שכל משתנה שנותר חופשי מכומת כולית.</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-1">
+                            <span class="font-sans font-bold text-emerald-900 text-sm">6. חוק הפילוג ושיטוח</span>
+                            <div class="text-emerald-800 font-sans text-[11px]">פירוק קוניונקציות לקבלת רשימת פסוקיות CNF שטוחות.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Resolution Prover: Criminal(West) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-violet-600 rounded-full inline-block"></span>
+                        4. הוכחת רזולוציה מלאה: פרשת "Criminal(West)"
+                    </h3>
+
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        זוהי דוגמת הדגל הקלאסית בספרות הבינה המלאכותית (Russell & Norvig). נתונה השאילתה: להוכיח כי האמריקאי קולונל ווסט שמכר טילים למדינת Nono העוינת הוא פושע ($\text{Criminal}(\text{West})$).
+                    </p>
+
+                    <div class="space-y-3 font-mono text-xs">
+                        <div class="p-3.5 rounded-2xl bg-slate-900 text-slate-200 space-y-1.5">
+                            <div class="text-slate-400 font-sans font-bold">חוקי בסיס הידע ב-CNF:</div>
+                            <div class="text-purple-300">C1: ¬American(x) ∨ ¬Weapon(y) ∨ ¬Sells(x,y,z) ∨ ¬Hostile(z) ∨ Criminal(x)</div>
+                            <div class="text-cyan-300">C2: American(West)</div>
+                            <div class="text-cyan-300">C3: Missile(M₁)</div>
+                            <div class="text-purple-300">C4: ¬Missile(x) ∨ Weapon(x)</div>
+                            <div class="text-cyan-300">C5: Sells(West, M₁, Nono)</div>
+                            <div class="text-purple-300">C6: ¬Enemy(x, America) ∨ Hostile(x)</div>
+                            <div class="text-cyan-300">C7: Enemy(Nono, America)</div>
+                            <div class="text-rose-400 font-bold border-t border-slate-800 pt-1">שלילת השאילתה: ¬Criminal(West)</div>
+                        </div>
+
+                        <!-- 5 Resolution Steps Tree Walkthrough -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-slate-700">
+                            <div class="font-bold text-slate-900 font-sans">שרשרת עץ הרזולוציה עד לסתירה:</div>
+                            <ol class="list-decimal list-inside space-y-1 text-xs">
+                                <li>רזולוציה בין $\neg\text{Criminal}(\text{West})$ לחוק $C_1$ $\to$ הצבה $\{x/\text{West}\}$ ומחיקת $\text{Criminal}$.</li>
+                                <li>רזולוציה מול העובדה $C_2$ ($\text{American}(\text{West})$) $\to$ מחיקת $\neg\text{American}$.</li>
+                                <li>רזולוציה מול $C_4$ ו-$C_3$ (טיל $M_1$ הוא נשק) $\to$ הצבה $\{y/M_1\}$ ומחיקת $\neg\text{Weapon}$.</li>
+                                <li>רזולוציה מול $C_5$ (מכירה ל-Nono) $\to$ הצבה $\{z/\text{Nono}\}$ ומחיקת $\neg\text{Sells}$. נותר: $\neg\text{Hostile}(\text{Nono})$.</li>
+                                <li>רזולוציה מול $C_6$ ו-$C_7$ ($Nono$ היא אויב לכן עוינת) $\to$ מחיקת $\neg\text{Hostile}$ וגזירת <strong>הפסוקית הריקה $\square$</strong>!</li>
+                            </ol>
+                            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold font-sans text-xs text-center mt-2">
+                                🎯 הוכח בהצלחה שווסט הוא פושע! ההוכחה הושלמה במלואה.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resolution Strategies -->
+                    <div class="concept-box p-5 rounded-2xl space-y-2">
+                        <h4 class="text-base font-bold text-blue-950 flex items-center gap-2">
+                            <span>🧭</span>
+                            <span>אסטרטגיות רזולוציה מתקדמות (Resolution Strategies)</span>
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700">
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900">קבוצת התמיכה (Set of Support)</span>
+                                <p class="text-[11px] text-slate-600">מחייבת שכל צעד ישלב לפחות פסוקית אחת שניגזרה משלילת השאילתה. מונעת התפזרות להוכחת עובדות לא קשורות ושומרת על שלמות!</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900">רזולוציה ביחידה (Unit Resolution)</span>
+                                <p class="text-[11px] text-slate-600">מחייבת שאחת הפסוקיות תהיה בעלת ליטרל יחיד. מקטינה גודל פסוקיות אך אינה שלמה ל-FOL מלא.</p>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                                <span class="font-bold text-slate-900">הכלה (Subsumption)</span>
+                                <p class="text-[11px] text-slate-600">מוחקת פסוקיות חלשות שמוכלות כבר על ידי פסוקיות כלליות יותר (למשל מחיקת $P(a) \vee Q(b)$ אם קיים $P(x)$).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Interactive Simulation 6.5 Container -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                            <span class="w-2.5 h-7 bg-violet-500 rounded-full inline-block"></span>
+                            5. סימולציה אינטראקטיבית 6.5: מעבדת ההאחדה ועץ הרזולוציה
+                        </h3>
+                    </div>
+                    <!-- Target Simulation Container -->
+                    <div id="sim-6-5-container"></div>
+                </div>
+
+                <!-- Bottom Navigation Between Units -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-4')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
+                        <span class="font-mono text-base">→</span>
+                        <span>חזרה ליחידה 6.4: לוגיקה מסדר ראשון</span>
+                    </button>
+                    <button onclick="showTab('tab-6')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
+                        <span>המשך ליחידה 6.6: צ'יט-שיט מאסטר וגשר לפרק 7</span>
+                        <span class="font-mono text-base">←</span>
+                    </button>
+                </div>
+
+            </section>

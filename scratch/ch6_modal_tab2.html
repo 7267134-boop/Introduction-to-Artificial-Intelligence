@@ -1,0 +1,326 @@
+        <!-- ========================================================== -->
+        <!-- REPO TAB 2: היסק דדוקטיבי: שרשור ורזולוציה                -->
+        <!-- ========================================================== -->
+        <div id="questions-tab-2">
+            <div class="open-questions-list space-y-4">
+                <!-- Open Question 2.1 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.1: מדוע נדרשת הוכחה בשלילה (Refutation / Proof by Contradiction) באלגוריתם הרזולוציה, וכיצד גזירת הפסוקית הריקה ($\square$) מעידה על אמיתות השאילתה המקורית?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> כאשר אנו רוצים להוכיח שהשאילתה $\alpha$ נובעת מ-$KB$, מדוע איננו מפעילים רזולוציה קדימה עד שמייצרים את $\alpha$, אלא מחויבים להוסיף את שלילתה $\neg \alpha$ ולחפש סתירה?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> כלל הרזולוציה גוזר פסוקיות <em>חלשות יותר</em> (רחבות יותר). למשל מ-$P$ ו-$P \implies Q$ נובע $Q$. אך אם ב-$KB$ יש פסוקים $A, B$, הרזולוציה לא תייצר סתם כך $A \lor B$ כי היא אינה כוללת כלל החלשה ($A \vdash A \lor B$). לעומת זאת, סתירה היא דבר ממוקד וחד-משמעי. אם נניח ש-$\alpha$ שקרי והעולם יתפוצץ (נגיע לסתירה), פירוש הדבר ש-$\alpha$ חייב להיות אמיתי!</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> על פי משפט הדדוקציה: $KB \models \alpha \iff (KB \land \neg \alpha) \text{ is Unsatisfiable}$. ברזולוציה, אנו ממירים את $KB \land \neg \alpha$ לצורת קלוזות (CNF) ומפעילים את כלל הרזולוציה: מפסוקית $(A \lor L)$ ופסוקית $(B \lor \neg L)$ גוזרים את ה-Resolvent: $(A \lor B)$. כאשר גוזרים שני ליטרלים מנוגדים $P$ ו-$\neg P$, הפסוקית הנגזרת אינה מכילה אף ליטרל, וזוהי <strong>הפסוקית הריקה (Empty Clause $\square$)</strong>. מכיוון שפסוקית ריקה היא שקר זהותי ($F$), נוכחותה מוכיחה מתמטית סתירה!</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> טעות נפוצה היא לבצע רזולוציה על שני זוגות ליטרלים בבת-אחת! למשל, מ-$(P \lor Q)$ ו-$(\neg P \lor \neg Q)$ אסור לגזור פסוקית ריקה $\square$, אלא יש לבחור משתנה יחיד לרזולוציה (למשל $P$), מה שמניב $(Q \lor \neg Q) \equiv \text{True}$, שזו טאוטולוגיה חסרת ערך שאינה מקדמת הוכחה.</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: רזולוציה היא שיטת הוכחה בשלילה שלמה (Refutation-Complete): הוכחת $KB \models \alpha$ מתבצעת על ידי שלילת המטרה והפקת הפסוקית הריקה $\square$.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Open Question 2.2 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.2: מהם המאפיינים המבניים של פסוקיות הורן (Horn Clauses) ופסוקים מוגדרים (Definite Clauses), ומדוע אלגוריתמי שרשור רצים עליהם בזמן לינארי?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> בעיית הספיקות הלוגית (SAT) היא בעיה NP-שלמה במופע הכללי שלה. איזה מבנה תחבירי מיוחד מאפשר לרשתות מומחה, מערכות חוקים ובסיסי נתונים דדוקטיביים לבצע היסק בזמן לינארי מהיר ודטרמיניסטי?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> בחיי היומיום, רוב החוקים מנוסחים ככללי סיבה ותוצאה ברורים: "אם יש עשן וגם יש חום, אז יש אש". אין פה דילמות של "או ש... או ש...". פסוק מוגדר מכיל בדיוק תוצאה חיובית אחת. אין פיצולים וחוסר ודאות במסקנה, ולכן החישוב מתקדם בכיוון אחד חלק ללא צורך בנסיגה (Backtracking).</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> <strong>פסוקית הורן (Horn Clause)</strong> היא דיסיונקציה של ליטרלים המכילה <em>לכל היותר ליטרל חיובי אחד</em>. תת-קבוצה מרכזית שלה היא <strong>פסוקים מוגדרים (Definite Clauses)</strong>, המכילים <em>בדיוק ליטרל חיובי אחד</em>: $(\neg A_1 \lor \neg A_2 \lor \dots \lor \neg A_k \lor B)$, השקול לגרירה: $(A_1 \land A_2 \land \dots \land A_k) \implies B$. אם $k=0$, הפסוקית היא עובדה פשוטה: $B$. מכיוון שכל כלל נורה לכל היותר פעם אחת וכל עובדה מתווספת פעם אחת, סיבוכיות השרשור חסומה ב-$O(n)$ ביחס לגודל בסיס הידע.</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> פסוקית שאינה מכילה אף ליטרל חיובי נקראת Goal Clause או Integrity Constraint (למשל $\neg A \lor \neg B \equiv (A \land B) \implies \text{False}$). פסוקית עם שני ליטרלים חיוביים (כגון $A \lor B$) <strong>אינה</strong> פסוקית הורן, ועליה אלגוריתמי השרשור הלינאריים אינם שלמים!</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: פסוקי הורן מגבילים את מספר הליטרלים החיוביים ל-1 לכל היותר, ומאפשרים היסק דדוקטיבי נאות ושלם בזמן לינארי $O(KB)$.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Open Question 2.3 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.3: כיצד פועל מנגנון מערך המונים `count[c]` באלגוריתם שרשור קדימה (Forward Chaining), וכיצד הוא מונע חישובים כפולים?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> בבסיס ידע הכולל עשרות אלפי כללים, כיצד אלגוריתם Forward Chaining יודע מתי כל התנאים המוקדמים (Premises) של כלל מסוים התקיימו, מבלי לסרוק מחדש את כל בסיס הידע בכל פעם שמתגלה עובדה חדשה?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> תחשבו על כרטיסייה שבה מנקבים חורים. לכל כלל יש מונה שמכוון למספר התנאים שדורש הכלל. בכל פעם שמתגלה עובדה חדשה, אנו "מנקבים" חור בכללים שדורשים אותה ומפחיתים את המונה ב-1. ברגע שהמונה של כלל מסוים מתאפס, כל התנאים התקיימו והכלל "יורה" את המסקנה שלו החוצה!</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> האלגוריתם מחזיק שלושה מבני נתונים עיקריים: (1) מערך <code>count[c]</code> המאותחל למספר הליטרלים ברישא של כלל $c$; (2) טבלת גיבוב <code>inferred[p]</code> של בוליאנים למניעת עיבוד כפול של אותה עובדה; (3) תור/מחסנית <code>agenda</code> המכילה סמלים שהוכחו כאמיתיים אך טרם הופצו. בכל צעד נשלף סמל $p$, ואם טרם עובד, עבור כל כלל ש-$p$ מופיע ברישא שלו: $\text{count}[c] \leftarrow \text{count}[c] - 1$. אם $\text{count}[c] == 0$, המסקנה $\text{head}[c]$ נוספת ל-agenda.</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> אם לא נעשה שימוש ב-<code>inferred[p]</code>, עובדה שנובעת מכמה כללים שונים עלולה להיכנס שוב ושוב ל-agenda, מה שיוביל לירידה ביעילות ולחישובים מיותרים.</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: מערך המונים <code>count</code> מבטיח שכל תנאי של כלל נבדק בדיוק פעם אחת במהלך הריצה, מה שמבטיח סיבוכיות זמן אופטימלית של $O(n)$.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Open Question 2.4 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.4: מהם ההבדלים המהותיים בין שרשור קדימה (Data-Driven) לשרשור אחורה (Goal-Directed), ובאילו מקרים נעדיף להשתמש בכל אחד מהם?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> כאשר מערכת מומחה צריכה להסיק מסקנה, מתי עדיף להתחיל מהעובדות הידועות ולהתקדם קדימה, ומתי עדיף להתחיל מהשאילתה המבוקשת ולחקור לאחור את התנאים המאפשרים אותה?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> שרשור קדימה הוא כמו בלש שמוצא טביעות אצבעות בזירה ובודק מה ניתן ללמוד מהן באופן כללי. שרשור אחורה הוא כמו רופא שבודק השערה ספציפית: "האם למטופל יש דלקת ריאות?". הרופא לא שולח את המטופל לכל הבדיקות בעולם, אלא בודק רק את הסימפטומים הרלוונטיים לדלקת ריאות.</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> שרשור קדימה מונחה-נתונים (Data-Driven): הוא מפעיל Modus Ponens מתוך העובדות הקיימות עד למיצוי או עד למציאת המטרה. הוא אידיאלי למערכות ניטור בזמן אמת ותפיסה חושית. שרשור אחורה מונחה-מטרה (Goal-Directed): הוא מתחיל מהשאילתה $q$, מחפש כללים שראשם הוא $q$, ויוצר רקורסיבית מטרות-משנה (Subgoals) עבור הרישא שלהם. שרשור אחורה סורק רק שבריר קטן מבסיס הידע ולכן מהיר בהרבה כאשר יש שאילתה מוגדרת מראש.</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> שרשור אחורה נאיבי עלול להיכנס ללולאה אינסופית אם בסיס הידע מכיל מעגלי תלות כגון $A \implies B$ ו-$B \implies A$. כדי למנוע זאת, חובה להחזיק רשימת מטרות פעילות במחסנית הרקורסיה (Memoization / Loop Check).</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: שרשור קדימה מצטיין באיסוף עובדות שוטף ועדכון מודל עולם; שרשור אחורה מצטיין במענה מהיר וממוקד לשאילתות ספציפיות תוך התעלמות ממידע לא רלוונטי.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Open Question 2.5 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.5: מהם השלבים השיטתיים להמרת פסוק לצורת קלוזות (CNF), ומדוע חוק הפילוג של "או" על "וגם" עלול לגרום לניפוח מעריכי?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> מדוע אלגוריתם הרזולוציה ומרבית סולברי ה-SAT דורשים שכל הפסוקים יומרו לצורת נורמלית קוניונקטיבית (CNF), ומהו המחיר החישובי שעלולים לשלם בשלב ההמרה?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> צורת CNF היא "סטנדרטיזציה מוחלטת": אוסף של תנאי "או" המחוברים ביניהם ב-"וגם" ענק. היתרון הוא שכל פסוקית מהווה יחידה עצמאית שחייבת להתקיים. החיסרון הוא שפתיחת סוגריים אלגברית עלולה להכפיל ולשלש את כמות האיברים, ממש כמו כפל של סכומים ארוכים במתמטיקה.</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> תהליך ההמרה בתחשיב הפסוקים כולל 5 שלבים קפדניים:
+                        1. <strong>סילוק שקילות דו-כיוונית:</strong> החלפת $\alpha \iff \beta$ ב-$(\alpha \implies \beta) \land (\beta \implies \alpha)$.
+                        2. <strong>סילוק גרירה:</strong> החלפת $\alpha \implies \beta$ ב-$\neg \alpha \lor \beta$.
+                        3. <strong>הכנסת שלילות פנימה:</strong> שימוש בחוקי דה-מורגן ($\neg(A \lor B) \equiv \neg A \land \neg B$, $\neg(A \land B) \equiv \neg A \lor \neg B$) וסילוק שלילה כפולה ($\neg\neg A \equiv A$).
+                        4. <strong>פילוג $\lor$ על פני $\land$:</strong> החלפת $A \lor (B \land C)$ ב-$(A \lor B) \land (A \lor C)$. שלב זה עלול לנפח פסוק באורך $n$ ל-$2^n$ פסוקיות!
+                        5. <strong>פירוק לקלוזות:</strong> שבירת ה-$\land$ הראשי לקבוצת פסוקיות נפרדות.</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> טעות נפוצה היא לשכוח להפיץ את השלילה לכל רכיבי הפסוק לפי דה-מורגן, או להפסיק לפני שכל ה-$\lor$ נמצאים ברמה הנמוכה ביותר וכל ה-$\land$ ברמה העליונה.</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: צורת CNF הופכת כל בסיס ידע לקבוצת פסוקיות של ליטרלים, כאשר חוק הפילוג הוא השלב הרגיש ביותר העלול לנפח את גודל הפסוק מעריכית.
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Open Question 2.6 -->
+                <details class="group bg-white p-4 rounded-xl border border-slate-200 shadow-sm transition-all">
+                    <summary class="font-bold text-slate-800 cursor-pointer flex items-center justify-between text-sm">
+                        <span>שאלה 2.6: מהי תכונת השלמות של הרזולוציה (Refutation Completeness), ומדוע רזולוציה אינה מייצרת את כל הטאוטולוגיות בעולם?</span>
+                        <span class="text-blue-600 text-xs group-open:rotate-180 transition-transform">▼</span>
+                    </summary>
+                    <div class="mt-3 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 space-y-2">
+                        <p><strong>🎯 שאלת הרקע והדילמה:</strong> האם אלגוריתם הרזולוציה מסוגל לגזור ישירות כל פסוק אמיתי שקיים בלוגיקה (למשל הפסוק הפשוט $P \lor \neg P$), ואם לא – מדוע אנו מכנים אותו "אלגוריתם היסק שלם"?</p>
+                        <p><strong>💡 רקע והסבר אינטואיטיבי:</strong> אם נפעיל רזולוציה על בסיס ידע ריק ($KB = \emptyset$), לא נוכל לעשות אף צעד, כי אין לנו פסוקיות! לכן הרזולוציה לא תייצר אף טאוטולוגיה יש מאין. אבל אם נשאל אותה: "האם $P \lor \neg P$ נכון?", נוסיף את שלילתו: $\neg(P \lor \neg P) \equiv \neg P \land P$, והרזולוציה תייצר מיד סתירה ($\square$)! כלומר, היא שלמה עבור <em>הפרכה</em>.</p>
+                        <p><strong>🔬 ניתוח אלגוריתמי ומתמטי:</strong> רזולוציה אינה שלמה במובן של יצירת כל הפסוקים הנובעים (Generative Completeness), אך היא <strong>שלמה להפרכה (Refutation Complete)</strong>: אם קבוצת פסוקיות $S$ היא בלתי ספיקה, אזי סגור הרזולוציה שלה מכיל בהכרח את הפסוקית הריקה: $S \text{ Unsatisfiable} \iff S \vdash_{res} \square$. משפט זה הוכח על ידי רובינסון (1965) ומבטיח שאם $KB \models \alpha$, הרזולוציה תמיד תצליח להוכיח זאת על ידי גזירת $\square$ מ-$KB \land \neg \alpha$.</p>
+                        <p><strong>⚠️ מלכודות נפוצות ומקרי קצה:</strong> אל תשכחו את כלל ה-Factoring: אם פסוקית מכילה שני ליטרלים זהים כגון $(A \lor A)$, יש לאחדם ל-$A$. ללא Factoring, הרזולוציה עלולה לאבד את תכונת השלמות שלה במקרים מסוימים!</p>
+                        <div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-900 font-bold">
+                            🎯 שורה תחתונה ומסקנה טכנית: רזולוציה היא Refutation-Complete: היא מובטחת להוכיח כל נביעה לוגית אמיתית באמצעות הוכחה בשלילה, ומהווה בסיס לכל מנועי ההוכחה המודרניים.
+                        </div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ Questions List -->
+            <div class="mcq-questions-list space-y-4 mt-6">
+                <!-- MCQ 2.1 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_1">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.1: כלל הרזולוציה בתחשיב הפסוקים</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">בהינתן שתי הפסוקיות $C_1 = (A \lor \neg B)$ ו-$C_2 = (B \lor C)$, מהי הפסוקית הנגזרת (Resolvent) מהפעלת כלל הרזולוציה ביניהן?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: כלל הרזולוציה מבטל בדיוק את הליטרל והיפוכו (B ו-¬B) ומאחד את שאר הליטרלים בדיסיונקציה.')">
+                            1. $(A \land C)$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, true, 'נכון מאוד! הליטרלים המנוגדים ¬B ו-B מבטלים זה את זה, והפסוקית הנגזרת מכילה את איחוד הליטרלים הנותרים: (A ∨ C).')">
+                            2. $(A \lor C)$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, false, 'מסיח שגוי: רזולוציה אינה מפיקה פסוקית ריקה כאשר נותרו ליטרלים נוספים בפסוקיות המקוריות.')">
+                            3. הפסוקית הריקה $\square$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: אסור להשאיר את הליטרלים שביצענו עליהם רזולוציה בתוך הפסוקית הנגזרת.')">
+                            4. $(A \lor \neg B \lor B \lor C)$
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.1
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> כלל הרזולוציה מתבסס על העובדה שאחד משני הערכים של $B$ חייב להיות אמיתי ואחד שקרי.</p>
+                            <p><strong>ניתוח מעמיק:</strong> אם $B$ אמיתי, אזי כדי ש-$C_1$ יתקיים חייב להתקיים $A$. אם $B$ שקרי, אזי כדי ש-$C_2$ יתקיים חייב להתקיים $C$. לכן, בכל מקרה מתקיים $A \lor C$.</p>
+                            <p><strong>שורה תחתונה:</strong> $(l_1 \lor \dots \lor l_k \lor P) \text{ and } (m_1 \lor \dots \lor m_n \lor \neg P) \implies (l_1 \lor \dots \lor l_k \lor m_1 \lor \dots \lor m_n)$.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.2 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_2">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.2: הגדרת פסוקיות הורן (Horn Clauses)</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">איזה מהפסוקים הבאים <strong>אינו</strong> מהווה פסוקית הורן (Horn Clause)?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: פסוקית זו מכילה בדיוק ליטרל חיובי אחד (C) ולכן היא פסוקית הורן מוגדרת (Definite Clause).')">
+                            1. $\neg A \lor \neg B \lor C$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, false, 'מסיח שגוי: פסוקית זו מכילה אפס ליטרלים חיוביים (פחות או שווה ל-1) ולכן היא פסוקית הורן תקינה מסוג Goal Clause.')">
+                            2. $\neg A \lor \neg B \lor \neg C$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, true, 'נכון מאוד! פסוקית זו מכילה שני ליטרלים חיוביים (A ו-B). הגדרת פסוקית הורן דורשת לכל היותר ליטרל חיובי אחד!')">
+                            3. $A \lor B \lor \neg C$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: עובדה בודדת מכילה בדיוק ליטרל חיובי אחד ולכן היא פסוקית הורן תקינה לחלוטין.')">
+                            4. $A$
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.2
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> ההגדרה של פסוקית הורן היא דיסיונקציה של ליטרלים עם לכל היותר ליטרל חיובי אחד.</p>
+                            <p><strong>ניתוח מעמיק:</strong> $A \lor B \lor \neg C$ שקול ל-$C \implies (A \lor B)$. כאן המסקנה אינה דטרמיניסטית אלא מכילה בחירה בין $A$ ל-$B$. חוסר דטרמיניזם זה מונע היסק לינארי פשוט ומחייב חיפוש עם פיצולים.</p>
+                            <p><strong>שורה תחתונה:</strong> פסוקית הורן: מספר ליטרלים חיוביים $\le 1$.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.3 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_3">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.3: סיבוכיות שרשור קדימה (Forward Chaining)</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">מהי סיבוכיות זמן הריצה של אלגוריתם שרשור קדימה על בסיס ידע של פסוקי הורן המכיל $n$ סמלים ו-$m$ כללים?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: סיבוכיות מעריכית O(2^n) מאפיינת SAT כללי ולא פסוקי הורן.')">
+                            1. מעריכית: $O(2^n)$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, false, 'מסיח שגוי: סיבוכיות זו גבוהה מהנדרש ואינה משקפת את ניצול מערך המונים count.')">
+                            2. ריבועית: $O(n \cdot m)$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, true, 'נכון מאוד! בזכות מערך המונים count וטבלת inferred, כל עובדה מעובדת פעם אחת וכל מופע של ליטרל בכלל נסרק פעם אחת, מה שמבטיח זמן ריצה לינארי בגודל בסיס הידע!')">
+                            3. לינארית: $O(n + \text{גודל ה-KB})$
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: לא ניתן לבצע היסק על בסיס ידע בזמן לוגריתמי מבלי לקרוא לפחות את הפסוקים הרלוונטיים.')">
+                            4. לוגריתמית: $O(\log n)$
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.3
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> ההגבלה לפסוקי הורן הופכת בעיה NP-קשה לבעיה הניתנת לפתרון בזמן לינארי יעיל ביותר.</p>
+                            <p><strong>ניתוח מעמיק:</strong> כל כלל נבדק רק כאשר עובדה שמופיעה ברישא שלו מוכחת. מכיוון שכל עובדה מוכחת לכל היותר פעם אחת, סך כל הפעולות פרופורציונלי לסך כל הופעות הליטרלים בבסיס הידע.</p>
+                            <p><strong>שורה תחתונה:</strong> שרשור קדימה על פסוקי הורן רץ בזמן לינארי $O(\text{Size}(KB))$.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.4 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_4">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.4: פעולת Factoring ברזולוציה</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">מדוע נדרש כלל ה-Factoring (איחוד ליטרלים זהים) כחלק בלתי נפרד מאלגוריתם הרזולוציה?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: המרה ל-CNF מתבצעת לפני הרזולוציה ולא במהלכה.')">
+                            1. הוא מאפשר להמיר פסוקים לשפה בינארית של אפסים ואחדים.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, true, 'נכון מאוד! ללא איחוד של ליטרלים זהים בתוך אותה פסוקית (A ∨ A ≡ A), פסיקת הרזולוציה הבסיסית עלולה לא להגיע לפסוקית הריקה ובכך לאבד את תכונת השלמות להפרכה!')">
+                            2. הוא מאחד ליטרלים זהים בתוך אותה פסוקית ($A \lor A \equiv A$) ובכך שומר על שלמות ההפרכה (Refutation Completeness).
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, false, 'מסיח שגוי: Factoring אינו קשור למניעת חלוקה באפס.')">
+                            3. הוא מונע קריסה של מעבד המחשב כאשר מופיעים מספרים שליליים.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: Factoring אינו מחליף את שלב סילוק הגרירה.')">
+                            4. הוא מבטל את הצורך בסילוק קשרי גרירה בשלב קדם-העיבוד.
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.4
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> פקטורינג הוא צמצום כפילויות של ליטרלים שהופקו כתוצאה מצעד רזולוציה.</p>
+                            <p><strong>ניתוח מעמיק:</strong> אם רזולוציה בין שתי קלוזות מייצרת $(P \lor P)$, ללא צמצום ל-$P$ לא נוכל לעשות רזולוציה מול $\neg P$ ולהגיע ל-$\square$ בצעד יחיד.</p>
+                            <p><strong>שורה תחתונה:</strong> Factoring הוא תנאי חובה להבטחת שלמות הרזולוציה: $A \lor A \equiv A$.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.5 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_5">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.5: מניעת לולאות בשרשור אחורה (Backward Chaining)</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">בסיס הידע מכיל את הכללים $A \implies B$ ו-$B \implies A$, והשאילתה היא $A$. כיצד אלגוריתם שרשור אחורה מונע כניסה ללולאה אינסופית?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: עצירה לפי זמן שרירותי אינה פתרון אלגוריתמי נאות ועלולה לפספס הוכחות תקפות.')">
+                            1. הוא עוצר תמיד לאחר 10 שניות בדיוק ללא תלות במבנה הבעיה.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, true, 'נכון מאוד! האלגוריתם בודק האם תת-המטרה הנוכחית כבר נמצאת במחסנית הרקורסיה של ההוכחה (Loop Checking), ומשתמש ב-Memoization כדי לא להוכיח שוב מטרות שכבר נבדקו.')">
+                            2. הוא בודק האם תת-המטרה כבר נמצאת במחסנית הקריאות הפעילה (Current Proof Stack) ונכשל מיידית בענף המעגלי.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, false, 'מסיח שגוי: מחיקת כללים מעוותת את בסיס הידע ואינה חלק מהאלגוריתם.')">
+                            3. הוא מוחק את הכלל השני מבסיס הידע לצמיתות.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: החלפה אקראית היא של WalkSAT ולא של שרשור דדוקטיבי.')">
+                            4. הוא מגריל ערך בוליאני רנדומלי וממשיך.
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.5
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> שרשור אחורה הוא חיפוש לעומק (DFS) בעץ המטרות, ולכן רגיש למעגלים בגרף הידע.</p>
+                            <p><strong>ניתוח מעמיק:</strong> שמירת רשימת המטרות בדרך השורש הנוכחית מונעת חיפוש עצמי של מטרה שטרם הוכחה, ובכך מבטיחה עצירה דטרמיניסטית.</p>
+                            <p><strong>שורה תחתונה:</strong> זיהוי מעגלים במחסנית ו-Memoization של תוצאות הם קריטיים לשלמות שרשור אחורה.</p>
+                        </div>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.6 -->
+                <div class="q-item-box bg-white p-4 rounded-xl border border-slate-200 shadow-sm" data-question-id="q62_6">
+                    <div class="text-xs font-bold text-blue-600 mb-1">שאלה 2.6: הוכחה ברזולוציה וגזירת הפסוקית הריקה</div>
+                    <p class="font-bold text-slate-800 text-sm mb-3">מהי המשמעות המדויקת של גזירת הפסוקית הריקה ($\square$) בתהליך רזולוציה על הקבוצה $KB \cup \{\neg \alpha\}$?</p>
+                    <div class="space-y-2">
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 0, false, 'מסיח שגוי: גזירת סתירה מעידה בדיוק על ההפך – השאילתה המקורית נכונה בהכרח!')">
+                            1. השאילתה $\alpha$ שקרית בוודאות ואינה נובעת מ-$KB$.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 1, false, 'מסיח שגוי: הפסוקית הריקה מייצגת שקר זהותי (False) ולא טאוטולוגיה.')">
+                            2. הפסוק $\alpha$ הוא טאוטולוגיה שאינה תלויה בבסיס הידע.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 2, true, 'נכון מאוד! הנחת השלילה ¬α הובילה לסתירה לוגית (הפסוקית הריקה □), ולכן מוכח מתמטית מעל לכל ספק כי KB ⊨ α!')">
+                            3. הקבוצה $KB \cup \{\neg \alpha\}$ היא בלתי ספיקה, ולכן הוכח מתמטית כי $KB \models \alpha$.
+                        </button>
+                        <button class="q-option-btn w-full text-right p-2.5 rounded-lg border border-slate-200 hover:bg-slate-50 transition-colors text-xs text-slate-700 block"
+                            onclick="handleOptionClick(this, 3, false, 'מסיח שגוי: גזירת סתירה אינה מעידה על מחסור בזיכרון אלא על סיום מוצלח של ההוכחה.')">
+                            4. מנוע ההוכחה נתקע במחסור בזיכרון ויש לאתחל את המערכת.
+                        </button>
+                    </div>
+                    <div class="q-feedback-box hidden mt-2.5 p-2.5 rounded-lg text-xs font-medium"></div>
+                    <details class="mt-2 text-xs border border-slate-200 rounded-lg bg-slate-50/70 p-2.5">
+                        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+                            📖 הרחבה והסבר מעמיק לשאלה 2.6
+                        </summary>
+                        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+                            <p><strong>הרעיון המנחה:</strong> הפסוקית הריקה $\square$ מייצגת דיסיונקציה ללא אף איבר, שערך האמת שלה הוא בהגדרה False.</p>
+                            <p><strong>ניתוח מעמיק:</strong> מכיוון שכל צעדי הרזולוציה הם נאותים, אם הגענו ל-False סימן שהקבוצה המקורית $KB \cup \{\neg \alpha\}$ לא יכלה להתקיים בשום עולם, ומכאן ש-$\alpha$ מתקיים בכל עולמות ה-$KB$.</p>
+                            <p><strong>שורה תחתונה:</strong> גזירת $\square$ בהוכחה בשלילה שקולה להוכחה מוחלטת ש-$KB \models \alpha$.</p>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </div>

@@ -1,0 +1,237 @@
+            <!-- ============================================================== -->
+            <!-- TAB 7.2: מידול עולמות וסוכנים: חידת המתקן הגרעיני והמרק         -->
+            <!-- ============================================================== -->
+            <section id="tab-2" class="tab-content space-y-8">
+
+                <!-- Unit Hero Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-amber-950 to-slate-900 text-white p-8 md:p-10 border border-amber-800/40 shadow-2xl">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">
+                            <span>☢️ פרק 7.2</span>
+                            <span>•</span>
+                            <span>תרגיל 2 מקובץ שיעור 7</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
+                            מידול עולמות וסוכנים לוגיים: חידת המתקן הגרעיני והעדפות המרק
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            הפיכת תפיסות חיישנים (Percepts) לטענות לוגיות, מידול עולמות סריג, סיפוק אילוצים (CSP/SAT), והתמודדות עם בעיית המסגרת (Frame Problem) באמצעות תחשיב המצבים (Situation Calculus).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 1: Nuclear Agent Puzzle Setup -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-amber-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            1. חידת הסוכן והמתקן הגרעיני (Nuclear Agent Puzzle)
+                        </h3>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200/70 p-5 rounded-2xl space-y-2">
+                        <span class="font-black text-amber-900 text-sm block">תיאור הבעיה משיעור 7:</span>
+                        <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
+                            סוכן של הסוכנות הבינלאומית לאנרגיה גרעינית אמור לוודא שאין אורניום במתקן המכיל 4 חדרים המסודרים בריבוע $2 \times 2$.
+                            הסוכן מוצב בחדר השמאלי התחתון ואינו רואה קירות זוהרים. חוק הטבע בסביבה קובע: <strong>אם יש אורניום בחדר כלשהו, קירות החדר הזה זוהרים משני צדדיהם (מבפנים ומבחוץ).</strong>
+                        </p>
+                    </div>
+
+                    <!-- Variable Definition Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs border-collapse border border-slate-200 rounded-xl overflow-hidden">
+                            <thead class="bg-slate-100 text-slate-700 font-black">
+                                <tr>
+                                    <th class="p-3 border-b border-slate-200">משתנה לוגי</th>
+                                    <th class="p-3 border-b border-slate-200">משמעות סמנטית בעולם הפיזיקלי</th>
+                                    <th class="p-3 border-b border-slate-200">ערך אמת ידוע לסוכן</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100 font-mono">
+                                <tr>
+                                    <td class="p-3 font-bold text-amber-600">X</td>
+                                    <td class="p-3 font-sans text-slate-800">יש אורניום בחדר הימני התחתון [1,0]</td>
+                                    <td class="p-3 font-sans text-slate-500">נעלם (טענה להוכחה: ¬X)</td>
+                                </tr>
+                                <tr class="bg-slate-50/50">
+                                    <td class="p-3 font-bold text-blue-600">A</td>
+                                    <td class="p-3 font-sans text-slate-800">הקיר המפריד בין חדר שמאלי-תחתון לשמאלי-עליון זוהר</td>
+                                    <td class="p-3 font-sans text-emerald-600 font-bold">שקרי (¬A) - החיישן קובע</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-bold text-blue-600">B</td>
+                                    <td class="p-3 font-sans text-slate-800">הקיר המפריד בין חדר שמאלי-תחתון לימני-תחתון זוהר</td>
+                                    <td class="p-3 font-sans text-emerald-600 font-bold">שקרי (¬B) - החיישן קובע</td>
+                                </tr>
+                                <tr class="bg-slate-50/50">
+                                    <td class="p-3 font-bold text-blue-600">C</td>
+                                    <td class="p-3 font-sans text-slate-800">הקיר המפריד בין חדר ימני-תחתון לימני-עליון זוהר</td>
+                                    <td class="p-3 font-sans text-slate-500">לא נצפה ישירות ע"י הסוכן</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 2: Knowledge Base & CNF -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-blue-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            2. בסיס הידע (KB) והמרתו ל-CNF
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 space-y-3">
+                            <span class="text-xs text-blue-400 font-bold uppercase tracking-wider block font-sans">פסוקי בסיס הידע המקוריים</span>
+                            <div class="font-mono text-xs md:text-sm space-y-2">
+                                <div><span class="text-emerald-400 font-bold">1. ¬A</span> <span class="text-slate-400 text-xs font-sans">(הקיר העליון לא זוהר)</span></div>
+                                <div><span class="text-emerald-400 font-bold">2. ¬B</span> <span class="text-slate-400 text-xs font-sans">(הקיר הימני לא זוהר)</span></div>
+                                <div><span class="text-amber-300 font-bold">3. X ⇒ B</span> <span class="text-slate-400 text-xs font-sans">(אורניום ב-X גורר קיר B זוהר)</span></div>
+                                <div><span class="text-amber-300 font-bold">4. X ⇒ C</span> <span class="text-slate-400 text-xs font-sans">(אורניום ב-X גורר קיר C זוהר)</span></div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 space-y-3">
+                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider block font-sans">בסיס הידע המומר ל-CNF</span>
+                            <div class="font-mono text-xs md:text-sm space-y-2">
+                                <div><span class="text-cyan-300 font-bold">(1) ¬A</span></div>
+                                <div><span class="text-cyan-300 font-bold">(2) ¬B</span></div>
+                                <div><span class="text-cyan-300 font-bold">(3) ¬X ∨ B</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ B]</span></div>
+                                <div><span class="text-cyan-300 font-bold">(4) ¬X ∨ C</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ C]</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Resolution Proof -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-emerald-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            3. הוכחה ברזולוציה שאין אורניום בחדר הימני התחתון (¬X)
+                        </h3>
+                    </div>
+
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        כדי להוכיח את הטענה $KB \models \neg X$, אנו מוסיפים את שלילת הטענה לבסיס הידע:
+                        $$\neg(\neg X) \equiv X$$
+                        ונגדיר אותה כפסוקית יחידה מספר <strong>(5) X</strong>:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-2">
+                            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 font-bold text-xs">צעד רזולוציה 1</span>
+                            <div class="font-mono text-xs md:text-sm font-bold text-slate-900">
+                                (5) X<br>
+                                (3) ¬X ∨ B
+                            </div>
+                            <p class="text-xs text-slate-600 pt-1">
+                                רזולוציה על הליטרל <span class="font-mono text-amber-600 font-bold">X</span> מניבה את הפסוקית הנגזרת:
+                            </p>
+                            <div class="p-2.5 bg-blue-50 border border-blue-200 rounded-xl font-mono text-sm font-black text-blue-700 text-center">
+                                (6) B
+                            </div>
+                        </div>
+
+                        <div class="bg-rose-50 border border-rose-200 p-5 rounded-2xl space-y-2">
+                            <span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-bold text-xs">צעד רזולוציה 2 (סתירה!)</span>
+                            <div class="font-mono text-xs md:text-sm font-bold text-slate-900">
+                                (6) B<br>
+                                (2) ¬B
+                            </div>
+                            <p class="text-xs text-rose-800 pt-1">
+                                רזולוציה על הליטרלים הסותרים <span class="font-mono text-rose-600 font-bold">B</span> מול <span class="font-mono text-rose-600 font-bold">¬B</span> מניבה:
+                            </p>
+                            <div class="p-2.5 bg-rose-600 text-white rounded-xl font-mono text-base font-black text-center shadow animate-pulse">
+                                (7) □ (הפסוקית הריקה!)
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs md:text-sm text-emerald-900">
+                        ✅ <strong>מסקנה:</strong> קיבלנו סתירה ישירה. לכן ההנחה שיש אורניום בחדר הימני התחתון קרסה, והוכח מעל לכל ספק כי <strong>אין אורניום בחדר הימני התחתון ($\neg X$)</strong>!
+                    </div>
+                </div>
+
+                <!-- Section 4: Soup Preferences CSP & Situation Calculus -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-purple-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            4. מידול אילוצי מרק (CSP/SAT) ותחשיב המצבים (Situation Calculus)
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-3">
+                            <span class="font-black text-slate-900 text-base flex items-center gap-2">
+                                <span>🍲</span>
+                                <span>בעיית העדפות המרק (עמוד 4 בקובץ הקורס)</span>
+                            </span>
+                            <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                                מידול העדפות סועדים באמצעות תחשיב הפסוקים:
+                            </p>
+                            <ul class="text-xs text-slate-700 space-y-1.5 font-mono list-disc list-inside">
+                                <li><strong>הילה:</strong> רוצה אטריות רק אם יש כופתאות: $N \Rightarrow D \equiv \neg N \lor D$</li>
+                                <li><strong>דן:</strong> רוצה כופתאות או ירקות: $D \lor V$</li>
+                                <li><strong>תמר:</strong> לא רוצה גם כופתאות וגם ירקות: $\neg(D \land V) \equiv \neg D \lor \neg V$</li>
+                            </ul>
+                            <p class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                                מנוע הסקה מוצא את המודל היחיד המספק את כל האילוצים: מרק עם אטריות וכופתאות בלבד, ללא ירקות ($N=T, D=T, V=F$).
+                            </p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <span class="font-black text-slate-900 text-base flex items-center gap-2">
+                                <span>⏳</span>
+                                <span>תחשיב המצבים (Situation Calculus) ובעיית המסגרת</span>
+                            </span>
+                            <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
+                                כאשר סוכן נע בין חדרים, עובדות רבות אינן משתנות (קירות נשארים באותו מקום).
+                            </p>
+                            <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                                <span class="text-amber-400 font-sans font-bold">אקסיומות מצב ממשיך (Successor State Axioms):</span>
+                                <div class="text-cyan-300">
+                                    Holding(item, Result(a, s)) \iff
+                                </div>
+                                <div class="text-slate-400 pl-4">
+                                    (a = Grab \land Present(item, s)) \lor (Holding(item, s) \land a \neq Release)
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-500">
+                                פתרון אלגנטי זה פותר את <strong>בעיית המסגרת (Frame Problem)</strong> בכך שהוא מגדיר בדיוק מתי עובדה הופכת לאמת או נשארת אמת!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: Simulation 7.2 Container -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                            <span class="w-2.5 h-7 bg-amber-500 rounded-full inline-block"></span>
+                            5. סימולציה אינטראקטיבית 7.2: עולם הסוכן הגרעיני וחידת המרק
+                        </h3>
+                    </div>
+                    <!-- Target Simulation Container -->
+                    <div id="sim-7-2-container"></div>
+                </div>
+
+                <!-- Bottom Navigation Between Units (Strict Uniform Blue & Slate Gray) -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-1')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span class="font-mono text-base">→</span>
+                        <span>ליחידה הקודמת: 7.1 תחשיב הפסוקים ו-CNF</span>
+                    </button>
+                    <button onclick="showTab('tab-3')"
+                        class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>ליחידה הבאה: 7.3 תעלומת הרצח ויוריסטיקות</span>
+                        <span class="font-mono text-base">←</span>
+                    </button>
+                </div>
+
+            </section>

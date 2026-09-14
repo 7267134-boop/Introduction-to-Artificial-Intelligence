@@ -1,0 +1,216 @@
+            <!-- ============================================================== -->
+            <!-- TAB 7.4: לוגיקה מסדר ראשון (FOL): כמתים וחידת האנשים בחדר       -->
+            <!-- ============================================================== -->
+            <section id="tab-4" class="tab-content space-y-8">
+
+                <!-- Unit Hero Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white p-8 md:p-10 border border-purple-800/40 shadow-2xl">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 text-xs font-bold">
+                            <span>👥 פרק 7.4</span>
+                            <span>•</span>
+                            <span>תרגיל 4 מקובץ שיעור 7</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
+                            לוגיקה מסדר ראשון (FOL): כמתים, תרגום שפה וחידת האנשים בחדר
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            אונטולוגיה של אובייקטים ויחסים, חוקי ברזל בתרגום משפה טבעית, פרדוקס הספר של ראסל, והוכחה מלאה ברזולוציה מסדר ראשון של חידת הנשואים והרווקים (Case Analysis מובנה).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 1: The Room Gazer Puzzle (Exercise 4) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-purple-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            1. חידת האנשים בחדר (Married and Unmarried Puzzle)
+                        </h3>
+                    </div>
+
+                    <div class="bg-purple-50 border border-purple-200/70 p-5 rounded-2xl space-y-2">
+                        <span class="font-black text-purple-900 text-sm block">נתוני הבעיה (עמוד 6 בקובץ הקורס):</span>
+                        <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
+                            בחדר נמצאים שלושה אנשים: $A, B, C$. נתון כי:<br>
+                            • $A$ נשוי ($married(A)$).<br>
+                            • $C$ אינו נשוי ($\neg married(C)$).<br>
+                            • $A$ מסתכל על $B$ ($looks\_at(A, B)$).<br>
+                            • $B$ מסתכל על $C$ ($looks\_at(B, C)$).<br>
+                            <strong>השאילתה:</strong> האם בהכרח קיים בחדר אדם נשוי שמביט על אדם שאינו נשוי?
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 font-mono text-xs md:text-sm space-y-1" dir="ltr">
+                        <span class="text-amber-400 font-sans font-bold text-xs" dir="rtl">השאילתה הפורמלית (Query):</span>
+                        <div class="text-cyan-300 font-bold">
+                            \exists x \exists y (looks\_at(x, y) \land married(x) \land \neg married(y))
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Case Analysis vs FOL Resolution -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-blue-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            2. פיצול מקרים (Case Analysis) מול הוכחה ברזולוציה
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-2">
+                            <span class="font-black text-slate-900 block">הסבר אינטואיטיבי בפיצול מקרים:</span>
+                            <p class="text-slate-600 leading-relaxed">
+                                סטטוס הנישואים של $B$ אינו ידוע. נבחן את שני המקרים האפשריים ביקום:
+                            </p>
+                            <ul class="space-y-1.5 text-slate-700 list-disc list-inside text-xs">
+                                <li><strong>מקרה 1: $B$ נשוי.</strong> אז $B$ (נשוי) מביט על $C$ (לא נשוי) -> מתקיים!</li>
+                                <li><strong>מקרה 2: $B$ אינו נשוי.</strong> אז $A$ (נשוי) מביט על $B$ (לא נשוי) -> מתקיים!</li>
+                            </ul>
+                            <div class="text-emerald-700 font-bold text-xs pt-1">
+                                בשני המקרים הטענה נכונה בהכרח!
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-2">
+                            <span class="font-black text-slate-900 block">מדוע רזולוציה עוצמתית יותר?</span>
+                            <p class="text-slate-600 leading-relaxed text-xs">
+                                רזולוציה אינה זקוקה לניחוש אנושי של פיצול מקרים. בעת שלילת השאילתה, הליטרלים של $married(B)$ מתבטלים אוטומטית כתוצאה מפעולת ההאחדה (Unification), ומניבים את הפסוקית הריקה $\square$ ללא תלות בסטטוס של $B$!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- CNF Derivation of Negated Query -->
+                    <div class="p-4 bg-slate-900 text-slate-200 rounded-2xl font-mono text-xs md:text-sm space-y-2" dir="ltr">
+                        <span class="text-amber-400 font-sans font-bold text-xs" dir="rtl">שלילת השאילתה והמרה ל-CNF:</span>
+                        <div class="text-slate-300">
+                            \neg [\exists x \exists y (looks\_at(x, y) \land married(x) \land \neg married(y))]
+                        </div>
+                        <div class="text-slate-400 text-xs">
+                            \equiv \forall x \forall y \neg (looks\_at(x, y) \land married(x) \land \neg married(y)) \quad \text{[דה-מורגן לכמתים: } \neg \exists \equiv \forall \neg\text{]}
+                        </div>
+                        <div class="text-emerald-400 font-bold">
+                            \equiv \forall x \forall y (\neg looks\_at(x, y) \lor \neg married(x) \lor married(y)) \quad \text{[פסוקית השאילתה (5)]}
+                        </div>
+                    </div>
+
+                    <!-- Resolution Steps Table -->
+                    <div class="space-y-3 font-mono text-xs md:text-sm">
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-blue-700">(6) ¬married(A) ∨ married(B)</span>
+                                <span class="text-slate-500 text-xs font-sans block">רזולוציה בין (5) ל-(3) looks_at(A, B) בהצבה {x/A, y/B}</span>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-blue-100 text-blue-800 text-xs font-sans font-bold">צעד 1</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-blue-700">(7) ¬married(B) ∨ married(C)</span>
+                                <span class="text-slate-500 text-xs font-sans block">רזולוציה בין (5) ל-(4) looks_at(B, C) בהצבה {x/B, y/C}</span>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-blue-100 text-blue-800 text-xs font-sans font-bold">צעד 2</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-emerald-700">(8) married(B)</span>
+                                <span class="text-slate-500 text-xs font-sans block">רזולוציה בין (6) ל-(1) married(A) על married(A)</span>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-sans font-bold">צעד 3</span>
+                        </div>
+
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between">
+                            <div>
+                                <span class="font-bold text-emerald-700">(9) ¬married(B)</span>
+                                <span class="text-slate-500 text-xs font-sans block">רזולוציה בין (7) ל-(2) ¬married(C) על married(C)</span>
+                            </div>
+                            <span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 text-xs font-sans font-bold">צעד 4</span>
+                        </div>
+
+                        <div class="p-4 bg-rose-600 text-white rounded-2xl flex items-center justify-between shadow-lg animate-pulse">
+                            <div>
+                                <span class="text-base font-black">(10) □ (הפסוקית הריקה - סתירה מוחלטת!)</span>
+                                <span class="text-rose-200 text-xs font-sans block">רזולוציה בין (8) married(B) לבין (9) ¬married(B)</span>
+                            </div>
+                            <span class="px-3 py-1 rounded-xl bg-rose-950 text-white text-xs font-black">הוכח בהצלחה!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Quantifiers & Language Translation Pitfalls -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-amber-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            3. חוקי ברזל בתרגום שפה טבעית ל-FOL
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2">
+                            <span class="font-black text-emerald-900 text-sm block">חוק 1: כמת כולל ($\forall$) הולך עם גרירה ($\Rightarrow$)</span>
+                            <p class="text-emerald-800 leading-relaxed font-mono">
+                                "כל סטודנט עובר" = \forall x (Student(x) \Rightarrow Pass(x))
+                            </p>
+                            <p class="text-slate-600 text-[11px]">
+                                אם x אינו סטודנט (למשל כיסא), האגף השמאלי שקרי, והגרירה נכונה באופן ריק (Vacuously True).
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-2">
+                            <span class="font-black text-blue-900 text-sm block">חוק 2: כמת קיומי ($\exists$) הולך עם חיתוך ($\land$)</span>
+                            <p class="text-blue-800 leading-relaxed font-mono">
+                                "ישנו סטודנט שעובר" = \exists x (Student(x) \land Pass(x))
+                            </p>
+                            <p class="text-slate-600 text-[11px]">
+                                טוען שקיים עצם ספציפי x שמקיים בו-זמנית את שתי התכונות. שימוש שגוי ב-$\Rightarrow$ היה נכון עבור כל אובייקט שאינו סטודנט!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Quantifier Order Table -->
+                    <div class="p-4 bg-slate-900 text-slate-200 rounded-2xl space-y-2 text-xs">
+                        <span class="font-bold text-amber-400 font-sans block">השלכות החלפת סדר כמתים:</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono">
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                                <span class="text-cyan-300 font-bold block mb-1">∀x ∃y Loves(x, y)</span>
+                                <span class="text-slate-400 font-sans">לכל אדם x בעולם, קיים מישהו y שהוא אוהב אותו (לכל אחד מושא אהבה שונה).</span>
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                                <span class="text-purple-300 font-bold block mb-1">∃y ∀x Loves(x, y)</span>
+                                <span class="text-slate-400 font-sans">קיים אדם ספציפי אחד ויחיד y, שכולם ביקום אוהבים אותו!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Simulation 7.4 Container -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                            <span class="w-2.5 h-7 bg-purple-500 rounded-full inline-block"></span>
+                            4. סימולציה אינטראקטיבית 7.4: מעבדת כמתים וחידת האנשים בחדר
+                        </h3>
+                    </div>
+                    <!-- Target Simulation Container -->
+                    <div id="sim-7-4-container"></div>
+                </div>
+
+                <!-- Bottom Navigation Between Units (Strict Uniform Blue & Slate Gray) -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-3')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span class="font-mono text-base">→</span>
+                        <span>ליחידה הקודמת: 7.3 תעלומת הרצח ויוריסטיקות</span>
+                    </button>
+                    <button onclick="showTab('tab-5')"
+                        class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>ליחידה הבאה: 7.5 רזולוציה ב-FOL והדר המאושרת</span>
+                        <span class="font-mono text-base">←</span>
+                    </button>
+                </div>
+
+            </section>

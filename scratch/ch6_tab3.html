@@ -1,0 +1,206 @@
+            <!-- ========================================================================= -->
+            <!-- TAB 3: בדיקת מודלים: DPLL ו-WalkSAT                                       -->
+            <!-- ========================================================================= -->
+            <section id="tab-3" class="tab-content space-y-8">
+
+                <!-- Header Badge & Title -->
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold tracking-wide">
+                        <span>⚔️ פרק 6.3</span>
+                        <span>•</span>
+                        <span>פותרי בעיית הספיקות (SAT Solvers)</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+                        אלגוריתמים מתקדמים לבדיקת מודלים: DPLL מול WalkSAT
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed max-w-4xl">
+                        הכרעת ספיקות במרחבי ענק: כיצד אלגוריתם DPLL מנצל הפצת יחידה וסימבולים טהורים לחיפוש עץ שלם, וכיצד WalkSAT פורץ את גבולות המיליונים באמצעות חיפוש מקומי הוריסטי.
+                    </p>
+                </div>
+
+                <!-- Private Tutor Welcome Card -->
+                <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-rose-200 bg-gradient-to-br from-rose-50/70 to-amber-50/50">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl">🥋</span>
+                        <h3 class="text-xl font-black text-rose-950">דברי המורה הפרטי: קרב הענקים של מדעי המחשב</h3>
+                    </div>
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        בעיית הספיקות הבוליאנית (SAT Problem) היא הבעיה ה-NP-שלמה הראשונה שהוכחה בהיסטוריה (משפט קוק-לוין). ובכל זאת, מערכות תעשייתיות כמו אימות שבבי מעבדים באינטל ומערכות תכנון משימות בנאס"א פותרות פסוקים בעלי מיליוני משתנים מדי יום!
+                        כיצד זה ייתכן? בזכות שני אלגוריתמים גאוניים: <strong>DPLL</strong> – שמבצע חיפוש עץ שלם אך גוזם 99.9% ממנו בעזרת "הפצת יחידה", ו-<strong>WalkSAT</strong> – שמטפס על גבעת הפתרונות בעזרת מינימום סתירות ואקראיות מבוקרת. בואו נבין את הקרב ביניהם לעומק!
+                    </p>
+                </div>
+
+                <!-- Section 1: DPLL Algorithm & Its 3 Core Heuristics -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-rose-600 rounded-full inline-block"></span>
+                        1. אלגוריתם DPLL: חיפוש עץ לעומק עם שלוש יוריסטיקות מנצחות
+                    </h3>
+
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        אלגוריתם <strong>DPLL (Davis-Putnam-Logemann-Loveland)</strong> מקבל כקלט פסוק בצורת CNF ומבצע חיפוש עץ רקורסיבי לעומק (DFS) עם נסיגה לאחור (Backtracking). הוא משפר את בדיקת טבלאות האמת באופן דרמטי באמצעות שלושה מנגנונים:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Heuristic 1 -->
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                            <div class="font-bold text-sm text-rose-950 flex items-center gap-2">
+                                <span>🛑</span>
+                                <span>1. סיום מוקדם (Early Termination)</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                פסוקית היא אמיתית ברגע שלפחות ליטרל אחד בה נקבע כ-True. מנגד, הפסוק כולו נכשל מיד ברגע שפסוקית בודדת הפכה לשקרית לחלוטין. אין צורך להמשיך להציב בשאר המשתנים – נסוגים מיד לאחור (Backtrack)!
+                            </p>
+                        </div>
+
+                        <!-- Heuristic 2 -->
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                            <div class="font-bold text-sm text-amber-950 flex items-center gap-2">
+                                <span>✨</span>
+                                <span>2. סימבול טהור (Pure Symbol)</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                סימבול נקרא "טהור" אם הוא מופיע באותו סימן בדיוק (רק חיובי $P$ או רק שלילה $\neg P$) בכל הפסוקיות שטרם סופקו. קובעים לו מיד ערך שמספק אותו. זוהי <strong>השמה בטוחה</strong> שאינה דורשת פיצול ענפים!
+                            </p>
+                        </div>
+
+                        <!-- Heuristic 3 -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                            <div class="font-bold text-sm text-emerald-950 flex items-center gap-2">
+                                <span>🎯</span>
+                                <span>3. פסוקית יחידה (Unit Clause)</span>
+                            </div>
+                            <p class="text-xs text-slate-700 leading-relaxed">
+                                פסוקית שבה כל הליטרלים למעט אחד כבר הוצבו כ-False. כדי למנוע את הכשלת המערכת, <strong>חובה דטרמיניסטית</strong> להציב לליטרל הנותר True. פעולה זו גוררת שרשרת השמות כפויה המכונה <strong>Unit Propagation</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Pseudocode of DPLL -->
+                    <div class="bg-slate-900 text-slate-200 p-5 rounded-2xl font-mono text-xs overflow-x-auto space-y-2 dir-ltr text-left">
+                        <div class="text-slate-500 font-sans font-bold text-[11px] uppercase tracking-wider">Pseudo-code: DPLL Algorithm</div>
+                        <pre class="text-emerald-400">function DPLL-SATISFIABLE?(s) returns true or false
+  clauses ← set of clauses in CNF representation of s
+  symbols ← list of proposition symbols in s
+  return DPLL(clauses, symbols, {})
+
+function DPLL(clauses, symbols, model) returns true or false
+  if every clause in clauses is true in model then return true
+  if some clause in clauses is false in model then return false
+  
+  P, val ← FIND-PURE-SYMBOL(symbols, clauses, model)
+  if P is non-null then return DPLL(clauses, symbols - P, model ∪ {P: val})
+  
+  P, val ← FIND-UNIT-CLAUSE(clauses, model)
+  if P is non-null then return DPLL(clauses, symbols - P, model ∪ {P: val})
+  
+  P ← FIRST(symbols); rest ← REST(symbols)
+  return DPLL(clauses, rest, model ∪ {P: true}) or 
+         DPLL(clauses, rest, model ∪ {P: false})</pre>
+                    </div>
+                </div>
+
+                <!-- Section 2: WalkSAT Algorithm -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-emerald-600 rounded-full inline-block"></span>
+                        2. אלגוריתם WalkSAT: חיפוש מקומי הוריסטי מבוסס Min-Conflicts
+                    </h3>
+
+                    <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+                        בניגוד ל-DPLL שהוא אלגוריתם חיפוש מלא ושלם, <strong>WalkSAT</strong> הוא אלגוריתם חיפוש מקומי (בדומה לטיפוס גבעות ולהתקררות מדומה). הוא מתחיל מהשמה אקראית לחלוטין, ובכל צעד מנסה לשפר את המודל על ידי היפוך (Flip) ערכו של משתנה בודד.
+                    </p>
+
+                    <div class="concept-box p-5 rounded-2xl space-y-3">
+                        <h4 class="text-base font-bold text-blue-950 flex items-center gap-2">
+                            <span>🎲</span>
+                            <span>מנגנון הבחירה ההסתברותי של WalkSAT (פרמטר p)</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            בכל איטרציה, האלגוריתם בוחר באקראי פסוקית אחת שאינה מסופקת במודל הנוכחי, ומחליט איזה משתנה מתוכה להפוך:
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
+                            <div class="p-3 bg-white rounded-xl border border-blue-200">
+                                <span class="font-bold text-blue-700 font-sans">בהסתברות p (צעד אקראי - Random Walk):</span>
+                                <div class="text-slate-600 mt-1 font-sans">בוחר משתנה באקראי מתוך הפסוקית הלא-מסופקת והופך את ערכו. מאפשר לברוח ממקסימום מקומי (Local Maxima)!</div>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl border border-emerald-200">
+                                <span class="font-bold text-emerald-700 font-sans">בהסתברות 1-p (צעד חמדני - Min-Conflicts):</span>
+                                <div class="text-slate-600 mt-1 font-sans">בוחר להפוך את המשתנה שיביא ל<strong>מזעור מספר הפסוקיות השבורות</strong> בכלל המערכת.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Head-to-Head Comparison Table -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                        <span class="w-2.5 h-7 bg-purple-600 rounded-full inline-block"></span>
+                        3. טבלת השוואה ישירה: DPLL מול WalkSAT
+                    </h3>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-xs md:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+                            <thead class="bg-slate-900 text-white font-bold text-center">
+                                <tr>
+                                    <th class="p-2.5 border border-slate-700">מאפיין אלגוריתמי</th>
+                                    <th class="p-2.5 border border-slate-700 text-rose-400">DPLL</th>
+                                    <th class="p-2.5 border border-slate-700 text-emerald-400">WalkSAT</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold border border-slate-200">אסטרטגיית חיפוש</td>
+                                    <td class="p-2.5 border border-slate-200">חיפוש עץ לעומק עם נסיגה (Backtracking Search)</td>
+                                    <td class="p-2.5 border border-slate-200">חיפוש מקומי הוריסטי (Local Search / Hill-Climbing)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold border border-slate-200">תכונת השלמות (Completeness)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-rose-700">שלם (Complete) – תמיד יכריע ספיקות או יוכיח חוסר ספיקות</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-amber-700">אינו שלם (Incomplete) – עלול להיכשל גם כשיש פתרון</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold border border-slate-200">תכונת הנאותות (Soundness)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-emerald-600">נאות (Sound)</td>
+                                    <td class="p-2.5 border border-slate-200 font-bold text-emerald-600">נאות (Sound) – אם מצא מודל, המודל חוקי בוודאות</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold border border-slate-200">צריכת זיכרון</td>
+                                    <td class="p-2.5 border border-slate-200 font-mono">O(n) - לינארי בעומק העץ</td>
+                                    <td class="p-2.5 border border-slate-200 font-mono">O(n + m) - שמירת ההשמה ומספר הפסוקיות</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-2.5 font-bold border border-slate-200">שימוש אופטימלי בתעשייה</td>
+                                    <td class="p-2.5 border border-slate-200">אימות חומרה (Verification) שבו חובה לדעת אם קיימת סתירה</td>
+                                    <td class="p-2.5 border border-slate-200">תכנון ושיבוץ בעיות ענק (Scheduling) הידועות כספיקות</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 4: Interactive Simulation 6.3 Container -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                            <span class="w-2.5 h-7 bg-rose-500 rounded-full inline-block"></span>
+                            4. סימולציה אינטראקטיבית 6.3: מעבדת DPLL ו-WalkSAT
+                        </h3>
+                    </div>
+                    <!-- Target Simulation Container -->
+                    <div id="sim-6-3-container"></div>
+                </div>
+
+                <!-- Bottom Navigation Between Units -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-2')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
+                        <span class="font-mono text-base">→</span>
+                        <span>חזרה ליחידה 6.2: רזולוציה ושרשור</span>
+                    </button>
+                    <button onclick="showTab('tab-4')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
+                        <span>המשך ליחידה 6.4: לוגיקה מסדר ראשון (FOL)</span>
+                        <span class="font-mono text-base">←</span>
+                    </button>
+                </div>
+
+            </section>

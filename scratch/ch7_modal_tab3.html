@@ -1,0 +1,426 @@
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 7.3: פתרון תעלומות ויוריסטיקות רזולוציה          -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-3" class="space-y-4">
+            <!-- Open Q 3.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.1: כיצד מנוסחת אקסיומת "רק הרוצח משקר" ואילוץ "רוצח יחיד" בלוגיקה פסוקית, ומדוע היא מחייבת יצירת מערכת גרירות מורכבת?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>בחקירת פשע, איננו יודעים מראש מיהו השקרן. כיצד מייצגים בלוגיקה עדות של אדם כאשר אמיתות דבריו תלויה בשאלה האם הוא הרוצח?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>האקסיומה קובעת: "כל מי שאינו הרוצח דובר אמת". לכן, עבור כל אדם $x$ וכל טענה $T$ שהוא מוסר, אנו כותבים: $\neg Killer(x) \Rightarrow T$.
+                        משמעות הדבר: אם יתברר ש-$x$ אינו הרוצח, עדותו $T$ נכונה בוודאות. אם יתברר שהוא הרוצח, הגרירה נכונה באופן ריק ואינה כובלת אותו לדבר אמת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>אילוץ רוצח יחיד מחולק לשני חלקים:
+                        1. <strong>לפחות אחד רצח (Existence):</strong> $Killer(Guy) \lor Killer(Dudi) \lor Killer(Ofer) \lor Killer(Tzachi)$.
+                        2. <strong>לכל היותר אחד רצח (Exclusivity):</strong> לכל זוג חשודים שונים $x \neq y$, מתקיים:
+                        $$\neg Killer(x) \lor \neg Killer(y)$$
+                        המרת טענת עדות $\neg Killer(x) \Rightarrow T$ ל-CNF מניבה $Killer(x) \lor T$. זוהי דיסיונקציה קלאסית: "או ש-$x$ הוא הרוצח, או שטענתו $T$ אמת".</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>שגיאה נפוצה היא לכתוב שקילות: $\neg Killer(x) \iff T$. שקילות כזו כופה על הרוצח לשקר תמיד בכל משפט שהוא מוציא מפיו, בעוד שההנחה המקורית היא רק שהרוצח "עלול" לשקר (אינו מחויב לדבר אמת).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>הניסוח $\neg Killer(x) \Rightarrow T$ מתורגם ישירות לפסוקיות CNF פשוטות ומאפשר למנוע הרזולוציה לחשוף את השקרן באופן דדוקטיבי.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.2: תאר בפירוט את שרשרת הרזולוציה הלינארית בת 6 הצעדים המוכיחה כי דודי הוא הרוצח של דן. כיצד כל צעד נשען על תוצאת הצעד הקודם?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>כיצד שרשרת היסקים רציפה מבודדת את האשם מתוך 9 פסוקיות CNF של עדויות סותרות?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>ההוכחה מתחילה בהנחה שדודי אינו הרוצח. הנחה זו מאלצת את דודי לומר אמת (הוא לא חבר של דן). כיוון שאינו חבר, גיא חייב להיות הרוצח. אם גיא רוצח, עופר זכאי. כיוון שעופר זכאי, עדותו אמת ודודי היה עם דן. אך אם דודי היה עם דן, דודי הוא הרוצח בסתירה להנחה!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>שרשרת הגזירה הלינארית:
+                        • הנחה: (10) $\neg Killer(Dudi)$.
+                        • (10) + (3) $Killer(Dudi) \lor \neg Friend \Rightarrow$ (11) $\neg Friend(Dudi, Dan)$.
+                        • (11) + (1) $Killer(Guy) \lor Friend \Rightarrow$ (12) $Killer(Guy)$.
+                        • (12) + (8) $\neg Killer(Guy) \lor \neg Killer(Ofer) \Rightarrow$ (13) $\neg Killer(Ofer)$.
+                        • (13) + (5) $Killer(Ofer) \lor With(Dudi) \Rightarrow$ (14) $With(Dudi)$.
+                        • (14) + (4) $Killer(Dudi) \lor \neg With(Dudi) \Rightarrow$ (15) $Killer(Dudi)$.
+                        • (15) + (10) $\neg Killer(Dudi) \Rightarrow$ <strong>(16) □</strong>.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>ניסיון לפתוח את ההוכחה בפסוקית מקורית אחרת במקום בשלילת המטרה יוצר עץ רחב שאינו ממוקד ומאבד את יתרון ה-Linear Resolution.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>כל צעד גזר Unit Clause חדשה שהצטלבה מיד עם הפסוקית הבאה. סתירה זו מוכיחה בוודאות שדודי הוא הרוצח.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.3: מהי יוריסטיקת הרזולוציה הלינארית (Linear Resolution), מהם יתרונותיה במבנה עץ ההוכחה, והאם היא שומרת על שלמות (Completeness)?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>מדוע אסטרטגיית גזירה המגבילה את החיפוש לעמוד שדרה ישר (Spine) עדיפה על פני שילוב חופשי של כל זוג פסוקיות במאגר?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>ברזולוציה כללית, כל שתי פסוקיות שנגזרו בעבר יכולות להצטלב ביניהן, מה שמייצר עץ מתפצל וענק בזיכרון. רזולוציה לינארית כופה שכל צעד ישלב את הפסוקית שזה עתה נגזרה (Center Clause) עם פסוקית קלט מקורית או פסוקית אב קודמת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>מבנה ההוכחה הוא שרשרת $C_0, C_1, \dots, C_n = \square$, כאשר כל $C_{i+1}$ הוא Resolvent של $C_i$ (Center) ופסוקית $B_i$ (Side Clause).
+                        יתרונות:
+                        1. <strong>חיסכון קיצוני בזיכרון:</strong> $O(d)$ בלבד (עומק העץ) במקום $O(2^d)$.
+                        2. <strong>שלמות (Completeness):</strong> רזולוציה לינארית היא Refutation-Complete עבור תחשיב הפסוקים ולוגיקה מסדר ראשון!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>הבלבול בין Linear Resolution ל-Input Resolution: ברזולוציית קלט, ה-Side Clause חייבת להיות אך ורק מפסוקיות ה-KB המקוריות. Input Resolution אינה שלמה לכללי CNF כלליים, בעוד ש-Linear Resolution מתירה להשתמש גם בפסוקית אב קודמת ולכן שומרת על שלמות מלאה!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>רזולוציה לינארית משלבת יעילות זיכרון של חיפוש לעומק יחד עם ערובה מתמטית לשלמות ההוכחה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.4: מהי אסטרטגיית קבוצת התמיכה (Set of Support) ברזולוציה, וכיצד היא מונעת גזירות סרק בלתי רלוונטיות בין עובדות רקע של בסיס הידע?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>כאשר בסיס ידע מכיל מיליוני עובדות רקע היסטוריות, כיצד מונעים מהמנוע להצליב ביניהן ללא קשר לשאילתה הנחקרת?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>אם אנו מניחים שבסיס הידע המקורי עקבי וספיק (אין בו סתירה פנימית), הרי שכל סתירה שתתגלה חייבת לנבוע משלילת השאילתה שהוספנו הרגע! אין שום טעם לבצע רזולוציה בין שתי עובדות רקע ישנות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>קבוצת התמיכה $SOS$ מוגדרת תחילה כקבוצת הפסוקיות הנובעות משלילת המטרה: $SOS = \{\neg \alpha\}$.
+                        כלל הפעולה: רזולוציה מותרת בין שתי פסוקיות $C_1, C_2$ <strong>אך ורק אם לפחות אחת מהן שייכת ל-$SOS$</strong>. כל פסוקית חדשה שנגזרת מתווספת מיד ל-$SOS$.
+                        תכונה מתמטית: אם $KB$ ספיק, אסטרטגיה זו היא שלמה להפרכה (Refutation Complete).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>אם בסיס הידע המקורי הכיל סתירה פנימית עוד לפני השאילתה, Set of Support עלולה שלא לגלות אותה אם הסתירה אינה נוגעת לשאילתה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>Set of Support פועלת כטיל מונחה מטרה, ומונעת התפוצצות חישובית בעולמות ידע רחבי היקף.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.5 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.5: מהו ההבדל בין יוריסטיקת רזולוציית יחידה (Unit Resolution) לבין יוריסטיקת קלט (Input Resolution), ואיזו מהן שומרת על שלמות עבור חוקי הורן?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>כיצד משפיעה הגבלת מבנה הפסוקיות המשתתפות ברזולוציה על מהירות החיפוש מול שלמותו המתמטית?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>רזולוציית יחידה מתעקשת שאחת הפסוקיות תהיה ליטרל בודד (Unit Clause). רזולוציית קלט מתעקשת שאחת הפסוקיות תהיה מתוך בסיס הידע הראשוני ולא פסוקית נגזרת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>עבור חוקי הורן (Horn Clauses):
+                        1. <strong>Unit Resolution היא שלמה:</strong> כל סתירה בחוקי הורן ניתנת לחשיפה באמצעות רזולוציית יחידה בלבד (זהה למעשה לפעולת Unit Propagation ב-DPLL).
+                        2. <strong>Input Resolution שקולה לה ושלמה אף היא לחוקי הורן.</strong>
+                        אולם, עבור פסוקיות CNF כלליות עם דיסיונקציות חיוביות מרובות (כגון $A \lor B$ ו-$\neg A \lor B$), שתי השיטות אינן שלמות ועלולות להיכשל במציאת סתירה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>להניח שרזולוציית יחידה מספיקה לפתרון כל בעיה. במערכות מורכבות ללא Unit Clauses התחלתיים, רזולוציית יחידה כלל לא תוכל להתחיל לפעול!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>לחוקי הורן שתי השיטות מצוינות ושלמות. ל-CNF כללי, יש להשתמש ב-Linear Resolution או ב-Set of Support כדי להבטיח שלמות.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.6 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.6: כיצד פועל מנגנון ה-Backjumping באלגוריתמי CDCL, ובמה הוא שונה מ-Backtracking כרונולוגי נאיבי בעת גילוי סתירה?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                        <p>מדוע חזרה צעד אחר צעד בעץ החלטות היא בזבזנית להחריד, וכיצד קופצים ישירות לשורש הבעיה שגרמה לסתירה?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                        <p>נניח שקיבלנו החלטה שגויה ברמה 2 (למשל קבענו $x_2=True$). לאחר מכן, ברמות 3 עד 100 קבענו ערכים למשתנים שאינם קשורים כלל ל-$x_2$. ברמה 100 נוצר קונפליקט הנובע ישירות מ-$x_2$. חזרה כרונולוגית תנסה לבדוק את כל $2^{98}$ הצירופים ברמות הביניים לחינם! Backjumping מנתח את הקונפליקט וקופץ מיידית חזרה מרמה 100 ישר לרמה 2.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                        <p>ניתוח גרף ההשלכות מחלץ פסוקית קונפליקט. פסוקית זו מכילה ליטרל יחיד מרמת ההחלטה הנוכחית (1UIP) וליטרלים נוספים מרמות החלטה מוקדמות יותר.
+                        האלגוריתם מזהה את רמת ההחלטה השנייה בגובהה בפסוקית הנלמדת ($BackjumpLevel$), וקופץ ישירות אליה. ברמה זו, הפסוקית הנלמדת הופכת מיידית ל-Unit Clause ומכתיבה השמה הפוכה!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                        <p>קפיצה לאחור מחייבת ביטול מדויק של כל ההשמות והרישומים בטבלאות הצופים (Watch Lists) שבוצעו ברמות הביניים שדולגו.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                        <p>Backjumping בשילוב Clause Learning הוא החידוש המרכזי שהפך את בעיית ה-SAT מבעיה תיאורטית לכלי הנדסי המוביל בעולם.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 7.3 MCQS                                        -->
+        <!-- ============================================================== -->
+        <div id="repo-mcq-tab-3" class="space-y-6">
+            <!-- MCQ 3.1 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.1: מאפייני רזולוציה לינארית (Linear Resolution)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">יוריסטיקות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    במהלך פתרון תעלומת הרצח, נעשה שימוש ב-Linear Resolution. מהו המאפיין המגדיר של אסטרטגיית הוכחה זו?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-1')" data-correct="true" class="mcq-option-btn">
+                        <span>1. בכל שלב של הרזולוציה משתמשים ישירות בפסוקית שזה עתה נגזרה (Center Clause) ומצליבים אותה עם פסוקית קיימת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>2. מותר לבצע רזולוציה אך ורק בין פסוקיות המכילות משתנה יחיד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>3. כל הפסוקיות מומרות לחוקי הורן עוד בטרם תחילת ההוכחה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>4. ההוכחה מתחילה מהפסוקית הארוכה ביותר בבסיס הידע ומצמצמת אותה.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.1</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> רזולוציה לינארית יוצרת עץ גזירה דמוי שדרה (Spine), שבו כל צעד נשען ישירות על תוצאת הצעד הקודם.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> מבנה זה מונע פיצול קומבינטורי של שילוב זוגות נגזרות בעבר, וחוסך משאבי זיכרון אדירים תוך שמירה על שלמות מלאה.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.2 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.2: עקרון פעולת קבוצת התמיכה (Set of Support)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">Set of Support</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    כיצד הפעלה מעשית של אסטרטגיית קבוצת התמיכה (Set of Support) משפיעה עמוקות על התכנסות מהירה של חיפוש ההוכחה ברזולוציה?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-2')" data-correct="true" class="mcq-option-btn">
+                        <span>1. על ידי הגבלת הרזולוציה לפעול רק בצמתים המכילים זיקה ישירה לפסוקית השאילתה או לנגזרותיה, האסטרטגיה חותכת כמות אדירה של גזירות סרק בין עובדות רקע.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>2. האסטרטגיה מסננת באקראי עובדות מבסיס הידע ומעמתת אותן זו עם זו תוך ביטול פסוקיות עודפות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>3. היא מתנה ביצוע רזולוציה בכך שכל הפסוקיות המעורבות תכלנה משתנה יחיד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>4. היא חוסמת בעקיפין את שלב הסקולמיזציה בלוגיקה מסדר ראשון.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.2</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> בהנחה שבסיס הידע המקורי עקבי, שילוב עובדות רקע בינן לבין עצמן לעולם לא יוביל לסתירה, ולכן הוא מיותר.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> Set of Support דורשת שלפחות פסוקית הורה אחת תהיה צאצאית של שלילת המטרה, ובכך ממקדת את החיפוש ישירות ביעד ההוכחה.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.3 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.3: הצרנת עדות גיא ל-CNF</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">תרגום CNF</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    גיא טוען: "אני לא רצחתי, דודי היה חבר של דן, ועופר שנא את דן". בהנחה שרק הרוצח משקר, מהן פסוקיות ה-CNF המייצגות עדות זו במדויק?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-3')" data-correct="true" class="mcq-option-btn">
+                        <span>1. $Killer(Guy) \lor Friend(Dudi, Dan)$ ו-$Killer(Guy) \lor \neg Friend(Ofer, Dan)$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>2. $\neg Killer(Guy) \land Friend(Dudi, Dan) \land \neg Friend(Ofer, Dan)$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>3. $\neg Killer(Guy) \lor \neg Friend(Dudi, Dan) \lor Friend(Ofer, Dan)$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>4. $Killer(Guy) \Rightarrow Friend(Dudi, Dan) \land \neg Friend(Ofer, Dan)$</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.3</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> אם גיא אינו הרוצח, עדותו מתקיימת: $\neg Killer(Guy) \Rightarrow Friend(Dudi,Dan) \land \neg Friend(Ofer,Dan)$.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> החלפת גרירה מניבה $\neg\neg Killer(Guy) \lor (Friend \land \neg Friend)$. הפעלת פילוג מפצלת זאת לשתי פסוקיות CNF עצמאיות: (1) $Killer(Guy) \lor Friend$, ו-(2) $Killer(Guy) \lor \neg Friend$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.4 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.4: תפקידו של החשוד צחי במערכת</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">מידול עולמות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מדוע החשוד צחי אינו מופיע בשרשרת הרזולוציה שהובילה להרשעת דודי, ומה היה תפקידו במערכת?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-4')" data-correct="true" class="mcq-option-btn">
+                        <span>1. צחי שתק ולא מסר עדות, אך נכלל באילוץ קיומי של רוצח יחיד כאפשרות לוגית; הוכחת הסתירה של דודי הובילה להכרעה ללא צורך בהתייחסות לצחי.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>2. צחי הוכח כעד מומחה שדבריו אינם ניתנים להפרכה ברזולוציה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>3. צחי אינו מופיע מכיוון שמשתנה עם שמו לא עבר סקולמיזציה תקינה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>4. צחי נמחק מבסיס הידע באמצעות מנגנון Pure Symbol Elimination.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.4</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> עובדות שאינן משתתפות ב-Minimal Unsatisfiable Core אינן נדרשות לגזירת הסתירה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שהעדויות של גיא, דודי ועופר סיפקו די מידע כדי לסתור את חפותו של דודי, צחי נשאר כחשוד רקע בלבד.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.5 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.5: שלמות של רזולוציית יחידה (Unit Resolution)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">שלמות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מה נכון לומר לגבי השלמות (Completeness) של יוריסטיקת רזולוציית יחידה (Unit Resolution)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-5')" data-correct="true" class="mcq-option-btn">
+                        <span>1. היא שלמה לחלוטין עבור חוקי הורן, אך אינה שלמה עבור פסוקיות CNF כלליות המכילות דיסיונקציות חיוביות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>2. היא שלמה תמיד לכל פסוק לוגי ללא שום יוצא מן הכלל.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>3. היא אינה שלמה אפילו עבור חוקי הורן ודורשת גיבוי של טבלאות אמת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>4. היא ישימה בלעדית בלוגיקה מסדר ראשון עם פונקציות סקולם.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.5</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> אם בסיס הידע מכיל רק פסוקיות עם 2 ליטרלים או יותר ללא אף Unit Clause, רזולוציית יחידה לא תוכל לבצע אף צעד, אף על פי שהמערכת עשויה להיות בלתי ספיקה!</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> בחוקי הורן, כל סתירה מחייבת קיום Unit Clause, ולכן Unit Resolution שומרת על שלמות מלאה בחוקי הורן.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.6 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.6: מנגנון Subsumption (הכללה) ברזולוציה</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">אופטימיזציה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    אם במהלך תהליך הרזולוציה נגזרת הפסוקית הבודדת $A$, וכבר קיימת בבסיס הידע הפסוקית $(A \lor B)$, כיצד יגיב מנוע רזולוציה מודרני?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-6')" data-correct="true" class="mcq-option-btn">
+                        <span>1. הוא ימחק את הפסוקית $(A \lor B)$ ממאגר הידע באמצעות כלל Subsumption (הכללה), שכן הפסוקית $A$ חזקה ומחמירה ממנה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+                        <span>2. הוא ימחק את הפסוקית $A$ מכיוון שהיא מכילה פחות מידע מ-$(A \lor B)$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+                        <span>3. הוא יכריז על סתירה מיידית ויסיים את ההוכחה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+                        <span>4. הוא יפעיל את אלגוריתם מרטלי-מונטנרי לאיחוד המשתנה B.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.6</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> אם פסוקית אחת מוכלת באחרת ($A \subseteq A \lor B$), הפסוקית הקצרה יותר כופה אילוץ חזק יותר.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong> קיום $A=True$ גורר אוטומטית ש-$A \lor B=True$. לכן השארת $(A \lor B)$ במאגר היא מיותרת ומכבידה על הזיכרון. פעולת ה-Subsumption מוחקת אותה ומייעלת את החיפוש.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+        </div>

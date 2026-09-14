@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מבוא לבינה מלאכותית - פרק 7: תרגול מעמיק בלוגיקה פורמלית בבינה מלאכותית</title>
+    <meta name="description"
+        content="סיכום מקיף, מעמיק ועשיר של פרק 7 בקורס 20551 מבוא לבינה מלאכותית - תרגול מעמיק בפתרון תרגילי בחינה בלוגיקה פסוקית ולוגיקה מסדר ראשון (FOL), המרה ל-CNF, סקולמיזציה, האחדה (Unification), בקרת מופעים (Occur Check), הוכחות שלמות ברזולוציה ויוריסטיקות חיפוש.">
+
+    <!-- Google Fonts Heebo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        'primary-dark': '#1d4ed8',
+                        accent: '#8b5cf6',
+                        darker: '#090d16',
+                        dark: '#0f172a',
+                        cardbg: '#ffffff',
+                        bordercolor: '#e2e8f0',
+                        brandcyan: '#06b6d4',
+                        brandamber: '#f59e0b',
+                        brandrose: '#f43f5e',
+                        brandemerald: '#10b981'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- MathJax for high-fidelity formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' },
+            options: {
+                renderActions: {
+                    addMenu: []
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Heebo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dark-scroll::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+
+        .dark-scroll::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        .dark-scroll::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Tabs Transition */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Button States */
+        .nav-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.875rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: right;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            color: #f8fafc;
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: rgba(51, 65, 85, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .nav-btn.active-nav {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.95), rgba(29, 78, 216, 0.85));
+            border-color: rgba(96, 165, 250, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-group-title {
+            padding: 0.75rem 1rem 0.25rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        /* Sidebar Toggle Flap Button */
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 1.25rem;
+            right: 20rem;
+            z-index: 40;
+            background: #0f172a;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            border-right: none;
+            padding: 0.5rem 0.6rem;
+            border-radius: 0.75rem 0 0 0.75rem;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #sidebar-toggle-btn:hover {
+            color: #ffffff;
+            background: #1e293b;
+            padding-right: 0.8rem;
+        }
+
+        .sidebar-collapsed aside {
+            transform: translateX(100%);
+            margin-right: -20rem;
+        }
+
+        .sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-radius: 0.75rem 0 0 0.75rem;
+        }
+
+        .sidebar-collapsed #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* MCQ Option Buttons */
+        .mcq-option-btn {
+            width: 100%;
+            text-align: right;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mcq-option-btn:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .mcq-option-btn.correct-opt {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+
+        .mcq-option-btn.wrong-opt {
+            background-color: #fff1f2 !important;
+            border-color: #f43f5e !important;
+            color: #9f1239 !important;
+            font-weight: 700;
+        }
+
+        /* Accordion Animations */
+        details>summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary .accordion-chevron {
+            transform: rotate(180deg);
+        }
+
+        .accordion-chevron {
+            transition: transform 0.25s ease;
+        }
+
+        /* Formula Card Styling */
+        .formula-card {
+            background: linear-gradient(145deg, #090d16, #0f172a);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+
+    <script>
+        // Global State & Navigation Controller
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('active-nav');
+            });
+
+            // Activate selected tab
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            // Activate matching nav button
+            const targetBtn = document.getElementById('btn-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active-nav');
+            }
+
+            // Scroll main content to top
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) {
+                mainContent.scrollTop = 0;
+            }
+
+            // Initialize corresponding simulation dynamically
+            if (tabId === 'tab-1' && typeof window.initSim7_1 === 'function') {
+                setTimeout(() => window.initSim7_1('sim-7-1-container'), 50);
+            } else if (tabId === 'tab-2' && typeof window.initSim7_2 === 'function') {
+                setTimeout(() => window.initSim7_2('sim-7-2-container'), 50);
+            } else if (tabId === 'tab-3' && typeof window.initSim7_3 === 'function') {
+                setTimeout(() => window.initSim7_3('sim-7-3-container'), 50);
+            } else if (tabId === 'tab-4' && typeof window.initSim7_4 === 'function') {
+                setTimeout(() => window.initSim7_4('sim-7-4-container'), 50);
+            } else if (tabId === 'tab-5' && typeof window.initSim7_5 === 'function') {
+                setTimeout(() => window.initSim7_5('sim-7-5-container'), 50);
+            }
+
+            // Trigger MathJax re-render for formulas in this tab
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([targetTab]).catch(err => console.error("MathJax error:", err));
+            }
+        }
+
+        // Toggle Sidebar Navigation
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+
+        // Show Questions Modal
+        function showQuestions(tabId, title, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+
+            const modal = document.getElementById('questions-modal');
+            const titleEl = document.getElementById('modal-section-name');
+            const openContainer = document.getElementById('modal-open-section');
+            const mcqContainer = document.getElementById('modal-mcq-section');
+
+            if (!modal || !openContainer || !mcqContainer) return;
+
+            if (titleEl) {
+                titleEl.textContent = title ? `שאלות מנחות ותרגול: ${title}` : 'שאלות מנחות ותרגול';
+            }
+
+            // Fetch questions from hidden repository
+            const repoOpen = document.getElementById(`repo-open-${tabId}`);
+            const repoMcq = document.getElementById(`repo-mcq-${tabId}`);
+
+            openContainer.innerHTML = repoOpen ? repoOpen.innerHTML : '<div class="p-8 text-center text-slate-400">אין שאלות פתוחות זמינות ליחידה זו.</div>';
+            mcqContainer.innerHTML = repoMcq ? repoMcq.innerHTML : '<div class="p-8 text-center text-slate-400">אין שאלות אמריקאיות זמינות ליחידה זו.</div>';
+
+            // Show open tab by default
+            switchModalTab('open');
+
+            // Open modal with smooth transition
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            const inner = modal.firstElementChild;
+            if (inner) {
+                inner.classList.remove('scale-95');
+                inner.classList.add('scale-100');
+            }
+
+            // Retrigger MathJax inside modal
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([modal]).catch(err => console.error("MathJax error:", err));
+            }
+        }
+
+        // Close Questions Modal
+        function closeQuestionsModal() {
+            const modal = document.getElementById('questions-modal');
+            if (!modal) return;
+
+            const inner = modal.firstElementChild;
+            if (inner) {
+                inner.classList.remove('scale-100');
+                inner.classList.add('scale-95');
+            }
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Switch Between Open Questions and MCQs inside Modal
+        function switchModalTab(type) {
+            const btnOpen = document.getElementById('modal-tab-btn-open');
+            const btnMcq = document.getElementById('modal-tab-btn-mcq');
+            const secOpen = document.getElementById('modal-open-section');
+            const secMcq = document.getElementById('modal-mcq-section');
+
+            if (type === 'open') {
+                btnOpen?.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                btnOpen?.classList.remove('text-slate-600');
+                btnMcq?.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                btnMcq?.classList.add('text-slate-600');
+
+                secOpen?.classList.remove('hidden');
+                secMcq?.classList.add('hidden');
+            } else {
+                btnMcq?.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                btnMcq?.classList.remove('text-slate-600');
+                btnOpen?.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                btnOpen?.classList.add('text-slate-600');
+
+                secMcq?.classList.remove('hidden');
+                secOpen?.classList.add('hidden');
+            }
+
+            // Typeset formulas in newly visible section
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([type === 'open' ? secOpen : secMcq]).catch(e => console.error(e));
+            }
+        }
+
+        // Handle MCQ Option Click with Instant Feedback and Accordion Reveal
+        function handleOptionClick(btn, isCorrect, qId) {
+            const parent = btn.closest('.mcq-card');
+            if (!parent) return;
+
+            // Disable all option buttons in this question
+            const allBtns = parent.querySelectorAll('.mcq-option-btn');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-blue-300', 'hover:bg-slate-50');
+            });
+
+            // Mark clicked button
+            if (isCorrect) {
+                btn.classList.add('correct-opt');
+                const badge = document.createElement('span');
+                badge.className = 'text-emerald-600 font-black text-sm mr-2';
+                badge.textContent = '✓ נכון!';
+                btn.appendChild(badge);
+            } else {
+                btn.classList.add('wrong-opt');
+                const badge = document.createElement('span');
+                badge.className = 'text-rose-600 font-black text-sm mr-2';
+                badge.textContent = '✗ שגוי';
+                btn.appendChild(badge);
+
+                // Highlight correct button
+                allBtns.forEach(b => {
+                    if (b.getAttribute('data-correct') === 'true') {
+                        b.classList.add('correct-opt');
+                        const cBadge = document.createElement('span');
+                        cBadge.className = 'text-emerald-600 font-bold text-xs mr-2';
+                        cBadge.textContent = 'תשובה נכונה ✓';
+                        b.appendChild(cBadge);
+                    }
+                });
+            }
+
+            // Open explanation accordion automatically
+            const explanation = parent.querySelector('.mcq-explanation');
+            if (explanation) {
+                explanation.open = true;
+                // Typeset math in explanation
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    MathJax.typesetPromise([explanation]).catch(e => console.error(e));
+                }
+            }
+        }
+
+        // Handle keyboard Esc to close modal
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeQuestionsModal();
+            }
+        });
+
+        // Expose functions to window
+        window.showTab = showTab;
+        window.toggleSidebar = toggleSidebar;
+        window.showQuestions = showQuestions;
+        window.closeQuestionsModal = closeQuestionsModal;
+        window.switchModalTab = switchModalTab;
+        window.handleOptionClick = handleOptionClick;
+    </script>
+</head>
+
+<body class="text-slate-800 h-screen flex overflow-hidden">
+
+    <!-- ============================================================== -->
+    <!-- 1. SIDEBAR NAVIGATION DRAWER                                   -->
+    <!-- ============================================================== -->
+    <aside
+        class="w-80 bg-darker text-slate-300 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-slate-800/80">
+        <!-- Sidebar Header -->
+        <div class="p-5 border-b border-slate-800/90 bg-darker">
+            <h1 class="text-xl font-black text-white tracking-tight leading-tight whitespace-nowrap">
+                מבוא לבינה <span class="text-blue-500">מלאכותית</span>
+            </h1>
+            <p class="text-xs text-slate-400 mt-1.5 font-medium">פרק 7: תרגול מעמיק בלוגיקה פורמלית</p>
+        </div>
+
+        <!-- Navigation Links List -->
+        <div class="flex-1 overflow-y-auto dark-scroll p-4 pb-20 space-y-1">
+            <div class="nav-group-title">נושאי הלימוד של פרק 7</div>
+
+            <!-- Tab 1 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav">
+                    <span>⚡ 7.1 תחשיב הפסוקים: טאוטולוגיה ו-CNF</span>
+                </button>
+                <button onclick="showQuestions('tab-1', '7.1 תחשיב הפסוקים: טאוטולוגיה ו-CNF', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="שאלות מנחות ותרגול יחידה 7.1">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 2 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn">
+                    <span>☢️ 7.2 מידול עולמות: מתקן גרעיני והמרק</span>
+                </button>
+                <button onclick="showQuestions('tab-2', '7.2 מידול עולמות: מתקן גרעיני והמרק', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="שאלות מנחות ותרגול יחידה 7.2">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 3 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn">
+                    <span>🔍 7.3 פתרון תעלומות: תעלומת הרצח של דן</span>
+                </button>
+                <button onclick="showQuestions('tab-3', '7.3 פתרון תעלומות: תעלומת הרצח של דן', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="שאלות מנחות ותרגול יחידה 7.3">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 4 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-4')" id="btn-tab-4" class="nav-btn">
+                    <span>👥 7.4 לוגיקה מסדר ראשון: אנשים בחדר</span>
+                </button>
+                <button onclick="showQuestions('tab-4', '7.4 לוגיקה מסדר ראשון: אנשים בחדר', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="שאלות מנחות ותרגול יחידה 7.4">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 5 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-5')" id="btn-tab-5" class="nav-btn">
+                    <span>🧬 7.5 רזולוציה ב-FOL: סקולם והדר המאושרת</span>
+                </button>
+                <button onclick="showQuestions('tab-5', '7.5 רזולוציה ב-FOL: סקולם והדר המאושרת', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="שאלות מנחות ותרגול יחידה 7.5">
+                    ❓
+                </button>
+            </div>
+
+            <hr class="border-slate-800/80 my-3 opacity-60">
+
+            <div class="nav-group-title">סיכום ואינדקס מושגים</div>
+
+            <!-- Tab 6: Summary & Master Cheat Sheet -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-6')" id="btn-tab-6" class="nav-btn">
+                    <span>📖 7.6 צ'יט-שיט מאסטר, השוואות וגשר לפרק 8</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer Navigation Buttons -->
+        <div class="p-3 border-t border-slate-800/90 bg-darker grid grid-cols-2 gap-2">
+            <a href="chapter_6.html"
+                class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
+                <span class="transform group-hover:translate-x-0.5 transition-transform font-mono text-xs">→</span>
+                <span>לפרק הקודם (6)</span>
+            </a>
+            <a href="chapter_8.html"
+                class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
+                <span>לפרק הבא (8)</span>
+                <span class="transform group-hover:-translate-x-0.5 transition-transform font-mono text-xs">←</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Sidebar Toggle Flap Button -->
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()" title="הסתר/הצג תפריט ניווט">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+        </svg>
+    </button>
+
+    <!-- ============================================================== -->
+    <!-- 2. MAIN CONTENT AREA                                           -->
+    <!-- ============================================================== -->
+    <main id="main-content" class="flex-1 overflow-y-auto scroll-smooth bg-slate-50 relative">
+
+        <div class="max-w-5xl mx-auto p-6 md:p-12 pb-32">

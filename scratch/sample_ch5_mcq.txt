@@ -1,0 +1,71 @@
+﻿mcq-questions-list > .q-item-box');
+                    if (mcqList.length > 0) {
+                        mcqList.forEach(function (el) {
+                            secMcq.appendChild(el.cloneNode(true));
+                        });
+                    } else {
+                        secMcq.innerHTML = '<div class="text-slate-500 text-center py-8">אין שאלות אמריקאיות זמינות עבור יחידה זו.</div>';
+                    }
+                }
+
+                switchModalTab('open');
+
+                modal.classList.remove('opacity-0', 'pointer-events-none');
+                var innerModal = modal.querySelector('.transform');
+                if (innerModal) {
+                    innerModal.classList.remove('scale-95');
+                    innerModal.classList.add('scale-100');
+                }
+
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                    try {
+                        MathJax.typesetPromise([secOpen, secMcq]).catch(function (e) { });
+                    } catch (e) { }
+                }
+            } catch (err) {
+                console.error("showQuestions error:", err);
+            }
+        }
+
+        function closeQuestionsModal() {
+            var modal = document.getElementById('questions-modal');
+            if (modal) {
+                var innerModal = modal.querySelector('.transform');
+                if (innerModal) {
+                    innerModal.classList.remove('scale-100');
+                    innerModal.classList.add('scale-95');
+                }
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function handleOptionClick(btn, optionIdx, isCorrect, expText) {
+            try {
+                if (typeof optionIdx === 'boolean') {
+                    expText = isCorrect;
+                    isCorrect = optionIdx;
+                }
+                var card = btn.closest('.q-item-box');
+                if (!card) return;
+
+                var feedbackEl = card.querySelector('.q-feedback-box');
+                if (isCorrect) {
+                    btn.classList.add('correct');
+                    if (feedbackEl) {
+                        feedbackEl.className = 'q-feedback-box mt-3 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs font-medium block animate-fadeIn';
+                        feedbackEl.innerHTML = '<div class="font-bold text-sm mb-1.5 flex items-center gap-1.5 text-emerald-800"><span>🎉</span> כל הכבוד, תשובה נכונה!</div>' + expText;
+                    }
+                    card.querySelectorAll('.q-option-btn').forEach(function (b) {
+                        if (b !== btn) b.disabled = true;
+                    });
+                } else {
+                    btn.classList.add('incorrect');
+                    btn.disabled = true;
+                    if (feedbackEl) {
+                        feedbackEl.className = 'q-feedback-box mt-3 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs font-medium block animate-fadeIn';
+                        feedbackEl.innerHTML = '<div class="font-bold text-sm mb-1.5 flex items-center gap-1.5 text-rose-800"><span>❌</span> מסיח שגוי - נסו שוב!</div>' + expText;
+                    }
+                }
+                if (window.MathJax && typeof MathJax.typesetPromise === 'function' && feedbackEl) {
+                    try {
+                     

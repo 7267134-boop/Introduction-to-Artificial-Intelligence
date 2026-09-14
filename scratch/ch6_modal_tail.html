@@ -1,0 +1,39 @@
+    </div><!-- /questions-repo -->
+
+    <!-- ============================================================== -->
+    <!-- 5. SCRIPTS & SIMULATION INITIALIZATION                         -->
+    <!-- ============================================================== -->
+    <!-- Simulation Scripts -->
+    <script src="simulations/sim_6_1.js"></script>
+    <script src="simulations/sim_6_2.js"></script>
+    <script src="simulations/sim_6_3.js"></script>
+    <script src="simulations/sim_6_4.js"></script>
+    <script src="simulations/sim_6_5.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="theme-manager.js"></script>
+
+    <!-- Global Initialization -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Simulation 6.1 on load
+            if (typeof window.initSim6_1 === 'function') {
+                window.initSim6_1('sim-6-1-container');
+            }
+
+            // Lucide icons
+            if (window.lucide && typeof lucide.createIcons === 'function') {
+                lucide.createIcons();
+            }
+
+            // Initial MathJax
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise().catch(function (err) {
+                    console.error("MathJax initial error:", err);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
