@@ -1,0 +1,127 @@
+    <!-- Collapsible Sidebar Toggle Flap Button -->
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
+        class="bg-slate-900 text-slate-300 hover:text-white border border-slate-700/80 shadow-2xl p-2.5 rounded-2xl flex items-center justify-center transition-all duration-300 hover:bg-slate-800 cursor-pointer"
+        title="פתח/סגור תפריט צדדי">
+        <svg id="sidebar-toggle-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+        </svg>
+    </button>
+
+    <!-- Sidebar Drawer Navigation -->
+    <aside
+        class="w-80 bg-slate-900 text-slate-200 min-h-screen flex flex-col justify-between shadow-2xl border-l border-slate-800 transition-all duration-300 z-30 flex-shrink-0 sticky top-0 h-screen overflow-y-auto dark-scroll">
+        <div class="p-6 space-y-6">
+            <!-- Course Header & Branding -->
+            <div class="border-b border-slate-800 pb-5">
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-blue-500/20 text-blue-400 border border-blue-500/30">20551</span>
+                    <span class="text-xs font-semibold text-slate-400">מבוא לבינה מלאכותית</span>
+                </div>
+                <h1 class="text-xl font-black text-white tracking-tight leading-tight">
+                    פרק 11: למידה מונחית ועצי החלטה
+                </h1>
+                <p class="text-xs text-slate-400 mt-1">
+                    למידה אינדוקטיבית, אלגוריתם DTL/ID3, אנטרופיה ורווח מידע, גיזום REP ו-Cost-Complexity, גרפי החלטה ומקרי בוחן
+                </p>
+            </div>
+
+            <!-- Chapter Navigation List -->
+            <div class="space-y-1">
+                <div class="nav-group-title">נושאי הלימוד בפרק</div>
+
+                <!-- Tab 1 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-1" onclick="showTab('tab-1')" class="nav-btn active-nav flex-1">
+                        <span class="mr-1">11.1 מודל הלמידה האינדוקטיבית</span>
+                    </button>
+                    <button onclick="showQuestions('tab-1', 'מודל הלמידה האינדוקטיבית ולמידה מונחית', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.1">
+                        ❓
+                    </button>
+                </div>
+
+                <!-- Tab 2 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-2" onclick="showTab('tab-2')" class="nav-btn flex-1">
+                        <span class="mr-1">11.2 עצי החלטה ואלגוריתם DTL</span>
+                    </button>
+                    <button onclick="showQuestions('tab-2', 'עצי החלטה ואלגוריתם הלמידה DTL/ID3', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.2">
+                        ❓
+                    </button>
+                </div>
+
+                <!-- Tab 3 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-3" onclick="showTab('tab-3')" class="nav-btn flex-1">
+                        <span class="mr-1">11.3 תורת האינפורמציה ורווח מידע</span>
+                    </button>
+                    <button onclick="showQuestions('tab-3', 'תורת האינפורמציה - אנטרופיה, שארית ורווח מידע', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.3">
+                        ❓
+                    </button>
+                </div>
+
+                <!-- Tab 4 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-4" onclick="showTab('tab-4')" class="nav-btn flex-1">
+                        <span class="mr-1">11.4 התאמת-יתר, גיזום ושונות</span>
+                    </button>
+                    <button onclick="showQuestions('tab-4', 'התאמת-יתר, גיזום ושיווי משקל הטיות-שונות', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.4">
+                        ❓
+                    </button>
+                </div>
+
+                <!-- Tab 5 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-5" onclick="showTab('tab-5')" class="nav-btn flex-1">
+                        <span class="mr-1">11.5 מקרי בוחן וגרפי החלטה</span>
+                    </button>
+                    <button onclick="showQuestions('tab-5', 'גרפי החלטה BDD, בעיית הזוגיות וניתוח מעמיק של תרגילי מפתח', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.5">
+                        ❓
+                    </button>
+                </div>
+
+                <!-- Tab 6 Button -->
+                <div class="flex items-center gap-1 group">
+                    <button id="btn-tab-6" onclick="showTab('tab-6')" class="nav-btn flex-1">
+                        <span class="mr-1">11.6 סיכום מאסטר וצ'יט-שיט</span>
+                    </button>
+                    <button onclick="showQuestions('tab-6', 'סיכום רוחבי ואינטגרציה לפרק 11', event)"
+                        class="p-2 rounded-xl text-slate-400 hover:text-amber-400 hover:bg-slate-800/80 transition-colors cursor-pointer"
+                        title="שאלות ותרגול יחידה 11.6">
+                        ❓
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer Navigation -->
+        <div class="p-6 border-t border-slate-800 space-y-3 bg-slate-950/50">
+            <div class="grid grid-cols-2 gap-2">
+                <a href="chapter_10.html"
+                    class="py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-blue-300 hover:text-white border border-slate-700 text-xs font-bold transition-all text-center flex items-center justify-center gap-1">
+                    <span>← לפרק 10</span>
+                </a>
+                <a href="chapter_1.html"
+                    class="py-2.5 px-3 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 text-slate-300 hover:text-white border border-slate-700 text-xs font-bold transition-all text-center flex items-center justify-center gap-1">
+                    <span>לתחילת הקורס</span>
+                </a>
+            </div>
+            <div class="text-[11px] text-slate-500 text-center font-mono">
+                סיכומי מבוא לבינה מלאכותית 20551
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto p-4 md:p-10 min-h-screen">
+        <div class="max-w-5xl mx-auto space-y-12">

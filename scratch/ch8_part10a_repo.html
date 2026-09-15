@@ -1,0 +1,1107 @@
+    <!-- ============================================================== -->
+    <!-- 4. HIDDEN QUESTIONS REPOSITORY (#questions-repo) - PART A      -->
+    <!-- ============================================================== -->
+    <div id="questions-repo" class="hidden" style="display: none !important;">
+
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 8.1: כימות אי-ודאות ויסודות תורת ההסתברות      -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-1" class="space-y-4">
+            <!-- Open Q 1.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 1.1: מדוע לוגיקה דדוקטיבית אינה מספקת לפעולת סוכן בעולם האמיתי, וכיצד תורת ההסתברות פותרת זאת?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל היסודי בין עולם לוגי דטרמיניסטי לבין סביבות בעלות ראייה חלקית ורעש, וכיצד מידת אמונה (Degree of Belief) מחליפה אמת אבסולוטית.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>לוגיקה קלאסית דורשת שכל טענה תהיה בעלת ערך אמת בינארי ($\text{True}/\text{False}$). בעולם האמיתי סוכן נתקל ב-3 מחסומים: עצלות מידולית (חוסר יכולת לפרט את כל התנאים לכלל), בורות תיאורטית (חוסר בהבנה מדעית שלמה), ובורות מעשית (חוסר בחיישנים מושלמים).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. במקום לקבוע "אם החולה משתעל יש לו שפעת" (כלל לוגי שגוי עקב מקרים פרטיים רבים), ההסתברות מקצה מספר ממשי $P(\text{Flu} \mid \text{Cough}) \in [0, 1]$.<br>
+                        2. תורת ההסתברות מאפשרת לסוכן לשקלל ראיות מצטברות תוך שימוש באקסיומות קולמוגורוב וחוק בייס.<br>
+                        3. שילוב של תורת ההסתברות עם תורת התועלת (Utility Theory) יוצר תורת החלטות (Decision Theory) המאפשרת בחירת פעולה בעלת תועלת תוחלת מקסימלית (MEU).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות נפוצה היא לחשוב שהסתברות מעידה על כך שהעולם עצמו אינו דטרמיניסטי. ההסתברות ב-AI מייצגת את מגבלת הידיעה של הסוכן (אפיסטמולוגיה) ולא בהכרח אקראיות קוונטית של היקום.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>הסתברות היא הכללה טבעית של לוגיקה: כאשר $P(A)=1$ או $0$, כללי ההסתברות מתנוונים בדיוק לכללי הלוגיקה הקלאסית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 1.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 1.2: הוכיחו פורמלית מאקסיומות קולמוגורוב את חוק המשלים: $P(\neg A) = 1 - P(A)$.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>גזירה ריגורוזית של תכונת המשלים ישירות מ-3 אקסיומות קולמוגורוב ללא הנחות מוקדמות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>אקסיומה 2 קובעת $P(\Omega)=1$. אקסיומה 3 קובעת כי עבור שני מאורעות זרים ($A \cap B = \emptyset$) מתקיים $P(A \cup B) = P(A) + P(B)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. לפי הגדרת המשלים בתורת הקבוצות: $A \cap \neg A = \emptyset$ (המאורע ומשלימו זרים).<br>
+                        2. איחוד המאורע ומשלימו מכסה את כל מרחב המדגם: $A \cup \neg A = \Omega$.<br>
+                        3. נפעיל את אקסיומה 3 על האיחוד הזר: $P(A \cup \neg A) = P(A) + P(\neg A)$.<br>
+                        4. לפי אקסיומה 2 מתקיים $P(A \cup \neg A) = P(\Omega) = 1$.<br>
+                        5. נשווה ונקבל: $1 = P(A) + P(\neg A) \implies P(\neg A) = 1 - P(A)$. $\blacksquare$</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>אין להשתמש בטענה שהסתברות המאורע הריק היא 0 כהנחה ראשונית מבלי להוכיח אותה קודם לכן (ניתן להוכיחה באמצעות הצבת $A=\Omega$).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>האקסיומות מגדירות מידת הסתברות שלמה, וממנה נגזרים כל חוקי השלילה של מאורעות.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 1.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 1.3: הוכיחו את עקרון ההכלה וההפרדה (Inclusion-Exclusion) לשני מאורעות מתוך האקסיומות.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הוכחת הנוסחה $P(A \lor B) = P(A) + P(B) - P(A \land B)$ עבור מאורעות שאינם בהכרח זרים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>אקסיומה 3 חלה אך ורק על מאורעות זרים. לכן, כדי לחשב את הסתברות האיחוד, יש לפרק את האיחוד למרכיבים זרים זוגית באמצעות פעולות קבוצתיות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נפרק את $A \cup B$ לשלושה חלקים זרים: $A \cup B = (A \setminus B) \cup (A \cap B) \cup (B \setminus A)$.<br>
+                        2. לפי אקסיומה 3: $P(A \cup B) = P(A \setminus B) + P(A \cap B) + P(B \setminus A)$.<br>
+                        3. נבחין כי $A = (A \setminus B) \cup (A \cap B)$ כאשר החלקים זרים, ולכן $P(A) = P(A \setminus B) + P(A \cap B) \implies P(A \setminus B) = P(A) - P(A \cap B)$.<br>
+                        4. באופן זהה עבור $B$: $P(B \setminus A) = P(B) - P(A \cap B)$.<br>
+                        5. נציב את שני הביטויים: $P(A \cup B) = [P(A) - P(A \cap B)] + P(A \cap B) + [P(B) - P(A \cap B)] = P(A) + P(B) - P(A \cap B)$. $\blacksquare$</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>הטעות הנפוצה ביותר בקרב סטודנטים היא לרשום $P(A \lor B) = P(A) + P(B)$ ללא בדיקה האם המאורעות זרים! אם המאורעות אינם זרים, החיתוך ייספר פעמיים ויוביל לתוצאה מעל 1.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>החיסור של $P(A \land B)$ מבטא קיזוז כפילות השטח בדיאגרמת וון.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 1.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 1.4: מה ההבדל בין הסתברות א-פריורית להסתברות מותנית (Posterior), וכיצד מוגדר כלל המכפלה?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הבנת השינוי במצב הידיעה של סוכן לפני ואחרי הגעת עדות (Evidence), והקשר להסתברות החיתוך.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הסתברות א-פריורית $P(A)$ (Prior / Unconditional) מייצגת את האמונה של הסוכן בהיעדר כל עדות ספציפית לגבי המקרה. הסתברות מותנית $P(A \mid B)$ מייצגת את האמונה ב-$A$ לאחר שנצפתה בוודאות הראיה $B$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. הגדרה: $P(A \mid B) = \frac{P(A \land B)}{P(B)}$ (מוגדר רק כאשר $P(B) > 0$).<br>
+                        2. אינטואיציה גאומטרית: הגעת הראיה $B$ מקצצת את כל מרחב המדגם $\Omega$ לקבוצה $B$ בלבד. כעת מודדים את חלקו היחסי של $A$ מתוך השטח החדש $B$.<br>
+                        3. כלל המכפלה: הכפלת שני האגפים ב-$P(B)$ נותנת: $P(A \land B) = P(A \mid B) P(B) = P(B \mid A) P(A)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>מלכודת: לחשוב ש-$P(A \mid B) = P(B \mid A)$. אלו שני גדלים שונים לחלוטין (למשל: הסיכוי להיות חולה בהינתן בדיקה חיובית שונה מאוד מהסיכוי לבדיקה חיובית בהינתן חולה!).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>כלל המכפלה הוא המקור הישיר שממנו נגזר חוק בייס (השוואת שני האגפים של חיתוך המאורעות).</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 1.5 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 1.5: נסחו והוכיחו באינדוקציה את כלל השרשרת הכללי (The General Chain Rule) עבור $n$ משתנים.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הוכחה שכל התפלגות משותפת ניתנת לפירוק מדויק לשרשרת של הסתברויות מותניות ללא תלות במבנה הרשת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>כלל המכפלה לשני משתנים: $P(X_1, X_2) = P(X_1) P(X_2 \mid X_1)$. נרצה להכליל ל-$n$ משתנים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>בסיס האינדוקציה ($n=2$):</strong> $P(X_1, X_2) = P(X_1) P(X_2 \mid X_1)$ - מתקיים ישירות מכלל המכפלה.<br>
+                        2. <strong>הנחת האינדוקציה:</strong> נניח נכונות עבור $k$ משתנים: $P(X_1, \dots, X_k) = P(X_1) \prod_{i=2}^k P(X_i \mid X_1, \dots, X_{i-1})$.<br>
+                        3. <strong>צעד האינדוקציה עבור $k+1$:</strong> נתייחס לקבוצה $X_1, \dots, X_k$ כמשתנה מורכב יחיד $W$.<br>
+                        $P(W, X_{k+1}) = P(W) \cdot P(X_{k+1} \mid W)$.<br>
+                        נציב חזרה את $W = (X_1, \dots, X_k)$: $P(X_1, \dots, X_k, X_{k+1}) = P(X_1, \dots, X_k) \cdot P(X_{k+1} \mid X_1, \dots, X_k)$.<br>
+                        לפי הנחת האינדוקציה, נציב את $P(X_1, \dots, X_k)$ ונקבל את המכפלה עד $k+1$. $\blacksquare$</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>כלל השרשרת מתקיים בכל סדר משתנים שנבחר! סדר המשתנים אינו משנה את נכונות השוויון, אך הוא עשוי להשפיע באופן דרמטי על מורכבות ההתניות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>כלל השרשרת הוא הגשר בין תורת ההסתברות הטהורה לרשתות בייסיאניות.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div id="repo-mcq-tab-1" class="space-y-6">
+            <!-- MCQ 1.1 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 1.1: אקסיומות קולמוגורוב</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">יסודות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    איזו מהטענות הבאות <strong>איננה</strong> חלק משלוש אקסיומות קולמוגורוב של תורת ההסתברות?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-1')" class="mcq-option-btn">
+                        <span>1. לכל מאורע $A$, $P(A) \ge 0$ (אי-שליליות).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-1')" class="mcq-option-btn">
+                        <span>2. $P(\Omega) = 1$ (הסתברות מרחב המדגם כולו שווה ל-1).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-1-1')" data-correct="true" class="mcq-option-btn">
+                        <span>3. לכל שני מאורעות $A, B$, $P(A \land B) = P(A) \cdot P(B)$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-1')" class="mcq-option-btn">
+                        <span>4. אם $A \cap B = \emptyset$, אזי $P(A \cup B) = P(A) + P(B)$.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 1.1</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> הבחנה בין אקסיומות יסוד להגדרת אי-תלות סטטיסטית.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        • תשובות 1, 2 ו-4 הן שלוש האקסיומות המקוריות של קולמוגורוב (אי-שליליות, שלמות המרחב, ואדיטיביות למאורעות זרים).<br>
+                        • תשובה 3 איננה אקסיומה כלל, אלא <strong>הגדרה מיוחדת של אי-תלות סטטיסטית</strong> שמתקיימת רק עבור זוגות מאורעות מסוימים ולא באופן כללי!</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 1.2 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 1.2: עקרון ההכלה וההפרדה</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">חישובים</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    נתון כי $P(A) = 0.6$, $P(B) = 0.5$, ו-$P(A \lor B) = 0.8$. מהי ההסתברות לחיתוך $P(A \land B)$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-2')" class="mcq-option-btn">
+                        <span>1. 0.10</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-1-2')" data-correct="true" class="mcq-option-btn">
+                        <span>2. 0.30</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-2')" class="mcq-option-btn">
+                        <span>3. 0.20</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-2')" class="mcq-option-btn">
+                        <span>4. 0.40</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 1.2</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> שימוש ישיר בחוק החיבור הכללי.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        לפי חוק החיבור: $P(A \lor B) = P(A) + P(B) - P(A \land B)$.<br>
+                        נציב את הנתונים: $0.8 = 0.6 + 0.5 - P(A \land B) = 1.1 - P(A \land B)$.<br>
+                        מכאן: $P(A \land B) = 1.1 - 0.8 = \mathbf{0.30}$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 1.3 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 1.3: הגדרת הסתברות מותנית</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">התניה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    אם $A \subseteq B$ וידוע כי $P(B) = 0.5$ ו-$P(A) = 0.2$, מהו ערכו של $P(A \mid B)$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-3')" class="mcq-option-btn">
+                        <span>1. 0.10</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-1-3')" data-correct="true" class="mcq-option-btn">
+                        <span>2. 0.40</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-3')" class="mcq-option-btn">
+                        <span>3. 0.25</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-3')" class="mcq-option-btn">
+                        <span>4. 1.00</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 1.3</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> חיתוך של תת-קבוצה עם הקבוצה המכילה אותה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        כאשר $A \subseteq B$, החיתוך הוא בדיוק $A$: $A \cap B = A$.<br>
+                        לפי הגדרת הסתברות מותנית: $P(A \mid B) = \frac{P(A \land B)}{P(B)} = \frac{P(A)}{P(B)} = \frac{0.2}{0.5} = \mathbf{0.40}$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 1.4 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 1.4: לוגיקה מול הסתברות</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">פילוסופיה של AI</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מהי "עצלות מידולית" (Laziness) לפי ראסל ונורוויג, המסבירה את הצורך בהסתברות?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-1-4')" data-correct="true" class="mcq-option-btn">
+                        <span>1. כמות החוקים והיוצאים מן הכלל הנדרשת כדי לנסח קשר דטרמיניסטי מלא גדולה מדי למידול ולעיבוד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-4')" class="mcq-option-btn">
+                        <span>2. מפתחי בינה מלאכותית מתעצלים לתכנת באלגוריתמי חיפוש קלאסיים.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-4')" class="mcq-option-btn">
+                        <span>3. הסוכן בוחר במודע לא לבצע פעולות כדי לחסוך באנרגיה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-4')" class="mcq-option-btn">
+                        <span>4. רשתות נוירונים מתכנסות לאט יותר מאלגוריתמים גנטיים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 1.4</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> הגדרת שלושת מחסומי הלוגיקה של ראסל ונורוויג.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        עצלות (Laziness) אין פירושה רשלנות אנושית, אלא חוסר היתכנות הנדסית לפרט אינסוף תנאי קצה ואנטסדנטים לכל כלל לוגי (למשל: סדק בשן, בעיית חניכיים, מכה) בעולם אמיתי מורכב.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 1.5 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 1.5: מונוטוניות בהסתברות</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תכונות פורמליות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    אם ידוע כי מאורע $A$ גורר לוגית את מאורע $B$ ($A \implies B$, כלומר $A \subseteq B$), מה ניתן להסיק בוודאות?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-5')" class="mcq-option-btn">
+                        <span>1. $P(A) \ge P(B)$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-1-5')" data-correct="true" class="mcq-option-btn">
+                        <span>2. $P(A) \le P(B)$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-5')" class="mcq-option-btn">
+                        <span>3. $P(A \mid B) = 1$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-1-5')" class="mcq-option-btn">
+                        <span>4. $P(A \land B) = 0$</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 1.5</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> תכונת המונוטוניות של מידת הסתברות.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        אם $A \subseteq B$, אזי $B = A \cup (B \setminus A)$ כששני החלקים זרים.<br>
+                        לפי אקסיומה 3: $P(B) = P(A) + P(B \setminus A)$.<br>
+                        מכיוון שלפי אקסיומה 1 $P(B \setminus A) \ge 0$, נובע בהכרח כי $P(B) \ge P(A)$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 8.2: הסקה במנייה, עולם רופא השיניים וחוק בייס -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-2" class="space-y-4">
+            <!-- Open Q 2.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 2.1: מהו עקרון השוליות (Marginalization) וכיצד הוא מאפשר לחשב התפלגות שולית מתוך טבלה משותפת?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר פעולת הסכימה החוצה של משתנים חבויים או לא-רלוונטיים כדי לקבל את ההסתברות הבלתי-מותנית של משתנה מטרה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הנוסחה הבסיסית של שוליות: $P(Y) = \sum_z P(Y, Z=z)$. הנוסחה מתבססת על כך שמרחב הערכים של $Z$ מהווה חלוקה זרה של כלל האפשרויות, ולכן סכום החיתוכים שווה להסתברות של $Y$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. אם ידועה טבלת התפלגות משותפת מלאה על פני $X_1, \dots, X_n$, כל תא בטבלה מייצג עולם אטומי $\omega$.<br>
+                        2. כדי למצוא את $P(X_1)$, סוכמים את כל התאים בטבלה שבהם $X_1$ מקבל את הערך הרצוי, על פני כל הצירופים של שאר המשתנים $X_2, \dots, X_n$.<br>
+                        3. בעולם רופא השיניים: $P(cavity) = P(cavity, toothache, catch) + P(cavity, toothache, \neg catch) + P(cavity, \neg toothache, catch) + P(cavity, \neg toothache, \neg catch) = 0.108 + 0.012 + 0.072 + 0.008 = \mathbf{0.20}$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>שוליות דורשת לסכום את כל התאים ללא נרמול. נרמול ב-$\alpha$ נדרש אך ורק כאשר מתבצעת התניה על ראיה $e$, ולא בחישוב שולי פשוט.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>פעולת השוליות היא אבן הבניין הראשונה באלגוריתמי הסקה מדויקת כדוגמת Variable Elimination.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 2.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 2.2: הסבירו את תפקידו של קבוע הנרמול $\alpha$ בהסקה במנייה, והראו חישוב מלא של $P(Cavity \mid toothache)$.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>כיצד נמנעים מחישוב מפורש של הסתברות הראיה $P(e)$ על ידי שימוש ביחס ההסתברויות ובקבוע הנרמול.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>לפי חוק בייס: $P(Y \mid e) = \frac{P(Y, e)}{P(e)}$. מכיוון ש-$P(e)$ הוא סקלר קבוע המשותף לכל ערכי $Y$, ניתן לסמנו כ-$\alpha = \frac{1}{P(e)} = \frac{1}{\sum_y P(y, e)}$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נחשב את הערכים הלא-מנורמלים מתוך טבלת רופא השיניים עבור הראיה $toothache$:<br>
+                        • $P(cavity, toothache) = 0.108 + 0.012 = 0.120$<br>
+                        • $P(\neg cavity, toothache) = 0.016 + 0.064 = 0.080$<br>
+                        2. הווקטור הלא מנורמל הוא $\langle 0.120, 0.080 \rangle$.<br>
+                        3. סכום איברי הווקטור: $0.120 + 0.080 = 0.200 = P(toothache)$.<br>
+                        4. מקדם הנרמול הוא ההופכי של הסכום: $\alpha = \frac{1}{0.200} = 5.0$.<br>
+                        5. נכפיל את הווקטור ב-$\alpha$: $P(Cavity \mid toothache) = 5.0 \times \langle 0.120, 0.080 \rangle = \langle \mathbf{0.60}, \mathbf{0.40} \rangle$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>אם התקבל ווקטור שסכומו אינו 1 לאחר הכפלה ב-$\alpha$, נפלה שגיאת חישוב בסכימת התאים או בהופכי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>הנרמול משחרר אותנו מהצורך לחשב מראש את מכנה חוק בייס, וחוסך מחצית מפעולות הסכימה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 2.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 2.3: מהו ההבדל המהותי בין ידע סיבתי (Causal) לידע אבחנתי (Diagnostic), ומדוע חוק בייס כה חיוני?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר מדוע רופאים ומומחים מודדים ידע בכיוון הסיבתי $P(\text{Symptom} \mid \text{Disease})$, בעוד שבזמן אמת המטרה היא אבחנתית $P(\text{Disease} \mid \text{Symptom})$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הקשר הסיבתי $P(Effect \mid Cause)$ מייצג תכונה ביולוגית/פיזיקלית פנימית יציבה. למשל, היכולת של חיידק לגרום לחום או של דלקת קרום המוח לגרום לצוואר תפוס ($70\%$). ידע זה אינו משתנה אם יש מגפה בעיר או לא.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. לעומת זאת, ההסתברות האבחנתית $P(Disease \mid Symptom)$ תלויה ישירות בשכיחות המחלה באוכלוסייה $P(Disease)$. אם מתפרצת מגפה, הסיכוי שמטופל עם חום חולה במחלה נוסק, למרות שהווירוס עצמו לא השתנה!<br>
+                        2. חוק בייס מספק את הנוסחה המתמטית המקשרת: $P(Cause \mid Effect) = \frac{P(Effect \mid Cause) P(Cause)}{P(Effect)}$.<br>
+                        3. בזכות חוק בייס, מומחים צריכים לאסוף רק את הידע הסיבתי היציב $P(E \mid C)$ ואת שכיחות הרקע $P(C)$, ויכולים לחשב מיידית את ההסתברות האבחנתית לכל תרחיש.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>התעלמות משכיחות הרקע $P(Cause)$ גורמת ל-"כשל שיעור הבסיס" (Base-Rate Fallacy), שבו מסיקים שחולה בהכרח חולה במחלה נדירה רק משום שלבדיקה יש דיוק גבוה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>חוק בייס הוא הלב המודולרי של כל מערכת אבחון ממוחשבת בבינה מלאכותית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 2.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 2.4: מהי הנחת היסוד של מודל Naive Bayes, ומדוע היא מקטינה את כמות הפרמטרים ממעריכית לליניארית?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>ניתוח הנחת האי-תלות המותנית של מודל Naive Bayes וחישוב מורכבות הפרמטרים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>כאשר יש סיבה $C$ ו-$n$ תסמינים $E_1, \dots, E_n$, התפלגות משותפת מלאה דורשת $2^{n+1}-1$ פרמטרים. מודל Naive Bayes מניח שכל התסמינים <strong>בלתי תלויים מותנית זה בזה בהינתן הסיבה</strong>: $P(E_1, \dots, E_n \mid C) = \prod_{i=1}^n P(E_i \mid C)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. כמות הפרמטרים הדרושה עבור $C$: פרמטר אחד $P(c)$ (מכיוון ש-$P(\neg c) = 1 - P(c)$).<br>
+                        2. לכל תכונה $E_i$, דרושות שתי הסתברויות מותניות בלבד: $P(e_i \mid c)$ ו-$P(e_i \mid \neg c)$.<br>
+                        3. סך כל הפרמטרים עבור $n$ תכונות בוליאניות: $1 + 2n$.<br>
+                        4. עבור $n=100$: טבלה מלאה דורשת $2^{101}-1 \approx 2.5 \times 10^{30}$ פרמטרים (בלתי אפשרי!). מודל Naive Bayes דורש רק $1 + 200 = \mathbf{201}$ פרמטרים בלבד!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>ההנחה נקראת "נאיבית" מכיוון שבמציאות תסמינים רבים תלויים זה בזה (למשל: נזלת ושיעול). עם זאת, בפועל Naive Bayes עובד מצוין בסיווג טקסטים וספאם מכיוון שהסיווג תלוי בדירוג החלופות (argmax) ולא בדיוק המספרי המוחלט של ההסתברות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>אי-תלות מותנית היא המנגנון החזק ביותר בהנדסת AI להתמודדות עם בעיות עתירות ממדים.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 2.5 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 2.5: מהי בעיית האפס (Zero-Frequency Problem) במסווג Naive Bayes, וכיצד החלקת לפלס (Laplace Smoothing) פותרת אותה?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>ניתוח התנהגות מכפלת הסתברויות כאשר מופיעה מילה או מאפיין חדש שלא נצפה במאגר האימון.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>בחישוב נראות מרבי (MLE): $\hat{P}(x_i \mid y) = \frac{\text{count}(x_i, y)}{\text{count}(y)}$. אם מילה מסוימת לא הופיעה כלל במחלקת ספאם, אזי המונה הוא 0, ו-$\hat{P}(x_i \mid y) = 0$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. מכיוון שנוסחת Naive Bayes מבוססת על מכפלה: $P(y) \prod_{i=1}^n P(x_i \mid y)$, איבר אחד ששווה ל-0 <strong>מאפס את כל המכפלה כולה</strong>, ומתעלם מכל שאר 99 המילים המעידות באופן מובהק על ספאם!<br>
+                        2. <strong>החלקת לפלס (Laplace / Add-1 Smoothing):</strong> מוסיפים 1 למונה של כל ערך אפשרי, ומוסיפים למכנה את מספר הערכים האפשריים $|V|$ (גודל המילון):<br>
+                        $$\hat{P}_{\text{Laplace}}(x_i \mid y) = \frac{\text{count}(x_i, y) + 1}{\text{count}(y) + |V|}$$<br>
+                        3. שום איבר אינו יכול להיות עוד 0, והסכום על פני כל הערכים האפשריים עדיין נשמר בדיוק 1.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>מלכודת: הוספת 1 במונה מבלי להוסיף $|V|$ במכנה תוביל לפונקציה שסכומה אינו 1, ותפר את אקסיומות ההסתברות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>החלקת לפלס שקולה להנחת התפלגות א-פריורית אחידה (Uniform Dirichlet Prior) במודל בייסיאני מלא.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div id="repo-mcq-tab-2" class="space-y-6">
+            <!-- MCQ 2.1 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 2.1: מורכבות התפלגות משותפת</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">קללת הממדיות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    כמה ערכים הסתברותיים בלתי תלויים נדרשים להגדרה מלאה של טבלת התפלגות משותפת עבור מערכת בעלת 8 משתנים בוליאניים?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-1')" class="mcq-option-btn">
+                        <span>1. 16</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-1')" class="mcq-option-btn">
+                        <span>2. 256</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-2-1')" data-correct="true" class="mcq-option-btn">
+                        <span>3. 255</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-1')" class="mcq-option-btn">
+                        <span>4. 64</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 2.1</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> כמות התאים בטבלה פחות 1 עקב אילוץ סכום ההסתברויות.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        עבור $n$ משתנים בוליאניים ישנם $2^n = 2^8 = 256$ תאים.<br>
+                        מכיוון שסכום כל ההסתברויות חייב להיות שווה ל-1, הערך האחרון נקבע אוטומטית לפי: $P(\omega_{256}) = 1 - \sum_{i=1}^{255} P(\omega_i)$.<br>
+                        לכן ישנם בדיוק $2^n - 1 = 255$ דרגות חופש / ערכים בלתי תלויים.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 2.2 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 2.2: שוליות בעולם רופא השיניים</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">שוליות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    לפי טבלת רופא השיניים הסטנדרטית, מהי ההסתברות השולית $P(toothache)$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-2-2')" data-correct="true" class="mcq-option-btn">
+                        <span>1. 0.20</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-2')" class="mcq-option-btn">
+                        <span>2. 0.12</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-2')" class="mcq-option-btn">
+                        <span>3. 0.80</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-2')" class="mcq-option-btn">
+                        <span>4. 0.08</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 2.2</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> סכימה של שורת $toothache$ לרוחב כל עמודות הטבלה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        סוכמים את ארבעת התאים של שורת $toothache$:<br>
+                        $P(toothache) = 0.108 + 0.012 + 0.016 + 0.064 = \mathbf{0.20}$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 2.3 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 2.3: חישוב חוק בייס רפואי</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">חוק בייס</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    נתון: $P(Disease) = 0.01$, $P(Positive \mid Disease) = 0.90$, $P(Positive \mid \neg Disease) = 0.10$. מהי ההסתברות שהנבדק חולה בהינתן תוצאה חיובית ($P(Disease \mid Positive)$)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-3')" class="mcq-option-btn">
+                        <span>1. 0.90 (90%)</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-2-3')" data-correct="true" class="mcq-option-btn">
+                        <span>2. כ-0.083 (8.3%)</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-3')" class="mcq-option-btn">
+                        <span>3. 0.50 (50%)</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-3')" class="mcq-option-btn">
+                        <span>4. 0.01 (1%)</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 2.3</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> פירוק המכנה לפי חוק ההסתברות השלמה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        1. מונה: $P(Pos \mid Dis) P(Dis) = 0.90 \times 0.01 = 0.009$.<br>
+                        2. מכנה: $P(Pos) = P(Pos \mid Dis)P(Dis) + P(Pos \mid \neg Dis)P(\neg Dis) = 0.009 + 0.10 \times 0.99 = 0.009 + 0.099 = 0.108$.<br>
+                        3. תוצאה: $P(Dis \mid Pos) = \frac{0.009}{0.108} = \frac{1}{12} \approx \mathbf{0.0833}$ (כ-8.33%).</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 2.4 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 2.4: Naive Bayes ומורכבות פרמטרים</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">Naive Bayes</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    כמה פרמטרים בלתי תלויים דרושים למסווג Naive Bayes עם משתנה מטרה בינארי $Y$ ו-$n$ תכונות בינאריות $X_1, \dots, X_n$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-4')" class="mcq-option-btn">
+                        <span>1. $2^n$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-2-4')" data-correct="true" class="mcq-option-btn">
+                        <span>2. $2n + 1$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-4')" class="mcq-option-btn">
+                        <span>3. $n^2$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-4')" class="mcq-option-btn">
+                        <span>4. $2^{n+1}-1$</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 2.4</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> ספירת פרמטר ה-Prior ושני פרמטרי CPT לכל תכונה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        עבור $Y$: פרמטר אחד $P(Y=1)$ (המשלים נקבע אוטומטית).<br>
+                        עבור כל אחת מ-$n$ התכונות: נדרש $P(X_i=1 \mid Y=1)$ ו-$P(X_i=1 \mid Y=0)$ (2 פרמטרים לתכונה).<br>
+                        סך הכל: $1 + 2n$ פרמטרים.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 2.5 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 2.5: החלקת לפלס (Laplace Smoothing)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">החלקה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    בסיווג טקסטים עם מילון בגודל $|V| = 10,000$, המילה "Quantum" הופיעה 0 פעמים מתוך 5,000 מילים בספאם. מה תהיה ההסתברות המוחלקת שלה לפי לפלס?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-5')" class="mcq-option-btn">
+                        <span>1. 0</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-2-5')" data-correct="true" class="mcq-option-btn">
+                        <span>2. $\frac{1}{15,000}$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-5')" class="mcq-option-btn">
+                        <span>3. $\frac{1}{5,000}$</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-2-5')" class="mcq-option-btn">
+                        <span>4. $\frac{1}{10,000}$</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 2.5</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> הוספת 1 במונה והוספת גודל המילון במכנה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        לפי נוסחת לפלס: $\frac{\text{count} + 1}{\text{total} + |V|} = \frac{0 + 1}{5,000 + 10,000} = \frac{1}{15,000}$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 8.3: רשתות בייסיאניות: מבנה ורשת האזעקה של פרל -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-3" class="space-y-4">
+            <!-- Open Q 3.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.1: מהו הקשר המתמטי הפורמלי בין טופולוגיית רשת בייסיאנית לבין התפלגות משותפת מלאה (משפט הפקטוריזציה)?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הוכחת משפט הפקטוריזציה המקשר בין הקשתות בגרף לבין נוסחת המכפלה של התפלגות כלל המשתנים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>לפי כלל השרשרת הכללי מתקיים תמיד: $P(X_1, \dots, X_n) = \prod_{i=1}^n P(X_i \mid X_1, \dots, X_{i-1})$. רשת בייסיאנית מניחה שכל משתנה $X_i$ בלתי תלוי מותנית בכל אבותיו הקודמים בהינתן הוריו הישירים: $P(X_i \mid X_1, \dots, X_{i-1}) = P(X_i \mid Parents(X_i))$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נמיין את צמתי הרשת בסדר טופולוגי $X_1, \dots, X_n$ כך שכל ההורים של $X_i$ קודמים לו ברשימה ($Parents(X_i) \subseteq \{X_1, \dots, X_{i-1}\}$).<br>
+                        2. נפעיל את כלל השרשרת הכללי על סדר זה: $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid x_1, \dots, x_{i-1})$.<br>
+                        3. לפי הנחת הסמנטיקה המקומית של רשת בייסיאנית, בהינתן ההורים, אין תלות בשאר המשתנים הקודמים, ולכן: $P(x_i \mid x_1, \dots, x_{i-1}) = P(x_i \mid parents(X_i))$.<br>
+                        4. הצבה ישירה מובילה לנוסחת הפקטוריזציה: $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid parents(X_i))$. $\blacksquare$</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>הסדר הטופולוגי אינו ייחודי (עשויים להיות מספר סדרים טופולוגיים תקפים לאותו DAG), אך כולם מובילים בדיוק לאותה התפלגות משותפת מלאה!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>היעדר קשת ברשת בייסיאנית הוא שיוצר את החיסכון הפרמטרי, שכן הוא מקודד אי-תלות מותנית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.2: הגדירו במדויק את שריון מרקוב (Markov Blanket), והסבירו מדוע הוא כולל את ההורים האחרים של הילדים.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הבנת הגבול ההסתברותי שמבודד צומת לחלוטין משאר הגרף, וחשיבות הורי הילדים במבנה קוליידר.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>שריון מרקוב $\text{MB}(X)$ מוגדר כקבוצת הצמתים המינימלית שהתניה עליה הופכת את $X$ לבלתי תלוי מותנית בכל שאר הצמתים ברשת: $P(X \mid MB(X), Y) = P(X \mid MB(X))$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. שריון מרקוב כולל 3 מרכיבים: ההורים הישירים, הילדים הישירים, וההורים האחרים של אותם ילדים.<br>
+                        2. ההורים נדרשים מכיוון שערכו של $X$ נקבע ישירות על ידי הוריו ב-CPT שלו.<br>
+                        3. הילדים נדרשים מכיוון שערכו של $X$ משפיע ישירות על התפלגות ילדיו.<br>
+                        4. <strong>מדוע נדרשים הורי הילדים?</strong> עבור כל ילד $Y$ של $X$, הצומת $Y$ מהווה קוליידר ($X \to Y \leftarrow Z$). ברגע שמתנים על הילד $Y$ (חלק משריון מרקוב), הקוליידר <strong>נפתח</strong> ומאפשר למידע לזרום בין $X$ ל-$Z$ (ההורה השני). לכן, כדי לחסום זרימת מידע זו ולבודד את $X$, חובה להתנות גם על ההורה הנוסף $Z$!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות שכיחה בבחינות: לחשוב ששריון מרקוב כולל רק את השכנים הישירים בגרף. השכנים הישירים הם הורים וילדים בלבד. הורי הילדים אינם שכנים ישירים (אין ביניהם קשת), אך הם חלק בלתי נפרד מהשריון!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>שריון מרקוב הוא הבסיס המרכזי לאלגוריתם דגימת גיבס (Gibbs Sampling) שבו דוגמים צומת בהינתן שריון מרקוב שלו בלבד.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.3: ברשת האזעקה של פרל, חשבו את ההסתברות המדויקת $P(b \land \neg e \land a \land j \land \neg m)$.</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>חישוב הסתברות משותפת מלאה של מאורע קונקרטי באמצעות פירוק ה-CPTs ברשת פרל.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>לפי משפט הפקטוריזציה: $P(B, E, A, J, M) = P(B)P(E)P(A \mid B, E)P(J \mid A)P(M \mid A)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נשלוף את ערכי ה-CPT המתאימים:<br>
+                        • $P(b) = 0.001$<br>
+                        • $P(\neg e) = 1 - 0.002 = 0.998$<br>
+                        • $P(a \mid b, \neg e) = 0.94$<br>
+                        • $P(j \mid a) = 0.90$<br>
+                        • $P(\neg m \mid a) = 1 - 0.70 = 0.30$<br>
+                        2. נכפיל את חמשת האיברים:<br>
+                        $P = 0.001 \times 0.998 \times 0.94 \times 0.90 \times 0.30$<br>
+                        $P = 0.00093812 \times 0.27 = \mathbf{0.00025329}$ (כ-0.0253%).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>זהירות במרי מתקשרת: המאורע דורש שמרי <strong>לא</strong> תתקשר ($\neg m$), ולכן חובה לקחת את המשלים $1 - P(m \mid a) = 0.30$, ולא את 0.70!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>חישוב הסתברות עולם אטומי ברשת בייסיאנית דורש זמן ליניארי במספר הצמתים $O(n)$, לעומת גישה לטבלה מפלצתית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.4: כיצד סדר הוספת הצמתים בעת בניית רשת בייסיאנית משפיע על דחיסותה?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל בטופולוגיה בין בנייה בסדר סיבתי (Causal Order) לבין בנייה בסדר אבחנתי הפוך.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>כל סדר משתנים מגדיר רשת בייסיאנית תקפה המייצגת את אותה התפלגות משותפת מלאה. אולם, כמות הקשתות תלויה לחלוטין בסדר הבחירה!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>סדר סיבתי (Causes First):</strong> מוסיפים סיבות לפני תוצאותיהן ($B, E \to A \to J, M$). הרשת המתקבלת דלילה, אינטואיטיבית ומכילה מינימום קשתות (רק 4 קשתות ו-10 פרמטרים).<br>
+                        2. <strong>סדר אבחנתי / הפוך (Effects First):</strong> אם מוסיפים תחילה את $M$ ואז את $J$, ומאוחר יותר את $A$ ואת $B$:<br>
+                        • $M$ ו-$J$ אינם בלתי תלויים, ולכן תתווסף קשת ביניהם.<br>
+                        • כשנוסיף את $A$, הוא יהיה תלוי גם ב-$M$ וגם ב-$J$.<br>
+                        • כשנוסיף את $B$, הוא יחובר ל-$A, E, M, J$.<br>
+                        3. התוצאה: רשת צפופה ומסורבלת, עם קשתות "מלאכותיות" שאינן משקפות סיבתיות פיזיקלית ומחייבות הרבה יותר פרמטרים מספריים ב-CPTs.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>רשת שאינה נבנית בסדר סיבתי אינה "שגויה מתמטית" – היא מייצגת בדיוק את אותם מספרים, אך היא קשה בהרבה ללמידה ולהסקה אלגוריתמית.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>בנייה בסדר סיבתי טבעי מבטיחה רשת דחוסה בדרגה אופטימלית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 3.5 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 3.5: מהו מודל Noisy-OR וכיצד הוא מקטין את גודל טבלת ה-CPT ממעריכי לליניארי?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הבנת מודלים של התפלגות מותנית פרמטרית עבור צמתים מרובי הורים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>אם לצומת $Y$ יש $k$ הורים בוליאניים, טבלת ה-CPT דורשת $2^k$ ערכים. מודל Noisy-OR מניח שכל הורה $X_i$ יכול לגרום ל-$Y$ באופן עצמאי בהסתברות מסוימת $p_i$, והכישלונות של ההורים לגרום ל-$Y$ הם בלתי תלויים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נגדיר $q_i = 1 - p_i$ כהסתברות שההורה $X_i$ פעיל אך נכשל מלהפעיל את $Y$ (מעכב/רעש).<br>
+                        2. התוצא $Y$ יהיה כבוי ($\neg y$) אם ורק אם <strong>כל</strong> ההורים הפעילים נכשלו בגרימתו:<br>
+                        $$P(\neg y \mid X_1, \dots, X_k) = \prod_{i: X_i = \text{true}} q_i$$<br>
+                        3. מכאן ההסתברות ש-$Y$ יופעל היא המשלים: $P(y \mid X_1, \dots, X_k) = 1 - \prod_{i: X_i = \text{true}} q_i$.<br>
+                        4. חיסכון בפרמטרים: במקום $2^k$ ערכים, נדרשים רק $k$ פרמטרים ($p_1, \dots, p_k$)!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>אם אף הורה אינו פעיל, המכפלה היא ריקה ושווה ל-1, ולכן $P(y \mid \text{all false}) = 0$. אם מעוניינים לאפשר סיכוי רקע עצמאי, מוסיפים פרמטר "דליפה" (Leak probability).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>מודל Noisy-OR מאפשר למדל רשתות ברפואה שבהן למחלה מסוימת יש עשרות גורמי סיכון שונים.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div id="repo-mcq-tab-3" class="space-y-6">
+            <!-- MCQ 3.1 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.1: תכונות DAG בייסיאני</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">טופולוגיה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מדוע רשת בייסיאנית חייבת להיות גרף חסר מעגלים (Acyclic)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>1. כדי שיהיה ניתן לצבוע אותה בשני צבעים בלבד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-1')" data-correct="true" class="mcq-option-btn">
+                        <span>2. מעגל מכוון יוצר הגדרה מעגלית שבה מאורע מהווה גורם לעצמו, מה שמונע קיום סדר טופולוגי וסותר את חוק השרשרת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>3. גרפים עם מעגלים אינם תומכים במשתנים רציפים.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-1')" class="mcq-option-btn">
+                        <span>4. אלגוריתם A* אינו מסוגל לרוץ על גרפים מעגליים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.1</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> עקביות מתמטית של פקטוריזציה וסדר סיבתי.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        אם קיים מעגל $A \to B \to A$, אזי $P(A \mid B)$ ו-$P(B \mid A)$ מזינים זה את זה ברקורסיה אינסופית ללא בסיס מוגדר. ללא סדר טופולוגי, לא ניתן לפרק את ההתפלגות המשותפת לפי כלל השרשרת.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.2 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.2: שריון מרקוב (Markov Blanket)</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שריון מרקוב</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    איזה מהצמתים הבאים <strong>אינו</strong> נכלל בשריון מרקוב של משתנה $X$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>1. הוריו הישירים של $X$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>2. ילדיו הישירים של $X$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-2')" class="mcq-option-btn">
+                        <span>3. הורים נוספים של ילדיו של $X$ (בני הזוג של $X$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-2')" data-correct="true" class="mcq-option-btn">
+                        <span>4. סביו של $X$ (הורי ההורים של $X$).</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.2</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> ההגדרה הפורמלית של Markov Blanket.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        שריון מרקוב מכיל במדויק: הורים + ילדים + הורי הילדים.<br>
+                        סביו של $X$ אינם נכללים בשמיכה, מכיוון שבהינתן הוריו של $X$, המסלול מהסבים ל-$X$ הוא שרשרת סיבתית החסומה לחלוטין!</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 4 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.3 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.3: פרמטרים ברשת פרל</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">רשת האזעקה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    כמה פרמטרים הסתברותיים עצמאיים בסך הכל נדרשים ברשת האזעקה של פרל (5 צמתים בוליאניים: B, E, A, J, M)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>1. 31</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-3')" data-correct="true" class="mcq-option-btn">
+                        <span>2. 10</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>3. 16</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-3')" class="mcq-option-btn">
+                        <span>4. 5</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.3</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> סכימת פרמטרי ה-CPT בכל צומת.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        • $B$: 1 פרמטר ($P(b)$).<br>
+                        • $E$: 1 פרמטר ($P(e)$).<br>
+                        • $A$: 4 פרמטרים ($2^2 = 4$ שילובים של ההורים $B, E$).<br>
+                        • $J$: 2 פרמטרים ($P(j \mid a), P(j \mid \neg a)$).<br>
+                        • $M$: 2 פרמטרים ($P(m \mid a), P(m \mid \neg a)$).<br>
+                        סה"כ: $1 + 1 + 4 + 2 + 2 = \mathbf{10}$ פרמטרים עצמאיים (לעומת $2^5-1 = 31$ בטבלה מלאה).</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.4 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.4: סמנטיקה מקומית</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אי-תלות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    לפי הסמנטיקה המקומית של רשת בייסיאנית, כל צומת $X$ בלתי תלוי מותנית באיזה חלק של הגרף בהינתן הוריו?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-4')" data-correct="true" class="mcq-option-btn">
+                        <span>1. בכל צמתיו הלא-צאצאים (Non-descendants).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>2. בכל צאצאיו (Descendants).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>3. בכל שאר צמתי הרשת כולה ללא יוצא מן הכלל.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-4')" class="mcq-option-btn">
+                        <span>4. רק באחיו (הבנים האחרים של הוריו).</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.4</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> ההגדרה היסודית של הסמנטיקה המקומית.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        בהינתן הוריו של $X$, $X$ בלתי תלוי מותנית בכל הלא-צאצאים שלו ברשת ($X \perp \text{NonDescendants}(X) \mid Parents(X)$). צאצאיו עדיין תלויים בו, שכן $X$ הוא הסיבה שלהם.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 3.5 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 3.5: מודל Noisy-OR</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Noisy-OR</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    במודל Noisy-OR עם שני הורים $X_1, X_2$, הסתברות הכישלון העצמאי של כל הורה היא $q_1 = 0.2$ ו-$q_2 = 0.3$. מהי ההסתברות $P(Y=\text{true} \mid X_1=\text{true}, X_2=\text{true})$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>1. 0.06</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-3-5')" data-correct="true" class="mcq-option-btn">
+                        <span>2. 0.94</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>3. 0.50</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-3-5')" class="mcq-option-btn">
+                        <span>4. 0.86</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 3.5</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> חישוב ההסתברות ששני ההורים ייכשלו ומעבר למשלים.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        ההסתברות ש-$Y$ יהיה כבוי בהינתן ששני ההורים פועלים היא מכפלת הכישלונות:<br>
+                        $P(\neg y \mid x_1, x_2) = q_1 \times q_2 = 0.2 \times 0.3 = 0.06$.<br>
+                        מכאן שההסתברות ש-$Y$ יופעל היא המשלים: $P(y \mid x_1, x_2) = 1 - 0.06 = \mathbf{0.94}$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+        </div>

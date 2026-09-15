@@ -1,0 +1,143 @@
+    <!-- Sidebar Toggle Flap Button -->
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()" aria-label="פתח/סגור תפריט צד" title="פתח/סגור תפריט צד">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+        </svg>
+    </button>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar"
+        class="w-80 flex-shrink-0 bg-slate-900 border-l border-slate-800 flex flex-col justify-between h-full fixed top-0 right-0 z-30 transition-transform duration-300 shadow-2xl">
+        <!-- Top Section -->
+        <div class="p-5 border-b border-slate-800/80 bg-slate-950/40">
+            <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono text-xs font-bold">
+                    קורס 20551 • פרק 8
+                </span>
+                <span class="text-xs text-slate-500 font-mono">מהדורה מורחבת</span>
+            </div>
+            <h1 class="text-lg font-black text-white tracking-tight flex items-center gap-2">
+                <span>🎲</span> כימות אי-ודאות ורשתות בייסיאניות
+            </h1>
+            <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                תורת ההסתברות, אקסיומות קולמוגורוב, טבלת התפלגות משותפת מלאה, רשתות בייסיאניות, d-separation, העלמת משתנים ודגימה סטוכסטית
+            </p>
+        </div>
+
+        <!-- Navigation Links (Scrollable) -->
+        <div class="flex-1 overflow-y-auto p-4 space-y-1 dark-scroll">
+            <div class="nav-group-title">נושאי הלימוד (6 יחידות לימוד)</div>
+
+            <!-- Tab 8.1 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-1" onclick="showTab('tab-1')" class="nav-btn active-nav flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.1</span>
+                    <span class="truncate">כימות אי-ודאות ויסודות תורת ההסתברות</span>
+                </button>
+                <button onclick="showQuestions('tab-1', '8.1 כימות אי-ודאות ויסודות תורת ההסתברות', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 8.2 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-2" onclick="showTab('tab-2')" class="nav-btn flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.2</span>
+                    <span class="truncate">הסקה במנייה, עולם רופא השיניים וחוק בייס</span>
+                </button>
+                <button onclick="showQuestions('tab-2', '8.2 הסקה במנייה, עולם רופא השיניים וחוק בייס', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 8.3 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-3" onclick="showTab('tab-3')" class="nav-btn flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.3</span>
+                    <span class="truncate">רשתות בייסיאניות: מבנה ורשת האזעקה</span>
+                </button>
+                <button onclick="showQuestions('tab-3', '8.3 רשתות בייסיאניות: מבנה ורשת האזעקה של פרל', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 8.4 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-4" onclick="showTab('tab-4')" class="nav-btn flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.4</span>
+                    <span class="truncate">אלגוריתם d-separation ואי-תלות מותנית</span>
+                </button>
+                <button onclick="showQuestions('tab-4', '8.4 אלגוריתם d-separation ואי-תלות מותנית', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 8.5 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-5" onclick="showTab('tab-5')" class="nav-btn flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.5</span>
+                    <span class="truncate">אלגוריתמי הסקה מדויקת ומקורבת</span>
+                </button>
+                <button onclick="showQuestions('tab-5', '8.5 אלגוריתמי הסקה מדויקת ומקורבת', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Tab 8.6 -->
+            <div class="flex items-center gap-1 group">
+                <button id="btn-tab-6" onclick="showTab('tab-6')" class="nav-btn flex-1">
+                    <span class="ml-2 font-mono text-xs opacity-75">8.6</span>
+                    <span class="truncate">רשתות דינמיות (DBNs), למידה וסיבתיות</span>
+                </button>
+                <button onclick="showQuestions('tab-6', '8.6 רשתות דינמיות, למידה וסולם הסיבתיות של פרל', event)"
+                    title="שאלות פתוחות ואמריקאיות"
+                    class="p-2.5 rounded-xl bg-slate-800/60 hover:bg-blue-600/30 text-slate-400 hover:text-blue-300 border border-slate-700/60 transition-all">
+                    ❓
+                </button>
+            </div>
+
+            <!-- Quick Cheat-Sheet Card -->
+            <div class="pt-4">
+                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-slate-800/80 to-slate-900 border border-slate-700/60 text-xs space-y-2">
+                    <div class="font-black text-amber-400 flex items-center gap-1.5">
+                        <span>⚡</span> צ'ק-ליסט מהיר לקורס
+                    </div>
+                    <ul class="text-slate-300 space-y-1 list-disc list-inside text-[11px] leading-relaxed">
+                        <li>קולמוגורוב: $P(A \lor B) = P(A)+P(B)-P(A \land B)$</li>
+                        <li>חוק בייס: $P(A|B) = \frac{P(B|A)P(A)}{P(B)}$</li>
+                        <li>שריון מרקוב: הורים + ילדים + הורי הילדים</li>
+                        <li>קוליידר ($X \to Y \leftarrow Z$): פעיל רק כמותנה!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer -->
+        <div class="p-4 border-t border-slate-800 bg-slate-950/60">
+            <div class="grid grid-cols-2 gap-2">
+                <a href="chapter_7.html"
+                    class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all border border-slate-700/70 shadow-sm">
+                    <i class="fa-solid fa-arrow-right text-[10px]"></i> לפרק הקודם (7)
+                </a>
+                <a href="chapter_9.html"
+                    class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-all shadow-md shadow-blue-600/20">
+                    לפרק הבא (9) <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main id="main-content" class="flex-1 overflow-y-auto mr-80 transition-all duration-300 h-full p-4 md:p-8 lg:p-12">
+        <div class="max-w-5xl mx-auto space-y-12">

@@ -1,0 +1,268 @@
+            <!-- ============================================================== -->
+            <!-- TAB 8.2: הסקה במנייה, עולם רופא השיניים וחוק בייס             -->
+            <!-- ============================================================== -->
+            <section id="tab-2" class="tab-content space-y-10">
+                <!-- Header Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-10 border border-indigo-500/30 shadow-2xl">
+                    <div class="absolute -top-24 -left-24 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-mono font-bold">
+                            <span>תת-פרק 8.2</span> • מנייה מלאה, שוליות וחוק בייס
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+                            הסקה במנייה, עולם רופא השיניים וחוק בייס
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed">
+                            כיצד בונים טבלת התפלגות משותפת מלאה? מהן פעולות השוליות (Marginalization) וההתניה? חוק בייס כגשר המופתי בין ידע סיבתי יציב להסקה אבחנתית, ומסווג Naive Bayes.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1. The Full Joint Distribution -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600 text-lg">📊</span>
+                        טבלת ההתפלגות המשותפת המלאה (Full Joint Distribution)
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        טבלת ההתפלגות המשותפת המלאה מפרטת את ההסתברות של כל הצבה אפשרית של ערכים לכלל המשתנים המקריים במערכת. מודל זה מהווה <strong>בסיס ידע הסתברותי שלם</strong>: מתוך טבלה זו ניתן לחשב את ההסתברות המדויקת של כל שאילתה וכל מאורע בעולם.
+                    </p>
+
+                    <!-- The Canonical Dentist 8-Cell Table -->
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-800 text-sm md:text-base">עולם רופא השיניים הקלאסי (Dentist World) – 3 משתנים בוליאניים:</span>
+                            <span class="text-xs text-slate-500 font-mono">Cavity, Toothache, Catch</span>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+                            <table class="w-full text-right text-xs md:text-sm">
+                                <thead class="bg-slate-100/80 text-slate-700 border-b border-slate-200">
+                                    <tr>
+                                        <th class="p-3.5 font-black">חור בשן ($Cavity$)</th>
+                                        <th class="p-3.5 font-black" colspan="2">חור קיים ($cavity = \text{true}$)</th>
+                                        <th class="p-3.5 font-black" colspan="2">אין חור ($\neg cavity = \text{false}$)</th>
+                                    </tr>
+                                    <tr class="bg-slate-50 text-slate-600 text-xs">
+                                        <th class="p-2 border-t border-slate-200">מכשיר נתפס ($Catch$)</th>
+                                        <th class="p-2 border-t border-slate-200">$catch$</th>
+                                        <th class="p-2 border-t border-slate-200">$\neg catch$</th>
+                                        <th class="p-2 border-t border-slate-200">$catch$</th>
+                                        <th class="p-2 border-t border-slate-200">$\neg catch$</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 font-mono">
+                                    <tr class="hover:bg-blue-50/40 transition-colors">
+                                        <td class="p-3.5 font-sans font-bold text-slate-800 bg-slate-50/50">כאב שיניים ($toothache$)</td>
+                                        <td class="p-3.5 font-bold text-blue-700">0.108</td>
+                                        <td class="p-3.5 font-bold text-blue-700">0.012</td>
+                                        <td class="p-3.5 font-bold text-slate-600">0.016</td>
+                                        <td class="p-3.5 font-bold text-slate-600">0.064</td>
+                                    </tr>
+                                    <tr class="hover:bg-blue-50/40 transition-colors">
+                                        <td class="p-3.5 font-sans font-bold text-slate-800 bg-slate-50/50">אין כאב ($\neg toothache$)</td>
+                                        <td class="p-3.5 font-bold text-blue-700">0.072</td>
+                                        <td class="p-3.5 font-bold text-blue-700">0.008</td>
+                                        <td class="p-3.5 font-bold text-slate-600">0.144</td>
+                                        <td class="p-3.5 font-bold text-slate-600">0.576</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-500 text-left font-mono">
+                            $\sum_{i=1}^8 P(\omega_i) = 0.108 + 0.012 + 0.072 + 0.008 + 0.016 + 0.064 + 0.144 + 0.576 = 1.000$
+                        </p>
+                    </div>
+
+                    <!-- Operations: Marginalization & Normalization -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
+                        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-3">
+                            <div class="flex items-center gap-2 font-black text-blue-900 text-sm md:text-base">
+                                <span>∑</span> שוליות / סכימה החוצה (Marginalization / Summing Out)
+                            </div>
+                            <p class="text-xs md:text-sm text-blue-950 leading-relaxed">
+                                כדי לחשב את ההסתברות של תת-קבוצת משתנים $Y$, סוכמים על כל הערכים האפשריים של המשתנים הלא-רלוונטיים $Z$:
+                            </p>
+                            <div class="p-3 bg-white rounded-xl border border-blue-200 font-mono text-xs text-blue-900 font-bold text-center">
+                                $$P(Y) = \sum_{z \in Z} P(Y, Z = z)$$
+                            </div>
+                            <p class="text-xs text-blue-900/80 leading-relaxed">
+                                <strong>דוגמה מספרית:</strong> מה הסיכוי שלמטופל אקראי יש כאב שיניים?<br>
+                                $P(toothache) = 0.108 + 0.012 + 0.016 + 0.064 = \mathbf{0.20}$ ($20\%$).
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-3">
+                            <div class="flex items-center gap-2 font-black text-emerald-900 text-sm md:text-base">
+                                <span>🎯</span> הסקה במנייה ומקדם הנרמול ($\alpha$)
+                            </div>
+                            <p class="text-xs md:text-sm text-emerald-950 leading-relaxed">
+                                כשידועה ראיה $e$ (למשל: $toothache$), נבודד רק את השורות התואמות לראיה. היחס בין החלופות של משתנה השאילתה נשמר, וקבוע $\alpha = \frac{1}{P(e)}$ מנרמל את הסכום ל-1:
+                            </p>
+                            <div class="p-3 bg-white rounded-xl border border-emerald-200 font-mono text-xs text-emerald-900 font-bold text-center">
+                                $$P(Y \mid e) = \alpha P(Y, e) = \alpha \sum_z P(Y, e, z)$$
+                            </div>
+                            <p class="text-xs text-emerald-900/80 leading-relaxed">
+                                <strong>דוגמה מספרית:</strong> אם המטופל מתלונן על כאב, מה הסיכוי שיש לו חור?<br>
+                                $P(cavity, toothache) = 0.108 + 0.012 = 0.120$<br>
+                                $P(\neg cavity, toothache) = 0.016 + 0.064 = 0.080$<br>
+                                $\alpha = \frac{1}{0.120 + 0.080} = \frac{1}{0.20} = 5 \implies P(cavity \mid toothache) = 5 \times 0.120 = \mathbf{0.60}$ ($60\%$).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- INLINE SVG DIAGRAM 2: Dentist Slice & Normalization -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>תרשים המחשה וקטורי 8.2: חיתוך פרוסת הראיה (Evidence Slice) ונרמול</span>
+                            <span class="text-indigo-400">Vector SVG</span>
+                        </div>
+                        <div class="flex justify-center">
+                            <svg viewBox="0 0 680 240" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Full Table Background -->
+                                <rect x="30" y="30" width="280" height="180" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2" />
+                                <text x="50" y="55" fill="#94a3b8" font-size="13" font-weight="bold" font-family="sans-serif">כל 8 תאי הטבלה המשותפת</text>
+
+                                <!-- Toothache Row Highlighted -->
+                                <rect x="40" y="70" width="260" height="60" rx="8" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1.5" />
+                                <text x="55" y="95" fill="#93c5fd" font-size="12" font-weight="bold" font-family="sans-serif">פרוסת הראיה: toothache = true (סכום = 0.20)</text>
+                                <text x="55" y="115" fill="#cbd5e1" font-size="11" font-family="monospace">cavity: 0.120 | ¬cavity: 0.080</text>
+
+                                <!-- Ignored Row -->
+                                <rect x="40" y="140" width="260" height="60" rx="8" fill="#0f172a" stroke="#1e293b" stroke-dasharray="4 4" />
+                                <text x="55" y="175" fill="#475569" font-size="12" font-family="sans-serif">נמחק בהתניה: ¬toothache (סכום = 0.80)</text>
+
+                                <!-- Arrow & Alpha Normalization -->
+                                <path d="M 330 100 L 410 100" stroke="#f59e0b" stroke-width="3" fill="none" marker-end="url(#arrowAmber)" />
+                                <text x="345" y="85" fill="#fbbf24" font-size="14" font-weight="bold" font-family="monospace">× α (5.0)</text>
+
+                                <!-- Normalized Result Box -->
+                                <rect x="430" y="45" width="220" height="150" rx="12" fill="#064e3b" fill-opacity="0.3" stroke="#10b981" stroke-width="2" />
+                                <text x="450" y="75" fill="#34d399" font-size="14" font-weight="bold" font-family="sans-serif">התפלגות מנורמלת סופית:</text>
+                                <text x="450" y="110" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace">P(cavity | e) = 0.60</text>
+                                <text x="450" y="140" fill="#94a3b8" font-size="16" font-weight="bold" font-family="monospace">P(¬cavity | e) = 0.40</text>
+                                <text x="450" y="175" fill="#a7f3d0" font-size="12" font-family="sans-serif">סה"כ הסתברות = 1.000 ✓</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Conditional Independence & The Magic of Bayes' Rule -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-amber-50 text-amber-600 text-lg">💡</span>
+                        אי-תלות מותנית (Conditional Independence) וגזירת חוק בייס
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 text-sm block">אי-תלות מוחלטת (Absolute Independence):</span>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-xs text-slate-900 font-bold text-center">
+                                $$P(A \land B) = P(A) P(B) \iff P(A \mid B) = P(A)$$
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                הידיעה על $B$ אינה משנה כהוא-זה את האמונה ב-$A$. בעולם האמיתי, אי-תלות מוחלטת היא נדירה ביותר.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+                            <span class="font-bold text-amber-950 text-sm block">אי-תלות מותנית (Conditional Independence):</span>
+                            <div class="p-3 bg-white rounded-xl border border-amber-200 font-mono text-xs text-amber-900 font-bold text-center">
+                                $$P(X, Y \mid Z) = P(X \mid Z) P(Y \mid Z)$$
+                            </div>
+                            <p class="text-xs text-amber-950 leading-relaxed">
+                                בהינתן הגורם המשותף $Z$, $X$ ו-$Y$ אינם מספקים מידע חדש זה על זה. בעולם רופא השיניים: אם ידוע שיש חור ($Cavity$), בדיקת המכשיר ($Catch$) וכאב השיניים ($Toothache$) הם בלתי תלויים מותנית!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Bayes' Rule Derivation & Causal vs Diagnostic -->
+                    <div class="formula-card p-6 md:p-8 rounded-2xl text-white space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                            <span class="text-amber-400 font-bold text-sm uppercase tracking-wider font-mono">חוק בייס (Bayes' Rule) – הנוסחה המרכזית</span>
+                            <span class="text-xs text-slate-400 font-mono">Thomas Bayes (1763)</span>
+                        </div>
+                        <div class="text-center py-2">
+                            <div class="text-2xl md:text-3xl font-black text-amber-300 font-mono tracking-tight">
+                                $$P(Cause \mid Effect) = \frac{P(Effect \mid Cause) \cdot P(Cause)}{P(Effect)}$$
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono pt-2">
+                            <div class="p-3 bg-white/5 rounded-xl border border-white/10">
+                                <span class="text-blue-400 font-bold block">1. הסתברות א-פריורית $P(Cause)$</span>
+                                <p class="text-slate-300 font-sans mt-1">שכיחות המחלה/הגורם באוכלוסייה הכללית (Base Rate).</p>
+                            </div>
+                            <div class="p-3 bg-white/5 rounded-xl border border-white/10">
+                                <span class="text-emerald-400 font-bold block">2. נראות $P(Effect \mid Cause)$</span>
+                                <p class="text-slate-300 font-sans mt-1">הסיכוי שחולה יפתח תסמין זה (ידע סיבתי יציב).</p>
+                            </div>
+                            <div class="p-3 bg-white/5 rounded-xl border border-white/10">
+                                <span class="text-purple-400 font-bold block">3. שכיחות התסמין $P(Effect)$</span>
+                                <p class="text-slate-300 font-sans mt-1">מקדם נרמול: $\sum_c P(Effect \mid c)P(c)$.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Worked Medical Example: Meningitis and Stiff Neck -->
+                    <div class="p-6 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-4">
+                        <div class="font-black text-rose-950 text-base flex items-center gap-2">
+                            <span>🩺</span> מקרה בוחן קלאסי ומלכודת שיעור הבסיס (Base-Rate Fallacy)
+                        </div>
+                        <p class="text-xs md:text-sm text-rose-950 leading-relaxed">
+                            דלקת קרום המוח ($M$) גורמת לצוואר תפוס ($S$) ב-70% מהמקרים ($P(S \mid M) = 0.7$). המחלה נדירה: 1 מכל 50,000 איש חולה בה ($P(M) = 0.00002$). לעומת זאת, צוואר תפוס הוא תופעה שכיחה: 1 מכל 100 איש סובל ממנה ($P(S) = 0.01$).
+                        </p>
+                        <div class="p-4 bg-white rounded-xl border border-rose-200 font-mono text-xs md:text-sm text-rose-900 leading-relaxed">
+                            $$P(M \mid S) = \frac{P(S \mid M) \cdot P(M)}{P(S)} = \frac{0.7 \times 0.00002}{0.01} = \frac{0.000014}{0.01} = \mathbf{0.0014} = \mathbf{0.14\%}$$
+                        </div>
+                        <p class="text-xs text-rose-900 leading-relaxed font-bold">
+                            תובנה מהדהדת: למרות שצוואר תפוס הוא תסמין כבד המופיע אצל 70% מהחולים, הסיכוי שאדם אקראי עם צוואר תפוס באמת חולה בדלקת קרום המוח הוא רק <strong>1 ל-700</strong>! התעלמות משיעור הבסיס ($P(M)$) היא אחת הטעויות הנפוצות והמסוכנות ביותר באבחון אנושי ומוחי.
+                        </p>
+                    </div>
+
+                    <!-- Naive Bayes & Laplace Smoothing -->
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-3">
+                        <div class="flex items-center gap-2 font-black text-indigo-950 text-sm md:text-base">
+                            <span>🤖</span> מסווג בייס נאיבי (Naive Bayes Classifier) והחלקת לפלס
+                        </div>
+                        <p class="text-xs md:text-sm text-indigo-950 leading-relaxed">
+                            כאשר יש סיבה אחת $Y$ ועשרות תסמינים $X_1, \dots, X_n$, מניחים שכל התסמינים <strong>בלתי תלויים מותנית בהינתן הסיבה</strong>. הנחה זו מורידה את כמות הפרמטרים מ-$2^n$ אקספוננציאלי ל-$O(n)$ ליניארי בלבד:
+                        </p>
+                        <div class="p-3 bg-white rounded-xl border border-indigo-200 font-mono text-center text-xs md:text-sm text-indigo-900 font-bold">
+                            $$P(Y \mid X_1, \dots, X_n) = \alpha P(Y) \prod_{i=1}^n P(X_i \mid Y)$$
+                        </div>
+                        <p class="text-xs text-indigo-900 leading-relaxed">
+                            <strong>החלקת לפלס (Laplace Smoothing):</strong> אם מילה או תסמין לא הופיעו מעולם בנתוני האימון עבור מחלקה מסוימת, ההסתברות תהיה 0, ותאפס את כל המכפלה! כדי למנוע זאת, מוסיפים מונה דמה $\alpha=1$:
+                            $\hat{P}(x_i \mid y) = \frac{\text{count}(x_i, y) + 1}{\text{count}(y) + |V|}$.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulation 8.2 Interactive Frame -->
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold font-mono">מעבדה אינטראקטיבית 8.2</span>
+                            <h3 class="text-2xl font-black text-slate-900 mt-1">מעבדת אבחון בייס ומסווג Naive Bayes רב-סימפטומטי</h3>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">sim_8_2.js</span>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        חקרו את השפעת שיעור הבסיס (Base Rate), הוסיפו תסמינים עצמאיים מותנית, ובחנו כיצד החלקת לפלס מונעת קריסת מכפלות של אפסים במסווג בייסיאני.
+                    </p>
+                    <div id="sim-8-2-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="flex items-center justify-between pt-6 border-t border-slate-200">
+                    <button onclick="showTab('tab-1')"
+                        class="py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <span>הקודם: 8.1 כימות אי-ודאות ויסודות</span>
+                    </button>
+                    <button onclick="showTab('tab-3')"
+                        class="py-3 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:scale-105">
+                        <span>הבא: 8.3 רשתות בייסיאניות: מבנה ורשת האזעקה</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+            </section>

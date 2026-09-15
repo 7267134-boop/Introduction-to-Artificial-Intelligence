@@ -127,7 +127,7 @@ window.initSim4_4 = function (containerId) {
                         <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-800/60 space-y-2 text-xs leading-relaxed">
                             <div class="font-black text-indigo-300 flex items-center gap-1.5">
                                 <span>🏝️</span>
-                                <span>תובנת השקף: טסמניה כרכיב מבודד (Independent Component)</span>
+                                <span>תובנה מרכזית: טסמניה כרכיב מבודד (Independent Component)</span>
                             </div>
                             <p class="text-slate-300">
                                 שימו לב לטסמניה (T): בגרף האילוצים אין אף קשת המחברת אותה לשאר המדינות!

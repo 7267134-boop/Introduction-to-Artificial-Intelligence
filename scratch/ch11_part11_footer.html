@@ -1,0 +1,30 @@
+    <!-- External Simulations Scripts -->
+    <script src="simulations/sim_11_1.js"></script>
+    <script src="simulations/sim_11_2.js"></script>
+    <script src="simulations/sim_11_3.js"></script>
+    <script src="simulations/sim_11_4.js"></script>
+    <script src="simulations/sim_11_5.js"></script>
+
+    <!-- Theme Manager -->
+    <script src="theme-manager.js"></script>
+
+    <!-- Initial Page Activation Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Activate first tab by default
+            showTab('tab-1');
+
+            // Initialize Lucide icons if available
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+
+            // Typeset MathJax on initial load
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise().catch(err => console.error("Initial MathJax error:", err));
+            }
+        });
+    </script>
+</body>
+
+</html>

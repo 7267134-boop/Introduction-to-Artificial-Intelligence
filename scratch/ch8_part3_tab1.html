@@ -1,0 +1,304 @@
+            <!-- ============================================================== -->
+            <!-- TAB 8.1: כימות אי-ודאות ויסודות תורת ההסתברות                  -->
+            <!-- ============================================================== -->
+            <section id="tab-1" class="tab-content active space-y-10">
+                <!-- Header Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-8 md:p-10 border border-blue-500/30 shadow-2xl">
+                    <div class="absolute -top-24 -left-24 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-mono font-bold">
+                            <span>תת-פרק 8.1</span> • יסודות כימות אי-ודאות
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+                            כימות אי-ודאות ויסודות תורת ההסתברות
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed">
+                            מדוע סוכן תבוני בעולם האמיתי אינו יכול להסתפק בלוגיקה קלאסית? כיצד מודדים "מידת אמונה" (Degree of Belief)? אקסיומות קולמוגורוב, הוכחות פורמליות מלאות, וכללי ההסתברות המותנית.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1. Why Logic Fails & The Nature of Uncertainty -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-blue-50 text-blue-600 text-lg">🧠</span>
+                        מדוע לוגיקה דדוקטיבית קורסת בעולם האמיתי?
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        בפרקים 6 ו-7 למדנו על סוכנים לוגיים הפועלים בעזרת לוגיקה פסוקית ולוגיקת סדר ראשון (FOL). בעולמות סגורים ודטרמיניסטיים (כמו עולם השחמט או עולם הוומפוס המופשט), כללים לוגיים הם כלי אידיאלי: עובדה היא בהכרח <strong>אמת</strong> או <strong>שקר</strong>.
+                    </p>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        אולם כאשר מנסים ליישם לוגיקה דדוקטיבית במערכות מעשיות — כגון אבחון רפואי, נהיגה אוטונומית או חיזוי פיננסי — מתגלה <strong>מחסום אי-הוודאות</strong>. ג'וזפה ראסל ונורוויג ממפים שלושה גורמי מפתח לקריסה זו:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+                            <div class="flex items-center gap-2 font-black text-amber-900 text-sm md:text-base">
+                                <span>😴</span> 1. עצלות מידולית (Laziness)
+                            </div>
+                            <p class="text-xs md:text-sm text-amber-950/80 leading-relaxed">
+                                כתיבת כל הכללים הדרושים לפסוק לוגי דורשת מאמץ עצום ואינסופי. כדי לטעון "כאב שיניים גורר חור בשן", עלינו לחרוג ולפרט עשרות תנאי מנע: סדק בשן, בעיית חניכיים, מכה חיצונית וכו'.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-3">
+                            <div class="flex items-center gap-2 font-black text-rose-900 text-sm md:text-base">
+                                <span>🔬</span> 2. בורות תיאורטית (Theoretical Ignorance)
+                            </div>
+                            <p class="text-xs md:text-sm text-rose-950/80 leading-relaxed">
+                                המדע האנושי עצמו אינו מחזיק בתאוריה מלאה ומושלמת עבור כל תחום. ברפואה, למשל, מנגנוני מחלות רבות אינם מפוענחים עד הסוף, ולכן לא קיים כלל דטרמיניסטי מדויק.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-3">
+                            <div class="flex items-center gap-2 font-black text-indigo-900 text-sm md:text-base">
+                                <span>👁️</span> 3. בורות מעשית (Practical Ignorance)
+                            </div>
+                            <p class="text-xs md:text-sm text-indigo-950/80 leading-relaxed">
+                                אפילו אם קיימים כללים מדויקים, אין בידינו את כל המדידות והבדיקות בזמן אמת לגבי החולה או המכונית ברגע קבלת ההחלטה (ראייה חלקית של העולם).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Concept Box -->
+                    <div class="concept-box p-5 rounded-2xl space-y-2 text-sm text-blue-950">
+                        <div class="font-black flex items-center gap-2">
+                            <span>💡</span> תובנה אפיסטמולוגית: הסתברות כמידת אמונה סובייקטיבית (Degree of Belief)
+                        </div>
+                        <p class="leading-relaxed text-xs md:text-sm">
+                            בתורת ההחלטות והבינה המלאכותית, הסתברות אינה בהכרח תדירות יחסית של מאורעות בעולם הפיזיקלי (תפיסה תדירותית - Frequentist), אלא <strong>מצב הידיעה והאמונה של הסוכן (Bayesian / Subjectivist view)</strong> בהינתן המידע והראיות שנאספו עד כה.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 2. Probability Space & Kolmogorov Axioms -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-purple-50 text-purple-600 text-lg">📐</span>
+                        מרחב המדגם ושלוש אקסיומות קולמוגורוב (Kolmogorov Axioms)
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        המתמטיקאי הרוסי אנדריי קולמוגורוב הגדיר בשנת 1933 את המסגרת הפורמלית הקפדנית שעל בסיסה בנויה כל תורת ההסתברות המודרנית.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-bold text-slate-900 text-sm block">מרחב המדגם ($\Omega$) ועולמות אפשריים ($\omega$):</span>
+                            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                מרחב המדגם $\Omega$ מכיל את כל <strong>העולמות האפשריים</strong> (Atomic Events / Worlds). כל עולם אפשרי $\omega \in \Omega$ מוגדר באופן מלא, והעולמות זרים זה לזה ומשלימים למרחב כולו.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-bold text-slate-900 text-sm block">מאורע (Event) $A$:</span>
+                            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                מאורע הוא תת-קבוצה של מרחב המדגם, $A \subseteq \Omega$. ההסתברות למאורע $A$ שווה לסכום ההסתברויות של כל העולמות האפשריים המרכיבים אותו: $P(A) = \sum_{\omega \in A} P(\omega)$.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Axioms Card -->
+                    <div class="formula-card p-6 rounded-2xl text-white space-y-4">
+                        <div class="text-amber-400 font-bold text-xs uppercase tracking-wider font-mono">
+                            The Three Fundamental Axioms
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-sm">
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                                <span class="text-blue-400 font-black block">אקסיומה 1 (אי-שליליות):</span>
+                                <div class="text-lg font-bold text-emerald-400">$\forall A \subseteq \Omega, \quad P(A) \ge 0$</div>
+                                <p class="text-xs text-slate-300 font-sans">הסתברות של כל מאורע לעולם אינה שלילית.</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                                <span class="text-blue-400 font-black block">אקסיומה 2 (שלמות המרחב):</span>
+                                <div class="text-lg font-bold text-emerald-400">$P(\Omega) = 1$</div>
+                                <p class="text-xs text-slate-300 font-sans">המאורע הוודאי (עולם כלשהו בהכרח יתרחש) שווה ל-1.</p>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                                <span class="text-blue-400 font-black block">אקסיומה 3 (אדיטיביות למאורעות זרים):</span>
+                                <div class="text-xs font-bold text-emerald-400 leading-tight">
+                                    אם $A \cap B = \emptyset$, אזי:<br>
+                                    $P(A \cup B) = P(A) + P(B)$
+                                </div>
+                                <p class="text-xs text-slate-300 font-sans">חיבור פשוט של הסתברויות למאורעות שאינם חותכים.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- INLINE SVG DIAGRAM 1: Probability Space, Atomic Worlds and Overlap -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>תרשים המחשה וקטורי 8.1: מרחב המדגם וחוק החיבור</span>
+                            <span class="text-blue-400">Vector SVG</span>
+                        </div>
+                        <div class="flex justify-center">
+                            <svg viewBox="0 0 680 300" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gradSample" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0f172a" />
+                                        <stop offset="100%" stop-color="#1e293b" />
+                                    </linearGradient>
+                                    <linearGradient id="gradCircleA" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35" />
+                                        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.25" />
+                                    </linearGradient>
+                                    <linearGradient id="gradCircleB" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                                        <stop offset="100%" stop-color="#047857" stop-opacity="0.25" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Sample Space Box -->
+                                <rect x="20" y="20" width="640" height="260" rx="16" fill="url(#gradSample)" stroke="#334155" stroke-width="2" />
+                                <text x="45" y="55" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
+
+                                <!-- Circle A -->
+                                <circle cx="260" cy="155" r="95" fill="url(#gradCircleA)" stroke="#60a5fa" stroke-width="2.5" />
+                                <text x="205" y="145" fill="#93c5fd" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
+                                <text x="180" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע A</text>
+
+                                <!-- Circle B -->
+                                <circle cx="410" cy="155" r="95" fill="url(#gradCircleB)" stroke="#34d399" stroke-width="2.5" />
+                                <text x="445" y="145" fill="#a7f3d0" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
+                                <text x="430" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע B</text>
+
+                                <!-- Intersection A and B -->
+                                <text x="315" y="145" fill="#fef08a" font-size="16" font-weight="bold" font-family="sans-serif">A ∩ B</text>
+                                <text x="298" y="170" fill="#fef9c3" font-size="11" font-family="sans-serif">החיתוך המשותף</text>
+
+                                <!-- Outside Complement -->
+                                <text x="50" y="250" fill="#64748b" font-size="13" font-family="sans-serif">העולם המשלים: ¬(A ∨ B) = (¬A ∧ ¬B)</text>
+
+                                <!-- Annotation Formula -->
+                                <rect x="360" y="35" width="280" height="40" rx="8" fill="#1e293b" stroke="#475569" />
+                                <text x="375" y="60" fill="#38bdf8" font-size="13" font-weight="bold" font-family="monospace">P(A ∨ B) = P(A) + P(B) - P(A ∧ B)</text>
+                            </svg>
+                        </div>
+                        <p class="text-center text-xs text-slate-400">
+                            מבנה מרחב המדגם: כדי לא לספור פעמיים את אזור החיתוך $A \cap B$, מחסירים אותו פעם אחת בחוק החיבור הכללי.
+                        </p>
+                    </div>
+
+                    <!-- Rigorous Proofs Section -->
+                    <div class="math-box p-6 rounded-2xl space-y-4">
+                        <div class="font-black text-purple-950 text-base flex items-center gap-2">
+                            <span>📝</span> הוכחות פורמליות מלאות של משפטי היסוד מאקסיומות קולמוגורוב
+                        </div>
+                        <div class="space-y-4 text-xs md:text-sm text-slate-700">
+                            <div class="p-4 bg-white/80 rounded-xl border border-purple-200/60 space-y-2">
+                                <span class="font-bold text-purple-900 block">הוכחה 1: הסתברות המאורע הריק היא 0 ($P(\emptyset) = 0$)</span>
+                                <p class="leading-relaxed">
+                                    המאורע הוודאי $\Omega$ והמאורע הריק $\emptyset$ זרים זה לזה: $\Omega \cap \emptyset = \emptyset$.<br>
+                                    כמו כן, איחודם שווה למרחב כולו: $\Omega \cup \emptyset = \Omega$.<br>
+                                    לפי אקסיומה 3 (אדיטיביות): $P(\Omega \cup \emptyset) = P(\Omega) + P(\emptyset)$.<br>
+                                    מכאן: $P(\Omega) = P(\Omega) + P(\emptyset)$. נחסר $P(\Omega)$ משני האגפים ונקבל: $P(\emptyset) = 0$. $\blacksquare$
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-white/80 rounded-xl border border-purple-200/60 space-y-2">
+                                <span class="font-bold text-purple-900 block">הוכחה 2: חוק המשלים ($P(\neg A) = 1 - P(A)$)</span>
+                                <p class="leading-relaxed">
+                                    המאורע $A$ והמשלים שלו $\neg A$ זרים זה לזה ($A \cap \neg A = \emptyset$) ואיחודם מהווה את כל מרחב המדגם ($A \cup \neg A = \Omega$).<br>
+                                    לפי אקסיומה 3: $P(A \cup \neg A) = P(A) + P(\neg A)$.<br>
+                                    לפי אקסיומה 2: $P(\Omega) = 1$. לכן $1 = P(A) + P(\neg A) \implies P(\neg A) = 1 - P(A)$. $\blacksquare$
+                                </p>
+                            </div>
+
+                            <div class="p-4 bg-white/80 rounded-xl border border-purple-200/60 space-y-2">
+                                <span class="font-bold text-purple-900 block">הוכחה 3: חוק החיבור הכללי (Inclusion-Exclusion Principle)</span>
+                                <p class="leading-relaxed">
+                                    נפרק את האיחוד $A \cup B$ לשלושה מאורעות זרים בזוגות:<br>
+                                    $A \cup B = (A \setminus B) \cup (A \cap B) \cup (B \setminus A)$.<br>
+                                    לפי אקסיומה 3: $P(A \cup B) = P(A \setminus B) + P(A \cap B) + P(B \setminus A)$.<br>
+                                    מצד שני, $A = (A \setminus B) \cup (A \cap B)$, ומכיוון שהם זרים: $P(A) = P(A \setminus B) + P(A \cap B) \implies P(A \setminus B) = P(A) - P(A \cap B)$.<br>
+                                    באופן זהה: $P(B \setminus A) = P(B) - P(A \cap B)$.<br>
+                                    נציב במשוואת האיחוד:<br>
+                                    $P(A \cup B) = [P(A) - P(A \cap B)] + P(A \cap B) + [P(B) - P(A \cap B)] = P(A) + P(B) - P(A \cap B)$. $\blacksquare$
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Conditional Probability & Product Rule -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 text-lg">⚖️</span>
+                        הסתברות מותנית (Conditional Probability) וכלל השרשרת
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        כאשר סוכן לומד ראיה חדשה $B$ (למשל: למטופל יש חום, או חיישן הרובוט זיהה מכשול), <strong>מרחב המדגם מצטמצם</strong> מ-$\Omega$ לעולם שבו $B$ מתקיים בוודאות. כל העולמות שבהם $B$ אינו מתקיים מקבלים הסתברות 0, וההסתברויות של העולמות הנותרים מנורמלות כך שסכומן ישוב להיות 1.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 text-sm block">הגדרת ההסתברות המותנית:</span>
+                            <div class="text-xl font-bold text-blue-600 font-mono">
+                                $$P(A \mid B) = \frac{P(A \land B)}{P(B)}, \quad \text{בתנאי } P(B) > 0$$
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                החלק היחסי מתוך שטח $B$ שבו מתקיים גם המאורע $A$.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 text-sm block">כלל המכפלה (The Product Rule):</span>
+                            <div class="text-xl font-bold text-emerald-600 font-mono">
+                                $$P(A \land B) = P(A \mid B) P(B) = P(B \mid A) P(A)$$
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                מאפשר להרכיב את ההסתברות לחיתוך מתוך הסתברות מותנית והסתברות התנאי.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Chain Rule Card -->
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 space-y-3">
+                        <span class="font-black text-indigo-950 text-sm md:text-base block">כלל השרשרת הכללי (The General Chain Rule):</span>
+                        <p class="text-xs md:text-sm text-indigo-950 leading-relaxed">
+                            על ידי הפעלה רקורסיבית של כלל המכפלה, ניתן לפרק כל התפלגות משותפת של $n$ משתנים לשרשרת של הסתברויות מותניות, בכל סדר שנבחר:
+                        </p>
+                        <div class="p-4 bg-white rounded-xl border border-indigo-200 font-mono text-center text-sm md:text-base text-indigo-900 font-bold overflow-x-auto">
+                            $$P(X_1, X_2, \dots, X_n) = P(X_1) \cdot P(X_2 \mid X_1) \cdot P(X_3 \mid X_1, X_2) \cdots P(X_n \mid X_1, \dots, X_{n-1})$$
+                        </div>
+                        <p class="text-xs text-indigo-800 leading-relaxed">
+                            כלל זה מתקיים תמיד <strong>ללא כל תלות או הנחה מוקדמת</strong>! בפרק 8.3 נראה כיצד רשתות בייסיאניות משתמשות באי-תלויות מותניות כדי לקצר שרשרת זו באופן דרמטי.
+                        </p>
+                    </div>
+
+                    <!-- Warning Box -->
+                    <div class="warning-box p-5 rounded-2xl space-y-2 text-sm text-amber-950">
+                        <div class="font-black flex items-center gap-2">
+                            <span>⚠️</span> מלכודת שכיחה: התניה איננה גרירה לוגית ($P(A \mid B) \neq P(B \implies A)$)
+                        </div>
+                        <p class="leading-relaxed text-xs md:text-sm">
+                            בלוגיקה, הפסוק $B \implies A$ שקול ל-$\neg B \lor A$, ולכן אם ידוע ש-$B$ שקרי ($P(B)=0$), הפסוק הלוגי הוא אמת טריוויאלית (Vacuously True). לעומת זאת, בהסתברות, כאשר $P(B)=0$, הביטוי $P(A \mid B)$ כלל אינו מוגדר (חלוקה באפס)! אסור לבלבל בין הסתברות מותנית להסתברות של גרירה לוגית.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulation 8.1 Interactive Frame -->
+                <div class="bg-white rounded-3xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                        <div>
+                            <span class="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold font-mono">מעבדה אינטראקטיבית 8.1</span>
+                            <h3 class="text-2xl font-black text-slate-900 mt-1">מכונת חיתוך ונרמול מרחב המדגם (Dentist World 8-Cell)</h3>
+                        </div>
+                        <span class="text-xs text-slate-400 font-mono">sim_8_1.js</span>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        הסימולציה שלהלן מאפשרת לכם לשנות את ערכי ההסתברויות, לבצע התניות על מאורעות שונים, ולראות בעיניים כיצד מתבצע חיתוך מרחב המדגם וכיצד קבוע הנרמול $\alpha$ מחזיר את סכום ההסתברויות ל-1.
+                    </p>
+                    <div id="sim-8-1-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="flex items-center justify-between pt-6 border-t border-slate-200">
+                    <div class="text-xs text-slate-400 font-mono">יחידה 8.1 מתוך 8.6</div>
+                    <button onclick="showTab('tab-2')"
+                        class="py-3 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:scale-105">
+                        <span>הבא: 8.2 הסקה במנייה, עולם רופא השיניים וחוק בייס</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </button>
+                </div>
+            </section>

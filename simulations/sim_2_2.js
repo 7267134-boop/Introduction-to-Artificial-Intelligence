@@ -172,7 +172,7 @@ class Sim22BinaryTreeLab {
                             <div>
                                 <h4 class="text-xs font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
                                     <span>💡</span>
-                                    <span id="sim-2-2-insight-title">ניתוח פדגוגי של המורה הפרטי</span>
+                                    <span id="sim-2-2-insight-title">ניתוח פדגוגי מעמיק</span>
                                 </h4>
                                 <p id="sim-2-2-insight-text" class="text-xs text-slate-300 leading-relaxed">
                                     טוען ניתוח...

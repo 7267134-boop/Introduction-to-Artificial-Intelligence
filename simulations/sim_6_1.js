@@ -12,7 +12,7 @@
  *    - מערה בגודל 4x4 עם בורות (Pits), וומפוס, סירחון (Stench), רוח (Breeze) וזהב.
  *    - הסקת משבצות בטוחות (Safe Cells) על ידי נביעה לוגית מתוך תחושות קודמות.
  * 3. מצבי עבודה: סיור מודרך (Auto-Guided Tour), חקירה חופשית (Sandbox), ואיפוס.
- * 4. דברי המורה הפרטי בזמן אמת עם תובנות פדגוגיות עמוקות.
+ * 4. תובנה פדגוגית בזמן אמת עם הסברים מעמיקים.
  */
 
 window.initSim6_1 = function (containerId) {
@@ -104,7 +104,7 @@ window.initSim6_1 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
                     <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
                         <span>💡</span>
-                        <span>דברי המורה הפרטי בזמן אמת:</span>
+                        <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
                     <p id="sim61-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
                 </div>

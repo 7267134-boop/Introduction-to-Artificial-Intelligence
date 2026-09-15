@@ -1,0 +1,252 @@
+            <!-- ============================================================== -->
+            <!-- TAB 11.3: תורת האינפורמציה ורווח מידע                       -->
+            <!-- ============================================================== -->
+            <section id="tab-3" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>יחידת לימוד 11.3</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            תורת האינפורמציה: אנטרופיה, שארית ותוספת מידע
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            היסודות המתמטיים של קלוד שאנון לבחירת תכונות ב-DTL: מדד האנטרופיה $H(Y)$, אנטרופיה מותנית ושארית (Remainder), תוספת אינפורמציה (Information Gain - $IG$), וחישוב צעד-אחר-צעד עבור בעיית המסעדה.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 1: Shannon Entropy -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">אנטרופיה (Entropy): מדד האי-סדר וחוסר הוודאות</h3>
+                            <p class="text-xs text-slate-500">Claude Shannon's Mathematical Measure of Information & Chaos</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            כדי לממש את הפונקציה <code>CHOOSE-ATTRIBUTE</code> הקובעת את טיב הפיצול, אלגוריתם ה-ID3 משתמש במדד ה<strong>אנטרופיה</strong> שפותח על ידי אבי תורת האינפורמציה, קלוד שאנון.
+                        </p>
+                        <p>
+                            <strong>הגדרה ומשמעות פיזיקלית-מתמטית:</strong> אנטרופיה היא מדד כמותי לרמת האי-סדר, חוסר הוודאות או ה"לכלוך" (Impurity) בצומת. במילים פשוטות: <em>כמה שאלות כן/לא (בביטים) נדרשות בממוצע כדי לנחש בוודאות את התווית של דוגמה המוגרלת באקראי מתוך הצומת?</em>
+                        </p>
+
+                        <!-- Formula Card -->
+                        <div class="p-6 rounded-2xl bg-slate-900 text-slate-100 space-y-4">
+                            <div class="text-cyan-400 font-bold text-xs uppercase tracking-wider">הנוסחה הכללית עבור משתנה מקרי $Y$ בעל $k$ מחלקות אפשריות:</div>
+                            <div class="text-center font-mono text-lg md:text-xl text-white">
+                                $$H(Y) = -\sum_{i=1}^{k} P(Y = y_i) \log_2 P(Y = y_i) = -\sum_{i=1}^{k} p_i \log_2 p_i$$
+                            </div>
+                            <div class="text-xs text-slate-400 border-t border-slate-800 pt-3 flex items-center justify-between">
+                                <span>ההסתברויות מקיימות: $p_i \ge 0$ וכן $\sum_{i=1}^k p_i = 1$</span>
+                                <span class="text-amber-400">מוסכמה מתמטית: $0 \log_2(0) = 0$</span>
+                            </div>
+                        </div>
+
+                        <!-- Boolean Entropy Function B(q) -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-toggle-on text-blue-600"></i>
+                                <span>אנטרופיה של משתנה בוליאני $B(q)$ או $I(p, n)$</span>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                עבור סיווג בינארי שבו פרופורציית הדוגמאות החיוביות היא $q = \frac{p}{p+n}$ והשליליות היא $1-q = \frac{n}{p+n}$:
+                                $$B(q) = -q \log_2(q) - (1-q) \log_2(1-q)$$
+                                או בסימון שכיחויות:
+                                $$I\left(\frac{p}{p+n}, \frac{n}{p+n}\right) = -\frac{p}{p+n} \log_2\left(\frac{p}{p+n}\right) - \frac{n}{p+n} \log_2\left(\frac{n}{p+n}\right)$$
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+                                <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-900 font-medium">
+                                    <strong>כאוס מקסימלי:</strong> כאשר החלוקה שווה בדיוק (50%-50%, $q=0.5$), האנטרופיה מגיעה לשיאה:
+                                    $$B(0.5) = -0.5(-1) - 0.5(-1) = \mathbf{1.0 \text{ bit}}$$
+                                </div>
+                                <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 font-medium">
+                                    <strong>ודאות מוחלטת (עלה טהור):</strong> כאשר כל הדוגמאות מאותו סוג (100%-0%, $q=1$ או $q=0$), האנטרופיה צונחת לאפס:
+                                    $$B(1.0) = B(0.0) = \mathbf{0.0 \text{ bits}}$$
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Conditional Entropy & Remainder -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">אנטרופיה מותנית ושארית האנטרופיה (Remainder)</h3>
+                            <p class="text-xs text-slate-500">Conditional Entropy After Splitting by Feature X</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            כאשר אנו בוחנים פיצול לפי תכונה מסוימת $X$, עלינו למדוד כמה אי-ודאות תישאר במשתנה המטרה $Y$ <em>לאחר</em> שביררנו את ערכו של $X$. מדד זה מכונה <strong>אנטרופיה מותנית (Conditional Entropy)</strong> או <strong>שארית (Remainder)</strong>.
+                        </p>
+                        <p>
+                            השארית מחושבת כממוצע משוקלל של האנטרופיות של כל תת-הקבוצות שנוצרו, לפי גודלן היחסי מתוך כלל הדוגמאות בקבוצת האב:
+                        </p>
+
+                        <!-- Remainder Equation -->
+                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center space-y-2">
+                            <div class="text-amber-400 font-sans text-xs">נוסחת האנטרופיה המותנית / השארית:</div>
+                            <div class="text-base md:text-lg text-emerald-400">
+                                $$H(Y|X) = \sum_{v \in \text{Values}(X)} P(X=v) H(Y|X=v)$$
+                            </div>
+                            <div class="text-sm md:text-base text-slate-200">
+                                $$remainder(A) = \sum_{i=1}^{v} \frac{p_i + n_i}{p + n} I\left(\frac{p_i}{p_i + n_i}, \frac{n_i}{p_i + n_i}\right)$$
+                            </div>
+                        </div>
+
+                        <p class="text-xs md:text-sm text-slate-600">
+                            <strong>רציונל המשקולות:</strong> תת-קבוצה המכילה 90% מהדוגמאות משפיעה הרבה יותר על חוסר הוודאות של המודל מאשר תת-קבוצה זניחה המכילה דוגמה בודדת. לכן, כל ענף משוקלל בפרופורציה $\frac{p_i + n_i}{p + n}$.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 3: Information Gain (IG) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">תוספת אינפורמציה (Information Gain - $IG$)</h3>
+                            <p class="text-xs text-slate-500">Mutual Information and Feature Selection Criterion</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            <strong>רווח מידע (Information Gain - $IG$)</strong> מבטא בדיוק את מידת הפחתת האנטרופיה (צמצום הכאוס) שהושגה הודות לפיצול לפי התכונה $A$:
+                        </p>
+
+                        <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-950 to-indigo-950 text-white text-center space-y-2 border border-blue-500/30">
+                            <div class="text-cyan-300 font-bold text-xs uppercase tracking-wider">נוסחת הזהב של Information Gain:</div>
+                            <div class="text-xl md:text-2xl font-black text-amber-300 font-mono">
+                                $$IG(A) = I(Y; A) = H(Y) - H(Y|A) = H(Y) - remainder(A)$$
+                            </div>
+                            <div class="text-xs text-slate-300">
+                                $$IG(A) = I\left(\frac{p}{p+n}, \frac{n}{p+n}\right) - \sum_{i=1}^v \frac{p_i + n_i}{p+n} I\left(\frac{p_i}{p_i + n_i}, \frac{n_i}{p_i + n_i}\right)$$
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs md:text-sm font-semibold flex items-center gap-3">
+                            <i class="fa-solid fa-trophy text-emerald-600 text-lg"></i>
+                            <span>
+                                <strong>כלל הבחירה של DTL:</strong> האלגוריתם מחשב את ה-$IG$ עבור כל אחת מהתכונות הזמינות, ובוחר כשורש תת-העץ את התכונה בעלת ה-<strong>$IG$ המקסימלי</strong> (או שוות הערך: בעלת ה-$remainder$ המינימלי).
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Restaurant Waiting Calculation Step-by-Step -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
+                            4
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">חישוב מפורט צעד-אחר-צעד: דוגמת המסעדה</h3>
+                            <p class="text-xs text-slate-500">Mathematical Breakdown for Patrons vs. Type Attributes</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            נבחן את 12 דוגמאות המסעדה, שבהן יש 6 דוגמאות חיוביות ($p=6$) ו-6 שליליות ($n=6$).
+                            האנטרופיה ההתחלתית בשורש העץ:
+                            $$H(\text{Root}) = I\left(\frac{6}{12}, \frac{6}{12}\right) = -0.5 \log_2(0.5) - 0.5 \log_2(0.5) = \mathbf{1.0 \text{ bit}}$$
+                        </p>
+
+                        <!-- Calculation 1: Patrons -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="font-bold text-sm text-blue-900 flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-lg bg-blue-100 text-blue-700 font-mono text-xs">תכונה א'</span>
+                                <span>חישוב רווח המידע עבור Patrons (Some, None, Full):</span>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3 bg-white border border-slate-200 rounded-xl">
+                                    <strong class="text-emerald-700">ענף Some (4 דוגמאות):</strong><br>
+                                    4 חיוביות, 0 שליליות.<br>
+                                    $I(4/4, 0/4) = \mathbf{0 \text{ bits}}$.
+                                </div>
+                                <div class="p-3 bg-white border border-slate-200 rounded-xl">
+                                    <strong class="text-emerald-700">ענף None (2 דוגמאות):</strong><br>
+                                    0 חיוביות, 2 שליליות.<br>
+                                    $I(0/2, 2/2) = \mathbf{0 \text{ bits}}$.
+                                </div>
+                                <div class="p-3 bg-white border border-slate-200 rounded-xl">
+                                    <strong class="text-amber-700">ענף Full (6 דוגמאות):</strong><br>
+                                    2 חיוביות, 4 שליליות.<br>
+                                    $I(2/6, 4/6) = \mathbf{0.918 \text{ bits}}$.
+                                </div>
+                            </div>
+                            <div class="p-3 bg-slate-900 text-slate-200 font-mono text-xs rounded-xl space-y-1">
+                                <div>remainder(Patrons) = (4/12) &times; 0 + (2/12) &times; 0 + (6/12) &times; 0.918 = 0.459 bits</div>
+                                <div class="text-emerald-400 font-bold">IG(Patrons) = 1.0 - 0.459 = 0.541 bits</div>
+                            </div>
+                        </div>
+
+                        <!-- Calculation 2: Type -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="font-bold text-sm text-rose-900 flex items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 font-mono text-xs">תכונה ב'</span>
+                                <span>חישוב רווח המידע עבור Type (French, Italian, Thai, Burger):</span>
+                            </div>
+                            <p class="text-xs text-slate-600">
+                                עבור כל אחד מארבעת סוגי המסעדות, יש פיזור שווה בדיוק של חיוביות ושליליות: צרפתית (1+, 1-), איטלקית (1+, 1-), תאילנדית (2+, 2-), המבורגר (2+, 2-). האנטרופיה של כל ענף היא $I(0.5, 0.5) = 1.0$.
+                            </p>
+                            <div class="p-3 bg-slate-900 text-slate-200 font-mono text-xs rounded-xl space-y-1">
+                                <div>remainder(Type) = (2/12) &times; 1 + (2/12) &times; 1 + (4/12) &times; 1 + (4/12) &times; 1 = 1.0 bit</div>
+                                <div class="text-rose-400 font-bold">IG(Type) = 1.0 - 1.0 = 0.0 bits!</div>
+                            </div>
+                            <p class="text-xs text-slate-500 italic">
+                                תובנה מרכזית: $IG(Type) = 0$ מעיד שתכונת סוג המסעדה אינה מספקת שום מידע מועיל לסיווג, וההתפלגות אחריה כאוטית בדיוק כפי שהייתה לפניה!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 11.3 -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/10 text-blue-600 border border-blue-500/20 mb-2">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>מעבדת סימולציה אינטראקטיבית 11.3</span>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            שולחן המיון והאנטרופיה הדינמי (Dynamic Entropy Workbench)
+                        </h3>
+                        <p class="text-xs md:text-sm text-slate-500">
+                            המחשה בזמן אמת של מד כאוס (Analog Entropy Gauge), עקומת $B(q)$, חישוב שארית משוקללת ורווח מידע אינטראקטיבי.
+                        </p>
+                    </div>
+
+                    <!-- Mount Simulation Canvas Container -->
+                    <div id="sim-11-3-container"></div>
+                </div>
+
+                <!-- Bottom In-Tab Navigation -->
+                <div class="pt-6 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-2')"
+                        class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>חזרה ליחידה 11.2</span>
+                    </button>
+                    <button onclick="showTab('tab-4')"
+                        class="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-blue-500/25 transition-all flex items-center gap-2 cursor-pointer">
+                        <span>המשך ליחידה 11.4: התאמת-יתר וגיזום</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </section>

@@ -173,7 +173,7 @@ class Sim14SearchArenaLab {
                         <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 flex-1">
                             <h5 class="text-xs font-bold text-amber-300 mb-1 flex items-center gap-1.5">
                                 <span>💡</span>
-                                <span>ניתוח פדגוגי מהמורה הפרטי על האלגוריתם הנבחר:</span>
+                                <span>ניתוח פדגוגי מעמיק על האלגוריתם הנבחר:</span>
                             </h5>
                             <div id="sim14-tutor-explanation" class="text-xs text-slate-300 leading-relaxed space-y-1.5">
                                 טוען ניתוח...

@@ -1,0 +1,219 @@
+            <!-- ============================================================== -->
+            <!-- TAB 11.4: התאמת-יתר, גיזום ושיווי המשקל בין הטיות לשונות   -->
+            <!-- ============================================================== -->
+            <section id="tab-4" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-scissors"></i>
+                            <span>יחידת לימוד 11.4</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            התאמת-יתר, גיזום (Pruning) ושיווי משקל הטיות-שונות
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            התמודדות עם תופעת ה-Overfitting בעצי החלטה עמוקים: מאזן Bias-Variance, אפקט האופק (Horizon Effect), גיזום מראש לעומת גיזום בדיעבד, אלגוריתמי REP ו-Cost-Complexity ($R_\alpha(T)$), ומבוא לאנסמבל ויערות אקראיים (Random Forests).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 1: Overfitting & Bias-Variance -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-lg">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">תופעת התאמת-היתר (Overfitting) ומאזן Bias-Variance</h3>
+                            <p class="text-xs text-slate-500">The Problem of Memorizing Noise and the Bias-Variance Dilemma</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            כאשר עץ החלטה צומח ללא כל הגבלות, האלגוריתם ממשיך לפצל את הנתונים עד שכל העלים הופכים לטהורים (Pure Leaves), לעיתים עד לרמה שכל עלה מכיל דוגמה אחת בלבד. עץ כזה ישיג אמנם <strong>100% דיוק על קבוצת האימון</strong> ($E_{train} = 0$), אך במקביל הוא:
+                        </p>
+                        <ul class="list-disc list-inside space-y-1 text-slate-800 pr-2 font-medium text-xs md:text-sm">
+                            <li>משנן את רעשי הרקע האקראיים (Random Noise) וחריגים (Outliers).</li>
+                            <li>יוצר <strong>גבולות החלטה (Decision Boundaries)</strong> סבוכים ומפורצים המלאים במובלעות זעירות.</li>
+                            <li>כושל לחלוטין בביצוע הכללה לנתונים חדשים, מה שמתבטא ב<strong>שגיאת מבחן גבוהה במיוחד ($E_{test} \gg E_{train}$)</strong>.</li>
+                        </ul>
+
+                        <!-- Bias-Variance Cards Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-sm text-indigo-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-tree"></i>
+                                    <span>עץ עמוק ומורכב (Deep Tree)</span>
+                                </div>
+                                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                    <strong>הטיה נמוכה (Low Bias) + שונות גבוהה (High Variance):</strong><br>
+                                    המודל גמיש במיוחד ויכול לקרב פונקציות מסובכות, אך הוא רגיש באופן מופרז לשינויים זעירים במדגם האימון. תוספת דוגמה בודדת יכולה לשנות לחלוטין את מבנה העץ.
+                                </p>
+                            </div>
+
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-sm text-amber-700 flex items-center gap-2">
+                                    <i class="fa-solid fa-seedling"></i>
+                                    <span>עץ רדוד מאוד (Decision Stump)</span>
+                                </div>
+                                <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                                    <strong>הטיה גבוהה (High Bias) + שונות נמוכה (Low Variance):</strong><br>
+                                    המודל יציב ואינו מושפע מרעשים מקומיים, אך הוא פשטני מדי ואינו מסוגל לתפוס את התבניות המרכזיות בנתונים (תת-התאמה / Underfitting).
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Pruning Strategies: Pre vs Post Pruning -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">אסטרטגיות גיזום: מראש (Pre) מול בדיעבד (Post)</h3>
+                            <p class="text-xs text-slate-500">Early Stopping, The Horizon Effect, and Post-Pruning Reliability</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            כדי לרסן את מורכבות העץ, מפותחות שתי גישות עקרוניות לגיזום:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Pre-Pruning -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-sm text-slate-900">1. גיזום מראש (Pre-Pruning / Early Stopping)</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    עצירת צמיחת העץ בטרם עת על בסיס קריטריונים קשיחים: הגבלת עומק מקסימלי (Max Depth), דרישת כמות דוגמאות מינימלית בעלה, או עצירה אם רווח המידע $IG$ נמוך מסף $\epsilon$.
+                                </p>
+                                <div class="p-3 bg-rose-50 border border-rose-200 rounded-xl text-rose-900 text-xs font-medium">
+                                    <strong>מלכודת אפקט האופק (Horizon Effect):</strong> אנו עלולים לעצור פיצול שנראה מקומית חלש או חסר תועלת ($IG=0$), אך למעשה הוא היה חושף תכונות בעלות הפרדה עצומה בהמשך הנתיב (דוגמה מובהקת: פונקציית XOR!).
+                                </div>
+                            </div>
+
+                            <!-- Post-Pruning -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-sm text-emerald-800">2. גיזום בדיעבד (Post-Pruning) - הגישה המועדפת</div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    בגישה זו, מאפשרים לעץ לגדול במלואו עד תומו (Overfit Tree), ולאחר מכן מקצצים ענפים מיותרים בסדרת בדיקות "מלמטה למעלה" (Bottom-Up).
+                                </p>
+                                <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900 text-xs font-medium">
+                                    <strong>יתרון מובהק:</strong> הימנעות מאפקט האופק – כל התבניות המורכבות נחשפות תחילה, ורק ענפים שאינם תורמים ליכולת ההכללה מוסרים.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: REP & Cost-Complexity Pruning -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">אלגוריתמי גיזום בדיעבד: REP ו-Cost-Complexity</h3>
+                            <p class="text-xs text-slate-500">Reduced Error Pruning and Cost-Complexity Regularization</p>
+                        </div>
+                    </div>
+
+                    <!-- REP Method -->
+                    <div class="p-5 rounded-2xl bg-blue-50/50 border border-blue-200 space-y-3">
+                        <div class="font-bold text-sm text-blue-900 flex items-center gap-2">
+                            <i class="fa-solid fa-check-double text-blue-600"></i>
+                            <span>א. גיזום הפחתת שגיאה (Reduced Error Pruning - REP)</span>
+                        </div>
+                        <ul class="list-disc list-inside text-xs md:text-sm text-slate-700 space-y-1.5 pr-2">
+                            <li>שיטת "מלמטה-למעלה" המשתמשת ב<strong>קבוצת אימות נפרדת (Validation Set)</strong> שלא שימשה לבניית העץ.</li>
+                            <li>עבור כל צומת פנימי, האלגוריתם בוחן מה יקרה אם נסיר את תת-העץ שלו ונהפוך אותו לעלה יחיד המסווג לפי הצבעת רוב.</li>
+                            <li>הקיצוץ מתבצע <strong>אם ורק אם</strong> ביצועי הדיוק על קבוצת האימות אינם יורדים (או משתפרים) כתוצאה מהסרת תת-העץ.</li>
+                            <li class="text-rose-700 font-bold">איסור מתודולוגי חמור: לעולם אין לבצע REP על בסיס קבוצת האימון, משום שעל סט האימון הסרת ענף לעולם לא תקטין שגיאה!</li>
+                        </ul>
+                    </div>
+
+                    <!-- Cost-Complexity Pruning -->
+                    <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 space-y-4">
+                        <div class="font-bold text-sm text-amber-400 flex items-center gap-2">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <span>ב. גיזום עלות-מורכבות (Cost-Complexity Pruning - CCP)</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                            הגישה המרכזית באלגוריתם ה-CART. גישה זו מייצרת אמת מידה המאזנת בין שגיאת המודל לבין מורכבותו באמצעות פרמטר עונש (Penalty) $\alpha \ge 0$:
+                        </p>
+                        <div class="p-4 bg-slate-950 rounded-xl text-center font-mono text-base md:text-xl text-cyan-300">
+                            $$R_\alpha(T) = R(T) + \alpha |\tilde{T}|$$
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+                            <div class="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                                <span class="text-purple-400 font-bold">$R(T)$:</span><br>
+                                שגיאת הסיווג של העץ $T$ על פני הנתונים.
+                            </div>
+                            <div class="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                                <span class="text-cyan-400 font-bold">$|\tilde{T}|$:</span><br>
+                                מספר עלי הקצה (סמן למורכבות המבנית של העץ).
+                            </div>
+                            <div class="p-3 bg-slate-800/80 rounded-xl border border-slate-700">
+                                <span class="text-amber-400 font-bold">$\alpha$ (Alpha):</span><br>
+                                מקדם הרגולציה הקובע את מחיר המורכבות.
+                            </div>
+                        </div>
+
+                        <!-- Edge Cases of Alpha -->
+                        <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 space-y-1">
+                            <div class="text-emerald-400 font-bold">ניתוח מקרי קצה של $\alpha$:</div>
+                            <div>&bull; כאשר $\alpha = 0$: אין קנס על מורכבות, והעץ האופטימלי הוא העץ המלא המקורי ($T_{max}$).</div>
+                            <div>&bull; כאשר $\alpha \to \infty$: העונש על כל עלה אינסופי, והעץ מוגזם עד הישארות של עלה בודד בלבד (שורש העץ).</div>
+                        </div>
+                    </div>
+
+                    <!-- Ensemble & Random Forests Briefing -->
+                    <div class="p-5 rounded-2xl bg-amber-50/50 border border-amber-200 space-y-2">
+                        <div class="font-bold text-sm text-amber-900 flex items-center gap-2">
+                            <i class="fa-solid fa-tree-city text-amber-600"></i>
+                            <span>שיטות אנסמבל: יערות אקראיים (Random Forests)</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            כדי לעקוף את השונות הגבוהה (Variance) של עצי החלטה בודדים, שיטת <strong>Random Forest</strong> מאמנת מאות עצים שונים במקביל באמצעות דגימת שורות ותכונות אקראית (Bagging), וממזגת את תחזיותיהם בהצבעת רוב.
+                            <strong>המחיר:</strong> איבוד היתרון ההסברתי של מודל "קופסה לבנה".
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 11.4 -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/10 text-blue-600 border border-blue-500/20 mb-2">
+                            <i class="fa-solid fa-gamepad"></i>
+                            <span>מעבדת סימולציה אינטראקטיבית 11.4</span>
+                        </div>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            מזמרת הגיזום ופרמטר ה-$\alpha$ (The Alpha Pruner)
+                        </h3>
+                        <p class="text-xs md:text-sm text-slate-500">
+                            שליטה אינטראקטיבית בסליידר Cost-Complexity $\alpha$, אנימציית גיזום ענפים בזמן אמת, החלקת גבולות החלטה ועקומת ה-Bias-Variance.
+                        </p>
+                    </div>
+
+                    <!-- Mount Simulation Canvas Container -->
+                    <div id="sim-11-4-container"></div>
+                </div>
+
+                <!-- Bottom In-Tab Navigation -->
+                <div class="pt-6 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-3')"
+                        class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-colors flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>חזרה ליחידה 11.3</span>
+                    </button>
+                    <button onclick="showTab('tab-5')"
+                        class="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-lg shadow-blue-500/25 transition-all flex items-center gap-2 cursor-pointer">
+                        <span>המשך ליחידה 11.5: מקרי בוחן וגרפי החלטה</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </section>

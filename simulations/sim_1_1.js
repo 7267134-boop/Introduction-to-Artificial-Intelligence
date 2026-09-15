@@ -211,7 +211,7 @@ class Sim11MatrixLab {
                                 <!-- Tutor "Why" Box -->
                                 <div id="sim11-tutor-box" class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/50 text-xs text-indigo-200 leading-relaxed hidden">
                                     <div class="font-bold text-amber-300 mb-1 flex items-center gap-1">
-                                        <span>💡</span> <span>ניתוח פדגוגי מהמורה הפרטי:</span>
+                                        <span>💡</span> <span>ניתוח פדגוגי מעמיק:</span>
                                     </div>
                                     <div id="sim11-tutor-text"></div>
                                 </div>

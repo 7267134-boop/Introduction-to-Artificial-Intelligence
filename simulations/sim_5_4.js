@@ -62,7 +62,7 @@ window.initSim5_4 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-1.5">
                     <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
                         <span>💡</span>
-                        <span>תובנת המורה הפרטי:</span>
+                        <span>תובנה פדגוגית מרכזית:</span>
                     </div>
                     <p id="sim54-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         בניגוד ל-Backtracking שמתחיל מעץ ריק, חיפוש מקומי מנחש מיד השמה שלמה לכל המשתנים ומתקן אותה בהדרגה.

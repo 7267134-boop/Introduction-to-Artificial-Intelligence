@@ -3,7 +3,7 @@
  * סימולציה 7.1: מעבדת פירוק ל-CNF ועץ רזולוציה מונחה (CNF Converter & Guided Resolution Tree)
  * -----------------------------------------------------------------------------------------
  * תכונות מרכזיות:
- * 1. Mode 1: מכונת המרת CNF שלב-אחר-שלב (תרגיל 1 מקובץ שיעור 7):
+ * 1. Mode 1: מכונת המרת CNF שלב-אחר-שלב (תרגול מעמיק 1):
  *    - פירוק המשפט: [(Food => Party) v (Drinks => Party)] => [(Food ^ Drinks) => Party]
  *    - אנימציית שלילת המשפט, סילוק גרירות, דה-מורגן ופילוג עד לקבלת 4 פסוקיות.
  * 2. Mode 2: זירת רזולוציה אינטראקטיבית עד לסתירה (Empty Clause Box []):
@@ -74,7 +74,7 @@ window.initSim7_1 = function (containerId) {
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚡</span>
                             <h3 class="text-xl font-black text-white">מעבדת פירוק CNF ועץ רזולוציה מונחה</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">תרגיל 1 שיעור 7</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">תרגול מודרך מקיף</span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-400 mt-1">
                             חקירה חיה של הוכחת שקילות, העלמת גרירות, חוקי דה-מורגן וגזירת הפסוקית הריקה ברזולוציה.

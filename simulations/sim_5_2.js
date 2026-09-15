@@ -161,7 +161,7 @@ window.initSim5_2 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-800/40 flex items-start gap-3">
                     <span class="text-xl mt-0.5">💡</span>
                     <div class="space-y-1 text-xs sm:text-sm text-indigo-200 leading-relaxed">
-                        <strong class="font-bold text-white block">תובנת המנחה הפרטי:</strong>
+                        <strong class="font-bold text-white block">תובנה פדגוגית מרכזית:</strong>
                         <div id="sim52-tutor-text">
                             באלגוריתם AC-3, בכל פעם שקשת נבדקת מחדש (עקב מחיקה אצל שכן), החיפוש מתחיל שוב מערך 1 ומבזבז בדיקות. ב-AC-2001, המערכת זוכרת את המצביע הירוק (Last Support) וממשיכה ישירות ממנו הלאה, מה שחוסך בדיקות חוזרות יקרות!
                         </div>
@@ -212,46 +212,48 @@ window.initSim5_2 = function (containerId) {
         const vContainer = document.getElementById('sim52-vars-container');
         if (!vContainer) return;
 
-        vContainer.innerHTML = state.vars.map(v => {
+        let fullHtml = '';
+        for (let i = 0; i < state.vars.length; i++) {
+            const v = state.vars[i];
             const dom = state.domains[v];
             const isWipeout = dom.length === 0;
 
-            return `
-                <div class="p-4 rounded-2xl bg-slate-800/80 border ${isWipeout ? 'border-rose-500 bg-rose-950/30 animate-pulse' : 'border-slate-700'} space-y-3">
-                    <div class="flex items-center justify-between">
-                        <span class="font-black text-white text-base font-mono">משתנה ${v}</span>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${isWipeout ? 'bg-rose-500 text-white' : 'bg-slate-700 text-slate-300'}">
-                            ${isWipeout ? 'Domain Wipeout!' : `גודל תחום: ${dom.length}`}
-                        </span>
-                    </div>
+            let buttonsHtml = '';
+            for (let val = 1; val <= 4; val++) {
+                const isPresent = dom.includes(val);
+                const lastSupKey = v + '-' + val;
+                const hasLastSup = Object.keys(state.lastSupport).some(k => k.startsWith(lastSupKey));
 
-                    <div class="grid grid-cols-2 gap-2">
-                        {[1, 2, 3, 4].map(val => {
-                            const isPresent = dom.includes(val);
-                            const lastSupKey = `${v}-${val}`;
-                            const hasLastSup = Object.keys(state.lastSupport).some(k => k.startsWith(lastSupKey));
+                if (isPresent) {
+                    const supBadge = hasLastSup 
+                        ? '<span class="text-[9px] text-emerald-400 block font-mono">✓ תומך</span>' 
+                        : '<span class="text-[9px] text-slate-400 block">פעיל</span>';
+                    buttonsHtml += '<button class="sim52-val-btn p-2 rounded-xl text-xs font-bold text-center border transition-all cursor-pointer bg-slate-700/80 hover:bg-rose-500/20 hover:border-rose-400 text-white border-slate-600 hover:scale-105" data-var="' + v + '" data-val="' + val + '" title="לחץ לפסילת ערך זה">' +
+                        '<div class="text-sm font-black font-mono">' + val + '</div>' +
+                        supBadge +
+                        '</button>';
+                } else {
+                    buttonsHtml += '<div class="p-2 rounded-xl text-xs font-bold text-center border border-slate-800/60 bg-slate-900/50 text-slate-600 line-through select-none">' +
+                        '<div class="text-sm font-mono">' + val + '</div>' +
+                        '<span class="text-[9px] text-rose-500/70 block">נפסל</span>' +
+                        '</div>';
+                }
+            }
 
-                            if (isPresent) {
-                                return `
-                                    <button class="sim52-val-btn p-2 rounded-xl text-xs font-bold text-center border transition-all cursor-pointer bg-slate-700/80 hover:bg-rose-500/20 hover:border-rose-400 text-white border-slate-600 hover:scale-105"
-                                            data-var="${v}" data-val="${val}" title="לחץ לפסילת ערך זה">
-                                        <div class="text-sm font-black font-mono">${val}</div>
-                                        ${hasLastSup ? '<span class="text-[9px] text-emerald-400 block font-mono">✓ תומך</span>' : '<span class="text-[9px] text-slate-400 block">פעיל</span>'}
-                                    </button>
-                                `;
-                            } else {
-                                return `
-                                    <div class="p-2 rounded-xl text-xs font-bold text-center border border-slate-800/60 bg-slate-900/50 text-slate-600 line-through select-none">
-                                        <div class="text-sm font-mono">${val}</div>
-                                        <span class="text-[9px] text-rose-500/70 block">נפסל</span>
-                                    </div>
-                                `;
-                            }
-                        }).join('')}
-                    </div>
-                </div>
-            `;
-        }).join('');
+            const borderClass = isWipeout ? 'border-rose-500 bg-rose-950/30 animate-pulse' : 'border-slate-700';
+            const badgeClass = isWipeout ? 'bg-rose-500 text-white' : 'bg-slate-700 text-slate-300';
+            const badgeText = isWipeout ? 'Domain Wipeout!' : ('גודל תחום: ' + dom.length);
+
+            fullHtml += '<div class="p-4 rounded-2xl bg-slate-800/80 border ' + borderClass + ' space-y-3">' +
+                '<div class="flex items-center justify-between">' +
+                '<span class="font-black text-white text-base font-mono">משתנה ' + v + '</span>' +
+                '<span class="text-[10px] font-bold px-2 py-0.5 rounded-md ' + badgeClass + '">' + badgeText + '</span>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2">' + buttonsHtml + '</div>' +
+                '</div>';
+        }
+
+        vContainer.innerHTML = fullHtml;
 
         document.querySelectorAll('.sim52-val-btn').forEach(btn => {
             btn.onclick = () => {

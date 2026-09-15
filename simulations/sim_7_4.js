@@ -3,7 +3,7 @@
  * סימולציה 7.4: מעבדת חידת האנשים בחדר ותרגום כמתים (Quantifier & Room Gazer Lab)
  * ---------------------------------------------------------------------------------
  * תכונות מרכזיות:
- * 1. Mode 1: חידת האנשים בחדר (תרגיל 4 משיעור 7):
+ * 1. Mode 1: חידת האנשים בחדר (תרגול מעמיק 4):
  *    - הדמיה ויזואלית של A (נשוי), B (סטטוס עמום), C (רווק).
  *    - חיצי הסתכלות: A -> B -> C.
  *    - פיצול מקרים (Case Analysis): בדיקה האם הטענה נכונה כש-B נשוי וכש-B רווק.
@@ -32,7 +32,7 @@ window.initSim7_4 = function (containerId) {
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">👀</span>
                             <h3 class="text-xl font-black text-white">מעבדת חידת האנשים בחדר ותרגום כמתים</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">תרגיל 4 שיעור 7</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">תרגול מודרך מקיף</span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-400 mt-1">
                             חידת A מביט על B ו-B מביט על C, פיצול מקרים דדוקטיבי, והוכחת רזולוציה מסדר ראשון (FOL).

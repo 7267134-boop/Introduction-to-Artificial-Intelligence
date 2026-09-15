@@ -256,7 +256,7 @@ window.initSim4_1 = function (containerId) {
                 prunedEdges: ['E2-L4', 'E2-L5'],
                 evaluatedCount: 4,
                 prunedCount: 2,
-                exp: `דרישת השקף מתקיימת! ערכו של a (${aVal}) קטן או שווה ל-2 (α). צומת E2 מוגבל מלמעלה ע"י ${aVal} ≤ 2, ולכן שחקן MAX לעולם לא יבחר בו. מתבצע גיזום מיידי של ענפים E5 ו-E6!`
+                exp: `דרישת הגיזום מתקיימת! ערכו של a (${aVal}) קטן או שווה ל-2 (α). צומת E2 מוגבל מלמעלה ע"י ${aVal} ≤ 2, ולכן שחקן MAX לעולם לא יבחר בו. מתבצע גיזום מיידי של ענפים E5 ו-E6!`
             });
         } else {
             steps.push({
@@ -332,7 +332,7 @@ window.initSim4_1 = function (containerId) {
             evaluatedCount: 0,
             totalLeaves: 8,
             prunedCount: 0,
-            exp: "תרגיל ב' (שקף 9): עץ שתוכנן במיוחד כך שלא יתרחש בו אף גיזום! תנאי אי-הגיזום: D>J, F>N, B<F."
+            exp: "תרגיל מודרך ב': עץ שתוכנן במיוחד כך שלא יתרחש בו אף גיזום! תנאי אי-הגיזום: D>J, F>N, B<F."
         });
 
         // Step 1: D evaluates L0(8), L1(1) -> D=8

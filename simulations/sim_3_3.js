@@ -102,7 +102,7 @@ window.initSim3_3 = function (containerId) {
 
                     <!-- Mathematical Insight Card -->
                     <div class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/40 text-xs text-slate-300 space-y-1 leading-relaxed">
-                        <strong class="text-emerald-400 block font-bold">💡 הוכחה מתמטית מהשיעור:</strong>
+                        <strong class="text-emerald-400 block font-bold">💡 הוכחה מתמטית מודרכת:</strong>
                         <p class="text-[11px] text-slate-400">
                             מאחר שכל מסע של פרש מעביר אותו ממשבצת בצבע מסוים למשבצת בצבע הנגדי, הצבת פרשים אך ורק על משבצות מצבע אחד מונעת בהכרח כל איום הדדי! מכאן שתמיד מובטח לפחות <span class="font-mono text-white">⌈n²/2⌉</span>.
                         </p>

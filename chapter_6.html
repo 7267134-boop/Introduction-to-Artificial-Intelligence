@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 
 <head>
@@ -523,6 +523,7 @@
         window.switchModalTab = switchModalTab;
         window.handleOptionClick = handleOptionClick;
     </script>
+    <script src="theme-manager.js"></script>
 </head>
 
 <body class="text-slate-800 h-screen flex overflow-hidden">
@@ -621,11 +622,11 @@
             <a href="chapter_5.html"
                 class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
                 <span class="transform group-hover:translate-x-0.5 transition-transform font-mono text-xs">→</span>
-                <span>לפרק הקודם (5)</span>
+                <span>לפרק הקודם</span>
             </a>
             <a href="chapter_7.html"
                 class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 group border border-blue-400/30 text-center">
-                <span>לפרק הבא (7)</span>
+                <span>לפרק הבא</span>
                 <span class="transform group-hover:-translate-x-0.5 transition-transform font-mono text-xs">←</span>
             </a>
         </div>
@@ -670,7 +671,7 @@
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">👋</span>
-                        <h3 class="text-xl font-black text-blue-950">דברי המורה הפרטי: ברוכים הבאים לעולם הלוגיקה</h3>
+                        <h3 class="text-xl font-black text-blue-950">ברוכים הבאים לעולם הלוגיקה</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         שלום חברים! בפרקים הקודמים חיפשנו פתרונות באמצעות אלגוריתמים כמו $A^*$ ו-CSP. אבל מה קורה כשהסוכן אינו יודע את כל מצב העולם מראש? בסביבה מוסתרת חלקית (Partially Observable), סוכן רפלקס פשוט או עץ החלטות קשיח יקרוס מיד. 
@@ -947,7 +948,7 @@
                     <div></div>
                     <button onclick="showTab('tab-2')"
                     class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                    <span>המשך ליחידה 6.2: שרשור ורזולוציה</span>
+                    <span>הבא: 6.2 שרשור ורזולוציה</span>
                     <span class="font-mono text-base">←</span>
                 </button>
                 </div>
@@ -978,7 +979,7 @@
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-indigo-200 bg-gradient-to-br from-indigo-50/70 to-blue-50/50">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">👨‍🏫</span>
-                        <h3 class="text-xl font-black text-indigo-950">דברי המורה הפרטי: לקפוץ מעל מחסום הסיבוכיות</h3>
+                        <h3 class="text-xl font-black text-indigo-950">לקפוץ מעל מחסום הסיבוכיות</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         בדיקת טבלאות אמת היא תהליך נאיבי שדורש $2^n$ שורות. בעולם האמיתי עם 100 משתנים, $2^{100}$ הוא מספר הגדול ממספר האטומים ביקום!
@@ -1174,10 +1175,10 @@
                 <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
                     <button onclick="showTab('tab-1')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
                         <span class="font-mono text-base">→</span>
-                        <span>חזרה ליחידה 6.1: סוכנים מבוססי ידע</span>
+                        <span>הקודם: 6.1 סוכנים מבוססי ידע</span>
                     </button>
                     <button onclick="showTab('tab-3')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                        <span>המשך ליחידה 6.3: בדיקת מודלים (DPLL ו-WalkSAT)</span>
+                        <span>הבא: 6.3 בדיקת מודלים (DPLL ו-WalkSAT)</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1208,7 +1209,7 @@
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-rose-200 bg-gradient-to-br from-rose-50/70 to-amber-50/50">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">🥋</span>
-                        <h3 class="text-xl font-black text-rose-950">דברי המורה הפרטי: קרב הענקים של מדעי המחשב</h3>
+                        <h3 class="text-xl font-black text-rose-950">קרב הענקים של מדעי המחשב</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         בעיית הספיקות הבוליאנית (SAT Problem) היא הבעיה ה-NP-שלמה הראשונה שהוכחה בהיסטוריה (משפט קוק-לוין). ובכל זאת, מערכות תעשייתיות כמו אימות שבבי מעבדים באינטל ומערכות תכנון משימות בנאס"א פותרות פסוקים בעלי מיליוני משתנים מדי יום!
@@ -1381,10 +1382,10 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
                     <button onclick="showTab('tab-2')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
                         <span class="font-mono text-base">→</span>
-                        <span>חזרה ליחידה 6.2: רזולוציה ושרשור</span>
+                        <span>הקודם: 6.2 רזולוציה ושרשור</span>
                     </button>
                     <button onclick="showTab('tab-4')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                        <span>המשך ליחידה 6.4: לוגיקה מסדר ראשון (FOL)</span>
+                        <span>הבא: 6.4 לוגיקה מסדר ראשון (FOL)</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1415,7 +1416,7 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-teal-200 bg-gradient-to-br from-teal-50/70 to-blue-50/50">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">🔭</span>
-                        <h3 class="text-xl font-black text-teal-950">דברי המורה הפרטי: המעבר לפילוסופיה של אובייקטים</h3>
+                        <h3 class="text-xl font-black text-teal-950">המעבר לפילוסופיה של אובייקטים</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         תארו לעצמכם שהייתם רוצים לומר: "כל הסטודנטים בקורס בינה מלאכותית הם אנשים חכמים". בתחשיב הפסוקים, הייתם צריכים לכתוב פסוק נפרד עבור כל סטודנט בכיתה: $S_1 \Rightarrow H_1$, $S_2 \Rightarrow H_2$ וכן הלאה למיליארדי אנשים! זהו חוסר כוח ביטוי (Expressive Power) משווע.
@@ -1608,10 +1609,10 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
                     <button onclick="showTab('tab-3')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
                         <span class="font-mono text-base">→</span>
-                        <span>חזרה ליחידה 6.3: בדיקת מודלים</span>
+                        <span>הקודם: 6.3 בדיקת מודלים</span>
                     </button>
                     <button onclick="showTab('tab-5')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                        <span>המשך ליחידה 6.5: היסק מתקדם ורזולוציה ב-FOL</span>
+                        <span>הבא: 6.5 היסק מתקדם ורזולוציה ב-FOL</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1642,7 +1643,7 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-violet-200 bg-gradient-to-br from-violet-50/70 to-indigo-50/50">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">🧙‍♂️</span>
-                        <h3 class="text-xl font-black text-violet-950">דברי המורה הפרטי: השיא האלגוריתמי של הקורס</h3>
+                        <h3 class="text-xl font-black text-violet-950">השיא האלגוריתמי של הקורס</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         הגענו לפסגת הלוגיקה בבינה מלאכותית! כאן נפגשים כל החוטים: כיצד מחשב יכול להוכיח משפטים מתמטיים מורכבים מבלי "להציב את כל האפשרויות בעולם"?
@@ -1886,10 +1887,10 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
                     <button onclick="showTab('tab-4')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
                         <span class="font-mono text-base">→</span>
-                        <span>חזרה ליחידה 6.4: לוגיקה מסדר ראשון</span>
+                        <span>הקודם: 6.4 לוגיקה מסדר ראשון</span>
                     </button>
                     <button onclick="showTab('tab-6')" class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                        <span>המשך ליחידה 6.6: צ'יט-שיט מאסטר וגשר לפרק 7</span>
+                        <span>הבא: 6.6 צ'יט-שיט מאסטר וגשר לפרק 7</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1920,11 +1921,11 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="welcome-box p-6 md:p-8 rounded-3xl space-y-4 border-slate-300 bg-gradient-to-br from-slate-100 to-blue-50">
                     <div class="flex items-center gap-3">
                         <span class="text-3xl">🎓</span>
-                        <h3 class="text-xl font-black text-slate-950">דברי המורה הפרטי: לקשור את כל הקצוות יחד</h3>
+                        <h3 class="text-xl font-black text-slate-950">לקשור את כל הקצוות יחד</h3>
                     </div>
                     <p class="text-sm md:text-base text-slate-700 leading-relaxed">
                         השלמתם בהצלחה את פרק 6 – אחד הפרקים המאתגרים והיפים ביותר בקורס!
-                        ביחידה זו ריכזתי עבורכם את <strong>מטריצת האלגוריתמים המלאה</strong>, את <strong>עשרת כללי הברזל</strong> שיצילו אתכם מכל מלכודת בבחינה, וכרטיסיות של כל החוקים. שמרו דף זה פתוח כשתפתרו מבחנים משנים קודמות!
+                        ביחידה זו ריכזתי עבורכם את <strong>מטריצת האלגוריתמים המלאה</strong>, את <strong>עשרת כללי הברזל</strong> שיצילו אתכם מכל מלכודת בבחינה, וכרטיסיות של כל החוקים. שמרו דף זה פתוח כשתפתרו תרגילים ושאלות העמקה!
                     </p>
                 </div>
 
@@ -2076,10 +2077,10 @@ function DPLL(clauses, symbols, model) returns true or false
                 <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
                     <button onclick="showTab('tab-5')" class="py-3 px-5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-2 border border-slate-200">
                         <span class="font-mono text-base">→</span>
-                        <span>חזרה ליחידה 6.5: היסק מתקדם ב-FOL</span>
+                        <span>הקודם: 6.5 היסק מתקדם ב-FOL</span>
                     </button>
                     <a href="chapter_7.html" class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2">
-                        <span>מעבר לפרק 7: תכנון פעולות (Planning)</span>
+                        <span>לפרק הבא: פרק 7</span>
                         <span class="font-mono text-base">←</span>
                     </a>
                 </div>

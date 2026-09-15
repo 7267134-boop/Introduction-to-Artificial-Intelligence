@@ -1,0 +1,128 @@
+            <!-- ============================================================== -->
+            <!-- TAB 9.6: סיכום מאסטר וצ'יט-שיט מקיף לבחינה                  -->
+            <!-- ============================================================== -->
+            <section id="tab-6" class="tab-content space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm">יחידה 9.6</span>
+                            <span class="text-xs font-bold text-blue-300">סיכום רוחבי ומדריך מהיר</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            צ'יט-שיט מאסטר וסיכום מקיף לבחינה: רשתות בייסיאניות
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            כל הנוסחאות, הכללים, ערכי ה-CPT, תוצאות החישוב של השאלות המרכזיות, וחוקי d-separation במבט על מרוכז אחד.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Master Formula Cheat-Sheet Card -->
+                <div class="formula-card rounded-3xl p-6 md:p-8 text-white space-y-6 shadow-2xl">
+                    <div class="flex items-center justify-between border-b border-blue-500/30 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="text-2xl">📋</span>
+                            <div>
+                                <h3 class="text-lg md:text-xl font-black text-blue-300">נוסחאות מפתח וקשרי חישוב</h3>
+                                <p class="text-xs text-slate-400">חוקי יסוד לפתרון תרגילים ברשתות בייסיאניות</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+                        <!-- Left Column -->
+                        <div class="space-y-3 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
+                            <span class="font-bold text-cyan-300 block border-b border-slate-800 pb-1">נוסחאות יסוד וגדלי CPT</span>
+                            <ul class="space-y-2 text-slate-300 text-xs">
+                                <li>• <strong>כלל השרשרת:</strong> $P(X_1,\dots,X_n) = \prod_{i=1}^n P(X_i \mid \text{Parents}(X_i))$</li>
+                                <li>• <strong>נוסחת גודל CPT חופשי:</strong> $(d - 1) \times \prod_{i=1}^k d_{pi}$</li>
+                                <li>• <strong>מודל Noisy-OR:</strong> $P(Y \mid \mathbf{X}) = 1 - \prod_{i: X_i=1} q_i$ (ליניארי ב-$k$)</li>
+                                <li>• <strong>מודל Leaky Noisy-OR:</strong> $P(Y \mid \mathbf{X}) = 1 - q_0 \prod_{i: X_i=1} q_i$</li>
+                                <li>• <strong>דחיקה לשוליים:</strong> $P(X) = \sum_y P(X, Y) = \sum_y P(X \mid Y)P(Y)$</li>
+                            </ul>
+                        </div>
+
+                        <!-- Right Column -->
+                        <div class="space-y-3 bg-slate-950/60 p-5 rounded-2xl border border-slate-800">
+                            <span class="font-bold text-amber-300 block border-b border-slate-800 pb-1">חוקי d-separation ו-Bayes-Ball</span>
+                            <ul class="space-y-2 text-slate-300 text-xs">
+                                <li>• <strong>שרשרת ($A \to C \to B$):</strong> נסתר = פתוח | נצפה = חסום ($A \perp B \mid C$)</li>
+                                <li>• <strong>מזלג ($A \leftarrow C \to B$):</strong> נסתר = פתוח | נצפה = חסום ($A \perp B \mid C$)</li>
+                                <li>• <strong>התנגשות ($A \to C \leftarrow B$):</strong> נסתר = חסום | נצפה (או צאצא) = פתוח!</li>
+                                <li>• <strong>שמיכת מרקוב:</strong> הורים + ילדים + הורים שותפים של הילדים</li>
+                                <li>• <strong>צומת עקרה (Barren Node):</strong> עלה לא נצפה נמחק באפס סיבוכיות</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary of Exam Problem Results -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                            <span class="text-blue-600">🎯</span>
+                            <span>ריכוז תוצאות החישוב המספריות של בעיות הליבה בקורס</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">בדיקה מהירה של תוצאות סופיות לכל אחד מהתרחישים המרכזיים</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-bold text-slate-900 block">1. בעיית הבחירות והמדיניות (סדום):</span>
+                            <ul class="space-y-1 font-mono text-slate-700 text-[11px]">
+                                <li>• $P(M) = 0.667(0.1) + 0.25(0.9) = \mathbf{0.2917}$</li>
+                                <li>• $P(G \mid M) = \frac{0.0667}{0.2917} \approx \mathbf{0.2286} \quad (22.86\%)$</li>
+                                <li>• $P(G \mid \neg C) = \frac{0.06666}{0.5729} \approx \mathbf{0.1163} \quad (11.63\%)$</li>
+                                <li>• $P(B) = \mathbf{0.2583}, \quad P(C \mid B) \approx \mathbf{0.3871}$</li>
+                                <li>• שריון מרקוב: $P(B \mid M, G) = P(B \mid M) = \mathbf{0.40}$</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-slate-900 block">2. בעיית האבחון הרפואי (Explaining Away):</span>
+                            </div>
+                            <ul class="space-y-1 font-mono text-slate-700 text-[11px]">
+                                <li>• $P(+g, +a, +b, +s) = 0.1 \times 1.0 \times 0.4 \times 1.0 = \mathbf{0.04}$</li>
+                                <li>• שוליות מחלה א': $P(+a) = 1.0(0.1) + 0.1(0.9) = \mathbf{0.19}$</li>
+                                <li>• הסקה ללא ראיה: $P(+a \mid +b) = P(+a) = \mathbf{0.19}$</li>
+                                <li>• הסבר חלופי: $P(+a \mid +s, +b) = \frac{0.076}{0.076 + 0.2592} \approx \mathbf{0.2267}$</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-bold text-slate-900 block">3. בעיית גדלי ה-CPT וסדר המשתנים:</span>
+                            <ul class="space-y-1 font-mono text-slate-700 text-[11px]">
+                                <li>• 5 משתנים בינאריים: $1 + 1 + 2 + 2 + 4 = \mathbf{10 \text{ ערכים}}$</li>
+                                <li>• סדר משתנים לא סיבתי ($D, A, B, E, C$): $1 + 2 + 4 + 2 + 4 = \mathbf{13 \text{ ערכים}}$</li>
+                                <li>• מעבר ל-$A(5)$ ו-$E(5)$: $4 + 1 + 1 + 80 + 10 = \mathbf{96 \text{ ערכים}}$ (מול 15)</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                            <span class="font-bold text-slate-900 block">4. הנדסה לאחור (טבלת 8 שורות):</span>
+                            <ul class="space-y-1 text-slate-700 text-[11px]">
+                                <li>• $A$ בלתי תלוי בקבוצה $\{B, C\}$: $P(A, B, C) = P(A)P(B, C)$</li>
+                                <li>• $B$ ו-$C$ תלויים: $P(B=1, C=0) = 0 \neq 0.15$</li>
+                                <li>• **רשת 3** ($A$ מנותק, $C \to B$) היא המייצגת המינימלית היחידה!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In-Tab Bottom Navigation -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-5')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span>→ הקודם: 9.5 הנדסה לאחור ו-Bayes-Ball</span>
+                    </button>
+                    <a href="chapter_10.html"
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>הבא: פרק 10 - תהליכי החלטה מרקוביים (MDP) ←</span>
+                    </a>
+                </div>
+            </section>
+
+        </div><!-- /max-w-5xl -->
+    </main>

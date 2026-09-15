@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מבוא לבינה מלאכותית - פרק 9: רשתות בייסיאניות: ייצוג, הסקה ואי-תלות מתקדמת</title>
+    <meta name="description"
+        content="סיכום מקיף ומעמיק של פרק 9 בקורס מבוא לבינה מלאכותית (20551) - רשתות בייסיאניות: ייצוג פורמלי, חישובי הסתברות מורכבים, קביעת יחסי אי-תלות מותנית (d-separation), חישובי גדלים של טבלאות CPT, הסבר חלופי (Explaining Away), בעיית הבחירות והמדיניות, סדר משתנים טופולוגי, אלגוריתם Variable Elimination, הנדסה לאחור (Structure Learning) ואלגוריתם Bayes-Ball.">
+
+    <!-- Google Fonts Heebo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3b82f6',
+                        'primary-dark': '#1d4ed8',
+                        accent: '#8b5cf6',
+                        darker: '#090d16',
+                        dark: '#0f172a',
+                        cardbg: '#ffffff',
+                        bordercolor: '#e2e8f0',
+                        brandcyan: '#06b6d4',
+                        brandamber: '#f59e0b',
+                        brandrose: '#f43f5e',
+                        brandemerald: '#10b981'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- MathJax for high-fidelity formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' },
+            options: {
+                renderActions: {
+                    addMenu: []
+                }
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            font-family: 'Heebo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .dark-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .dark-scroll::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+
+        .dark-scroll::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+
+        .dark-scroll::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        /* Tabs Transition */
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Button States */
+        .nav-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.875rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #94a3b8;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: right;
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            color: #f8fafc;
+            background-color: rgba(30, 41, 59, 0.7);
+            border-color: rgba(51, 65, 85, 0.8);
+            transform: translateX(-2px);
+        }
+
+        .nav-btn.active-nav {
+            color: #ffffff;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.95), rgba(29, 78, 216, 0.85));
+            border-color: rgba(96, 165, 250, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.4), 0 8px 10px -6px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-group-title {
+            padding: 0.75rem 1rem 0.25rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        /* Sidebar Toggle Flap Button */
+        #sidebar-toggle-btn {
+            position: fixed;
+            top: 1.25rem;
+            right: 20rem;
+            z-index: 40;
+            background: #0f172a;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            border-right: none;
+            padding: 0.5rem 0.6rem;
+            border-radius: 0.75rem 0 0 0.75rem;
+            box-shadow: -4px 0 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #sidebar-toggle-btn:hover {
+            color: #ffffff;
+            background: #1e293b;
+            padding-right: 0.8rem;
+        }
+
+        .sidebar-collapsed aside {
+            transform: translateX(100%);
+            margin-right: -20rem;
+        }
+
+        .sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-radius: 0.75rem 0 0 0.75rem;
+        }
+
+        .sidebar-collapsed #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        /* MCQ Option Buttons */
+        .mcq-option-btn {
+            width: 100%;
+            text-align: right;
+            padding: 1rem 1.25rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            background-color: #ffffff;
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.9375rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mcq-option-btn:hover:not(:disabled) {
+            border-color: #93c5fd;
+            background-color: #f8fafc;
+            transform: translateY(-1px);
+        }
+
+        .mcq-option-btn.correct-opt {
+            background-color: #ecfdf5 !important;
+            border-color: #10b981 !important;
+            color: #065f46 !important;
+            font-weight: 700;
+        }
+
+        .mcq-option-btn.wrong-opt {
+            background-color: #fff1f2 !important;
+            border-color: #f43f5e !important;
+            color: #9f1239 !important;
+            font-weight: 700;
+        }
+
+        /* Accordion Animations */
+        details>summary {
+            list-style: none;
+            cursor: pointer;
+        }
+
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary .accordion-chevron {
+            transform: rotate(180deg);
+        }
+
+        .accordion-chevron {
+            transition: transform 0.25s ease;
+        }
+
+        /* Formula Card Styling */
+        .formula-card {
+            background: linear-gradient(135deg, #090d16 0%, #0f172a 100%);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+
+    <script>
+        // Global Tab Switcher Function
+        function showTab(tabId) {
+            // Hide all tab contents
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Remove active class from all nav buttons
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => {
+                btn.classList.remove('active-nav');
+            });
+
+            // Activate selected tab
+            const targetTab = document.getElementById(tabId);
+            if (targetTab) {
+                targetTab.classList.add('active');
+            }
+
+            // Activate matching nav button
+            const targetBtn = document.getElementById('btn-' + tabId);
+            if (targetBtn) {
+                targetBtn.classList.add('active-nav');
+            }
+
+            // Scroll main content to top
+            const mainContent = document.getElementById('main-content');
+            if (mainContent) {
+                mainContent.scrollTop = 0;
+            }
+
+            // Initialize corresponding simulation dynamically
+            if (tabId === 'tab-1' && typeof window.initSim9_1 === 'function') {
+                setTimeout(() => window.initSim9_1('sim-9-1-container'), 50);
+            } else if (tabId === 'tab-2' && typeof window.initSim9_2 === 'function') {
+                setTimeout(() => window.initSim9_2('sim-9-2-container'), 50);
+            } else if (tabId === 'tab-3' && typeof window.initSim9_3 === 'function') {
+                setTimeout(() => window.initSim9_3('sim-9-3-container'), 50);
+            } else if (tabId === 'tab-4' && typeof window.initSim9_4 === 'function') {
+                setTimeout(() => window.initSim9_4('sim-9-4-container'), 50);
+            } else if (tabId === 'tab-5' && typeof window.initSim9_5 === 'function') {
+                setTimeout(() => window.initSim9_5('sim-9-5-container'), 50);
+            }
+
+            // Trigger MathJax re-render for formulas in this tab
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([targetTab]).catch(err => console.error("MathJax error:", err));
+            }
+        }
+
+        // Toggle Sidebar Navigation
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+
+        // Show Questions Modal
+        function showQuestions(tabId, title, event) {
+            if (event) {
+                event.stopPropagation();
+            }
+
+            const modal = document.getElementById('questions-modal');
+            const titleEl = document.getElementById('modal-section-name');
+            const openContainer = document.getElementById('modal-open-section');
+            const mcqContainer = document.getElementById('modal-mcq-section');
+
+            if (!modal || !openContainer || !mcqContainer) return;
+
+            if (titleEl) {
+                titleEl.textContent = title ? `שאלות מנחות ותרגול: ${title}` : 'שאלות מנחות ותרגול';
+            }
+
+            // Fetch questions from hidden repository
+            const repoOpen = document.getElementById(`repo-open-${tabId}`);
+            const repoMcq = document.getElementById(`repo-mcq-${tabId}`);
+
+            openContainer.innerHTML = repoOpen ? repoOpen.innerHTML : '<div class="p-8 text-center text-slate-400">אין שאלות פתוחות זמינות ליחידה זו.</div>';
+            mcqContainer.innerHTML = repoMcq ? repoMcq.innerHTML : '<div class="p-8 text-center text-slate-400">אין שאלות אמריקאיות זמינות ליחידה זו.</div>';
+
+            // Show open tab by default
+            switchModalTab('open');
+
+            // Open modal with smooth transition
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            const inner = modal.firstElementChild;
+            if (inner) {
+                inner.classList.remove('scale-95');
+                inner.classList.add('scale-100');
+            }
+
+            // Retrigger MathJax inside modal
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([modal]).catch(err => console.error("MathJax error:", err));
+            }
+        }
+
+        // Close Questions Modal
+        function closeQuestionsModal() {
+            const modal = document.getElementById('questions-modal');
+            if (!modal) return;
+
+            const inner = modal.firstElementChild;
+            if (inner) {
+                inner.classList.remove('scale-100');
+                inner.classList.add('scale-95');
+            }
+
+            modal.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        // Switch Between Open Questions and MCQs inside Modal
+        function switchModalTab(type) {
+            const btnOpen = document.getElementById('modal-tab-btn-open');
+            const btnMcq = document.getElementById('modal-tab-btn-mcq');
+            const secOpen = document.getElementById('modal-open-section');
+            const secMcq = document.getElementById('modal-mcq-section');
+
+            if (type === 'open') {
+                btnOpen?.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                btnOpen?.classList.remove('text-slate-600');
+                btnMcq?.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                btnMcq?.classList.add('text-slate-600');
+
+                secOpen?.classList.remove('hidden');
+                secMcq?.classList.add('hidden');
+            } else {
+                btnMcq?.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+                btnMcq?.classList.remove('text-slate-600');
+                btnOpen?.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+                btnOpen?.classList.add('text-slate-600');
+
+                secMcq?.classList.remove('hidden');
+                secOpen?.classList.add('hidden');
+            }
+
+            // Typeset formulas in newly visible section
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                MathJax.typesetPromise([type === 'open' ? secOpen : secMcq]).catch(e => console.error(e));
+            }
+        }
+
+        // Handle MCQ Option Click with Instant Feedback and Accordion Reveal
+        function handleOptionClick(btn, isCorrect, qId) {
+            const parent = btn.closest('.mcq-card');
+            if (!parent) return;
+
+            // Disable all option buttons in this question
+            const allBtns = parent.querySelectorAll('.mcq-option-btn');
+            allBtns.forEach(b => {
+                b.disabled = true;
+                b.classList.remove('hover:border-blue-300', 'hover:bg-slate-50');
+            });
+
+            // Highlight chosen button
+            if (isCorrect) {
+                btn.classList.add('correct-opt');
+                btn.innerHTML += ' <span class="text-emerald-600 font-bold text-base mr-2">✓ תשובה נכונה!</span>';
+            } else {
+                btn.classList.add('wrong-opt');
+                btn.innerHTML += ' <span class="text-rose-600 font-bold text-base mr-2">✗ שגוי</span>';
+
+                // Highlight the correct one
+                allBtns.forEach(b => {
+                    if (b.getAttribute('data-correct') === 'true') {
+                        b.classList.add('correct-opt');
+                        b.innerHTML += ' <span class="text-emerald-600 font-bold text-base mr-2">✓ (התשובה הנכונה)</span>';
+                    }
+                });
+            }
+
+            // Automatically open explanation accordion
+            const explanation = parent.querySelector('.mcq-explanation');
+            if (explanation) {
+                explanation.open = true;
+            }
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeQuestionsModal();
+            }
+        });
+    </script>
+</head>

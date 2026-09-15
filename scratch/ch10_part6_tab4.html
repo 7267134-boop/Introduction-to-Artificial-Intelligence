@@ -1,0 +1,349 @@
+            <!-- ============================================================== -->
+            <!-- TAB 10.4: ניתוח עומק של מקרי בוחן ותרגילי מפתח                  -->
+            <!-- ============================================================== -->
+            <section id="tab-4" class="tab-content space-y-8 hidden">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <span>יחידת לימוד 10.4</span>
+                            <span>•</span>
+                            <span>ניתוח תרגילים מודרך</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            ניתוח עומק של מקרי הבוחן ותרגילי המפתח
+                        </h2>
+                        <p class="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed">
+                            פתרון שלם, מודרך ומפורט של 5 תרגילי הדגל: פקמן ב-Grid 3x3, גרף 4 המצבים, 
+                            סוכן הביטים, מערכת 3 המצבים והלולאות ללא היוון, ועולם ה-101 עם סף השוויון הקריטי.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Case Study 1: Pacman 3x3 Grid World -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 text-lg font-black">🟡</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 1: בעיית פקמן ב-Grid World בגודל 3x3
+                            </h3>
+                            <p class="text-xs text-slate-500">השוואת הפתרון הדטרמיניסטי לפתרון הסטוכסטי עם החלקה לאלכסונים</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            סביבת ה-Grid מוגדרת על לוח של $3 \times 3$ (קואורדינטות $(x,y)$ כאשר $x$ עמודה ו-$y$ שורה מלמטה למעלה):
+                        </p>
+                        <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-slate-600">
+                            <li><strong>מצבים טרמינליים (סופיים):</strong> $(1,1) = +25$, $(2,1) = -100$, $(3,1) = +80$, $(3,2) = -80$, $(3,3) = +100$.</li>
+                            <li><strong>מצב התחלה של פקמן:</strong> $(1,3)$ (הפינה השמאלית העליונה).</li>
+                            <li><strong>מצבי ביניים ריקים:</strong> $(1,2)$, $(2,2)$, $(2,3)$.</li>
+                            <li><strong>מקדם היוון:</strong> $\gamma = 0.5$.</li>
+                        </ul>
+
+                        <!-- Part A: Deterministic Case -->
+                        <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
+                            <span class="font-black text-blue-900 text-sm block">א. המקרה הדטרמיניסטי (הצלחה ב-100%):</span>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                נחשב את התועלות תחת המדיניות האופטימלית עבור המצבים $U(3,1)$, $U(1,3)$, ו-$U(2,2)$:
+                            </p>
+                            <div class="space-y-2 text-xs md:text-sm text-slate-800">
+                                <div><strong>1. חישוב $U(3,1)$ :</strong> מאחר ש-$(3,1)$ הוא מצב טרמינלי, אין עתיד מהוון, ולכן תועלתו שווה ישירות לתגמולו המיידי:
+                                    $$U(3,1) = 80$$
+                                </div>
+                                <div><strong>2. חישוב $U(1,3)$ :</strong> מפינה זו ישנם שני מסלולים מתחרים:
+                                    <ul class="list-circle list-inside pr-4 space-y-1 text-xs text-slate-600">
+                                        <li>מסלול דרומה: תנועה DOWN אל $(1,2)$ ואז DOWN אל המטרה $(1,1) = +25$ (2 צעדים). התועלת: $\gamma^2 \times 25 = 0.5^2 \times 25 = 6.25$.</li>
+                                        <li>מסלול ימינה: תנועה מזרחה לעבר הפרס הגדול $+100$ ב-$(3,3)$ דרך $(2,3) \to (3,3)$ (4 צעדים בסך הכל). התועלת: $\gamma^4 \times 100 = 0.5^4 \times 100 = \frac{1}{16} \times 100 = 6.25$.</li>
+                                    </ul>
+                                    שני המסלולים מעניקים <em>בדיוק את אותה התועלת האופטימלית</em>, ולכן:
+                                    $$U(1,3) = 6.25$$
+                                </div>
+                                <div><strong>3. חישוב $U(2,2)$ :</strong> המסלול האופטימלי מ-$(2,2)$ הוא ללכת ימינה (RIGHT) אל $(3,2)$ (שהוא בור!) ולכן אסור ללכת ימינה; הנתיב הבטוח והרווחי הוא למעלה (UP) אל $(2,3)$ ואז ימינה (RIGHT) אל $(3,3) = +100$ (2 צעדים):
+                                    $$U(2,2) = 0.5^2 \times 100 = 25.0$$
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Part B: Stochastic Case -->
+                        <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3">
+                            <span class="font-black text-amber-900 text-sm block">ב. המקרה הסטוכסטי (0.8 הצלחה, 0.1 החלקה לכל אלכסון):</span>
+                            <p class="text-xs md:text-sm text-slate-700">
+                                נחשב 2 איטרציות של Value Iteration (התחלה מ-0 לכל המצבים הלא-סופיים):
+                            </p>
+                            <div class="space-y-2 text-xs md:text-sm text-slate-800">
+                                <p><strong>איטרציה 1:</strong> כל המצבים הלא-סופיים מאותחלים ב-0. המצבים הטרמינליים מקבלים את תגמולם המיידי.</p>
+                                <p><strong>איטרציה 2:</strong></p>
+                                <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs space-y-1">
+                                    <div>U₂(1,2) [עם פעולה DOWN]: מעבר מביא ל-(1,1)[+25] ב-0.8, מחליק ימינה ל-(2,1)[-100] ב-0.1, ומחליק שמאלה לקיר ב-0.1:</div>
+                                    <div class="text-white">U₂(1,2) = 0.5 × [0.8 × 25 + 0.1 × (-100) + 0.1 × 0] = 0.5 × (20 - 10) = 5.00</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs space-y-1">
+                                    <div>U₂(3,2) [עם פעולה UP]: מעבר מביא ל-(3,3)[+100] ב-0.8, ומחליק ל-(2,2)[0] ב-0.1 ולבור ב-0.1:</div>
+                                    <div class="text-white">U₂(3,2) = 0.5 × [0.8 × 100 + 0.1 × (-80) + 0.1 × 0] = 0.5 × (80 - 8) = 36.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 2: 4-State MDP -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-lg font-black">🔢</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 2: הרצת Value Iteration על 4 מצבים ($S_0$ עד $S_3$)
+                            </h3>
+                            <p class="text-xs text-slate-500">חישוב שתי איטרציות ופיתוח אנליטי של גבולות ההתכנסות</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            נתון גרף MDP בעל 4 מצבים עם התגמולים: $R(S_0)=1, R(S_1)=2, R(S_2)=3, R(S_3)=10$, פקטור היוון $\gamma = 0.9$.
+                            הסתברויות המעבר:
+                            $S_0 \to S_1 (0.5), S_2 (0.5)$ | $S_1 \to S_1 (0.5), S_3 (0.5)$ | $S_2 \to S_0 (1.0)$ | $S_3 \to S_3 (1.0)$ (לולאה עצמית במטרה).
+                        </p>
+
+                        <!-- Step 1 & 2 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-bold text-blue-700 block">איטרציה 1 (תגמול מיידי):</span>
+                                <div class="font-mono text-slate-800 space-y-0.5">
+                                    <div>U₁(S₀) = 1.00</div>
+                                    <div>U₁(S₁) = 2.00</div>
+                                    <div>U₁(S₂) = 3.00</div>
+                                    <div>U₁(S₃) = 10.00</div>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-bold text-indigo-700 block">איטרציה 2 (עדכון בלמן):</span>
+                                <div class="font-mono text-slate-800 space-y-0.5">
+                                    <div>U₂(S₀) = 1 + 0.9(0.5×2 + 0.5×3) = 3.25</div>
+                                    <div>U₂(S₁) = 2 + 0.9(0.5×2 + 0.5×10) = 7.40</div>
+                                    <div>U₂(S₂) = 3 + 0.9(1.0×1) = 3.90</div>
+                                    <div>U₂(S₃) = 10 + 0.9(1.0×10) = 19.00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analytical Limits -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2 text-xs md:text-sm">
+                            <span class="font-black text-emerald-900 block text-sm">🔬 פיתוח אנליטי מדויק של ערכי התועלת הסופיים $U^*$:</span>
+                            <div class="space-y-2 text-slate-800">
+                                <div><strong>עבור מצב $S_3$:</strong>
+                                    $$U^*(S_3) = 10 + 0.9 U^*(S_3) \implies 0.1 U^*(S_3) = 10 \implies U^*(S_3) = \mathbf{100.0}$$
+                                </div>
+                                <div><strong>עבור מצב $S_1$:</strong>
+                                    $$U^*(S_1) = 2 + 0.9 \cdot [0.5 U^*(S_1) + 0.5 U^*(S_3)]$$
+                                    $$U^*(S_1) = 2 + 0.45 U^*(S_1) + 0.45 \times 100 = 47 + 0.45 U^*(S_1)$$
+                                    $$0.55 U^*(S_1) = 47 \implies U^*(S_1) = \frac{47}{0.55} \approx \mathbf{85.45}$$
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white border border-emerald-300 text-slate-700 text-xs mt-2">
+                                <strong>💡 הערה פדגוגית לפתרון:</strong> ברישומים ידניים של סטודנטים נפלה לעיתים טעות חישוב ונכתב 87.45. הפתרון המתמטי האנליטי המדויק והנכון לחלוטין הוא <strong>85.45</strong>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 3: The Bit Flipper -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-cyan-50 text-cyan-600 text-lg font-black">🔲</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 3: בעיית MDP בלוח ביטים (Flip and Swap)
+                            </h3>
+                            <p class="text-xs text-slate-500">מידול מצבים דיסקרטיים של מחשב, משוואות בלמן והתייצבות במצב 11</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            הבעיה מוגדרת על זוג ביטים. ישנם 4 מצבים: $S = \{00, 01, 10, 11\}$.<br>
+                            התגמול שווה למספר ה-1-ים: $R(00)=0, R(01)=1, R(10)=1, R(11)=2$. מקדם היוון $\gamma = 0.8$.<br>
+                            שתי פעולות זמינות:
+                            <strong>Flip ($F$):</strong> הופכת את הביט השמאלי בהסתברות 0.9 (משאירה אותו ללא שינוי ב-0.1).<br>
+                            <strong>Swap ($S$):</strong> מחליפה דטרמיניסטית בין הביט הימני לשמאלי (01 הופך ל-10, 10 הופך ל-01; 00 ו-11 נשארים במקומם).
+                        </p>
+
+                        <!-- Bellman Equations for Bit Flipper -->
+                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs md:text-sm space-y-1.5 shadow-inner">
+                            <div class="text-cyan-300 font-bold mb-1">מערכת משוואות בלמן האופטימליות למודל הביטים:</div>
+                            <div>U(00) = 0 + 0.8 · max[ 0.9 U(10) + 0.1 U(00),   U(00) ]</div>
+                            <div>U(01) = 1 + 0.8 · max[ 0.9 U(11) + 0.1 U(01),   U(10) ]</div>
+                            <div>U(10) = 1 + 0.8 · max[ 0.9 U(00) + 0.1 U(10),   U(01) ]</div>
+                            <div>U(11) = 2 + 0.8 · max[ 0.9 U(01) + 0.1 U(11),   U(11) ]</div>
+                        </div>
+
+                        <!-- 3 VI Iterations -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs md:text-sm space-y-2">
+                            <strong class="font-bold text-slate-900 block">תוצאות 3 איטרציות ראשונות של Value Iteration (התחלה מ-0):</strong>
+                            <ul class="list-disc list-inside space-y-1 text-slate-700 font-mono text-xs">
+                                <li><strong>איטרציה 1:</strong> U₁(00)=0, U₁(01)=1, U₁(10)=1, U₁(11)=2</li>
+                                <li><strong>איטרציה 2:</strong> U₂(00)=0.72, U₂(01)=2.52, U₂(10)=1.80, U₂(11)=3.60</li>
+                                <li><strong>איטרציה 3:</strong> U₃(00)≈1.35, U₃(01)≈3.79, U₃(10)≈3.02, U₃(11)=4.88</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-1">
+                            <strong class="font-black block">גבול התועלת האופטימלי במצב 11:</strong>
+                            <p>
+                                במצב 11, הפעולה האופטימלית היא לבצע <strong>Swap</strong> השומרת על הסוכן ב-11 בהסתברות 1.0 (בניגוד ל-Flip שמסכן ביט בהסתברות 0.9). תחת פעולה זו מתקבל טור הנדסי פשוט:
+                                $$U^*(11) = 2 + 0.8 U^*(11) \implies 0.2 U^*(11) = 2 \implies U^*(11) = \frac{2}{1 - 0.8} = \mathbf{10.0}$$
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 4: 3-State Undiscounted MDP & Loop Paradox -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-rose-50 text-rose-600 text-lg font-black">🔄</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 4: הרצת Policy Iteration ופרדוקס הלולאה ללא היוון
+                            </h3>
+                            <p class="text-xs text-slate-500">מערכת 3 המצבים, התכנסות בשני צעדים, ופתרון משבר המטריצה הסינגולרית</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            נתונה מערכת בעלת 3 מצבים $\{1, 2, 3\}$ ותגמולים: $R(1)=-1, R(2)=-2, R(3)=0$ (מצב 3 טרמינלי).<br>
+                            במצבים 1 ו-2 קיימות שתי פעולות:
+                            <strong>פעולה $a$:</strong> מעבירה למצב השני בהסתברות 0.8 ונשארת במקום ב-0.2.<br>
+                            <strong>פעולה $b$:</strong> מנסה לברוח למצב הטרמינלי 3 בהסתברות 0.1 ונשארת במקום ב-0.9.<br>
+                            החיפוש המקורי מבוצע ללא היוון ($\gamma = 1$).
+                        </p>
+
+                        <!-- Step by Step PI Trace -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+                            <span class="font-black text-slate-900 block text-sm">הרצת אלגוריתם Policy Iteration (ממדיניות התחלתית $\pi_0 = \{b, b\}$):</span>
+
+                            <div class="space-y-2 text-slate-700">
+                                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                                    <strong class="text-blue-700">איטרציה 1:</strong><br>
+                                    1. <em>הערכת מדיניות:</em> תחת פעולה $b$, הסוכן נשאר במקום ב-0.9 ועובר ל-3 (שערכו 0) ב-0.1:
+                                    $$U_1(1) = -1 + 0.1(0) + 0.9 U_1(1) \implies 0.1 U_1(1) = -1 \implies U_1(1) = -10$$
+                                    $$U_1(2) = -2 + 0.1(0) + 0.9 U_1(2) \implies 0.1 U_1(2) = -2 \implies U_1(2) = -20$$
+                                    2. <em>שיפור מדיניות:</em><br>
+                                    - במצב 1: פעולה $a$ נותנת $0.8(-20) + 0.2(-10) = -18$; פעולה $b$ נותנת $0.9(-10) = -9$. נבחרת <strong>$b$</strong>.<br>
+                                    - במצב 2: פעולה $a$ נותנת $0.8(-10) + 0.2(-20) = -12$; פעולה $b$ נותנת $0.9(-20) = -18$. נבחרת <strong>$a$</strong> (כי $-12 > -18$)!<br>
+                                    <strong>המדיניות החדשה:</strong> $\pi_1 = \{b, a\}$.
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-white border border-slate-200">
+                                    <strong class="text-purple-700">איטרציה 2:</strong><br>
+                                    1. <em>הערכת מדיניות:</em>
+                                    $$U_2(1) = -10$$
+                                    $$U_2(2) = -2 + 0.8 U_2(1) + 0.2 U_2(2) \implies 0.8 U_2(2) = -2 + 0.8(-10) = -10 \implies U_2(2) = -12.5$$
+                                    2. <em>שיפור מדיניות:</em> חישוב התוחלות מאשר שוב את הבחירה $\{b, a\}$.<br>
+                                    המדיניות לא השתנתה ($\pi_2 = \pi_1$). <strong>האלגוריתם התכנס בהצלחה תוך 2 איטרציות!</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loop Paradox Explanation -->
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 text-xs md:text-sm text-rose-950 space-y-2">
+                            <span class="font-black text-rose-900 block text-sm">⚠️ פרדוקס הלולאה ללא היוון ($\gamma = 1$):</span>
+                            <p>
+                                מה היה קורה אילו בחרנו מדיניות שבה שני המצבים בוחרים בפעולה $a$ ($\pi = \{a, a\}$)?<br>
+                                במקרה זה, הסוכן מסתחרר בלולאה אינסופית בין מצב 1 למצב 2, וצובר קנסות של $-1$ ו-$-2$ לנצח מבלי להגיע למצב 3 הטרמינלי. מאחר שאין פקטור היוון ($\gamma = 1$), סכום התועלות צולל ל-$\mathbf{-\infty}$.<br>
+                                מערכת המשוואות הליניארית הופכת ל<strong>מטריצה סינגולרית ללא פתרון</strong>!<br>
+                                <strong>הפתרון המתמטי:</strong> הכנסת פקטור היוון $\gamma = 0.5$. ההיוון מבטיח העתקת כיווץ ומייצב את מערכת המשוואות, מה שהפיק את הערכים האנליטיים המדויקים: $U(1) = -220/65$ ו-$U(2) = -170/65$.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Case Study 5: The 101x3 World -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-blue-50 text-blue-600 text-lg font-black">📏</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 5: בעיית העולם בגודל 101x3 (תרגיל 17.9) וסף השוויון
+                            </h3>
+                            <p class="text-xs text-slate-500">דילמת סיפוק מיידי מול השקעה ארוכת טווח וחישוב מדויק של נקודת המפגש</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            הסוכן מתחיל במצב השמאלי המרכזי. יש לו בחירה דטרמיניסטית יחידה בתחילת הדרך: ללכת למעלה (UP) או למטה (DOWN). 
+                            מכל שאר המצבים יש רק פעולה אחת: ימינה (RIGHT) לאורך 100 תאים עוקבים.
+                        </p>
+                        <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-slate-600">
+                            <li><strong>מסלול למעלה (UP):</strong> תגמול מיידי של $+50$, אך לאחריו 100 תאים של עונש קבוע $-1$.</li>
+                            <li><strong>מסלול למטה (DOWN):</strong> עונש מיידי של $-50$, אך לאחריו 100 תאים של רווח קבוע $+1$.</li>
+                        </ul>
+
+                        <!-- Analytical Threshold Formula -->
+                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs md:text-sm space-y-2 shadow-inner">
+                            <div class="text-blue-400 font-bold">נוסחאות התועלת כסדרות הנדסיות סופיות:</div>
+                            <div>U(UP)   = 50γ - ∑_{t=2}^{101} γ^t = 50γ - γ² · (1 - γ¹⁰⁰) / (1 - γ)</div>
+                            <div>U(DOWN) = -50γ + ∑_{t=2}^{101} γ^t = -50γ + γ² · (1 - γ¹⁰⁰) / (1 - γ)</div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs md:text-sm text-slate-800 space-y-2">
+                            <span class="font-black text-blue-950 block text-sm">נקודת השוויון הקריטית: $\gamma \approx 0.9844$</span>
+                            <p>
+                                כאשר משווים את שני הביטויים: $U(\text{UP}) = U(\text{DOWN})$, מקבלים את הפתרון המספרי:
+                                $$\gamma \approx 0.9844$$
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                                <div class="p-3 rounded-xl bg-white border border-blue-200">
+                                    <strong class="text-blue-700">אם $\gamma < 0.9844$:</strong><br>
+                                    הסוכן בוחר <strong>למעלה (UP)</strong>. הוא "קצר רואי" מספיק כדי להעדיף את הרווח המיידי $+50$, שכן 100 הקנסות הבאים ממותנים מאוד על ידי הדיסקאונט.
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-emerald-200">
+                                    <strong class="text-emerald-700">אם $\gamma > 0.9844$:</strong><br>
+                                    הסוכן בוחר <strong>למטה (DOWN)</strong>. הוא "רואה למרחק" ומבין שהצטברות ה-$+1$ לאורך 100 צעדים תניב רווח ענק שיכסה לחלוטין על עונש ה-$-50$ הראשוני!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Instructional Box for Simulation 10.4 -->
+                <div class="bg-gradient-to-r from-cyan-900/40 via-blue-900/40 to-slate-900/40 border-2 border-cyan-500/40 p-6 rounded-3xl shadow-xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-300 text-xl font-black">🧪</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-white">התנסות מעשית: זירת המעבדה המפוצלת</h3>
+                            <p class="text-xs text-cyan-200">מעבדה חיה המאפשרת לחקור אינטראקטיבית את 4 מקרי הבוחן שלמעלה</p>
+                        </div>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                        עברו בין הלשוניות השונות של הסימולציה ובחנו בפועל: את גרף עולם ה-101 ונקודת המפגש, את פקמן החומק ממלכודת הקרח, את איטרציות 4 המצבים, ואת התייצבות סוכן הביטים.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-cyan-400/20 space-y-2 text-xs text-slate-300">
+                        <strong class="text-cyan-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
+                        <ul class="list-disc list-inside space-y-1 text-slate-400">
+                            <li><strong>בלשונית עולם ה-101:</strong> גררו את סליידר $\gamma$ וחפשו את נקודת המפגש $0.9844$. ראו כיצד תיבת ההחלטה הופכת מכחול (UP) לירוק (DOWN)!</li>
+                            <li><strong>בלשונית פקמן קרח:</strong> שנו את אחוז ההחלקה. צפו כיצד מסלול פקמן סוטה מהקיר המסוכן ברגע שההחלקה חוצה $8\%$.</li>
+                            <li><strong>בלשונית 4 המצבים:</strong> לחצו על איטרציה 1, 2 וגבול $U^*$ לצפייה בערכים האופטימליים ($85.45$ ו-$100$).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 10.4 -->
+                <div id="sim-10-4-container" dir="ltr" style="direction: ltr;"></div>
+
+                <!-- In-Tab Bottom Navigation -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-3')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span>→ הקודם: 10.3 אלגוריתמים: VI מול PI</span>
+                    </button>
+                    <button onclick="showTab('tab-5')"
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>הבא: 10.5 הרחבות: LP, POMDP ו-Shaping ←</span>
+                    </button>
+                </div>
+            </section>

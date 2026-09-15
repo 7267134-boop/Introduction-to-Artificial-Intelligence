@@ -1,0 +1,148 @@
+            <!-- ============================================================== -->
+            <!-- TAB 8.6: רשתות דינמיות (DBNs), למידה וסולם הסיבתיות של פרל  -->
+            <!-- ============================================================== -->
+            <section id="tab-6" class="tab-content space-y-10">
+                <!-- Header Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-purple-950 to-slate-900 p-8 md:p-10 border border-purple-500/30 shadow-2xl">
+                    <div class="absolute -top-24 -left-24 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-mono font-bold">
+                            <span>תת-פרק 8.6</span> • רשתות בזמן, למידה וסיבתיות
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight leading-tight">
+                            רשתות דינמיות (DBNs), למידת מבנה וסולם הסיבתיות של פרל
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base max-w-3xl leading-relaxed">
+                            כיצד מודלים בייסיאניים מתמודדים עם שינוי לאורך ציר הזמן? פריסת 2-TBN, למידת פרמטרים ומבנה מנתונים, ושלושת שלבי סולם הסיבתיות (The Ladder of Causation) של חתן פרס טיורינג ג'ודיה פרל.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1. Dynamic Bayesian Networks (DBNs) -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-purple-50 text-purple-600 text-lg">⏳</span>
+                        רשתות בייסיאניות דינמיות (Dynamic Bayesian Networks)
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        בעולם האמיתי מצבי הסביבה משתנים בזמן (למשל: מיקום מטוס, מדדי חולה בטיפול נמרץ, מחיר מניה). DBNs מייצגות תהליך זמני על ידי שכפול משתני המצב לאורך פרוסות זמן בדידות ($t=0, 1, 2, \dots$).
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 text-sm block">1. הנחת מרקוב מסדר ראשון (First-Order Markov):</span>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-xs text-purple-900 font-bold text-center">
+                                $$P(X_t \mid X_{0:t-1}) = P(X_t \mid X_{t-1})$$
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                העתיד בלתי תלוי בעבר בהינתן ההווה. המצב הנוכחי מכיל את כל המידע ההיסטורי הדרוש.
+                            </p>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 text-sm block">2. הנחת החיישן המרקובית (Sensor Markov Assumption):</span>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-xs text-blue-900 font-bold text-center">
+                                $$P(E_t \mid X_{0:t}, E_{1:t-1}) = P(E_t \mid X_t)$$
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                התצפית הנוכחית $E_t$ תלויה אך ורק במצב האמיתי הנוכחי $X_t$.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Pearl's Causal Hierarchy: The Ladder of Causation -->
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
+                    <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
+                        <span class="p-2 rounded-xl bg-amber-50 text-amber-600 text-lg">🪜</span>
+                        סולם הסיבתיות של פרל (The Ladder of Causation)
+                    </h3>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        ג'ודיה פרל (חתן פרס טיורינג על פיתוח רשתות בייסיאניות) הוכיח כי קיימת היררכיה חמורה של שאלות מדעיות, שאינן ניתנות למענה באותה רמת מודל:
+                    </p>
+
+                    <!-- INLINE SVG DIAGRAM 6: The Ladder of Causation -->
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+                            <span>תרשים המחשה וקטורי 8.6: שלושת שלבי סולם הסיבתיות ומחיקת קשתות</span>
+                            <span class="text-purple-400">Vector SVG</span>
+                        </div>
+                        <div class="flex justify-center">
+                            <svg viewBox="0 0 680 260" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Rung 1 -->
+                                <rect x="30" y="170" width="620" height="70" rx="10" fill="#1e293b" stroke="#475569" />
+                                <text x="50" y="200" fill="#38bdf8" font-size="14" font-weight="900" font-family="sans-serif">שלב 1: אסוציאציה ותצפית (Association / Seeing)</text>
+                                <text x="50" y="222" fill="#cbd5e1" font-size="12" font-family="sans-serif">שאלה: "מה אנו רואים?" | ביטוי מתמטי: P(Y | X) | קורלציה, רשתות נוירונים, ביג דאטה קלאסי.</text>
+
+                                <!-- Rung 2 -->
+                                <rect x="30" y="95" width="620" height="70" rx="10" fill="#1e1b4b" stroke="#6366f1" />
+                                <text x="50" y="125" fill="#a7f3d0" font-size="14" font-weight="900" font-family="sans-serif">שלב 2: התערבות ופעולה (Intervention / Doing)</text>
+                                <text x="50" y="147" fill="#cbd5e1" font-size="12" font-family="sans-serif">שאלה: "מה יקרה אם נכפה פעולה?" | ביטוי מתמטי: P(Y | do(X)) | ניתוח גרף (Graph Mutilation).</text>
+
+                                <!-- Rung 3 -->
+                                <rect x="30" y="20" width="620" height="70" rx="10" fill="#311042" stroke="#ec4899" />
+                                <text x="50" y="50" fill="#fbcfe8" font-size="14" font-weight="900" font-family="sans-serif">שלב 3: עולמות מנוגדי-מציאות (Counterfactuals / Imagining)</text>
+                                <text x="50" y="72" fill="#fce7f3" font-size="12" font-family="sans-serif">שאלה: "מה היה קורה אילו פעלנו אחרת?" | ביטוי מתמטי: P(Y_x | x', y') | חרטה, אחריות מוסרית ומשפטית.</text>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-3">
+                        <div class="font-black text-amber-950 text-sm md:text-base flex items-center gap-2">
+                            <span>✂️</span> מהות אופרטור ה-$do(X)$ ומחיקת קשתות (Graph Mutilation)
+                        </div>
+                        <p class="text-xs md:text-sm text-amber-950 leading-relaxed">
+                            כאשר אנו כופים פעולה $do(X=x)$ (למשל: כפיית מתן תרופה בניסוי קליני), אנו <strong>גוזרים ומוחקים את כל הקשתות הנכנסות ל-$X$ בגרף</strong>! מדוע? מכיוון שההחלטה ליטול את התרופה אינה תלויה עוד בגורמים טבעיים (כמו מצב כלכלי או גיל), אלא בהתערבות החיצונית של הניסוי. כך מנוטרלים כל המשתנים המבלבלים (Confounders).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3. Master Cheat-Sheet & Exam Traps Checklist -->
+                <div class="formula-card p-6 md:p-8 rounded-2xl text-white space-y-6">
+                    <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                        <span class="text-amber-400 font-bold text-sm uppercase tracking-wider font-mono">
+                            צ'יט-שיט מסכם לבחינה וצ'ק-ליסט מלכודות קריטיות
+                        </span>
+                        <span class="text-xs text-slate-400 font-mono">Exam Master Guide</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 space-y-2">
+                            <span class="text-blue-400 font-bold block text-sm">נוסחאות מפתח לשליפה מהירה:</span>
+                            <ul class="space-y-1 text-slate-300 font-sans text-xs list-disc list-inside">
+                                <li><strong>חוק החיבור:</strong> $P(A \lor B) = P(A) + P(B) - P(A \land B)$</li>
+                                <li><strong>חוק בייס:</strong> $P(A \mid B) = \frac{P(B \mid A) P(A)}{P(B)}$</li>
+                                <li><strong>פקטוריזציית BN:</strong> $P(X_1,\dots,X_n) = \prod P(X_i \mid Parents(X_i))$</li>
+                                <li><strong>שריון מרקוב:</strong> $Parents(X) \cup Children(X) \cup OtherParents(Children(X))$</li>
+                                <li><strong>משקל LW:</strong> $w = \prod_{z \in E} P(z \mid Parents(z))$</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-4 bg-white/5 rounded-xl border border-white/10 space-y-2">
+                            <span class="text-rose-400 font-bold block text-sm">מוקשים ומלכודות בחינה שכיחות:</span>
+                            <ul class="space-y-1 text-slate-300 font-sans text-xs list-disc list-inside">
+                                <li><strong>מלכודת הקוליידר:</strong> $X \to Y \leftarrow Z$ חסום טבעית, אך <strong>נפתח</strong> ברגע שמתנים על $Y$ או על אחד מצאצאיו!</li>
+                                <li><strong>מלכודת השרשרת:</strong> $X \to Y \to Z$ פעיל טבעית, אך <strong>נחסם</strong> בהתניה על $Y$.</li>
+                                <li><strong>כשל שיעור הבסיס:</strong> לא לשכוח לכפול בהסתברות הא-פריורית $P(Cause)$!</li>
+                                <li><strong>חוק המכפלה בדגימת דחייה:</strong> שיעור הדחייה נוסק ככל שראיות נדירות יותר.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Footer -->
+                <div class="flex items-center justify-between pt-6 border-t border-slate-200">
+                    <button onclick="showTab('tab-5')"
+                        class="py-3 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                        <span>הקודם: 8.5 אלגוריתמי הסקה</span>
+                    </button>
+                    <a href="chapter_9.html"
+                        class="py-3 px-6 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm flex items-center gap-2 shadow-lg shadow-blue-500/20 transition-all hover:scale-105">
+                        <span>סיום פרק 8 — מעבר לפרק 9 (HMM ומודלים בזמן)</span>
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                    </a>
+                </div>
+            </section>
+        </div><!-- /max-w-5xl -->
+    </main>

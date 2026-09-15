@@ -106,7 +106,7 @@ window.initSim6_3 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
                     <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
                         <span>💡</span>
-                        <span>דברי המורה הפרטי בזמן אמת:</span>
+                        <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
                     <p id="sim63-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
                 </div>

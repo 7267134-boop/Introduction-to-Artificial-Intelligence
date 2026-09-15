@@ -1,0 +1,200 @@
+            <!-- ============================================================== -->
+            <!-- TAB 10.5: הרחבות ונושאים מתקדמים: LP, POMDP ו-Reward Shaping   -->
+            <!-- ============================================================== -->
+            <section id="tab-5" class="tab-content space-y-8 hidden">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <span>יחידת לימוד 10.5</span>
+                            <span>•</span>
+                            <span>חזית המחקר בבינה מלאכותית</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            הרחבות מתקדמות: תכנות ליניארי, POMDP ו-Reward Shaping
+                        </h2>
+                        <p class="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed">
+                            פתרון MDP באמצעות תכנות ליניארי ואילוצים קשיחים (CMDP), מרחב אמונה ב-POMDP, 
+                            ועיצוב תגמולים מבוסס פוטנציאל המשמר אינווריאנטיות של המדיניות האופטימלית (Ng et al. 1999).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1. Linear Programming for MDPs -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-blue-50 text-blue-600 text-lg font-black">📈</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                1. ניסוח MDP כבעיית תכנות ליניארי (Linear Programming - LP)
+                            </h3>
+                            <p class="text-xs text-slate-500">עקיפת האי-ליניאריות של בלמן ושילוב אילוצים קשיחים (Constrained MDPs)</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            גישה חלופית רבת-עוצמה לפתרון מודלי MDP עוקפת לחלוטין את אופרטור ה-$\max$ הלא-ליניארי של משוואת בלמן באמצעות המרת הבעיה לתוכנית ליניארית (LP) סטנדרטית.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Primal LP -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-black text-blue-700 text-sm block">ניסוח ה-Primal (משתני תועלת):</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    אנו מחפשים את וקטור התועלות המינימלי $U(s)$ המהווה חסם עליון לכל הפעולות:
+                                </p>
+                                <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1">
+                                    <div class="text-blue-400">min ∑_{s} U(s)</div>
+                                    <div class="text-slate-400">subject to:</div>
+                                    <div class="text-emerald-400">U(s) ≥ R(s,a) + γ ∑_{s'} P(s'|s,a) U(s')</div>
+                                    <div class="text-slate-400">∀ s ∈ S, ∀ a ∈ A</div>
+                                </div>
+                            </div>
+
+                            <!-- Dual LP -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-black text-indigo-700 text-sm block">ניסוח ה-Dual (מידות אכלוס):</span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    משתני ההחלטה הם <strong>מידות אכלוס (Occupancy Measures $\mu(s,a)$)</strong> – התדירות או ההסתברות המצטברת שבה הסוכן יבקר בצמד מצב-פעולה $(s,a)$ במהלך מסלולו המהוון:
+                                </p>
+                                <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1">
+                                    <div class="text-indigo-400">max ∑_{s,a} μ(s,a) R(s,a)</div>
+                                    <div class="text-slate-400">subject to flow conservation</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Constrained MDPs Box -->
+                        <div class="p-5 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs md:text-sm text-slate-800 space-y-2">
+                            <span class="font-black text-blue-900 block text-sm">💡 היתרון המכריע: שילוב אילוצים קשיחים מציאותיים (Constrained MDPs)</span>
+                            <p>
+                                באלגוריתמי Value Iteration ו-Policy Iteration קשה מאוד להוסיף מגבלות חיצוניות. לעומת זאת, בתכנות ליניארי קל להוסיף שורת אילוץ חדשה:
+                                למשל: ברובוט חילוץ במבנה בוער, מקסם את התגמול <em>תחת האילוץ הקשיח</em> שרמת צריכת הסוללה לא תעלה על $80\%$, או פליטת המזהמים לא תחרוג מרף נתון!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Partially Observable MDPs (POMDP) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-purple-50 text-purple-600 text-lg font-black">🌫️</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                2. תהליכי החלטה מרקוביים עם תצפיות חלקיות (POMDP)
+                            </h3>
+                            <p class="text-xs text-slate-500">עולם בעל נצפות חלקית, וקטור מצב אמונה (Belief State), וסיבוכיות PSPACE-hard</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            ב-MDP קלאסי הנחנו עולם של "נצפות מלאה" (הסוכן תמיד יודע בוודאות באיזה מצב הוא נמצא). 
+                            אך במציאות (רכב אוטונומי בערפל, מערכת אבחון רפואית, או רובוט תת-ימי), החיישנים רועשים והמצב האמיתי <strong>נסתר בחלקו (Partially Observable)</strong>.
+                        </p>
+                        <p>
+                            מודל <strong>POMDP</strong> מרחיב את ה-MDP על ידי הוספת:
+                        </p>
+                        <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-slate-600">
+                            <li><strong>מרחב תצפיות:</strong> $O = \{o_1, o_2, \dots, o_k\}$ (מה שהחיישנים קולטים).</li>
+                            <li><strong>פונקציית תצפית:</strong> $P(o \mid s', a)$ – ההסתברות לקלוט תצפית $o$ בהינתן שהגענו למצב $s'$ לאחר פעולה $a$.</li>
+                        </ul>
+
+                        <!-- Belief State Box -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs md:text-sm">
+                            <span class="font-black text-purple-900 block text-sm">🧠 מצב האמונה (Belief State $b(s)$) ועדכון בייסיאני:</span>
+                            <p class="text-slate-700">
+                                מאחר שהסוכן אינו יודע את המצב המדויק, הוא מתחזק <strong>התפלגות הסתברות רציפה</strong> $b(s)$ על פני כל המצבים ($b(s) \ge 0, \sum_s b(s) = 1$).<br>
+                                בכל צעד, בעקבות ביצוע פעולה $a$ וקליטת תצפית חיישן $o$, הסוכן מעדכן את האמונה שלו באמצעות <strong>חוק בייס</strong>:
+                            </p>
+                            <div class="p-3 rounded-xl bg-slate-900 text-purple-300 font-mono text-center text-xs md:text-sm">
+                                $$b'(s') = \alpha \cdot P(o \mid s', a) \sum_{s \in S} P(s' \mid s, a) b(s)$$
+                            </div>
+                            <p class="text-slate-600 text-xs">
+                                <strong>מדוע פתרון POMDP שייך ל-PSPACE-hard?</strong> בעוד שב-MDP רגיל יש $N$ מצבים דיסקרטיים, מרחב האמונה $b(s)$ הוא מרחב רציף ואינסופי (סימפלקס הסתברותי). פתרון מדויק של משוואת בלמן על פני מרחב אמונה רציף מחייב גזירת פוליטופים ופונקציות ליניאריות למקוטעין (Piecewise Linear and Convex), מה שהופך את הבעיה לקשה ביותר במדעי המחשב.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Potential-Based Reward Shaping -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-rose-50 text-rose-600 text-lg font-black">🎯</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                3. עיצוב תגמולים מבוסס פוטנציאל (Potential-Based Reward Shaping)
+                            </h3>
+                            <p class="text-xs text-slate-500">פתרון בעיית התגמול הדליל (Sparse Rewards), מניעת Reward Hacking ומשפט האינווריאנטיות</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            בלמידת חיזוק (RL), אחת הבעיות הקשות ביותר היא <strong>תגמול דליל (Sparse Reward)</strong>: הסוכן מקבל פרס חיובי רק בסוף מבוך ענק לאחר מיליון צעדים. הסוכן משוטט באקראי זמן רב ואינו מצליח ללמוד.<br>
+                            האינטואיציה האנושית היא "לעצב תגמול" (Reward Shaping) על ידי פיזור תגמולי ביניים (למשל: לתת נקודות ככל שמתקרבים ליעד).<br>
+                            <strong>אך שימו לב לסכנה:</strong> עיצוב תמים ולא מבוקר מוביל ל-<strong>Reward Hacking</strong>! הסוכן יגלה שאפשר להסתובב סביב תגמול ביניים קטן הלוך וחזור בלולאה אינסופית, לצבור ניקוד עצום ולעולם לא להגיע ליעד המקורי!
+                        </p>
+
+                        <!-- Ng, Harada, Russell Theorem -->
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3 text-xs md:text-sm">
+                            <span class="font-black text-rose-900 block text-sm">
+                                📜 משפט האינווריאנטיות (Ng, Harada, & Russell, 1999):
+                            </span>
+                            <p class="text-slate-800 leading-relaxed">
+                                תוספת של פונקציית תגמול עזר $F(s, a, s')$ <strong>תשמר באופן מוחלט את המדיניות האופטימלית המקורית $\pi^*$</strong> (כלומר לא תשנה את הפתרון האמיתי של הבעיה) <em>אם ורק אם</em> היא נגזרת מתוך <strong>פונקציית פוטנציאל מתמטית $\Phi(s)$</strong> במבנה הבא:
+                            </p>
+                            <div class="p-4 rounded-xl bg-slate-900 text-rose-300 font-mono text-center text-sm md:text-base shadow-inner">
+                                $$F(s, a, s') = \gamma \Phi(s') - \Phi(s)$$
+                            </div>
+                            <div class="p-3 rounded-xl bg-white border border-rose-200 text-slate-700 space-y-1.5">
+                                <strong class="text-slate-900 font-bold block">מדוע נוסחה זו מונעת Reward Hacking לחלוטין?</strong>
+                                <p>
+                                    שימו לב למבנה של <strong>טור טלסקופי</strong>! אם סוכן מבצע מסלול מעגלי החוזר לאותו מצב ($s_1 \to s_2 \to s_3 \to s_1$), סכום תגמולי הפוטנציאל מתאפס (עבור $\gamma=1$):
+                                    $$F(s_1, s_2) + F(s_2, s_3) + F(s_3, s_1) = [\Phi(s_2) - \Phi(s_1)] + [\Phi(s_3) - \Phi(s_2)] + [\Phi(s_1) - \Phi(s_3)] = 0$$
+                                    כל האיברים מתבטלים אלו עם אלו! הסוכן אינו יכול לצבור שום רווח נטו מסיבובים במקום, ולכן הוא נאלץ להתקדם ישירות אל היעד הסופי.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Instructional Box for Simulation 10.5 -->
+                <div class="bg-gradient-to-r from-rose-900/40 via-purple-900/40 to-slate-900/40 border-2 border-rose-500/40 p-6 rounded-3xl shadow-xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-300 text-xl font-black">🎮</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-white">התנסות מעשית: מגרש המשחקים של השייפינג ו-POMDP</h3>
+                            <p class="text-xs text-rose-200">בדיקת שלוש תופעות התגמול במודל פלטפורמר ויזואלי</p>
+                        </div>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                        בסימולציה שלפניכם מוצג מסלול פלטפורמר שבו המטרה בסוף מעניקה $+1000$. נבחן את 3 מצבי הלמידה: שוטטות דלילה, לולאת Reward Hacking שבה הסוכן ננעל על מטבע ביניים, ועיצוב מבוסס פוטנציאל המזניק אותו ישירות לקו הסיום.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-rose-400/20 space-y-2 text-xs text-slate-300">
+                        <strong class="text-rose-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
+                        <ul class="list-disc list-inside space-y-1 text-slate-400">
+                            <li><strong>מצב 1: תגמול דליל (Sparse Rewards):</strong> הפעילו את הסוכן וראו כיצד הוא משוטט באקראי ימינה ושמאלה ללא שום מושג היכן המטרה.</li>
+                            <li><strong>מצב 2: עיצוב שגוי (Reward Hacking):</strong> צפו כיצד הסוכן מוצא מטבע מקומי בתא 3, אוסף אותו, חוזר אחורה ואוסף שוב במעגל אינסופי שאינו מגיע למטרה לעולם!</li>
+                            <li><strong>מצב 3: מבוסס פוטנציאל $F=\gamma \Phi' - \Phi$:</strong> צפו בשיפוע הכבידה הוויזואלי ובכך שהסוכן רץ בקו ישר ומסיים את המסלול תוך 11 צעדים בדיוק!</li>
+                            <li><strong>מצב 4: מצב אמונה בערפל (POMDP):</strong> ראו כיצד ענני ההסתברות הסגולים מייצגים את חוסר הוודאות של הסוכן לגבי מיקומו המדויק.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 10.5 -->
+                <div id="sim-10-5-container" dir="ltr" style="direction: ltr;"></div>
+
+                <!-- In-Tab Bottom Navigation -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-4')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span>→ הקודם: 10.4 ניתוח מעמיק של תרגילי מפתח</span>
+                    </button>
+                    <button onclick="showTab('tab-6')"
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>הבא: 10.6 סיכום מאסטר וצ'יט-שיט לבחינה ←</span>
+                    </button>
+                </div>
+            </section>

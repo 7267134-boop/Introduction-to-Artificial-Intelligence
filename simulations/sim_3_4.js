@@ -2,7 +2,7 @@
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.4: חוקר ומפעפע עצי מינימקס (Interactive Minimax Tree Explorer)
  * -------------------------------------------------------------
- * הדמיה מלאה של עץ משחק מינימקס (עומק 3) עם 12 ערכי העלים מהשיעור:
+ * הדמיה מלאה של עץ משחק מינימקס (עומק 3) עם 12 ערכי עלי ברירת מחדל:
  * [+3, +5, -1, +2, -3, -2, -4, +1, -5, -1, -4, +5]
  * - מאפשר הרצה צעד-אחר-צעד
  * - מאפשר עריכה חיה של ערכי העלים ובדיקת השפעתם על החלטת השורש
@@ -76,7 +76,7 @@ window.initSim3_4 = function (containerId) {
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
                 <div class="flex items-center gap-2">
                     <button id="sim34-btn-reset-original" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700">
-                        אפס לעץ הדוגמה המקורי מהשיעור
+                        אפס לעץ ברירת המחדל המודגם
                     </button>
                     <button id="sim34-btn-randomize" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700">
                         הגרל ערכי עלים אקראיים (-9 עד +9)

@@ -472,6 +472,7 @@
         window.switchModalTab = switchModalTab;
         window.handleOptionClick = handleOptionClick;
     </script>
+    <script src="theme-manager.js"></script>
 </head>
 
 <body class="text-slate-800 h-screen flex overflow-hidden">
@@ -560,7 +561,7 @@
             <!-- Tab 6: Summary & Master Cheat Sheet -->
             <div class="relative group/nav mb-1">
                 <button onclick="showTab('tab-6')" id="btn-tab-6" class="nav-btn">
-                    <span>📖 7.6 צ'יט-שיט מאסטר, השוואות וגשר לפרק 8</span>
+                    <span>📖 7.6 צ'יט-שיט מאסטר, השוואות וסיכום הקורס</span>
                 </button>
             </div>
         </div>
@@ -570,11 +571,11 @@
             <a href="chapter_6.html"
                 class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
                 <span class="transform group-hover:translate-x-0.5 transition-transform font-mono text-xs">→</span>
-                <span>לפרק הקודם (6)</span>
+                <span>לפרק הקודם</span>
             </a>
             <a href="chapter_8.html"
-                class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
-                <span>לפרק הבא (8)</span>
+                class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 group border border-blue-400/30 text-center">
+                <span>לפרק הבא</span>
                 <span class="transform group-hover:-translate-x-0.5 transition-transform font-mono text-xs">←</span>
             </a>
         </div>
@@ -599,6 +600,53 @@
             <!-- TAB 7.1: תחשיב הפסוקים: שקילויות, טאוטולוגיות והמרת CNF          -->
             <!-- ============================================================== -->
             <section id="tab-1" class="tab-content active space-y-8">
+<div id="ch7-svg-tab1" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.1: שרשור קדימה ורזולוציה של פסוקיות הורן (Horn Forward Chaining DAG)</span>
+        <span class="text-blue-400">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrHorn" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
+                </marker>
+            </defs>
+            <!-- Fact Nodes -->
+            <circle cx="80" cy="70" r="28" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
+            <text x="80" y="75" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">P</text>
+            <text x="80" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">עובדה נתונה</text>
+
+            <circle cx="80" cy="160" r="28" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
+            <text x="80" y="165" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">Q</text>
+            <text x="80" y="205" fill="#94a3b8" font-size="11" text-anchor="middle">עובדה נתונה</text>
+
+            <!-- Rule 1 Node -->
+            <rect x="220" y="95" width="130" height="45" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+            <text x="285" y="122" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">P ∧ Q ⇒ R</text>
+
+            <!-- Derived R Node -->
+            <circle cx="430" cy="117" r="30" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
+            <text x="430" y="122" fill="#fbbf24" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">R</text>
+            <text x="430" y="162" fill="#cbd5e1" font-size="11" text-anchor="middle">עובדה נגזרת</text>
+
+            <!-- Rule 2 & Goal S Node -->
+            <rect x="490" y="97" width="80" height="40" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2" />
+            <text x="530" y="122" fill="#e0e7ff" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">R ⇒ S</text>
+
+            <circle cx="620" cy="117" r="32" fill="#065f46" stroke="#34d399" stroke-width="3" />
+            <text x="620" y="122" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle" font-family="monospace">S</text>
+            <text x="620" y="165" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">יעד הוכח! ✓</text>
+
+            <!-- Directed Arrows -->
+            <line x1="110" y1="80" x2="215" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
+            <line x1="110" y1="150" x2="215" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
+            <line x1="352" y1="117" x2="395" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
+            <line x1="462" y1="117" x2="485" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
+            <line x1="572" y1="117" x2="585" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
+        </svg>
+    </div>
+</div>
 
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-8 md:p-10 border border-blue-800/40 shadow-2xl">
@@ -607,13 +655,13 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold">
                             <span>⚡ פרק 7.1</span>
                             <span>•</span>
-                            <span>תרגיל 1 מקובץ שיעור 7</span>
+                            <span>תרגול מעמיק 1</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
                             תחשיב הפסוקים: בדיקת תקינות, המרת CNF והוכחת רזולוציה
                         </h2>
                         <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
-                            הוכחה פורמלית של תקפות (Validity) וטאוטולוגיה דרך שתי פרדיגמות יסוד: בדיקת השמות מיצתית (Model Enumeration) מול שיטת ההפרכה (Refutation) באמצעות אלגוריתם הרזולוציה. ניתוח מלא של תרגיל 1 משיעור 7.
+                            הוכחה פורמלית של תקפות (Validity) וטאוטולוגיה דרך שתי פרדיגמות יסוד: בדיקת השמות מיצתית (Model Enumeration) מול שיטת ההפרכה (Refutation) באמצעות אלגוריתם הרזולוציה. ניתוח מלא ומעמיק של התרגיל.
                         </p>
                     </div>
                 </div>
@@ -628,7 +676,7 @@
                     </div>
 
                     <p class="text-slate-700 text-sm md:text-base leading-relaxed">
-                        קובץ הלימוד של שיעור 7 פותח במשפט הלוגי המורכב הבא בתחשיב הפסוקים:
+                        נתבונן במשפט הלוגי המורכב הבא בתחשיב הפסוקים:
                     </p>
 
                     <!-- Formula Banner -->
@@ -880,7 +928,7 @@
                     <div></div>
                     <button onclick="showTab('tab-2')"
                         class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>ליחידה הבאה: 7.2 מידול עולמות וסוכנים לוגיים</span>
+                        <span>הבא: 7.2 מידול עולמות וסוכנים לוגיים</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -891,6 +939,63 @@
             <!-- TAB 7.2: מידול עולמות וסוכנים: חידת המתקן הגרעיני והמרק         -->
             <!-- ============================================================== -->
             <section id="tab-2" class="tab-content space-y-8">
+<div id="ch7-svg-tab2" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.2: עולם הוומפוס (Wumpus World 4×4) והסקה לוגית</span>
+        <span class="text-amber-400">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 280" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- 4x4 Grid Cells -->
+            <g stroke="#334155" stroke-width="2" fill="#1e293b">
+                <!-- Row 4 -->
+                <rect x="80" y="20" width="55" height="55" rx="6" />
+                <rect x="140" y="20" width="55" height="55" rx="6" />
+                <rect x="200" y="20" width="55" height="55" rx="6" />
+                <rect x="260" y="20" width="55" height="55" rx="6" />
+                <!-- Row 3 -->
+                <rect x="80" y="80" width="55" height="55" rx="6" fill="#450a0a" stroke="#dc2626" /> <!-- Wumpus -->
+                <rect x="140" y="80" width="55" height="55" rx="6" />
+                <rect x="200" y="80" width="55" height="55" rx="6" fill="#78350f" stroke="#f59e0b" /> <!-- Gold -->
+                <rect x="260" y="80" width="55" height="55" rx="6" />
+                <!-- Row 2 -->
+                <rect x="80" y="140" width="55" height="55" rx="6" /> <!-- Stench -->
+                <rect x="140" y="140" width="55" height="55" rx="6" fill="#1e1b4b" stroke="#6366f1" /> <!-- Breeze -->
+                <rect x="200" y="140" width="55" height="55" rx="6" />
+                <rect x="260" y="140" width="55" height="55" rx="6" />
+                <!-- Row 1 -->
+                <rect x="80" y="200" width="55" height="55" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="2.5" /> <!-- Agent Start -->
+                <rect x="140" y="200" width="55" height="55" rx="6" /> <!-- Breeze -->
+                <rect x="200" y="200" width="55" height="55" rx="6" fill="#020617" stroke="#94a3b8" /> <!-- Pit -->
+                <rect x="260" y="200" width="55" height="55" rx="6" />
+            </g>
+            <!-- Cell Labels & Icons -->
+            <text x="107" y="235" fill="#34d399" font-size="18" text-anchor="middle">🤖</text>
+            <text x="107" y="248" fill="#a7f3d0" font-size="8" font-weight="bold" text-anchor="middle">[1,1] בטוח</text>
+
+            <text x="107" y="172" fill="#f87171" font-size="14" font-weight="bold" text-anchor="middle">ריח (S)</text>
+            <text x="107" y="112" fill="#ef4444" font-size="18" text-anchor="middle">👾</text>
+            <text x="107" y="128" fill="#fca5a5" font-size="8" font-weight="bold" text-anchor="middle">וומפוס!</text>
+
+            <text x="167" y="232" fill="#60a5fa" font-size="14" font-weight="bold" text-anchor="middle">רוח (B)</text>
+            <text x="227" y="232" fill="#94a3b8" font-size="18" text-anchor="middle">🕳️</text>
+            <text x="227" y="248" fill="#cbd5e1" font-size="8" font-weight="bold" text-anchor="middle">בור (Pit)</text>
+
+            <text x="227" y="112" fill="#fbbf24" font-size="18" text-anchor="middle">🏆</text>
+            <text x="227" y="128" fill="#fde68a" font-size="8" font-weight="bold" text-anchor="middle">זהב (Gold)</text>
+
+            <!-- Explanation Callout Box -->
+            <rect x="340" y="30" width="310" height="210" rx="14" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
+            <text x="360" y="65" fill="#38bdf8" font-size="14" font-weight="black" font-family="sans-serif">היסק לוגי בעולם הוומפוס:</text>
+            <text x="360" y="95" fill="#cbd5e1" font-size="11" font-family="monospace">B[1,1] ⇔ (P[1,2] ∨ P[2,1])</text>
+            <text x="360" y="120" fill="#94a3b8" font-size="11" font-family="sans-serif">• ב-[1,1] אין רוח (¬B[1,1])</text>
+            <text x="360" y="140" fill="#34d399" font-size="11" font-weight="bold" font-family="sans-serif">⇒ [1,2] ו-[2,1] בטוחים מבורות!</text>
+            <text x="360" y="170" fill="#cbd5e1" font-size="11" font-family="monospace">S[1,2] ⇔ (W[1,1] ∨ W[2,2] ∨ W[1,3])</text>
+            <text x="360" y="195" fill="#f87171" font-size="11" font-family="sans-serif">• הצלבת תפיסות מבודדת את הוומפוס ל-[1,3].</text>
+            <text x="360" y="220" fill="#fbbf24" font-size="11" font-weight="bold" font-family="sans-serif">סוכן שולף חץ ויורה בבטחה!</text>
+        </svg>
+    </div>
+</div>
 
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-amber-950 to-slate-900 text-white p-8 md:p-10 border border-amber-800/40 shadow-2xl">
@@ -899,7 +1004,7 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30 text-xs font-bold">
                             <span>☢️ פרק 7.2</span>
                             <span>•</span>
-                            <span>תרגיל 2 מקובץ שיעור 7</span>
+                            <span>תרגול מעמיק 2</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
                             מידול עולמות וסוכנים לוגיים: חידת המתקן הגרעיני והעדפות המרק
@@ -920,7 +1025,7 @@
                     </div>
 
                     <div class="bg-amber-50 border border-amber-200/70 p-5 rounded-2xl space-y-2">
-                        <span class="font-black text-amber-900 text-sm block">תיאור הבעיה משיעור 7:</span>
+                        <span class="font-black text-amber-900 text-sm block">תיאור הבעיה:</span>
                         <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
                             סוכן של הסוכנות הבינלאומית לאנרגיה גרעינית אמור לוודא שאין אורניום במתקן המכיל 4 חדרים המסודרים בריבוע $2 \times 2$.
                             הסוכן מוצב בחדר השמאלי התחתון ואינו רואה קירות זוהרים. חוק הטבע בסביבה קובע: <strong>אם יש אורניום בחדר כלשהו, קירות החדר הזה זוהרים משני צדדיהם (מבפנים ומבחוץ).</strong>
@@ -1114,11 +1219,11 @@
                     <button onclick="showTab('tab-1')"
                         class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
                         <span class="font-mono text-base">→</span>
-                        <span>ליחידה הקודמת: 7.1 תחשיב הפסוקים ו-CNF</span>
+                        <span>הקודם: 7.1 תחשיב הפסוקים ו-CNF</span>
                     </button>
                     <button onclick="showTab('tab-3')"
                         class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>ליחידה הבאה: 7.3 תעלומת הרצח ויוריסטיקות</span>
+                        <span>הבא: 7.3 תעלומת הרצח ויוריסטיקות</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1129,6 +1234,50 @@
             <!-- TAB 7.3: פתרון תעלומות: תעלומת הרצח של דן ויוריסטיקות רזולוציה   -->
             <!-- ============================================================== -->
             <section id="tab-3" class="tab-content space-y-8">
+<div id="ch7-svg-tab3" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.3: עץ החיפוש של אלגוריתם DPLL עם Unit Propagation</span>
+        <span class="text-indigo-400">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Root -->
+            <circle cx="340" cy="35" r="22" fill="#2563eb" stroke="#60a5fa" stroke-width="2" />
+            <text x="340" y="40" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Root</text>
+
+            <!-- Level 1 Branches -->
+            <line x1="322" y1="48" x2="200" y2="90" stroke="#64748b" stroke-width="2" />
+            <line x1="358" y1="48" x2="480" y2="90" stroke="#64748b" stroke-width="2" />
+            <text x="245" y="65" fill="#93c5fd" font-size="11" font-family="monospace">P = True</text>
+            <text x="435" y="65" fill="#fca5a5" font-size="11" font-family="monospace">P = False</text>
+
+            <!-- Node Left: Unit Clause Propagation -->
+            <rect x="130" y="90" width="140" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="200" y="112" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Unit Prop: Q=True</text>
+
+            <!-- Node Right: Conflict -->
+            <rect x="420" y="90" width="120" height="36" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+            <text x="480" y="112" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">פסוקית ריקה ⊥</text>
+
+            <!-- Level 2 Branch from Left -->
+            <line x1="200" y1="126" x2="130" y2="175" stroke="#64748b" stroke-width="2" />
+            <line x1="200" y1="126" x2="270" y2="175" stroke="#64748b" stroke-width="2" />
+            <text x="145" y="150" fill="#cbd5e1" font-size="10" font-family="monospace">R = True</text>
+            <text x="250" y="150" fill="#cbd5e1" font-size="10" font-family="monospace">R = False</text>
+
+            <!-- Leaves -->
+            <rect x="75" y="175" width="110" height="35" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2.5" />
+            <text x="130" y="197" fill="#34d399" font-size="12" font-weight="900" text-anchor="middle">מודל מספק! ✓</text>
+
+            <rect x="230" y="175" width="80" height="35" rx="8" fill="#1e293b" stroke="#475569" />
+            <text x="270" y="197" fill="#94a3b8" font-size="11" text-anchor="middle">חסימה ⊥</text>
+
+            <!-- Backtracking Arc -->
+            <path d="M 480 128 Q 480 170 365 170" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="430" y="175" fill="#f87171" font-size="10" font-weight="bold">Backtrack (נסיגה אחורה)</text>
+        </svg>
+    </div>
+</div>
 
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white p-8 md:p-10 border border-rose-800/40 shadow-2xl">
@@ -1137,7 +1286,7 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30 text-xs font-bold">
                             <span>🔍 פרק 7.3</span>
                             <span>•</span>
-                            <span>תרגיל 3 מקובץ שיעור 7</span>
+                            <span>תרגול מעמיק 3</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
                             פתרון תעלומות מורכבות: תעלומת הרצח של דן ויוריסטיקות רזולוציה
@@ -1391,11 +1540,11 @@
                     <button onclick="showTab('tab-2')"
                         class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
                         <span class="font-mono text-base">→</span>
-                        <span>ליחידה הקודמת: 7.2 מידול עולמות וסוכנים</span>
+                        <span>הקודם: 7.2 מידול עולמות וסוכנים</span>
                     </button>
                     <button onclick="showTab('tab-4')"
                         class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>ליחידה הבאה: 7.4 לוגיקה מסדר ראשון וכמתים</span>
+                        <span>הבא: 7.4 לוגיקה מסדר ראשון וכמתים</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1406,6 +1555,33 @@
             <!-- TAB 7.4: לוגיקה מסדר ראשון (FOL): כמתים וחידת האנשים בחדר       -->
             <!-- ============================================================== -->
             <section id="tab-4" class="tab-content space-y-8">
+<div id="ch7-svg-tab4" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.4: סמנטיקה של כמתים בלוגיקה מסדר ראשון ודואליות דה-מורגן</span>
+        <span class="text-purple-400">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Universal Quantifier Domain -->
+            <rect x="30" y="25" width="290" height="180" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+            <text x="175" y="55" fill="#93c5fd" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">כמת כולל: ∀x P(x)</text>
+            <circle cx="90" cy="110" r="16" fill="#1d4ed8" /><text x="90" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
+            <circle cx="175" cy="100" r="16" fill="#1d4ed8" /><text x="175" y="105" fill="#fff" font-size="10" text-anchor="middle">P(b)</text>
+            <circle cx="260" cy="110" r="16" fill="#1d4ed8" /><text x="260" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
+            <text x="175" y="155" fill="#a7f3d0" font-size="11" text-anchor="middle">כל האיברים בעולם מקיימים את P</text>
+            <text x="175" y="180" fill="#38bdf8" font-size="11" font-weight="bold" font-family="monospace">P(a) ∧ P(b) ∧ P(c) ∧ ...</text>
+
+            <!-- Existential Quantifier Domain with Counterexample -->
+            <rect x="360" y="25" width="290" height="180" rx="14" fill="#1e293b" stroke="#ec4899" stroke-width="2" />
+            <text x="505" y="55" fill="#fbcfe8" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">דואליות דה-מורגן: ¬∀x P(x) ≡ ∃x ¬P(x)</text>
+            <circle cx="420" cy="110" r="16" fill="#1d4ed8" /><text x="420" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
+            <circle cx="505" cy="100" r="18" fill="#be185d" stroke="#f43f5e" stroke-width="2" /><text x="505" y="105" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">¬P(b)</text>
+            <circle cx="590" cy="110" r="16" fill="#1d4ed8" /><text x="590" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
+            <text x="505" y="155" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">דוגמה נגדית אחת (b) שוברת את הכולל!</text>
+            <text x="505" y="180" fill="#f472b6" font-size="11" font-weight="bold" font-family="monospace">קיום של אי-קיום: ∃x ¬P(x)</text>
+        </svg>
+    </div>
+</div>
 
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white p-8 md:p-10 border border-purple-800/40 shadow-2xl">
@@ -1414,7 +1590,7 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 text-xs font-bold">
                             <span>👥 פרק 7.4</span>
                             <span>•</span>
-                            <span>תרגיל 4 מקובץ שיעור 7</span>
+                            <span>תרגול מעמיק 4</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
                             לוגיקה מסדר ראשון (FOL): כמתים, תרגום שפה וחידת האנשים בחדר
@@ -1435,7 +1611,7 @@
                     </div>
 
                     <div class="bg-purple-50 border border-purple-200/70 p-5 rounded-2xl space-y-2">
-                        <span class="font-black text-purple-900 text-sm block">נתוני הבעיה (עמוד 6 בקובץ הקורס):</span>
+                        <span class="font-black text-purple-900 text-sm block">נתוני הבעיה:</span>
                         <p class="text-slate-700 text-xs md:text-sm leading-relaxed">
                             בחדר נמצאים שלושה אנשים: $A, B, C$. נתון כי:<br>
                             • $A$ נשוי ($married(A)$).<br>
@@ -1608,11 +1784,11 @@
                     <button onclick="showTab('tab-3')"
                         class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
                         <span class="font-mono text-base">→</span>
-                        <span>ליחידה הקודמת: 7.3 תעלומת הרצח ויוריסטיקות</span>
+                        <span>הקודם: 7.3 תעלומת הרצח ויוריסטיקות</span>
                     </button>
                     <button onclick="showTab('tab-5')"
                         class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>ליחידה הבאה: 7.5 רזולוציה ב-FOL והדר המאושרת</span>
+                        <span>הבא: 7.5 רזולוציה ב-FOL והדר המאושרת</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1623,6 +1799,46 @@
             <!-- TAB 7.5: רזולוציה מתקדמת ב-FOL: סקולמיזציה, האחדה והדר המאושרת -->
             <!-- ============================================================== -->
             <section id="tab-5" class="tab-content space-y-8">
+<div id="ch7-svg-tab5" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.5: עץ סתירה ברזולוציה מסדר ראשון (FOL Resolution Refutation Tree)</span>
+        <span class="text-cyan-400">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Parent Clauses 1 & 2 -->
+            <rect x="60" y="25" width="220" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="170" y="50" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Pass(x, y) ∨ Happy(x)</text>
+
+            <rect x="400" y="25" width="200" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
+            <text x="500" y="50" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Pass(Hadar, Math)</text>
+
+            <!-- Unification Connector Lines -->
+            <line x1="170" y1="65" x2="340" y2="105" stroke="#94a3b8" stroke-width="2" />
+            <line x1="500" y1="65" x2="340" y2="105" stroke="#94a3b8" stroke-width="2" />
+
+            <!-- MGU Box -->
+            <rect x="250" y="90" width="180" height="30" rx="6" fill="#1e1b4b" stroke="#818cf8" />
+            <text x="340" y="110" fill="#c7d2fe" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">θ = {x/Hadar, y/Math}</text>
+
+            <!-- Resolvent Clause -->
+            <rect x="230" y="130" width="220" height="35" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
+            <text x="340" y="152" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Happy(Hadar)</text>
+
+            <!-- Negated Goal Connection -->
+            <rect x="500" y="130" width="160" height="35" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
+            <text x="580" y="152" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Happy(Hadar)</text>
+
+            <line x1="340" y1="165" x2="440" y2="190" stroke="#94a3b8" stroke-width="2" />
+            <line x1="580" y1="165" x2="440" y2="190" stroke="#94a3b8" stroke-width="2" />
+
+            <!-- Contradiction Box -->
+            <circle cx="440" cy="195" r="20" fill="#020617" stroke="#f43f5e" stroke-width="3" />
+            <text x="440" y="202" fill="#f43f5e" font-size="18" font-weight="900" text-anchor="middle">□</text>
+            <text x="515" y="200" fill="#34d399" font-size="12" font-weight="bold">סתירה הושגה! מ.ש.ל</text>
+        </svg>
+    </div>
+</div>
 
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 text-white p-8 md:p-10 border border-cyan-800/40 shadow-2xl">
@@ -1631,7 +1847,7 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 text-xs font-bold">
                             <span>🧬 פרק 7.5</span>
                             <span>•</span>
-                            <span>תרגילים 5 ו-6 מקובץ שיעור 7</span>
+                            <span>תרגולים מעמיקים 5 ו-6</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
                             רזולוציה מתקדמת ב-FOL: סקולמיזציה, אלגוריתם האחדה (MGU) ומקרי בוחן שלמים
@@ -1892,11 +2108,11 @@
                     <button onclick="showTab('tab-4')"
                         class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
                         <span class="font-mono text-base">→</span>
-                        <span>ליחידה הקודמת: 7.4 לוגיקה מסדר ראשון וכמתים</span>
+                        <span>הקודם: 7.4 לוגיקה מסדר ראשון וכמתים</span>
                     </button>
                     <button onclick="showTab('tab-6')"
                         class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>ליחידה הבאה: 7.6 צ'יט-שיט מאסטר וסיכום</span>
+                        <span>הבא: 7.6 צ'יט-שיט מאסטר וסיכום</span>
                         <span class="font-mono text-base">←</span>
                     </button>
                 </div>
@@ -1915,13 +2131,13 @@
                         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-bold">
                             <span>📖 פרק 7.6</span>
                             <span>•</span>
-                            <span>סיכום מאסטר וגשר לפרק 8</span>
+                            <span>סיכום מאסטר בלוגיקה פורמלית</span>
                         </div>
                         <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
-                            צ'יט-שיט מאסטר בלוגיקה, 10 מלכודות בחינה וגשר לתכנון קלאסי
+                            צ'יט-שיט מאסטר בלוגיקה ו-10 מלכודות נפוצות
                         </h2>
                         <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
-                            מטריצת השוואה מקיפה בין מנועי ההסקה, עשר הטעויות הנפוצות ביותר בבחינות בלוגיקה פורמלית, מילון מונחים מקצועי עברי-אנגלי, והקדמה לקראת פרק 8: תכנון קלאסי (Planning).
+                            מטריצת השוואה מקיפה בין מנועי ההסקה, עשר המלכודות הנפוצות ביותר בלוגיקה פורמלית, מילון מונחים מקצועי עברי-אנגלי, והרחבה לעולם התכנון הקלאסי (Planning).
                         </p>
                     </div>
                 </div>
@@ -2170,11 +2386,11 @@
                     <button onclick="showTab('tab-5')"
                         class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
                         <span class="font-mono text-base">→</span>
-                        <span>ליחידה הקודמת: 7.5 רזולוציה ב-FOL</span>
+                        <span>הקודם: 7.5 רזולוציה ב-FOL</span>
                     </button>
                     <a href="chapter_8.html"
-                        class="py-3 px-6 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>לפרק הבא (פרק 8: תכנון קלאסי)</span>
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>לפרק הבא: פרק 8</span>
                         <span class="font-mono text-base">←</span>
                     </a>
                 </div>
@@ -2254,7 +2470,7 @@
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
                     <div class="space-y-1">
                         <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
-                        <p>כאשר נתון משפט מורכב בתחשיב הפסוקים (כגון תרגיל 1 משיעור 7), כיצד נבחר בין מנייה מיצתית של כל המודלים האפשריים לבין מנוע גזירה סימבולי הפועל בדרך השלילה?</p>
+                        <p>כאשר נתון משפט מורכב בתחשיב הפסוקים, כיצד נבחר בין מנייה מיצתית של כל המודלים האפשריים לבין מנוע גזירה סימבולי הפועל בדרך השלילה?</p>
                     </div>
                     <div class="space-y-1">
                         <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
@@ -2697,7 +2913,7 @@
             <!-- Open Q 2.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.2: נתח מתמטית את תהליך ההוכחה ברזולוציה שאין אורניום בחדר הימני התחתון בתרגיל 2 משיעור 7: מדוע די בשתי פסוקיות מקור כדי להגיע לסתירה?</span>
+                    <span class="text-sm md:text-base">שאלה 2.2: נתח מתמטית את תהליך ההוכחה ברזולוציה שאין אורניום בחדר הימני התחתון (המתקן הגרעיני): מדוע די בשתי פסוקיות מקור כדי להגיע לסתירה?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3554,7 +3770,7 @@
             <!-- Open Q 4.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.2: תאר בפירוט את תהליך ההוכחה ברזולוציה מסדר ראשון של חידת "האנשים בחדר" (תרגיל 4 משיעור 7). כיצד הרזולוציה מבצעת פיצול מקרים (Case Analysis) מבלי לדעת האם B נשוי?</span>
+                    <span class="text-sm md:text-base">שאלה 4.2: תאר בפירוט את תהליך ההוכחה ברזולוציה מסדר ראשון של חידת "האנשים בחדר": כיצד הרזולוציה מבצעת פיצול מקרים (Case Analysis) מבלי לדעת האם B נשוי?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -4030,7 +4246,7 @@
             <!-- Open Q 5.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.3: נתח את מהלך ההוכחה ברזולוציה של חידת הדר המאושרת (תרגיל 6 משיעור 7) צעד אחר צעד, כולל הצבות המשתנים שבוצעו בכל שלב עד לגזירת הפסוקית הריקה □.</span>
+                    <span class="text-sm md:text-base">שאלה 5.3: נתח את מהלך ההוכחה ברזולוציה של חידת הדר המאושרת צעד אחר צעד, כולל הצבות המשתנים שבוצעו בכל שלב עד לגזירת הפסוקית הריקה □.</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -4071,7 +4287,7 @@
             <!-- Open Q 5.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.4: בחידת הסטודנטים והבניינים בקמפוס (תרגיל 5 משיעור 7), מדוע נדרשה פונקציית סקולם דו-משתנית S_3(x, y) עבור חדרים, ומדוע קבוע סקולם בודד היה שגוי?</span>
+                    <span class="text-sm md:text-base">שאלה 5.4: בחידת הסטודנטים והבניינים בקמפוס, מדוע נדרשה פונקציית סקולם דו-משתנית S_3(x, y) עבור חדרים, ומדוע קבוע סקולם בודד היה שגוי?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -4391,7 +4607,367 @@
             </div>
         </div>
 
-    </div><!-- /questions-repo -->
+            <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 7.6: צ'יט-שיט מאסטר וסיכום הקורס              -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-6" class="space-y-4">
+            <!-- Open Q 6.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 6.1: מהו ההבדל המהותי בהכרעתיות (Decidability) בין תחשיב הפסוקים לבין לוגיקה מסדר ראשון (FOL)?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל בין בעיה כריעה (Decidable) לבין בעיה כריעה-למחצה (Semi-Decidable), והמשמעות המעשית לאלגוריתמי הוכחה ממוחשבים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>אלן טיורינג ואלונזו צ'רץ' הוכיחו ב-1936 כי תחשיב היחסים מסדר ראשון (עם פונקציות וקשרים) אינו כריע (Undecidable), לעומת תחשיב הפסוקים שהוא כריע תמיד באמצעות טבלת אמת סופית של $2^n$ שורות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>תחשיב הפסוקים (כריע - Decidable):</strong> לכל טענה $\alpha$ ובסיס ידע $KB$, אלגוריתם (כגון טבלת אמת או DPLL) תמיד יעצור בזמן סופי ויחזיר תשובה חד-משמעית: "נגרר" או "אינו נגרר".<br>
+                        2. <strong>לוגיקה מסדר ראשון (כריעה-למחצה - Semi-Decidable):</strong><br>
+                        • אם הפסוק <strong>אכן נגרר</strong> ($KB \models \alpha$), אלגוריתם רזולוציה שלם (Complete) ימצא את הסתירה $\square$ בזמן סופי ויעצור.<br>
+                        • אולם אם הפסוק <strong>אינו נגרר</strong>, האלגוריתם עלול להמשיך לחפש הוכחה ולייצר פסוקיות חדשות באינסוף צעדים ולעולם לא לעצור (בעיית העצירה)!<br>
+                        3. לכן לא קיים ולא יכול להתקיים אלגוריתם כללי שמסוגל להכריע בכל מקרה האם פסוק FOL שרירותי נגרר מבסיס ידע.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>אם בסיס הידע אינו מכיל סמלי פונקציות (למשל רק קבועים ופרדיקטים - Datalog), המערכת חוזרת להיות כריעה לחלוטין מכיוון שמרחב הקבועים של הרברנד נותר סופי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>כריעות-למחצה היא הגבול המתמטי המפריד בין לוגיקה אלמנטרית לבין חישוביות שלמה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 6.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 6.2: השוו בין גישות בדיקת מודלים (Model Checking) לבין גישות הוכחת משפטים (Theorem Proving).</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל הפילוסופי והחישובי בין בדיקת אמיתות בכל העולמות האפשריים לבין מניפולציה תחבירית של סמלים וחוקי היסק.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הסקה לוגית מוגדרת כ-$KB \models \alpha$ אם בכל מודל שבו $KB$ אמיתי, גם $\alpha$ אמיתי (סמנטיקה). הוכחה $KB \vdash \alpha$ מתבצעת על ידי שרשור כללי היסק (תחביר).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>בדיקת מודלים (Model Checking - TT-Entails, DPLL, WalkSAT):</strong><br>
+                        • פועלת על ידי סריקת מרחב ההצבות (טבלת אמת או עץ חיפוש).<br>
+                        • יתרון: אינטואיטיבית מאוד, בוחנת מצבי עולם קונקרטיים.<br>
+                        • חסרון: פועלת ישירות רק על עולמות סופיים (פסוקים), ואינה ישימה ישירות ב-FOL עם פונקציות (אינסוף מודלים אפשריים).<br>
+                        2. <strong>הוכחת משפטים (Theorem Proving - רזולוציה, Modus Ponens):</strong><br>
+                        • פועלת ישירות על צורת הפסוקים באמצעות חוקי היסק והאחדה ללא סריקת עולמות.<br>
+                        • יתרון: מתמודדת עם משתנים מכומתים ואינסוף עולמות במקביל ב-FOL.<br>
+                        • חסרון: דורשת המרה ל-CNF ועלולה להתבדר אם היעד אינו נגרר.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>משפט השלמות מבטיח ששתי הגישות שקולות מתמטית: $KB \models \alpha \iff KB \vdash \alpha$. ההבדל הוא באלגוריתם ובסיבוכיות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>מערכות SMT מודרניות משלבות את שתי הגישות: SAT solver לבדיקת מודלים מהירה, ו-Theory Solvers להוכחה מודולרית.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 6.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 6.3: מהו משפט השלמות של גדל (Gödel's Completeness Theorem), ומה ההבדל בינו לבין משפטי אי-השלמות?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הבהרת הבלבול השכיח בין שני המשפטים המהפכניים של קורט גדל בלוגיקה מתמטית.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>ב-1929 הוכיח גדל את משפט השלמות עבור תחשיב היחסים מסדר ראשון. ב-1931 הוכיח את משפטי אי-השלמות עבור מערכות אקסיומטיות הכוללות אריתמטיקה (כמו אקסיומות פאנו).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>משפט השלמות (1929):</strong> קובע כי לוגיקה מסדר ראשון היא שלמה במובן של היסק: כל טענה שהיא אמיתית בכל המודלים של תיאוריה ($KB \models \alpha$) ניתנת להוכחה פורמלית בסדרת צעדי היסק סופית ($KB \vdash \alpha$). כלומר, רזולוציה מסוגלת להוכיח כל גרירה תקפה!<br>
+                        2. <strong>משפטי אי-השלמות (1931):</strong> קובעים כי בכל מערכת אקסיומטית אפקטיבית ועקבית המסוגלת לתאר את פעולות החשבון של המספרים הטבעיים, קיימות טענות מתמטיות אמיתיות שאינן ניתנות להוכחה ואינן ניתנות להפרכה מתוך האקסיומות (טענות בלתי כריעות).<br>
+                        3. <strong>ההבדל:</strong> משפט השלמות עוסק בקשר בין סמנטיקה לתחביר בכלל המודלים; משפט אי-השלמות עוסק במודל המספרים הטבעיים הסטנדרטי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>אין שום סתירה בין המשפטים! משפט השלמות אומר: אם טענה נכונה <strong>בכל</strong> המודלים, יש לה הוכחה. משפטי אי-השלמות אומרים: יש טענות שנכונות במספרים הטבעיים, אך שקריות במודלים לא-סטנדרטיים אחרים של אותן אקסיומות, ולכן אין להן הוכחה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>משפט השלמות מבטיח שאלגוריתמי הוכחה ממוחשבים ב-AI מבוססים על יסוד מתמטי איתן.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 6.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 6.4: מהו מנגנון בקרת מופעים (Occur Check) בהאחדה, מדוע שפות תכנות לוגיות (כמו Prolog) ויתרו עליו, ומה הסכנה בכך?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>ניתוח הפשרה ההנדסית בין סיבוכיות זמן ריצה לבין נאותות מתמטית של מנוע ההיסק.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>בעת ניסיון לאחד משתנה $x$ עם ביטוי מורכב $t$, Occur Check בודק האם $x$ מופיע בתוך $t$ (למשל: האחדת $x$ עם $f(x)$). אם $x$ מופיע בתוך $t$, ההאחדה חייבת להיכשל, שכן שום ביטוי סופי אינו יכול להיות שווה לעצמו בתוך פונקציה.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>המחיר החישובי:</strong> ביצוע Occur Check בכל צעד האחדה גורם לכך שזמן הריצה של ההאחדה עולה מליניארי לגרוע מריבועי $O(n^2)$.<br>
+                        2. <strong>ההחלטה ב-Prolog:</strong> כדי להבטיח מהירות תגובה גבוהה, מפתחי פרולוג הקלאסיים החליטו <strong>להשמיט</strong> את בדיקת ה-Occur Check כברירת מחדל.<br>
+                        3. <strong>הסכנה:</strong> השמטת הבדיקה עלולה ליצור מבני נתונים מעגליים אינסופיים בזיכרון ($x = f(f(f(\dots)))$), ולגרום ללולאות אינסופיות או לגרוע מכל: <strong>להוכיח טענות שקריות לחלוטין</strong> (פגיעה בתכונת ה-Soundness של המערכת)!</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>במערכות אימות תוכנה קריטיות (SMT / SAT Solvers), לעולם לא מוותרים על Occur Check, ומשתמשים באלגוריתמי האחדה ליניאריים מתוחכמים מבוססי Directed Acyclic Graphs (DAGs).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>Occur Check מדגים את המתח המתמיד בין ביצועים הנדסיים לנאותות לוגית טהורה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 6.5 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 6.5: כיצד לוגיקה פסוקית מהווה מקרה פרטי של מרחב הסתברותי (הגשר מפרק 7 לפרק 8)?</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההכללה של מושג "מודל לוגי" ל-"עולם אטומי" במרחב מדגם הסתברותי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>בלוגיקה פסוקית עם $n$ פסוקים, ישנם $2^n$ מודלים אפשריים (שורות בטבלת האמת). בהסתברות, כל מודל כזה בדיוק מוגדר כעולם אטומי $\omega \in \Omega$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. בלוגיקה, בסיס ידע $KB$ מקצה לכל עולם ערך בינארי: מודל אפשרי (עקבי עם הכללים) או מודל בלתי-אפשרי.<br>
+                        2. בהסתברות, מודל כזה שקול להקצאת הסתברות שווה לכל העולמות האפשריים, והסתברות 0 לכל העולמות שסותרים את הכללים הלוגיים.<br>
+                        3. גרירה לוגית $KB \models \alpha$ שקולה בהסתברות לטענה: $P(\alpha \mid KB) = 1.0$.<br>
+                        4. תורת ההסתברות מרחיבה מסגרת זו בכך שהיא מאפשרת לחלק את "משקל האמונה" בין העולמות השונים בצורה גמישה ורציפה (מספרים ממשיים בין 0 ל-1), במקום האילוץ הבינארי של הכל-או-כלום.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>כאשר סוכן הסתברותי מקבל ראיה ודאית $P(E)=1$, פעולת ההתניה מצמצמת את מרחב העולמות בדיוק כפי שהוספת פסוק לבסיס ידע לוגי מצמצמת את מרחב המודלים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>תורת ההסתברות אינה תחליף ללוגיקה אלא שכלול והרחבה טבעית שלה לעולמות רוויי אי-ודאות.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <div id="repo-mcq-tab-6" class="space-y-6">
+            <!-- MCQ 6.1 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 6.1: כריעות של לוגיקה מסדר ראשון</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">כריעות</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    כיצד מוגדרת בעיית הגרירה הלוגית (Entailment) בלוגיקה מסדר ראשון כללית (FOL עם סמלי פונקציות)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-1')" class="mcq-option-btn">
+                        <span>1. כריעה לחלוטין (Decidable) בזמן ליניארי.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-6-1')" data-correct="true" class="mcq-option-btn">
+                        <span>2. כריעה-למחצה (Semi-Decidable) — הוכחה לסעיף נגרר תימצא תמיד בזמן סופי, אך אם הסעיף אינו נגרר האלגוריתם עלול שלא לעצור לעולם.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-1')" class="mcq-option-btn">
+                        <span>3. בלתי כריעה לחלוטין בשני הכיוונים (גם אם נגרר לא ניתן להוכיח).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-1')" class="mcq-option-btn">
+                        <span>4. שקולה לחלוטין לתחשיב הפסוקים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 6.1</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> משפט טיורינג וצ'רץ' (1936).</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        בשל קיומם של סמלי פונקציות המאפשרים בניית אינסוף מונחים (עולם הרברנד אינסופי), אלגוריתם רזולוציה שלם מבטיח למצוא סתירה אם היא קיימת (שלמות), אך עלול לרוץ לנצח אם הטענה אינה נגררת. לכן FOL היא Semi-Decidable.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 6.2 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 6.2: משפט השלמות של גדל</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">משפטי גדל</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מה קובע משפט השלמות של גדל (Gödel's Completeness Theorem, 1929)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-6-2')" data-correct="true" class="mcq-option-btn">
+                        <span>1. כל פסוק תקף סמנטית בכל המודלים של תיאוריה ($KB \models \alpha$) ניתן להוכחה פורמלית בסדרת צעדי היסק סופית ($KB \vdash \alpha$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+                        <span>2. כל מערכת חשבונית היא בהכרח שלמה וללא סתירות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+                        <span>3. לא ניתן להוכיח אף משפט מתמטי במחשב.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+                        <span>4. רזולוציה אינה עובדת על פסוקים עם שלילה.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 6.2</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> ההתאמה המושלמת בין סמנטיקה (מודלים) לתחביר (הוכחה).</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        משפט השלמות מבטיח שכללי ההיסק הפורמליים (כמו רזולוציה) חזקים מספיק כדי לחלץ כל אמת לוגית הנובעת מהנחות היסוד.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 6.3 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 6.3: מנגנון Occur Check</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">האחדה</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    מדוע מנוע האחדה לוגי חייב להכשיל את ההאחדה בין $x$ לבין $f(x)$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-1')" class="mcq-option-btn">
+                        <span>1. מכיוון ש-$f$ אינה פונקציה רציפה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-6-3')" data-correct="true" class="mcq-option-btn">
+                        <span>2. מכיוון שהצבת $x = f(x)$ יוצרת ביטוי מעגלי אינסופי ($x = f(f(f(\dots)))$) שאינו קיים במבנה מודל סופי.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-3')" class="mcq-option-btn">
+                        <span>3. כי $x$ חייב להיות מספר שלם.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-3')" class="mcq-option-btn">
+                        <span>4. כי מותר להשתמש רק בפונקציות עם שני ארגומנטים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 6.3</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> בקרת מופעים למניעת רקורסיה מעגלית בהאחדה.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        אם מתירים הצבה של משתנה בתוך ביטוי המכיל אותו עצמו, יוצרים אינסוף מונחים מקוננים הפוגעים בעקביות המודל הלוגי.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 6.4 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 6.4: שילוב מנועי SMT</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">SMT Solvers</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    איזה יתרון מכריע מעניקים פותרי SMT (כמו Z3) ביחס לרזולוציה טהורה מסדר ראשון באימות תוכנה?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-6-4')" data-correct="true" class="mcq-option-btn">
+                        <span>1. שילוב מנוע SAT בוליאני מהיר יחד עם מנועי תיאוריה יעילים המטפלים באריתמטיקה, מערכים ומצביעים ללא צורך באקסיומטיזציה מסורבלת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+                        <span>2. מנועי SMT מבטלים את הצורך בבדיקות יחידה בתוכנה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+                        <span>3. מנועי SMT רצים אך ורק על מעבדי GPU.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+                        <span>4. מנועי SMT תמיד פותרים כל בעיה ב-1 מילישנייה.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 6.4</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> ארכיטקטורת DPLL(T) מודרנית.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        במקום למדל פעולות חיבור וכפל בעזרת אלפי אקסיומות פאנו ברזולוציה (שמתבדרת מיד), SMT מעביר את השאילתות האריתמטיות ישירות למנוע סימפלקס ייעודי (Theory Solver) ומחבר את התוצאות למנוע ה-SAT הבוליאני.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+
+            <!-- MCQ 6.5 -->
+            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+                    <span class="font-black text-sm text-slate-800">שאלה 6.5: לוגיקה מול הסתברות</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">השוואה מסכמת</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+                    איזו מהטענות הבאות מתארת במדויק את הקשר בין גרירה לוגית ($KB \models \alpha$) להסתברות מותנית ($P(\alpha \mid KB)$)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, true, 'mcq-6-5')" data-correct="true" class="mcq-option-btn">
+                        <span>1. $KB \models \alpha$ שקול לכך שבכל עולם שבו $KB$ מתקיים, $\alpha$ מתקיים בוודאות, ולכן $P(\alpha \mid KB) = 1.0$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+                        <span>2. $KB \models \alpha$ מחייב כי $P(\alpha) = 0.5$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+                        <span>3. אין שום קשר מתמטי בין לוגיקה להסתברות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+                        <span>4. גרירה לוגית מתקיימת רק כאשר יש אי-תלות סטטיסטית.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+                    <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                        <span>📖 הרחבה והסבר מעמיק לשאלה 6.5</span>
+                        <span class="accordion-chevron font-mono">▼</span>
+                    </summary>
+                    <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                        <p><strong>💡 הרעיון המנחה:</strong> לוגיקה היא מקרה פרטי של הסתברות עם ערכי אמת 0 או 1 בלבד.</p>
+                        <p><strong>🔬 ניתוח מעמיק:</strong><br>
+                        כאשר כל המודלים של $KB$ מוכלים בתוך המודלים של $\alpha$, הסתברות החיתוך שווה להסתברות של $KB$, ולכן $P(\alpha \mid KB) = \frac{P(\alpha \land KB)}{P(KB)} = \frac{P(KB)}{P(KB)} = 1.0$.</p>
+                        <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+</div><!-- /questions-repo -->
 
     <!-- ============================================================== -->
     <!-- 5. SCRIPTS & SIMULATION INITIALIZATION                         -->

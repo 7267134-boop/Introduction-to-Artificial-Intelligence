@@ -1,0 +1,177 @@
+            <!-- ============================================================== -->
+            <!-- TAB 9.4: סדר משתנים טופולוגי ו-Variable Elimination           -->
+            <!-- ============================================================== -->
+            <section id="tab-4" class="tab-content space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-amber-900/40 via-orange-900/30 to-slate-900/60 p-8 rounded-3xl border border-amber-500/20 shadow-xl relative overflow-hidden backdrop-blur-sm">
+                    <div class="relative z-10 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500 text-white shadow-sm">יחידה 9.4</span>
+                            <span class="text-xs font-bold text-amber-300">סיבוכיות ואלגוריתמיקה</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            סדר משתנים טופולוגי, אלגוריתם Variable Elimination ומבנה ה-Junction Tree
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            כיצד סדר הוספת המשתנים קובע את צפיפות הרשת ואת גודל טבלאות ה-CPT, אלגוריתם העלמת משתנים (Variable Elimination) המבוסס על תכנון דינמי ודיסטריבוטיביות, מושג רוחב העץ (Treewidth), וכלל צומת העקרה (Barren Node Rule).
+                        </p>
+                        <div class="pt-2 flex items-center gap-3">
+                            <button onclick="showQuestions('tab-4', 'סדר משתנים טופולוגי ו-Variable Elimination', event)"
+                                class="py-2 px-4 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-black transition-all flex items-center gap-2 shadow-md cursor-pointer">
+                                <span>❓ שאלות תרגול והעמקה ליחידה 9.4</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 1. Ordering and Graph Density -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                            <span class="text-amber-600">1.</span>
+                            <span>השפעת סדר הוספת המשתנים על צפיפות ה-CPT</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">השוואה כמותית בין סדר סיבתי טבעי (10 ערכים) לסדר שרירותי (13 ערכים)</p>
+                    </div>
+
+                    <div class="text-sm text-slate-700 leading-relaxed space-y-4">
+                        <p>
+                            נתונה רשת בעלת חמישה משתנים בינאריים עם המבנה הסיבתי המקורי הבא:
+                            $A \to B \to D$ ו-$B \to E \leftarrow C$ (מבנה V-Structure ב-$E$).
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Original Network (10 values) -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                                    <span class="font-black text-sm text-slate-900">א. הרשת המקורית (סדר סיבתי)</span>
+                                    <span class="px-2 py-0.5 bg-emerald-100 text-emerald-800 text-xs font-bold rounded">10 פרמטרים חופשיים</span>
+                                </div>
+                                <div class="p-2.5 bg-white border border-slate-200 rounded-lg font-mono text-[11px] text-slate-700">
+                                    $$P(A, B, C, D, E) = P(A)P(C)P(B \mid A)P(D \mid B)P(E \mid B, C)$$
+                                </div>
+                                <ul class="space-y-1.5 text-xs text-slate-600">
+                                    <li>• $A$ (ללא הורים): $2^0 = 1$ ערך</li>
+                                    <li>• $C$ (ללא הורים): $2^0 = 1$ ערך</li>
+                                    <li>• $B$ (הורה $A$): $2^1 = 2$ ערכים</li>
+                                    <li>• $D$ (הורה $B$): $2^1 = 2$ ערכים</li>
+                                    <li>• $E$ (הורים $B, C$): $2^2 = 4$ ערכים</li>
+                                </ul>
+                                <div class="pt-2 border-t border-slate-200 text-xs font-bold text-emerald-800 flex justify-between">
+                                    <span>סך כל הערכים החופשיים:</span>
+                                    <span class="font-mono">1 + 1 + 2 + 2 + 4 = 10</span>
+                                </div>
+                            </div>
+
+                            <!-- Reordered Network (13 values) -->
+                            <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3">
+                                <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                                    <span class="font-black text-sm text-amber-950">ב. בנייה מחדש בסדר: $D, A, B, E, C$</span>
+                                    <span class="px-2 py-0.5 bg-rose-100 text-rose-800 text-xs font-bold rounded">13 פרמטרים (+30% נפח!)</span>
+                                </div>
+                                <ul class="space-y-1.5 text-xs text-amber-900">
+                                    <li>• <strong>הוספת $D$:</strong> ראשון בגרף $\implies$ ללא הורים ($1$ ערך).</li>
+                                    <li>• <strong>הוספת $A$:</strong> תלוי ב-$D$ (דרך $B$) $\implies$ קשת $D \to A$ ($2$ ערכים).</li>
+                                    <li>• <strong>הוספת $B$:</strong> תלוי ב-$D$ וב-$A$ $\implies$ קשתות $D \to B, A \to B$ ($4$ ערכים).</li>
+                                    <li>• <strong>הוספת $E$:</strong> מושפע ישירות מ-$B$ $\implies$ קשת $B \to E$ ($2$ ערכים).</li>
+                                    <li>• <strong>הוספת $C$:</strong> עקב ההתניה על $E$, נוצרת תלות בין $B$ ל-$C$ (Explaining away) שמחייבת הוספת קשתות $E \to C$ ו-$B \to C$ ($4$ ערכים).</li>
+                                </ul>
+                                <div class="pt-2 border-t border-amber-200 text-xs font-bold text-rose-800 flex justify-between">
+                                    <span>סך כל הערכים ברשת החדשה:</span>
+                                    <span class="font-mono">1 + 2 + 4 + 2 + 4 = 13</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Golden Rule Box -->
+                        <div class="p-4 rounded-xl bg-amber-100/70 border border-amber-300 text-xs text-amber-950 space-y-1">
+                            <span class="font-black block">⚠️ כלל הברזל במקרה של ספק/מחלוקת לגבי הוספת קשת:</span>
+                            <p class="leading-relaxed">
+                                אם יש ספק האם שני משתנים בלתי-תלויים מותנית תחת סדר חדש, <strong>חובה להוסיף קשת</strong> ביניהם! השמטת קשת תטען לאי-תלות שאינה קיימת במציאות ותעוות את ההתפלגות המשותפת. לכן, בנייה בסדר סיבתי טבעי עדיפה בהרבה, שכן היא מונעת קשתות גישור (Fill-in Edges) מיותרות ושומרת על הרשת דלילה וחסכונית.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Variable Elimination Algorithm -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                            <span class="text-amber-600">2.</span>
+                            <span>אלגוריתם Variable Elimination (העלמת משתנים)</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-1">חישוב שאילתות הסתברות מדויקות על ידי דחיפת סכומי שוליות לתוך מכפלות גורמים</p>
+                    </div>
+
+                    <div class="text-sm text-slate-700 leading-relaxed space-y-4">
+                        <p>
+                            במקום לחשב את כל מרחב ההתפלגות המשותפת (שגוזל $O(d^n)$ פעולות), אלגוריתם Variable Elimination מנצל את <strong>חוק הפילוג (Distributivity)</strong> כדי לבצע סכימה מקומית מוקדמת ככל האפשר.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-bold text-slate-900 block">שלב 1: מכפלת גורמים (Factor Multiplication)</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    איסוף כל ה-CPTs וגורמי הביניים המכילים את המשתנה שיש להעלימו ($Z$), וביצוע מכפלה נקודתית (Pointwise Product) לטבלה מאוחדת:
+                                </p>
+                                <div class="p-2.5 bg-slate-900 text-cyan-300 font-mono text-[11px] rounded-lg">
+                                    $$\psi = f_1 \times f_2 \times \dots \times f_m$$
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-bold text-slate-900 block">שלב 2: סכימה החוצה (Variable Summation)</span>
+                                <p class="text-slate-600 leading-relaxed">
+                                    ביצוע דחיקה לשוליים של המשתנה $Z$ על ידי סכימת כל שורותיו מתוך הגורם המשותף, מה שמניב גורם קומפקטי חדש:
+                                </p>
+                                <div class="p-2.5 bg-slate-900 text-amber-300 font-mono text-[11px] rounded-lg">
+                                    $$f_{\text{new}} = \sum_{z \in \text{Domain}(Z)} \psi(\dots, z, \dots)$$
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Induced Width & Treewidth -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-bold text-slate-900 block">רוחב מושרה (Induced Width) ורוחב עץ (Treewidth):</span>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                סיבוכיות הזמן והמקום של האלגוריתם נשלטת לחלוטין על ידי <strong>גודל הגורם המקסימלי</strong> שנוצר במהלך הריצה. 
+                                אם במהלך העלמת משתנה נוצר גורם המכיל $w$ משתנים, גודל הטבלה בזיכרון יהיה $d^w$.
+                                מציאת סדר העלמת משתנים שממזער את $w$ (רוחב העץ של הגרף, Treewidth) היא בעיה <strong>NP-Hard</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Barren Node Rule -->
+                        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-950 space-y-1">
+                            <span class="font-black block">🚀 אופטימיזציית צומת עקרה (Barren Node Rule):</span>
+                            <p class="leading-relaxed">
+                                אם ברשת קיים צומת עלה (Leaf Node) שאינו חלק ממשתני השאילתה (Query) ואינו מכיל ראיה (Evidence) – <strong>ניתן למחוק אותו מהגרף באופן מיידי</strong> באפס זמן ריצה! 
+                                זאת משום שסכימת ההסתברות המותנית של צומת עלה על פני כל ערכיו שווה תמיד ל-1 ($\sum_x P(x \mid parents) = 1$) ולכן אינה משפיעה על שאר המשתנים.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 9.4 -->
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl">🧪</span>
+                            <h3 class="font-black text-slate-800 text-base md:text-lg">סימולציה 9.4: מעבדת סדר משתנים ו-Variable Elimination Flow</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-700">סימולציה אינטראקטיבית 3Blue1Brown</span>
+                    </div>
+                    <div id="sim-9-4-container" class="rounded-3xl border border-slate-800 bg-slate-950 p-6 shadow-2xl"></div>
+                </div>
+
+                <!-- In-Tab Bottom Navigation -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-3')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span>→ הקודם: 9.3 בעיית הבחירות והמדיניות (סדום)</span>
+                    </button>
+                    <button onclick="showTab('tab-5')"
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>הבא: 9.5 הנדסה לאחור ו-Bayes-Ball ←</span>
+                    </button>
+                </div>
+            </section>

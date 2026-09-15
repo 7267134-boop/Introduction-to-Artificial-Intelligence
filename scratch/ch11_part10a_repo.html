@@ -1,0 +1,600 @@
+    <!-- ============================================================== -->
+    <!-- HIDDEN QUESTION REPOSITORY: TABS 1 - 3                         -->
+    <!-- ============================================================== -->
+    <div id="questions-repo" class="hidden" style="display: none !important;">
+
+        <!-- ==================== REPO TAB 1 ==================== -->
+        <div id="repo-open-tab-1">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: פונקציית המטרה $f$ כאידיאל תיאורטי וקירובה באמצעות מרחב ההשערות $\mathcal{H}$</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הסבירו באריכות מדוע פונקציית המטרה $f$ נחשבת למונח תיאורטי בלבד בסביבות עולם אמיתי, וכיצד תהליך הלמידה מתגבר על אי-הידיעה המוחלטת של $f$ באמצעות שימוש במדגמים מייצגים מתוך מרחב ההשערות.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> פונקציית המטרה $f: \mathcal{X} \to \mathcal{Y}$ מייצגת את החוקיות הפיזיקלית, הרפואית או ההתנהגותית האמיתית של היקום. בעולם האמיתי, $f$ מורכבת מאינספור משתנים נסתרים, השפעות סביבתיות ורעשים מדידים, ולכן לעולם איננו מחזיקים בייצוג האנליטי הסגור שלה. מה שנגיש בידינו הוא אך ורק מדגם סופי של תצפיות: $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ כאשר $y_i = f(x_i)$.</p>
+                        <p>כדי להתגבר על אי-הידיעה, אלגוריתם הלמידה מגדיר <strong>מרחב השערות ($\mathcal{H}$)</strong> – אוסף של פונקציות מתמטיות שהמודל מסוגל לייצג (למשל עצי החלטה או מודלים ליניאריים). האלגוריתם מחפש בתוך $\mathcal{H}$ השערה $h$ הממקסמת את ההתאמה לנתונים הידועים ($h(x_i) \approx y_i$) תוך שמירה על פשטות מבנית שתאפשר להכליל (Generalize) עבור נקודות חדשות שאינן במאגר.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: למידה אינדוקטיבית מול הסקה דדוקטיבית</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הגדירו במילים שלכם את המושג "למידה אינדוקטיבית". באילו מובנים תהליך זה שונה מהסקה דדוקטיבית מסורתית המבוססת על מערכות חוקים לוגיים סגורים?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> <strong>הסקה דדוקטיבית (Deduction)</strong> פועלת מהכלל אל הפרט: היא מתחילה מאקסיומות ומערכת חוקים לוגית סגורה ומוחלטת, וגוזרת ממנה מסקנות הכרחיות וחד-משמעיות (כמו הוכחות גאומטריות). לעומת זאת, <strong>למידה אינדוקטיבית (Induction)</strong> פועלת מהפרט אל הכלל: היא מתבוננת במקרים ספציפיים (דוגמאות אימון) ומסיקה מהם כלל או חוקיות כללית שלא נוסחה במפורש מראש.</p>
+                        <p>השוני המהותי הוא שבלמידה אינדוקטיבית המסקנה לעולם אינה ודאית ב-100%, אלא מבוססת על השערה הסתברותית שמניחה כי דוגמאות העתיד יתנהגו באופן דומה לדוגמאות העבר (Inductive Bias).</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: בחירת למידת חיזוק (RL) על פני למידה מונחית</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הדגימו תרחיש מחיי היום-יום שבו הייתם בוחרים להשתמש בלמידת חיזוק (Reinforcement Learning) על פני למידה מונחית. מהם המכשולים במתן תיוג ישיר בתרחיש שבחרתם, וכיצד מערכת תגמולים פותרת זאת?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> דוגמה קלאסית מחיי היום-יום היא <strong>לימוד רכיבה על אופניים או נהיגה אוטונומית בסביבה דינמית</strong>. בלמידה מונחית, היינו צריכים לספק למערכת עבור כל מילי-שנייה וזווית הטיה בדיוק את הפקודה המושלמת (זווית כידון מדויקת וכוח דיווש). מתן תיוג כזה הוא כמעט בלתי אפשרי פיזית ומעשית משום שאפילו מומחה אנושי אינו יודע לכמת מתמטית את שיווי המשקל המיקרוסקופי שלו בכל רגע.</p>
+                        <p>במקום זאת, בלמידת חיזוק אנו מגדירים פונקציית תגמול פשוטה: תגמול חיובי על התקדמות קדימה מבלי ליפול, ועונש כבד על נפילה/סטייה. הסוכן חוקר את הסביבה בעצמו (Exploration vs Exploitation) ולומד מדיניות שממקסמת את יציבות הרכיבה לאורך זמן ללא צורך במורה אנושי שמכתיב לו כל תנועה.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: מורכבות מודל, התאמת-יתר ועיקרון תערו של אוקאם</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> נתחו את הקשר שבין מורכבות של מודל מתמטי לבין הופעתה של תופעת התאמת-היתר (Overfitting). כיצד עיקרון Ockham's Razor מציע מנגנון הגנה כנגד תופעה זו?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> ככל שמודל מתמטי מכיל יותר דרגות חופש ופרמטרים חופשיים (כגון פולינום מדרגה 15 או עץ החלטה עמוק ללא הגבלה), הוא מסוגל "להתפתל" במרחב הנתונים ולעבור במדויק דרך כל נקודה ונקודה בקבוצת האימון. אולם, נתוני אימון בעולם האמיתי תמיד מכילים רעש מקרי ומדידות בלתי מדויקות. מודל מורכב אינו לומד רק את החוקיות הבסיסית אלא <strong>משנן את הרעש</strong> ויוצר גבולות החלטה סבוכים להחריד.</p>
+                        <p>עיקרון תערו של אוקאם (Ockham's Razor) קובע כי מבין כל המודלים שמסבירים את הנתונים באותה מידה, יש להעדיף את המודל הפשוט ביותר. מודל פשוט (כגון קו ישר או עץ קומפקטי) אינו מסוגל להתפתל סביב כל שגיאה מקומית, ולכן הוא מאולץ לתפוס אך ורק את המגמה הראשית והעקבית של התופעה, מה שמבטיח עמידות והכללה איכותית על נתונים חדשים.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: השלכות מרחב השערות מוגבל מדי (Underfitting)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> אם מרחב ההשערות שאלגוריתם יכול לייצג הוא מוגבל וקטן מדי (למשל, מודל המאפשר רק פונקציות ליניאריות עבור נתונים בעלי תבנית מעגלית), באילו בעיות אנו צפויים להיתקל, ומה תהיה ההשלכה על השגיאה בקבוצת האימון עצמה?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> כאשר מרחב ההשערות $\mathcal{H}$ מוגבל מדי, אנו נתקלים בתופעה המנוגדת ל-Overfitting המכונה <strong>תת-התאמה (Underfitting / High Bias)</strong>. המודל פשוט חסר את כושר הביטוי (Expressive Power) הנחוץ כדי לתפוס את המבנה האמיתי של פונקציית המטרה.</p>
+                        <p>ההשלכה הישירה היא ש<strong>שגיאת האימון (Training Error) תהיה גבוהה מאוד מלכתחילה</strong>, משום שגם ההשערה הטובה ביותר במרחב המוגבל לא תצליח להיות עקבית (Consistent) עם הנתונים. מודל כזה יציג שגיאה גבוהה הן בשלב האימון והן בשלב המבחן.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-1">
+            <div class="space-y-6">
+                <!-- MCQ 1.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: מהו ההבדל המהותי ביותר בין למידה מונחית ללמידה בלתי מונחית?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.1')">
+                            <span>א. למידה מונחית מתבצעת רק באמצעות עצי החלטה, בעוד שלמידה בלתי מונחית משתמשת ברשתות נוירונים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '1.1')">
+                            <span>ב. בלמידה מונחית האלגוריתם מקבל צמדים של נתונים יחד עם התשובה הנכונה (תיוג), ואילו בלמידה בלתי מונחית לא קיים תיוג כזה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.1')">
+                            <span>ג. למידה בלתי מונחית מיועדת רק לבעיות בעלות תוצאה מספרית רציפה (רגרסיה).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.1')">
+                            <span>ד. בלמידה מונחית אין שימוש במרחב השערות (Hypothesis Space) אלא בפונקציית מטרה ישירה.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> ההגדרה הבסיסית של למידה מונחית (Supervised) היא קיומם של זוגות קלט-פלט מתויגים $(x_i, y_i)$ שבהם $y_i$ משמש מורה/מדריך. בלמידה בלתי מונחית ניתנים רק קלטים $\{x_i\}$ ללא תיוג ומטרתה לגלות אשכולות ומבנים סמויים.</p>
+                        <p><em>מדוע המסיחים האחרים שגויים:</em> מסיח א' שגוי כי רשתות נוירונים ועצי החלטה יכולים לשמש בשתי הפרדיגמות. מסיח ג' שגוי כי רגרסיה היא בעיה מונחית מובהקת. מסיח ד' שגוי כי מרחב השערות קיים תמיד בלמידה מונחית.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 1.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: מה קובע עיקרון "תערו של אוקאם" (Ockham's Razor) בהקשר של בחירת מודלים בלמידת מכונה?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.2')">
+                            <span>א. יש להשתמש במודל המורכב ביותר האפשרי על מנת להבטיח התאמה מוחלטת לדוגמאות האימון.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.2')">
+                            <span>ב. פונקציית המטרה לעולם אינה ידועה במלואה ולכן למידה היא תהליך קירוב אינסופי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '1.2')">
+                            <span>ג. מבין מספר מודלים העקביים עם הנתונים באותה מידה, יש להעדיף את המודל הפשוט ביותר שכן הוא נוטה להכללה טובה יותר.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.2')">
+                            <span>ד. רצוי להקטין את קבוצת האימון למינימום ההכרחי כדי לחסוך בזמן חישוב.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> עקרון תערו של אוקאם מדגיש פשטות (Simplicity): כאשר שתי השערות מסבירות את קבוצת האימון באותה מידה, יש להעדיף את הפשוטה יותר כי מודל מורכב מדי נוטה ל-Overfitting.</p>
+                        <p><em>מדוע המסיחים שגויים:</em> מסיח א' שגוי כי מודל מורכב מדי משנן רעש. מסיח ב' אינו קשור לעקרון אוקאם. מסיח ד' שגוי כי הקטנת קבוצת האימון פוגעת בלמידה.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 1.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: כיצד נקראת בעיית למידה מונחית שבה פונקציית המטרה מחזירה ערכים רציפים (כגון מחיר דירה או טמפרטורה)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.3')">
+                            <span>א. סיווג (Classification).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.3')">
+                            <span>ב. אשכול (Clustering).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.3')">
+                            <span>ג. הפחתת ממדיות (Dimensionality Reduction).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '1.3')">
+                            <span>ד. רגרסיה (Regression).</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ד'.</strong> רגרסיה היא משימת חיזוי שבה משתנה המטרה הוא רציף ($\mathcal{Y} \subseteq \mathbb{R}$). לעומת זאת, סיווג מנבא תוויות בדידות/קטגוריות.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 1.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: מהו "מרחב ההשערות" (Hypothesis Space - $\mathcal{H}$)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.4')">
+                            <span>א. המקום בזיכרון המחשב בו נשמרים נתוני האימון לפני העיבוד.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '1.4')">
+                            <span>ב. אוסף כל הפונקציות (ההשערות) האפשריות שהאלגוריתם המסוים יכול לייצג ולבחון בניסיונו לקרב את פונקציית המטרה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.4')">
+                            <span>ג. קבוצת התשובות הנכונות בלבד המסופקות על ידי המשתמש.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.4')">
+                            <span>ד. הפער הסטטיסטי שבין שגיאת האימון לשגיאת האימות.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> מרחב ההשערות $\mathcal{H}$ הוא אוסף כל הפונקציות $h$ שהמודל מוגדר מעליהן (לדוגמה כל עצי ההחלטה האפשריים מעל התכונות הנתונות).</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 1.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: התאמת-יתר (Overfitting) מתרחשת כאשר מודל הלמידה מסתמך יתר על המידה על קבוצת האימון. כיצד תופעה זו באה לידי ביטוי במדדי השגיאה?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.5')">
+                            <span>א. שגיאה גבוהה מאוד על קבוצת האימון ושגיאה נמוכה על קבוצת המבחן.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '1.5')">
+                            <span>ב. שגיאה נמוכה (לעיתים קרובה לאפס) על קבוצת האימון, אך שגיאה גבוהה מאוד על קבוצת המבחן.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.5')">
+                            <span>ג. שגיאות זהות וגבוהות גם באימון וגם במבחן.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '1.5')">
+                            <span>ד. האלגוריתם אינו מסוגל לסיים את ריצתו ולחשב שגיאה כלשהי.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> הסימן המובהק ביותר של Overfitting הוא פער עצום: המודל שינן את סט האימון ($E_{train} \approx 0$) אך נכשל בהכללה על דוגמאות חדשות בקבוצת המבחן ($E_{test}$ גבוהה).</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== REPO TAB 2 ==================== -->
+        <div id="repo-open-tab-2">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: מדוע אסטרטגיית החיפוש החמדנית ב-ID3 אינה מבטיחה עץ מינימלי גלובלי?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> נתחו את גישת הפתרון ה"חמדנית" (Greedy Approach) באלגוריתם ה-ID3. הסבירו לעומק מדוע אסטרטגיה של חיפוש מקומי הבוחרת בתכונה הטובה ביותר בכל שלב, אינה מבטיחה בניית עץ החלטה שהוא האופטימלי והמינימלי ביותר בסוף התהליך, ותנו דוגמה תיאורטית לכך.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> אלגוריתם ID3 מקבל החלטה חמדנית מקומית (Myopic / Short-sighted): בכל צומת הוא בוחר את התכונה שממקסמת את רווח המידע בצעד הנוכחי, מבלי לבחון מה יקרה ברמות הבאות ומבלי לבצע נסיגה לאחור (Backtracking). חיפוש מקומי כזה אינו בוחן שילובים מורכבים (Interactions) בין תכונות.</p>
+                        <p>דוגמה תיאורטית מובהקת היא פונקציית XOR: בשורש, לכל אחת מהתכונות הבודדות יש רווח מידע $IG=0$. אלגוריתם חמדני עלול לבחור תכונה שרירותית או להיעצר בטרם עת, בעוד שחיפוש גלובלי היה מזהה כי צירוף של שתי התכונות יחד פותר את הבעיה באופן מושלם.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: התמודדות אלגוריתם DTL עם תת-קבוצה ריקה בענף</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> דמיינו מצב בעת ריצת האלגוריתם שבו מתבצע פיצול, ולאחד הערכים של התכונה לא התאימה אף דוגמה מסט האימון (כלומר, נוצרה תת-קבוצה ריקה). מה הצעד שאלגוריתם ה-DTL יעשה בתרחיש זה, ומה הרציונל ההסתברותי מאחורי בחירה זו כדרך הכללה לנתונים חדשים?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> זהו <strong>תנאי עצירה 1</strong> בפסאודו-קוד של DTL: <code>if examples is empty then return default</code>. כאשר נוצר ענף ריק לערך מסוים של תכונה, האלגוריתם מייצר עלה ומציב בו את סיווג ברירת המחדל שהועבר רקורסיבית מקבוצת האב (`MODE(parent_examples)`).</p>
+                        <p><strong>הרציונל ההסתברותי:</strong> מאחר שקבוצת האימון לא הכילה אף תצפית עם ערך ספציפי זה, אין לנו מידע מקומי מפורט. על כן, האומדן הטוב ביותר (Prior Probability) שניתן לייחס לדוגמת מבחן עתידית שתגיע לענף זה, הוא ההתפלגות הסביבתית הכוללת של צומת האב שממנו התפצלנו (החלטת רוב מקומית).</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: אתגרי תכונות רציפות או בעלות ערכים קטגוריים מרובים</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בבחינת מסד נתונים, מהן המגבלות והקשיים האפשריים כאשר אנו מעוניינים להשתמש בתכונה כגון "שנת ייצור" בעלת ערכים רציפים או כמות גדולה מאוד של קטגוריות? כיצד פיצול לפי תכונה כזו ישפיע על צמיחת העץ ועל בעיית ההתאמה?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> תכונה בעלת ערכים רבים מאד (High Cardinality) או רציפה מציבה שני אתגרים מרכזיים:
+                        1. <strong>פיצול יתר (Tree Fragmentation):</strong> אם נפצל ענף לכל ערך בדיד, העץ יתרחב לרוחב באופן מפלצתי, ובכל ענף יישארו דוגמאות בודדות מאוד (או אפס דוגמאות), מה שיוביל להתאמת-יתר (Overfitting) חמורה ולשינון.
+                        2. <strong>הטיה מלאכותית של Information Gain:</strong> מדד האנטרופיה נוטה לתגמל תכונות בעלות ערכים רבים (כמו ת.ז. שבה כל תת-קבוצה מכילה דוגמה בודדת וטהורה עם $H=0$), אף שהתכונה חסרת כל ערך הכללתי.</p>
+                        <p><em>הפתרון:</em> בדיסקרטיזציה של ערכים רציפים (מציאת סף חיתוך בינארי $X \le \theta$), ובשימוש במדד <strong>Gain Ratio</strong> (כפי שיושם ב-C4.5) המנרמל את ה-$IG$ בחלוקה באנטרופיית הפיצול (Split Information).</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: המרת מסלול בעץ לחוק לוגי תקני (IF-THEN)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> היתרון הבולט של מודל עץ החלטה הוא היכולת לייצר מערכת כללי If-Then ברורה לבני אדם. הדגימו כיצד ניתן לקחת מסלול ספציפי כלשהו מהשורש לעלה, ולהמיר אותו לחוק לוגי תקני.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> כל מסלול משורש העץ לעלה מייצג קוניונקציה (AND לוגי) של תנאים, שתוצאתה היא הסיווג המופיע בעלה. לדוגמה, מתוך עץ ההמתנה במסעדה:</p>
+                        <div class="p-3 bg-slate-900 text-emerald-400 font-mono text-xs rounded-xl">
+                            IF (Patrons == 'Full') AND (Hungry == 'Yes') AND (Type == 'Italian') THEN Wait = True
+                        </div>
+                        <p>העץ כולו שקול למעשה לביטוי בדיז'ונקציה (OR לוגי) של כל החוקים המובילים לסיווג חיובי (Disjunctive Normal Form - DNF), תכונה המאפשרת למפתחים ולאנשי רפואה להבין בדיוק מדוע המודל קיבל כל החלטה.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: חוסר יציבות (Instability) ואפקט הדומינו בעצי החלטה</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> חוסר יציבות (Instability) הוא מאפיין מוכר של עצי החלטה. הסבירו בהרחבה מדוע שינוי קטן מאוד בסט האימון עלול לגרום לאלגוריתם לייצר עץ במבנה שונה לחלוטין. התייחסו לאפקט "הדומינו" של בחירת תכונת השורש על פני כל המשך הפיצולים.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> עצי החלטה הם מודלים בעלי <strong>שונות גבוהה (High Variance)</strong>. מכיוון שבכל צומת האלגוריתם בוחר את התכונה בעלת ה-$IG$ הגבוה ביותר, תוספת של דוגמה יחידה או הסרתה עשויה להטות מעט את חישובי האנטרופיה ולהביא לכך שתכונה ב' תעקוף במאית נקודה את תכונה א'.</p>
+                        <p>כאשר תכונת השורש משתנה, מרחב הנתונים כולו מתפצל לתתי-קבוצות אחרות לחלוטין. בכל תת-קבוצה חדשה כזו, התכונות הבאות שייבחרו יהיו שונות לחלוטין. נוצר אפקט דומינו היררכי שמשנה את כל המבנה הטופולוגי, העומק והעלים של העץ. זו הסיבה שבתעשייה משתמשים ביערות אקראיים (Random Forests) הממצעים מאות עצים כדי למגר אי-יציבות זו.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-2">
+            <div class="space-y-6">
+                <!-- MCQ 2.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: כאשר מנתחים את מרחב ההשערות של עצי החלטה בוליאניים עבור $n$ תכונות בינאריות, מהו מספר עצי ההחלטה המובחנים האפשריים שניתן לבנות?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.1')">
+                            <span>א. $2^n$</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.1')">
+                            <span>ב. $2 \times n$</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.1')">
+                            <span>ג. $n^2$</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.1')">
+                            <span>ד. $2^{2^n}$</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ד'.</strong> עבור $n$ תכונות בינאריות, יש $2^n$ שורות בטבלת האמת. לכל שורה ניתן לשייך פלט 0 או 1, ולכן מספר הפונקציות הבוליאניות השונות הוא $2^{2^n}$.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: באלגוריתם הבנייה הרקורסיבי של עצי החלטה (DTL), באיזה מצב האלגוריתם יעצור וייצר עלה למרות שהדוגמאות שברשותו אינן שייכות לאותו סיווג (אינן טהורות)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.2')">
+                            <span>א. כאשר כל הדוגמאות בעלות אותו סיווג בדיוק.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.2')">
+                            <span>ב. לעולם לא, האלגוריתם תמיד ימשיך לפצל את המידע עד להשגת עלים טהורים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.2')">
+                            <span>ג. כאשר רשימת התכונות התרוקנה ולא נותרו שאלות פנויות לפצל לפיהן את הנתונים, למרות שישנו עירוב מחלקות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.2')">
+                            <span>ד. כאשר קבוצת הדוגמאות מתרוקנת לחלוטין.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> זהו תנאי עצירה 3 ב-DTL: <code>else if attributes is empty then return MODE(examples)</code>. מוצו כל התכונות האפשריות, אך הדוגמאות עדיין מכילות תוויות סותרות (מעיד על רעש או חוסר תכונות), ולכן האלגוריתם מכריע לפי הרוב.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: אחת מהסיבות המרכזיות לשימוש בעצי החלטה בתעשייה היא היותם מודלים מסוג "קופסה לבנה" (White-box model). למה הכוונה במונח זה?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.3')">
+                            <span>א. פנים האלגוריתם פועל בצורה מוצפנת ומורכבת שלא ניתן לפענחה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.3')">
+                            <span>ב. ניתן להבין ולהסביר בקלות למומחי התוכן את הלוגיקה ואת סדר ההחלטות שהמודל מפעיל.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.3')">
+                            <span>ג. האלגוריתם עובד אך ורק עם תמונות בצבעי שחור ולבן.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.3')">
+                            <span>ד. ההחלטות המתקבלות אינן תלויות בדאטה המקורי אלא במערכת חוקים שרירותית קבועה מראש.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> מודל קופסה לבנה מאפשר שקיפות מלאה (Interpretability). כל מסלול בעץ ניתן לתרגום לחוק IF-THEN אנושי וברור.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: מהי המשמעות המעשית של העובדה שמציאת עץ ההחלטה המינימלי העקבי עם נתוני האימון היא בעיה NP-שלמה (NP-complete)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.4')">
+                            <span>א. ניתן תמיד למצוא את העץ המושלם והקטן ביותר בקלות וללא מאמץ חישובי משמעותי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.4')">
+                            <span>ב. אין שום דרך להשתמש בעצי החלטה בבעיות פרקטיות מכיוון שלא ניתן לחשב אותם בכלל.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.4')">
+                            <span>ג. בגלל הקושי החישובי, אלגוריתמים מעשיים דוגמת ID3 אינם מנסים למצוא את העץ האופטימלי הגלובלי, אלא משתמשים בגישה היוריסטית חמדנית שמקבלת החלטות סבירות באופן מקומי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.4')">
+                            <span>ד. התאמת היתר מובטחת להימנע לחלוטין.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> היות הבעיה NP-שלמה פירושו שלא קיים אלגוריתם פולינומיאלי מדויק. לכן אלגוריתמי למידה מבוססים על היוריסטיקה חמדנית (Top-down greedy search).</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: הסיבה העיקרית לשימוש בכלל החלטת רוב (MODE) כאשר האלגוריתם נתקל בצומת שבו רשימת הדוגמאות הנותרות חסרות תכונות מפרידות אך שונות בסיווגן, היא:
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.5')">
+                            <span>א. יצירת עלים מעורבים משפרת אסתטית את ייצוג העץ.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.5')">
+                            <span>ב. התמודדות סטטיסטית סבירה עם רעש אפשרי במאגר הנתונים המקורי או עם חסר של תכונות מהותיות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.5')">
+                            <span>ג. חוסר יכולת לחשב שורש ריבועי במשוואה המקורית.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.5')">
+                            <span>ד. הקטנת זמן האימון על ידי קיטוע שרירותי של הרקורסיה.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> כאשר שתי דוגמאות חולקות בדיוק את אותם ערכי תכונות אך בעלות תיוג שונה, הנתונים רועשים או חסרי תכונות מפרידות. הפתרון האופטימלי מבחינת תוחלת שגיאה הוא לחזות את סיווג הרוב (Majority Vote).</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== REPO TAB 3 ==================== -->
+        <div id="repo-open-tab-3">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: מלכודת תעודת הזהות (תכונה עם ערכים ייחודיים רבים)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בהתבסס על ההבנה שרווח מידע מקדם תכונות שמייצרות קבוצות קטנות וטהורות, מה תהיה התוצאה הסטטיסטית אם נשתמש בתכונה כגון "תעודת זהות" או "מספר אינדקס ייחודי" של אדם כדי לבנות פיצול? תארו את הבעיה מהיבט יכולת ההכללה של המודל.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> אם נשתמש בתכונה כמו מספר תעודת זהות, כל דוגמה במאגר האימון תקבל ענף נפרד וייחודי משל עצמה. בכל ענף כזה תהיה דוגמה יחידה, ולכן האנטרופיה בכל ענף תהיה אפס מוחלט ($H=0$). כתוצאה מכך, שארית האנטרופיה תהיה $remainder = 0$, ורווח המידע יהיה מקסימלי: $IG = H(\text{Root})$.</p>
+                        <p>האלגוריתם יבחר בתעודת הזהות כשורש העץ ויבנה עץ רחב ורדוד שמשיג 100% דיוק באימון. אולם, <strong>המודל חסר כל יכולת הכללה</strong>: כאשר יגיע אדם חדש בעל מספר ת.ז. שלא הופיע באימון, האלגוריתם ייפול לענף ריק וייאלץ להכריע לפי ברירת מחדל אקראית. זהו ביטוי קיצוני של שינון עיוור (Pure Memorization).</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: חישוב אנטרופיה מותנית ושקלול פרופורציית הענפים</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הגדירו שלב-אחר-שלב את תהליך החישוב של Conditional Entropy (אנטרופיה מותנית או Remainder) בעת פיצול לפי תכונה בעלת שלושה ערכים אפשריים. הסבירו מדוע כל קבוצת פיצול חייבת להיות מוכפלת בפרופורציית המשקל שלה מסך הדוגמאות.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <strong>פיצול הנתונים:</strong> התכונה $X$ מחלקת את $N$ הדוגמאות לשלוש תת-קבוצות: $E_1, E_2, E_3$ בגדלים $N_1, N_2, N_3$ בהתאמה ($N_1+N_2+N_3=N$).<br>
+                        2. <strong>חישוב אנטרופיה מקומית:</strong> עבור כל תת-קבוצה $i$, מחשבים את האנטרופיה הפנימית $H(Y|X=v_i)$ לפי התפלגות המחלקות בתוכה.<br>
+                        3. <strong>שקלול וסכימה (Remainder):</strong> כופלים כל אנטרופיה מקומית במשקל היחסי $\frac{N_i}{N}$ ומחברים:
+                        $$H(Y|X) = \frac{N_1}{N} H(Y|X=v_1) + \frac{N_2}{N} H(Y|X=v_2) + \frac{N_3}{N} H(Y|X=v_3)$$</p>
+                        <p><strong>מדוע חובה לשקלל?</strong> תוחלת אי-הוודאות הצפויה למודל תלויה בהסתברות שדוגמה תגיע לענף מסוים. אם ענף 1 מכיל 98% מהאוכלוסייה והוא כאוטי ($H=1$), וענף 3 מכיל דוגמה בודדת וטהורה ($H=0$), לא ניתן למצע אותם שווה בשווה! המשקולת מבטיחה שהמדד משקף את חוסר הוודאות הממוצע האמיתי של המערכת.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: השוואת מדד האנטרופיה למדד Gini Impurity ב-CART</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> מדד אלטרנטיבי ומוכר לאנטרופיה לבחירת פיצולים בעצי החלטה נקרא Gini Impurity (המשמש באלגוריתם CART). מה ההבדל בין שני המדדים ברמת הביטוי המתמטי וקצב המעבר שלהם ממצב כאוטי למצב טהור?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        <strong>מדד האנטרופיה:</strong> $H(Y) = -\sum p_i \log_2(p_i)$. בבעיה בינארית מגיע לשיא של 1.0 כאשר $p=0.5$. כולל חישוב לוגריתמים, היקר יותר חישובית.<br>
+                        <strong>מדד Gini Impurity:</strong> $Gini(Y) = 1 - \sum p_i^2$. בבעיה בינארית עם חלוקה שווה: $Gini = 1 - (0.5^2 + 0.5^2) = 0.5$. מדד זה דורש רק פעולות כפל וחיסור, ולכן מהיר בהרבה חישובית.</p>
+                        <p>בפועל, שני המדדים מודדים רמת אי-טוהר (Impurity) ומביאים לתוצאות דומות מאוד בעץ, אך מדד האנטרופיה מעניש מעט יותר בחומרה תערובות ביניים בשל העקמומיות של פונקציית הלוגריתם.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: חישוב אנטרופיה עבור התפלגות אחידה של 4 מחלקות</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בהינתן מערכת שבה מתבצע סיווג ל-4 מחלקות שונות בדיוק באותו גודל (Uniform Distribution, רבע מהדוגמאות בכל מחלקה). הצב את הנתונים בנוסחת האנטרופיה והסבר מה הערך המקסימלי שהתקבל ומהי משמעותו בהתייחס למושג הביטים להצפנת מידע.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> נציב $k=4$ מחלקות עם הסתברות שווה $p_i = 0.25 = \frac{1}{4}$ לכל $i \in \{1, 2, 3, 4\}$:
+                        $$H(Y) = -\sum_{i=1}^4 p_i \log_2(p_i) = -4 \times \left(\frac{1}{4} \log_2\left(\frac{1}{4}\right)\right) = -\log_2(2^{-2}) = -(-2) = \mathbf{2.0 \text{ bits}}$$</p>
+                        <p><strong>משמעות המידע:</strong> התוצאה $H=2$ ביטים פירושה שכדי לזהות בוודאות לאיזו מבין 4 המחלקות השוות שייכת דוגמה כלשהי, נדרשות <strong>בדיוק 2 שאלות בינאריות (כן/לא) אופטימליות</strong> בממוצע (למשל: שאלה 1 - "האם המחלקה היא {1,2}?", שאלה 2 - "האם המחלקה היא 1?").</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: קוצר הראייה (Myopia) של Information Gain בצעד יחיד</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> תארו במילים פשוטות תרחיש היפותטי שבו הפחתת האנטרופיה עלולה להטעות בבחירת התכונות ולגרום לפיצול על תכונות משניות תוך התעלמות מתכונות שהיו מובילות לעץ רדוד יותר בשלבים מאוחרים יותר (קוצר הראייה החמדני).</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> נניח בעיה שבה פונקציית המטרה נקבעת לפי צירוף של שתי תכונות $A$ ו-$B$ (כגון קשר לוגי של שוויון $A=B$). בנפרד, לא לתכונה $A$ ולא לתכונה $B$ יש מתאם בודד עם התוצאה, ולכן עבור שתיהן $IG(A) = 0$ ו-$IG(B) = 0$.</p>
+                        <p>נניח שקיימת תכונה שלישית $C$, שהיא רעש מקרי לחלוטין שבמקרה במדגם האימון יש לה קורלציה חלשה מקרית המניבה $IG(C) = 0.02$. האלגוריתם החמדני, הרואה רק צעד אחד קדימה, יבחר ב-$C$ ויפצל לפיה, ויתעלם מ-$A$ ו-$B$ שרק שילובן המשותף בצעד הבא היה יוצר הפרדה של 100%! תופעה זו ממחישה את קוצר הראייה המובנה של חיפוש מקומי מבוסס $IG$.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-3">
+            <div class="space-y-6">
+                <!-- MCQ 3.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: מהי משמעות הנוסחה לחישוב האנטרופיה בסביבת למידת מכונה (עם שימוש בלוגריתם בבסיס 2)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '3.1')">
+                            <span>א. היא מתארת את כמות הביטים (שאלות תיאורטיות בינאריות) הממוצעת הדרושה כדי לקבוע בוודאות את הערך המוגרל מתוך קבוצת הנתונים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.1')">
+                            <span>ב. היא מסמלת את זמן הריצה הפולינומיאלי הנדרש להרצת עץ ההחלטה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.1')">
+                            <span>ג. היא מבטאת את כמות הענפים שיש לכל צומת באופן דטרמיניסטי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.1')">
+                            <span>ד. היא ממירה נתונים רציפים לנתונים בינאריים בלבד.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא א'.</strong> בתורת האינפורמציה של שאנון, לוגריתם בבסיס 2 מגדיר את כמות הביטים (מידע בינארי) הממוצעת הדרושה לקודד או לפענח את הערך הנכון מתוך ההתפלגות.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 3.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: נניח שהאנטרופיה של קבוצת אימון מסוימת לפני ביצוע כל פיצול עומדת על $H=0$. מה המסקנה החד משמעית מכך?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.2')">
+                            <span>א. לא קיימים נתונים כלל בקבוצת האימון ויש לעצור.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.2')">
+                            <span>ב. קבוצת האימון מורכבת מפיזור שווה בדיוק בין כל הסיווגים (תערובת מושלמת).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '3.2')">
+                            <span>ג. קבוצת האימון טהורה לחלוטין, כלומר כל הדוגמאות באותה קבוצה מחזיקות בדיוק באותה תווית (Label) מטרה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.2')">
+                            <span>ד. קרתה שגיאה מתמטית שכן אנטרופיה תמיד חיובית ומעלה מ-1.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> אנטרופיה שווה לאפס אם ורק אם אין שום אי-ודאות במערכת, כלומר הסתברות של מחלקה אחת היא 1.0 ושל השאר 0 (עלה טהור לחלוטין).</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 3.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: לפי מדד ה-Information Gain, איזה מן התרחישים הבאים יהפוך תכונה למועמדת המועדפת ביותר להיות שורש העץ?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.3')">
+                            <span>א. תכונה המניבה את ה-Information Gain הנמוך ביותר וקרוב לאפס.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.3')">
+                            <span>ב. תכונה שמפצלת את הנתונים לתת-קבוצות השומרות במדויק על ההתפלגות ההתחלתית.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '3.3')">
+                            <span>ג. תכונה הממקסמת את הערך של Information Gain, כלומר מפחיתה בצורה המשמעותית ביותר את האנטרופיה לאחר הפיצול.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.3')">
+                            <span>ד. תכונה שאינה דורשת שימוש ב-Remainder כלל.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> מטרת הפיצול היא לצמצם כאוס ואי-ודאות. לכן האלגוריתם שואף למקסם את $IG(A) = H(Y) - remainder(A)$, מה שמקדם עלים טהורים וקרובים יותר לקצה.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 3.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: בדוגמה המובאת מהחומרים, תכונת ה-"Type" (או "Shape") הניבה רווח אינפורמציה השווה לאפס ($IG=0$). מה משתמע מתוצאה זו?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.4')">
+                            <span>א. התכונה מפרידה את הנתונים בצורה אופטימלית ומוחלטת.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.4')">
+                            <span>ב. התכונה פגומה טכנית וחייבת להיות מושמטת מהמערכת כליל מסיבות טכניות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '3.4')">
+                            <span>ג. התכונה אינה מספקת שום תרומה מידעית (אינפורמטיבית) להבנת או לניבוי משתנה המטרה; הפיזור אחריה זהה לזה שלפניה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.4')">
+                            <span>ד. האנטרופיה המקורית הייתה אפס מלכתחילה.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> כאשר $IG=0$, פירוש הדבר שהאנטרופיה המותנית לאחר הפיצול ($remainder$) שווה במדויק לאנטרופיה ההתחלתית. הפיצול לא הפחית גרם אחד של אי-ודאות.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 3.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: מהי תכונת "הסכום" של ההסתברויות ($p_1, p_2, \dots, p_k$) בעת חישוב האנטרופיה לפי המשוואה הקלאסית?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '3.5')">
+                            <span>א. ההסתברויות חייבות להיות גדולות מאפס ולהסתכם תמיד ל-1.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.5')">
+                            <span>ב. סכומן יכול לנוע בטווח שבין מינוס אחת לאחת כדי לאפשר חישובים שונים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.5')">
+                            <span>ג. אין חשיבות לסכומן, כל עוד המספרים מייצגים כמות של דוגמאות טבעיות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '3.5')">
+                            <span>ד. הן חייבות להסתכם לכמות הדוגמאות הכללית ($N$).</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא א'.</strong> אלו הסתברויות של מרחב מאורעות שלם (מחלקות הסיווג הזרות), ולכן $\sum_{i=1}^k p_i = 1$ וכל $p_i \ge 0$.</p>
+                    </details>
+                </div>
+            </div>
+        </div>

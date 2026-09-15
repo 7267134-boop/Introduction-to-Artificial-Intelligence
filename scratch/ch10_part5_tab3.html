@@ -1,0 +1,239 @@
+            <!-- ============================================================== -->
+            <!-- TAB 10.3: אלגוריתמים מרכזיים - Value Iteration ו-Policy Iteration -->
+            <!-- ============================================================== -->
+            <section id="tab-3" class="tab-content space-y-8 hidden">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <span>יחידת לימוד 10.3</span>
+                            <span>•</span>
+                            <span>אלגוריתמי אופטימיזציה דינמית</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            אלגוריתמים מרכזיים: איטרציית ערך (VI) מול איטרציית מדיניות (PI)
+                        </h2>
+                        <p class="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed">
+                            הוכחת העתקת הכיווץ (Contraction Mapping) בנורמת $L_\infty$, משפט נקודת השבת של בנך, 
+                            סף העצירה $\epsilon \frac{1-\gamma}{\gamma}$, סיבוכיות פולינומית חזקה, ו-Modified Policy Iteration.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 1. Value Iteration Deep Dive -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-blue-50 text-blue-600 text-lg font-black">🌊</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                1. אלגוריתם איטרציית ערך (Value Iteration)
+                            </h3>
+                            <p class="text-xs text-slate-500">עדכון אסימפטוטי של תועלות באמצעות אופרטור בלמן</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            אלגוריתם <strong>איטרציית ערך (Value Iteration)</strong> הוא שיטה איטרטיבית המחשבת את ערכי התועלת האופטימליים $U^*(s)$ על ידי הפעלה חוזרת של משוואת האופטימליות של בלמן.
+                        </p>
+                        <p>
+                            <strong>מהלך האלגוריתם:</strong>
+                            1. מאתחלים את וקטור התועלות לערכים שרירותיים (לרוב אפסים: $U_0(s) = 0$ או לתגמול המיידי $U_0(s) = R(s)$).<br>
+                            2. בכל איטרציה $k+1$, מעדכנים את התועלת של כל מצב $s \in S$ על בסיס התועלות מהאיטרציה הקודמת:
+                        </p>
+                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                            $$U_{k+1}(s) \leftarrow R(s) + \gamma \max_{a \in A} \sum_{s'} P(s' \mid s, a) U_k(s')$$
+                        </div>
+                        <p>
+                            3. התהליך מבוצע במקביל לכל המצבים עד שמתקיים תנאי עצירה מסוים.
+                        </p>
+
+                        <!-- Contraction Mapping Proof Box -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-xs md:text-sm text-slate-800 space-y-3">
+                            <span class="font-black text-indigo-900 block text-sm">🔬 מדוע האלגוריתם מובטח להתכנס תמיד? (העתקת כיווץ ומשפט בנך)</span>
+                            <p>
+                                נגדיר את <strong>אופרטור בלמן</strong> $\mathcal{T}$ כפעולת העדכון שלעיל: $U_{k+1} = \mathcal{T}(U_k)$.<br>
+                                במרחב הווקטורי של התועלות המצויד ב<strong>נורמת המקסימום</strong> ($L_\infty$, המודדת את הפער המקסימלי במצב הבודד שבו ההפרש הגדול ביותר):
+                                $$||U - V||_\infty = \max_{s \in S} |U(s) - V(s)|$$
+                                הוכח מתמטית כי אופרטור בלמן מקיים את תכונת <strong>העתקת הכיווץ (Contraction Mapping)</strong>:
+                            </p>
+                            <div class="p-3 rounded-xl bg-slate-900 text-indigo-300 font-mono text-center text-sm">
+                                $$||\mathcal{T}(U) - \mathcal{T}(V)||_\infty \le \gamma ||U - V||_\infty$$
+                            </div>
+                            <p>
+                                <strong>משפט נקודת השבת של בנך (Banach Fixed-Point Theorem):</strong> מאחר שמרחב התועלות הוא מרחב מטרי שלם, ומאחר ש-$0 < \gamma < 1$, הפעלה חוזרת של העתקת כיווץ מתכנסת תמיד ל<strong>נקודת שבת יחידה בודדת</strong> ($U^*$). התכנסות זו מובטחת לכל נקודת אתחול $U_0$ ובקצב הנדסי!
+                            </p>
+                        </div>
+
+                        <!-- Stopping Threshold Box -->
+                        <div class="p-5 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs md:text-sm text-slate-800 space-y-2">
+                            <span class="font-black text-amber-900 block text-sm">⏱️ תנאי העצירה המדויק לסף שגיאה $\epsilon$:</span>
+                            <p>
+                                מאחר שההתכנסות היא אסימפטוטית, יש לקבוע מתי לעצור את האלגוריתם כך שהשגיאה ביחס לערך האמיתי $U^*$ לא תעלה על סף נתון $\epsilon$. המשפט המתמטי קובע כי אם השינוי בין שתי איטרציות עוקבות מקיים:
+                            </p>
+                            <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-center text-sm">
+                                $$||U_{k+1} - U_k||_\infty < \epsilon \cdot \frac{1 - \gamma}{\gamma}$$
+                            </div>
+                            <p>
+                                אז מובטח כי המרחק בין התועלת שחושבה $U_{k+1}$ לתועלת האופטימלית האמיתית $U^*$ קטן מ-$\epsilon$:
+                                $$||U_{k+1} - U^*||_\infty < \epsilon$$
+                                שימו לב לפקטור $\frac{1-\gamma}{\gamma}$: כאשר $\gamma$ קרוב מאוד ל-1 (למשל 0.99), סף העצירה נהיה מחמיר וקטן ביותר, מה שדורש איטרציות רבות יותר להשגת דיוק זהה.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Policy Iteration Deep Dive -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-purple-50 text-purple-600 text-lg font-black">🎯</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                2. אלגוריתם איטרציית מדיניות (Policy Iteration)
+                            </h3>
+                            <p class="text-xs text-slate-500">חיפוש ישיר במרחב המדיניות והתכנסות בסופיות מוחלטת</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            בעוד ש-Value Iteration פועל במרחב התועלות הרציף (שבו התכנסות מושלמת דורשת אינסוף צעדים), אלגוריתם <strong>Policy Iteration</strong> מתמקד ישירות בחיפוש במרחב הסופי של המדיניות האפשריות ($|A|^{|S|}$).
+                        </p>
+                        <p>
+                            האלגוריתם פועל בשני שלבים החוזרים על עצמם בלולאה עד להתכנסות:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <!-- Step 1: Policy Evaluation -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-black text-blue-700 text-sm block">
+                                    שלב 1: הערכת מדיניות (Policy Evaluation)
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    בהינתן המדיניות הנוכחית $\pi_k$, מחשבים את ערכי התועלת המדויקים שלה $U_k$ על ידי פתרון מערכת של $|S|$ משוואות ליניאריות:
+                                    $$U_k(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_k(s)) U_k(s')$$
+                                    שלב זה דורש היפוך מטריצה וסיבוכיותו היא $O(|S|^3)$.
+                                </p>
+                            </div>
+
+                            <!-- Step 2: Policy Improvement -->
+                            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <span class="font-black text-purple-700 text-sm block">
+                                    שלב 2: שיפור מדיניות (Policy Improvement)
+                                </span>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    מעדכנים את המדיניות לכל מצב על ידי ביצוע בחירה חמדנית (Greedy) לפי ה-$\arg\max$ על ערכי התועלת $U_k$ שחושבו:
+                                    $$\pi_{k+1}(s) \leftarrow \operatorname{argmax}_{a \in A} \sum_{s'} P(s' \mid s, a) U_k(s')$$
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Convergence & Monotonicity -->
+                        <div class="p-4 rounded-2xl bg-slate-100 border border-slate-200 text-xs md:text-sm text-slate-800 space-y-2">
+                            <strong class="font-black text-slate-900 block">תנאי העצירה והוכחת אי-מעגליות:</strong>
+                            <p>
+                                האלגוריתם עוצר ברגע שבו <strong>המדיניות אינה משתנה</strong> בין שתי איטרציות עוקבות:
+                                $$\pi_{k+1} = \pi_k$$
+                                <strong>האם ייתכן שהאלגוריתם ייכנס ללולאה אינסופית?</strong> לא! על פי <em>משפט שיפור המדיניות (Policy Improvement Theorem)</em>, בכל איטרציה התועלת המופקת מהמדיניות החדשה עדיפה מובהקת על הקודמת: $U^{\pi_{k+1}}(s) \ge U^{\pi_k}(s)$ לכל מצב $s$. מאחר שמספר המדיניות האפשריות הוא סופי ($|A|^{|S|}$) והתועלת היא מונוטונית עולה, האלגוריתם <strong>חייב לעצור</strong> בתוך מספר סופי של איטרציות (בדרך כלל 3–5 איטרציות בלבד!).
+                            </p>
+                        </div>
+
+                        <!-- Modified Policy Iteration -->
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs md:text-sm text-blue-950 space-y-1">
+                            <strong class="font-black block">גרסה מתקדמת: Modified Policy Iteration</strong>
+                            <p>
+                                שלב הערכת המדיניות המדויק ($O(|S|^3)$) יקר מאוד בעולמות גדולים. ב-Modified Policy Iteration, במקום לפתור את מערכת המשוואות במדויק, מבצעים רק מספר קטן של איטרציות עוקבות של Value Iteration (למשל 10 צעדים), ואז קופצים מיד לשלב שיפור המדיניות. שיטה זו נהנית מהמהירות של PI ומהעלות הזולה של VI.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. Head-to-Head Comparison Table -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600 text-lg font-black">📊</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                3. טבלת השוואה מקיפה: Value Iteration מול Policy Iteration
+                            </h3>
+                            <p class="text-xs text-slate-500">הכרעת ה-Trade-offs ההנדסיים בבחירת אלגוריתם</p>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
+                                    <th class="p-3.5 font-black">מאפיין הנדסי</th>
+                                    <th class="p-3.5 font-black text-blue-700">Value Iteration (VI)</th>
+                                    <th class="p-3.5 font-black text-purple-700">Policy Iteration (PI)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50/60 transition-colors">
+                                    <td class="p-3.5 font-bold text-slate-800">מוקד העדכון המרכזי</td>
+                                    <td class="p-3.5 text-slate-600">ערכי התועלת של המצבים: $U(s)$</td>
+                                    <td class="p-3.5 text-slate-600">המדיניות עצמה: פונקציית הפעולה $\pi(s)$</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/60 transition-colors">
+                                    <td class="p-3.5 font-bold text-slate-800">עלות חישוב לאיטרציה בודדת</td>
+                                    <td class="p-3.5 font-mono text-emerald-700 font-bold">$O(|S|^2 \cdot |A|)$ - זולה ומהירה במיוחד</td>
+                                    <td class="p-3.5 font-mono text-rose-700 font-bold">$O(|S|^3 + |S|^2 \cdot |A|)$ - יקרה בשל היפוך מטריצה</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/60 transition-colors">
+                                    <td class="p-3.5 font-bold text-slate-800">מספר איטרציות ממוצע להתכנסות</td>
+                                    <td class="p-3.5 text-slate-600">גבוה מאוד (עשרות עד מאות, תלוי ב-$\gamma$ וב-$\epsilon$)</td>
+                                    <td class="p-3.5 text-emerald-700 font-bold">נמוך מאוד (לרוב 2 עד 5 איטרציות בלבד!)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/60 transition-colors">
+                                    <td class="p-3.5 font-bold text-slate-800">תנאי עצירה</td>
+                                    <td class="p-3.5 text-slate-600">סף שגיאה מספרי: $||U_{k+1}-U_k||_\infty < \epsilon \frac{1-\gamma}{\gamma}$</td>
+                                    <td class="p-3.5 text-slate-600">מדויק ומוחלט: המדיניות אינה משתנה ($\pi_{k+1} = \pi_k$)</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50/60 transition-colors">
+                                    <td class="p-3.5 font-bold text-slate-800">הוכחת סיבוכיות תיאורטית</td>
+                                    <td class="p-3.5 text-slate-600">התכנסות ליניארית (הנדסית) של העתקת כיווץ</td>
+                                    <td class="p-3.5 text-slate-600">פולינומית חזקה (Strongly Polynomial - משפט Ye 2011) ל-$\gamma$ קבוע</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. Instructional Box for Simulation 10.3 -->
+                <div class="bg-gradient-to-r from-purple-900/40 via-blue-900/40 to-slate-900/40 border-2 border-purple-500/40 p-6 rounded-3xl shadow-xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="p-2.5 rounded-2xl bg-purple-500/20 text-purple-300 text-xl font-black">🏁</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-white">התנסות מעשית: מרוץ האלגוריתמים (VI מול PI)</h3>
+                            <p class="text-xs text-purple-200">השוואה חזותית בזמן אמת של התכנסות מפת חום מול חיצי מדיניות</p>
+                        </div>
+                    </div>
+                    <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                        בסימולציה שלפניכם מוצג אותו עולם מבוך $3 \times 3$ במקביל לשני האלגוריתמים. צד שמאל מריץ Value Iteration (מפת חום), וצד ימין מריץ Policy Iteration (חיצי כיוון).
+                    </p>
+                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-purple-400/20 space-y-2 text-xs text-slate-300">
+                        <strong class="text-purple-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
+                        <ul class="list-disc list-inside space-y-1 text-slate-400">
+                            <li><strong>כפתור "צעד איטרציה יחיד":</strong> לחצו פעם אחת לצפייה בשלב בודד בשני האלגוריתמים. שימו לב: ב-PI החצים מתיישרים ומתייצבים כבר אחרי 2–3 קליקים!</li>
+                            <li><strong>כפתור "הרץ מרוץ מלא":</strong> צפו במרוץ סימולטני. שימו לב כיצד מדד נורמת המקסימום $|| \Delta U ||$ דועך לאט ב-VI, בעוד PI מסיים בהרבה לפניו.</li>
+                            <li><strong>סליידר מקדם ההיוון ($\gamma$):</strong> בדקו כיצד הגדלת $\gamma$ מאיטה עוד יותר את התכנסות ה-VI אך כמעט ואינה משפיעה על מהירות ה-PI.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Simulation Container 10.3 -->
+                <div id="sim-10-3-container" dir="ltr" style="direction: ltr;"></div>
+
+                <!-- In-Tab Bottom Navigation -->
+                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+                    <button onclick="showTab('tab-2')"
+                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+                        <span>→ הקודם: 10.2 מדיניות, תועלת ומשוואות בלמן</span>
+                    </button>
+                    <button onclick="showTab('tab-4')"
+                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+                        <span>הבא: 10.4 ניתוח מעמיק של תרגילי מפתח ←</span>
+                    </button>
+                </div>
+            </section>

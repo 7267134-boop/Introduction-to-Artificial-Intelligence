@@ -1,0 +1,619 @@
+        <!-- ==================== REPO TAB 4 ==================== -->
+        <div id="repo-open-tab-4">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: מדוע גיזום בדיעבד (Post-Pruning) עדיף על גיזום מראש (Pre-Pruning)?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הסבירו מדוע גיזום בדיעבד (Post-Pruning) לרוב יעיל ובטוח יותר מגישת הגיזום-מראש (Pre-Pruning), כגון קביעת עומק מקסימלי או תנאי עצירה מוקדמת בעת בניית העץ. שלבו בתשובתכם את המושג של ה"אפקט האופקי" (Horizon Effect).</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> גיזום מראש (Pre-pruning) עוצר את צמיחת העץ בטרם עת על בסיס קריטריונים היוריסטיים מקומיים, כגון סף רווח מידע מינימלי ($\Delta IG < \epsilon$) או הגבלת עומק שרירותית. הבעיה המובנית בגישה זו היא <strong>אפקט האופק (Horizon Effect)</strong>: ייתכן מאוד שתכונה מסוימת תציג בשלב הנוכחי רווח מידע אפסי או זניח ($IG \approx 0$), אך פיצול לפיה יחשוף ברמה הבאה תכונות בעלות כושר הפרדה מושלם (כפי שקורה בפונקציית XOR או בעיות התלויות בצירוף משתנים). גיזום מראש "עיוור" לתבניות עתידיות אלו ויעצור את הלמידה מוקדם מדי (תת-התאמה).</p>
+                        <p>לעומת זאת, <strong>גיזום בדיעבד (Post-pruning)</strong> מאפשר לעץ לצמוח במלואו ולחשוף את כל יחסי הגומלין והתלויות המורכבות שמעבר לאופק. רק לאחר שהעץ השלם נבנה, אנו בוחנים "מלמטה למעלה" (Bottom-Up) אילו ענפים תורמים באופן מובהק לדיוק המודל ואילו ענפים מייצגים רעש בלבד, ומקצצים אותם בבטחה מבלי לפספס תבניות עומק.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: ניתוח פונקציית העלות $R_\alpha(T) = R(T) + \alpha|\tilde{T}|$ ומקרי הקיצון של $\alpha$</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> נתחו את הביטוי $R_\alpha(T) = R(T) + \alpha|\tilde{T}|$ ופרקו את משמעות חלקיו. מה משמעות המצב הקיצוני בו המשתמש קובע את $\alpha = 0$, ומה משמעות המצב שבו $\alpha$ נקבע כערך אינסופי? תארו את העצים שיתקבלו במצבי הקיצון הללו.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> זוהי פונקציית המטרה של <strong>Cost-Complexity Pruning (CART)</strong>:
+                        - $R(T)$: שגיאת הסיווג של העץ על הנתונים (Total misclassification rate).
+                        - $|\tilde{T}|$: מספר עלי הקצה (Leaves) של העץ, המהווה סמן ישיר לרמת המורכבות המבנית.
+                        - $\alpha \ge 0$: פרמטר עונש רגולטורי (Complexity Penalty), הקובע את ה"מחיר" שמשלמים עבור כל עלה נוסף בעץ.</p>
+                        <p><strong>ניתוח מקרי הקיצון:</strong><br>
+                        1. כאשר $\mathbf{\alpha = 0}$: אין שום קנס על מורכבות העץ ($R_0(T) = R(T)$). האלגוריתם ישאף אך ורק למזער את שגיאת האימון, והעץ האופטימלי שיתקבל יהיה <strong>העץ המלא המקסימלי ($T_{max}$)</strong> שהגיע להתאמת-יתר.<br>
+                        2. כאשר $\mathbf{\alpha \to \infty}$: העונש על כל עלה הוא אינסופי וגובר לחלוטין על שגיאת הסיווג. האלגוריתם ייאלץ לקצץ את כל הפיצולים עד שיישאר עם <strong>עלה בודד בלבד (שורש העץ המקורי המסווג לפי הרוב)</strong>, כלומר עץ בגודל 1 בעל מורכבות מינימלית.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: מודל בעל "שונות גבוהה" מול "הטיה גבוהה" במאזן ה-Bias-Variance</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> במאזן ה-Bias-Variance, מודלי למידה עלולים לחרוג מהאופטימום בדרכים שונות. הגדירו במילים שלכם מודל בעל "שונות גבוהה" לעומת מודל בעל "הטיה גבוהה", והסבירו מדוע עץ מפותל מגלם בתוכו את השונות הגבוהה בעוד מודל ליניארי פשוט נוטה להטיה גבוהה.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        <strong>הטיה (Bias):</strong> מייצגת את גודל השגיאה הנובע מהנחות פשטניות של המודל. מודל בעל "הטיה גבוהה" (כמו קו ישר או Decision Stump) מניח שהקשר בעולם הוא פשוט מאוד. אם המציאות מורכבת, המודל ייכשל הן באימון והן במבחן (Underfitting).<br>
+                        <strong>שונות (Variance):</strong> מייצגת את רגישות המודל לשינויים אקראיים בקבוצת האימון. מודל בעל "שונות גבוהה" מייצר תחזיות שונות לחלוטין אם נאמן אותו על מדגמים שונים מאותה התפלגות.</p>
+                        <p>עץ מפותל ועמוק מגלם שונות גבוהה משום שיש לו גמישות אינסופית להתאים את גבולות ההחלטה סביב כל נקודת רעש בודדת בקבוצת האימון המסוימת שקיבל. שינוי קל בנתונים יזיז את כל הגבולות המפותלים וישנה את כל מבנה העץ. לעומתו, מודל ליניארי קשיח וקבוע בצורתו, אינו מושפע מנקודות רעש בודדות (שונות נמוכה), אך מתקשה לתפוס תבניות לא-ליניאריות (הטיה גבוהה).</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: איסור השימוש בקבוצת האימון להערכת גיזום ב-REP</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> מדוע, מהבחינה המתודולוגית והסטטיסטית, אסור להשתמש באותו דאטה-סט (Training set) לבניית העץ ולשם בדיקת כדאיות הגיזום שלו (כמו בשיטת REP)? באילו כשלים של שינון רעשים המודל נתקל במקרה זה?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> בשיטת Reduced Error Pruning (REP), אנו מקצצים תת-עץ אם הסרתו אינה פוגעת בדיוק הסיווג. אם נבצע בדיקה זו על גבי קבוצת האימון, <strong>האלגוריתם לעולם לא יקצץ אף ענף!</strong></p>
+                        <p>הסיבה המתמטית לכך היא שהעץ המקורי נבנה באופן חמדני בדיוק כדי למקסם את הדיוק על קבוצת האימון ולהפוך את העלים לטהורים. הסרה של תת-עץ והחלפתו בהצבעת רוב של עלה יחיד יכולה רק להגדיל את כמות השגיאות על נתוני האימון (או במקרה הטוב להשאירן זהות). לכן, הערכה על גבי סט האימון תסבול מאותה הטיה עיוורת (Data Leakage / Confirmation Bias) של שינון הרעשים המקורי. חובה להשתמש ב-<strong>Validation Set</strong> נפרד ובלתי תלוי המשמש כ"בוחן אובייקטיבי" של יכולת ההכללה של המודל.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: המחיר של מעבר מעץ בודד לאנסמבל יער אקראי (Random Forest)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> אף ששיטות האנסמבל כגון Random Forest מצליחות להתגבר ברובן על בעיות ההתאמה של עץ בודד, מהו ה"מחיר" העיקרי שמשלם המשתמש (או המנתח) במעבר ממודל עץ החלטה יחיד ומגזום ליער הכולל מאות עצים? התייחסו בעיקר לפן ההסברתי (Interpretability).</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> המחיר העיקרי והכבד ביותר הוא <strong>אובדן מוחלט של היתרון ההסברתי (Interpretability & Explainability)</strong>. עץ החלטה בודד הוא מודל "קופסה לבנה" מובהק: ניתן להציג אותו לרופא או לשופט, להצביע על המסלול המדויק ולחלץ חוק לוגי ברור מדוע התקבלה ההחלטה (למשל: "החולה סווג בסיכון גבוה כי ערך הגלוקוז עלה על 140 וגילו מעל 60").</p>
+                        <p>ביער אקראי, ההחלטה היא שקלול רוב של מאות עצים שונים, שכל אחד מהם אומן על תת-קבוצה אחרת של דוגמאות ותכונות. המודל הופך בפועל ל<strong>"קופסה שחורה" (Black-box Model)</strong>: אין חוק לוגי בודד שניתן להראותו, קשה להסביר מדוע שונתה התחזית במקרה גבולי, ויש צורך בשיטות פוסט-הוק מורכבות (כגון SHAP או LIME) כדי להעריך חשיבות תכונות. בנוסף, עלות החישוב וזמן הניבוי גבוהים יותר.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-4">
+            <div class="space-y-6">
+                <!-- MCQ 4.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: מהו הסימפטום המרכזי אשר מעיד כי עץ ההחלטה נקלע למצב של התאמת-יתר (Overfitting) לנתונים?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.1')">
+                            <span>א. העץ פשוט ורדוד מדי ואינו מסוגל לתפוס את מורכבות הנתונים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '4.1')">
+                            <span>ב. העץ מדויק להפליא על נתוני האימון (לעיתים ללא שגיאות כלל), אך ביצועיו גרועים וכושלים לחלוטין בחיזוי דוגמאות מבחן חדשות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.1')">
+                            <span>ג. האלגוריתם נתקע בלולאה אינסופית בגלל עודף משתנים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.1')">
+                            <span>ד. העץ מייצר המלצות חיוביות בלבד ללא שום היררכיה מתמטית.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> המאפיין הקלאסי של Overfitting הוא פער חריף בין אפס שגיאות אימון לבין שגיאה גבוהה מאוד על נתוני המבחן, הנובע משינון רעשים וחריגים.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 4.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: בגישת Reduced Error Pruning (REP) לגיזום עצים, כיצד מחליט האלגוריתם אם לקצץ תת-עץ מסוים הממוקם מעל ענפים?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.2')">
+                            <span>א. הוא בודק האם מספר העלים קטן מפרמטר שהגדיר המשתמש באופן מקרי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '4.2')">
+                            <span>ב. התהליך בודק אם הסרת תת-העץ וסיווג הדוגמאות בעזרת החלטת רוב אינה פוגעת באחוזי הדיוק, כפי שהם נמדדים על קבוצת אימות (Validation set) נפרדת, וחותך אותו אם הדיוק לא יורד.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.2')">
+                            <span>ג. העץ נחתך רק אם הוא נוצר מתכונה מסוג רציף.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.2')">
+                            <span>ד. הוא מחשב שוב את רמות האנטרופיה המקוריות ומבטל אנטרופיות השוות לאפס.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> אלגוריתם REP מקצץ תת-עץ והופך אותו לעלה רוב אך ורק אם השגיאה על גבי קבוצת אימות נפרדת אינה גדלה כתוצאה מכך.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 4.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: כיצד נקרא המאזן הסטטיסטי המתאר מודל בעל רגישות מופרזת לחריגות בסט האימון (עצים עמוקים) אל מול חוסר-גמישות כוללת (עצים רדודים)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.3')">
+                            <span>א. The Precision-Recall Paradigm.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.3')">
+                            <span>ב. The Information Gain to Entropy ratio.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '4.3')">
+                            <span>ג. Bias-Variance Tradeoff (שיווי המשקל בין הטיות לשונות).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.3')">
+                            <span>ד. The Boolean Completeness problem.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> Bias-Variance Tradeoff הוא המאזן המרכזי בלמידת מכונה בין מודלים פשטניים בעלי הטיה גבוהה לבין מודלים מורכבים בעלי שונות גבוהה.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 4.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: בפונקציית העלות המופעלת ב-Cost-Complexity Pruning ($R_\alpha(T) = R(T) + \alpha|\tilde{T}|$), מהי משמעותו ותפקידו של הפרמטר $\alpha$ (Alpha)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.4')">
+                            <span>א. משקל המשתמש לצבעם של הנתונים כדי להפריד פריטים טוב יותר.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '4.4')">
+                            <span>ב. הוא פרמטר עונש המשמש כבקר המאזן; ערך גבוה שלו יוצר קנס כבד יותר על ריבוי עלים בעץ ומאלץ את המודל לכרות ענפים ולהפוך לפשוט וקומפקטי יותר.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.4')">
+                            <span>ג. קצב הלמידה (Learning rate) המסדיר באיזו מהירות העץ מחושב מחדש מאפס.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.4')">
+                            <span>ד. הוא מהווה פקטור הקובע האם להשתמש ב-Reduced Error Pruning או ב-Alpha Pruning.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> $\alpha$ הוא מקדם הרגולציה המטיל עונש על כמות העלים $|\tilde{T}|$. ככל שהוא גדל, העץ נדרש להיות קומפקטי ופשוט יותר כדי למזער את העלות הכוללת.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 4.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: כיצד פותר אלגוריתם מתקדם כגון יער אקראי (Random Forest) את בעיית השונות הגבוהה (Variance) שאופיינית לעצי החלטה בודדים?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.5')">
+                            <span>א. הוא מריץ אך ורק גיזום REP קשוח על כל עץ עד שהוא נשאר עם שורש בלבד.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '4.5')">
+                            <span>ב. הוא מאמן אוסף (אנסמבל) של עצים רבים ושונים על בסיס דגימות אקראיות של נתונים ותכונות, ומקבל את החלטתו על ידי הליך של הצעת רוב (מיצוע), דבר המסנן רעשים מקומיים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.5')">
+                            <span>ג. הוא מחליף את מנגנון ה-Information Gain במנגנון למידת חיזוק שמופעל על עצים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '4.5')">
+                            <span>ד. הוא מאפשר לעצים ליצור גרפים מעגליים אינסופיים כדי למנוע את הגעתם לסוף המסלול.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> שיטת Bagging ביער אקראי יוצרת מגוון רחב של עצים בלתי תלויים. שקלול הרוב מנטרל את השגיאות והשונות של עצים בודדים ומייצב את גבולות ההחלטה.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== REPO TAB 5 ==================== -->
+        <div id="repo-open-tab-5">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: פונקציית הזוגיות (Parity/XOR): מגבלת עץ ההחלטה מול יתרון גרף החלטה (BDD)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> הציגו בהרחבה את בעיית פונקציית הזוגיות (Parity) עבור $n$ משתנים. מדוע עץ החלטה נאלץ לגדול ל-$2^n$ עלים, וכיצד גרף החלטה (BDD) מצליח לכווץ את המבנה ל-DAG קומפקטי באמצעות שיתוף תתי-עצים?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> פונקציית הזוגיות (Parity) בודקת האם סכום הביטים הוא אי-זוגי. תכונה זו תלויה קריטית בכל אחד ואחד ממשתני הקלט: שינוי של כל ביט בודד הופך לחלוטין את התוצאה. בעץ החלטה רגיל, הענפים אינם מתאחדים לעולם. לכן העץ נאלץ לחקור כל מסלול בנפרד ולשכפל שוב ושוב את אותן בדיקות, מה שמחייב עץ בינארי שלם בעל $2^n$ עלים (עבור $n=3$: 7 צמתים פנימיים ו-8 עלים).</p>
+                        <p>לעומת זאת, ב<strong>גרף החלטה (Decision Graph / BDD)</strong>, צומת יכול להחזיק הורים מרובים (Multiple Parents). מסלולים שונים שהגיעו לאותו מצב זוגיות (סכום ביטים זוגי או אי-זוגי עד כה) מתמזגים לאותו צומת עצמו (Subtree Sharing). התוצאה היא גרף מכוון חסר מעגלים (DAG) בצורת יהלום קומפקטי הדורש 4 צמתים פנימיים בלבד עבור $n=3$, וחוסך צמיחה מעריכית.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: ניתוח מתמטי מלא לשאלת העדפת קפה ברשת בתי קפה</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בשאלת העדפת הקפה (10 דוגמאות: 6 אוהב, 4 לא אוהב), הראו את חישוב האנטרופיה $H(\text{Likes})$ ואת חישוב האנטרופיה המותנית של "כמות הקפה". מהי המסקנה האלגוריתמית מרווח מידע של $IG = 0.014$?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <strong>אנטרופיה כוללת:</strong> מתוך 10 דוגמאות יש 6 חיוביות ו-4 שליליות:
+                        $$H(\text{Likes}) = -0.6 \log_2(0.6) - 0.4 \log_2(0.4) = 0.444 + 0.528 = \mathbf{0.972 \text{ bits}}$$
+                        2. <strong>פיצול לפי כמות קפה:</strong>
+                        - קפה = רגיל (6 דוגמאות: 4 כן, 2 לא) &larr; $H(4/6, 2/6) = -0.67\log_2(0.67) - 0.33\log_2(0.33) \approx 0.918$.
+                        - קפה = כפול (4 דוגמאות: 2 כן, 2 לא) &larr; $H(2/4, 2/4) = 1.0$.
+                        3. <strong>אנטרופיה מותנית (Remainder):</strong>
+                        $$H(\text{Likes}|\text{Coffee}) = 0.6 \times 0.918 + 0.4 \times 1.0 = 0.551 + 0.4 = \mathbf{0.958 \text{ bits}}$$
+                        4. <strong>רווח מידע:</strong> $IG = 0.972 - 0.958 = \mathbf{0.014 \text{ bits}}$.<br>
+                        <strong>מסקנה אלגוריתמית:</strong> התכונה כמעט שאינה מפחיתה את אי-הוודאות (ירידה זניחה מ-0.972 ל-0.958). היא לא תיבחר לצומת מפתח בעץ ותהיה המועמדת הראשונה להסרה בגיזום.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: התאמת ספורט (Pilates vs Running) והוכחת $IG=0$ לתכונה בינארית</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בשאלת התאמת הספורט (8 דוגמאות: 5 פילאטיס, 3 ריצה), הוכיחו מדוע תכונת "זמן" עדיפה על תכונת "אנרגיה", והוכיחו מתי תכונה בינארית מניבה $IG=0$.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        אנטרופיה כוללת: $H(S) = -(5/8)\log_2(5/8) - (3/8)\log_2(3/8) = \mathbf{0.9544 \text{ bits}}$.<br>
+                        - פיצול לפי אנרגיה (עייף: 3 פילאטיס $\implies H=0$; ערני: 2 פילאטיס, 3 ריצה $\implies H=0.971$).
+                        $$remainder(\text{Energy}) = (3/8)\times 0 + (5/8)\times 0.971 = 0.6068 \implies IG = 0.9544 - 0.6068 = \mathbf{0.3476}$$
+                        - פיצול לפי זמן (בוקר: 2 פילאטיס, 2 ריצה $\implies H=1.0$; צהריים: 3 פילאטיס $\implies H=0$; ערב: 1 ריצה $\implies H=0$).
+                        $$remainder(\text{Time}) = (4/8)\times 1.0 + 0 + 0 = 0.5000 \implies IG = 0.9544 - 0.5000 = \mathbf{0.4544}$$
+                        מאחר ש-$IG(\text{Time}) = 0.4544 > IG(\text{Energy}) = 0.3476$, <strong>זמן נבחר לשורש</strong>.</p>
+                        <p><strong>הוכחת $IG=0$:</strong> אם תכונה בינארית $A$ מפצלת מדגם לשני חצאים שווים שבהם התפלגות המחלקות זהה בדיוק להתפלגות בשורש (למשל 50/50 בכל צד), אז $H(Y|A=v_1)=1$ ו-$H(Y|A=v_2)=1$. ה-Remainder יהיה $0.5(1)+0.5(1)=1.0$, ולכן $IG = H(Y) - 1.0 = 1.0 - 1.0 = \mathbf{0}$.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: חידת המתמחה המתחזה בקרדיולוגיה והוכחת שקילות העץ</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בחידת המתמחים והמתחזה בקרדיולוגיה, הסבירו את האלגוריתם לזיהוי המתחזה, והוכיחו מדוע עץ ההחלטה שייבנה ללא המתחזה זהה באיכותו ובמבנהו לעץ שנבנה עמו.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <strong>אלגוריתם הזיהוי:</strong>
+                        - שלב א': סריקת כל זוגות המתמחים $(A, B)$ ומציאת הזוג היחיד שתשובותיו הפוכות תמיד (למעט "לא יודע").
+                        - שלב ב': חישוב אחוזי הדיוק מול האבחנות האמיתיות. המתמחה האמיתי ידייק ב-$\ge 60\%$, ואילו המתחזה (העונה הפוך ממנו) ידייק ב-$\le 40\%$. המתמחה בעל הדיוק הנמוך הוא המתחזה.</p>
+                        <p>2. <strong>הוכחת שקילות העץ:</strong> אלגוריתם DTL מודד רווח מידע לפי האנטרופיה של תת-הקבוצות שנוצרות. היפוך של כל התוויות ("כן" ל"לא" ו"לא" ל"כן") מייצר בדיוק את אותן תת-קבוצות דוגמאות באותם גדלים ובאותה רמת טוהר.
+                        לפיכך: <strong>$IG(\text{Intern}) = IG(\text{Imposter})$</strong>.
+                        אם נסיר את המתחזה, האלגוריתם ישתמש במתמחה האמיתי באותם מקומות שבהם בחר קודם במתחזה. העץ שייבנה יהיה זהה לחלוטין במבנהו הטופולוגי, בעומקו ובדיוק הסיווג שלו (למעט היפוך סימבולי של תוויות הענפים), ולכן יכולת החיזוי של המודל לא תיפגע כלל.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: בניית עץ הסרטים: שבירת שוויונות והתמודדות עם כשל מיצוי תכונות</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> בשאלת בחירת הסרט (9 דוגמאות), תארו את תהליך שבירת השוויון בין "אקדחים" ל"ליצנים" בשורש, וכיצד האלגוריתם מתמודד עם כשל מיצוי תכונות בענף האחרון.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <strong>שבירת השוויון בשורש:</strong> חישוב השארית מראה כי $B(1/4)=B(3/4)$ וכן $B(2/5)=B(3/5)$. לכן לתכונות "אקדחים" ו"ליצנים" יש בדיוק את אותו $remainder$ ואותו $IG$. על פי כלל שבירת השוויון שהוגדר בשאלה ("העדיפו אקדחים על ליצנים"), האלגוריתם בוחר באקדחים כשאלת השורש.<br>
+                        2. <strong>כשל מיצוי תכונות (Attribute Exhaustion):</strong> בענף [אקדחים=לא &larr; קומדיה=לא &larr; ליצנים=לא], נותרו שתי דוגמאות סותרות (דוגמה 6 שהיא חיובית ודוגמה 3 שהיא שלילית). מאחר שכל שלוש התכונות (אקדחים, קומדיה, ליצנים) כבר נבדקו לאורך המסלול, מאגר התכונות התרוקן לחלוטין (תנאי עצירה 3 ב-DTL). האלגוריתם אינו יכול לפצל עוד, ומכריע באמצעות <strong>הצבעת רוב (MODE)</strong> של ענף האב או בחירה אפריורית בסיווג "לא אוהב".</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-5">
+            <div class="space-y-6">
+                <!-- MCQ 5.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: כאשר אנו נתקלים בבעיה מסוג פונקציית הזוגיות (Parity / XOR) עבור מערכת נתונים עם $n$ תכונות בוליאניות, מדוע עץ ההחלטה הסטנדרטי מתגלה כבלתי יעיל במיוחד?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '5.1')">
+                            <span>א. עץ כזה חייב לשכפל אינספור צמתים ותתי-עצים זהים בכל השבילים האפשריים שלו, וליצור מבנה עצום שגדל באופן אקספוננציאלי $2^n$ עלים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.1')">
+                            <span>ב. העץ אינו מסוגל מבחינה לוגית לפתור את הבעיה, לא משנה מה עומקו.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.1')">
+                            <span>ג. הפונקציה מחייבת שימוש במשתנים רציפים ועץ בוליאני ייכשל עקב המחסור בנתונים מספריים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.1')">
+                            <span>ד. לא ניתן לקצץ עץ זוגיות באמצעות אלגוריתמי גיזום קלאסיים (REP).</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא א'.</strong> בפונקציית זוגיות אין שום תכונה שמספקת רווח מידע מקומי ($IG=0$), ושינוי ביט יחיד הופך את הפלט. לכן עץ בינארי שלם בעל $2^n$ עלים הוא הפתרון היחיד בעץ, מה שמייצר שכפול עצום.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 5.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: מהו השינוי הארכיטקטוני העיקרי שמאפשר למבנה "גרף החלטה" (Decision Graph / BDD) להיות דחוס וחסכוני בהרבה מעץ לוגי טיפוסי בפונקציית XOR?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.2')">
+                            <span>א. גרף ההחלטה אינו מבוסס על אנטרופיה אלא על רשתות למידה עמוקה (Deep learning).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '5.2')">
+                            <span>ב. בניגוד לעץ שבו ענפים הולכים ומתפצלים לנצח, בגרף צומת יכול לקבל שורשים ממספר "הורים" שונים (Multiple parents), מה שמאפשר חיבור ומיזוג מחדש של תתי-עצים החולקים לוגיקה זהה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.2')">
+                            <span>ג. מותר ליצור מעגלים לוגיים לולאתיים פנימיים (Cycles) המספקים ריצות מרובות בתוך הגרף ללא התחלה וסוף.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.2')">
+                            <span>ד. הגרף מכיל רק עלים שחורים ולבנים ללא תוויות נוספות.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> גרף החלטה (DAG / BDD) מאפשר שיתוף תתי-עצים (Subtree Sharing): מסלולים שונים שהגיעו לאותו ערך זוגיות ביניים מתמזגים לאותו צומת עצמו, וחוסכים שכפול.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 5.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: על בסיס תרגול מתחזה בית החולים ופרמטרים מיותרים, אילו שתי תכונות מציגות רווח אינפורמציה (Information Gain) זהה באלגוריתם עצי ההחלטה?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.3')">
+                            <span>א. תכונות שמבוססות על מחלקות רנדומליות לחלוטין שמייצרות אפס רווח.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.3')">
+                            <span>ב. תכונה שמציגה 100% דיוק יחד עם תכונה נוספת שאקראית לחלוטין ב-50%.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '5.3')">
+                            <span>ג. תכונה מקורית (תשובת מתמחה אמיתי) לצד תכונה המכילה קורלציה הפוכה לחלוטין (המתחזה המספק תמיד את התשובה ההפוכה המדויקת), שכן שתיהן מפרידות את המידע לאותן קבוצות טהורות באותו יחס אינפורמטיבי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.3')">
+                            <span>ד. כל תכונה כפולה בעץ נמחקת, ולכן לא ניתן להשוות את הרווח המידעני שלהן.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong> רווח מידע תלוי רק בגודל תת-הקבוצות וברמת הטוהר שלהן, ולא בשמן הסימבולי של התוויות. היפוך עקבי של "כן" ו"לא" מייצר בדיוק את אותו פיצול סטטיסטי, ולכן $IG(A) = IG(\neg A)$.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 5.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: בדוגמה המעשית של בחירת קפה, תכונת "כמות קפה" (רגיל לעומת כפול) סיפקה רווח אינפורמציה מינימלי למדי ($IG = 0.014$). מה תהיה משמעות הופעתה בעץ ההחלטה הסופי?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.4')">
+                            <span>א. היא תשמש באופן כפוי כשורש העץ בגלל המרכזיות שלה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '5.4')">
+                            <span>ב. האלגוריתם ישתמש בה בשלבים מאוחרים מאוד ורק אם יהיו בה צמתים מרובי חוסר-בהירות, אם בכלל (לחלופין, היא הראשונה שתוסר בתהליכי גיזום).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.4')">
+                            <span>ג. רווח אינפורמציה חיובי מחייב שימוש בה כעלים טהורים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.4')">
+                            <span>ד. היא תשבור את רצף החישוב מכיוון שמספרה עומד מתחת לסף ה-0.1.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> תכונה בעלת $IG$ זעיר אינה תורמת להפרדה. היא תופיע בתחתית העץ אם בכלל, ובכל אלגוריתם גיזום מבוסס עלות היא תיגזם מיד.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 5.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: במצבים מעשיים כגון התרגול הקשור לבחירת סרט (Movie Preference), מה יקרה כאשר המערכת מזהה "שוויון" ברווח האינפורמציה של שתי תכונות נפרדות (לדוגמה, "אקדחים" ו-"ליצנים")?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.5')">
+                            <span>א. היא תחזיר תשובת "שגיאה" ותפסיק את הליך ה-ID3.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '5.5')">
+                            <span>ב. היא תזדקק לכלל הכרעת-שוויון אפריורי (Tie-breaking rule) המוכתב לה חיצונית, ותבחר לפיו (למשל, העדפה למקם "אקדחים" לפני "ליצנים").</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.5')">
+                            <span>ג. תבצע פיצול-כפול באותו צומת של ארבע אפשרויות במקביל.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '5.5')">
+                            <span>ד. תתעלם מכלל התכונות ותעבור לשאול על תכונת ה"ליצנים" הבלתי קשורה.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> במקרה של שוויון מדויק ב-$IG$, נדרש כלל הכרעה דטרמיניסטי מוגדר מראש (כגון סדר אלפביתי או סדר הופעת התכונות במסד הנתונים).</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== REPO TAB 6 ==================== -->
+        <div id="repo-open-tab-6">
+            <div class="space-y-4">
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 1: שלוש פקודות העצירה של אלגוריתם DTL וההבדל בין default ל-MODE</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> נתחו את שלוש פקודות העצירה של אלגוריתם DTL והסבירו את ההבדל העדין בין החזרת ערך ברירת מחדל של קבוצת האב לבין החזרת החלטת רוב של הדוגמאות הנוכחיות.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <code>examples is empty &rarr; return default</code>: מתרחש כאשר לאף דוגמה באימון לא היה הערך הספציפי של התכונה. מאחר שאין שום דוגמה מקומית, אין אפשרות לחשב רוב, ולכן מחזירים את רוב קבוצת האב שהועבר בפרמטר <code>default = MODE(parent_examples)</code>.<br>
+                        2. <code>all examples have same classification &rarr; return classification</code>: עלה טהור מושלם שאינו מצריך שום המשך בדיקה.<br>
+                        3. <code>attributes is empty &rarr; return MODE(examples)</code>: מוצו כל התכונות האפשריות לבדיקה לאורך המסלול, אך נותרו דוגמאות בעלות סיווגים מעורבים. כאן מחשבים רוב <strong>מתוך הדוגמאות שהגיעו לצומת הנוכחי בלבד</strong>, שכן הן מייצגות את ההתפלגות המקומית המדויקת ביותר בהינתן כל התנאים שנבדקו עד כה.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2: השוואה ארכיטקטונית בין ID3, C4.5, CART ו-Random Forest</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> השוו בין ארבעת מודלי עצי ההחלטה המרכזיים (ID3, C4.5, CART, Random Forest) במונחי קריטריון פיצול, מבנה העץ ומנגנון התמודדות עם התאמת-יתר.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        - <strong>ID3:</strong> משתמש ב-Information Gain, עץ רב-ענפי, ללא גיזום מובנה (נעצר בעלים טהורים ונוטה ל-Overfitting).<br>
+                        - <strong>C4.5:</strong> משתמש ב-Gain Ratio לנטרול הטיה כנגד תכונות מרובות קטגוריות, תומך בערכים רציפים ובערכים חסרים, וכולל גיזום מובנה מבוסס הערכת שגיאה.<br>
+                        - <strong>CART:</strong> מייצר עצים בינאריים בלבד (Binary splits), משתמש במדד Gini Impurity (לסיווג) או שונות (לרגרסיה), ומיישם Cost-Complexity Pruning עם פרמטר $\alpha$.<br>
+                        - <strong>Random Forest:</strong> אנסמבל של מאות עצי CART עצמאיים המאומנים על דגימות Bootstrap אקראיות של נתונים ותכונות, וממצע את התחזיות להורדת שונות ללא פגיעה בהטיה.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 3: כוונון פרמטר ה-$\alpha$ ב-Cost-Complexity Pruning</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> כיצד שיטת ה-Cost-Complexity Pruning מאפשרת לחוקר לבחור את רמת המורכבות האופטימלית של העץ באמצעות כוונון הפרמטר $\alpha$?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> פונקציית העלות $R_\alpha(T) = R(T) + \alpha|\tilde{T}|$ מייצרת עבור כל ערך של $\alpha$ עץ משנה אופטימלי יחיד. ככל ש-$\alpha$ גדל מ-0 ועד אינסוף, האלגוריתם מקצץ בשלבים את ה"חוליות החלשות ביותר" (צמתים שמגדילים את השגיאה במידה המועטה ביותר ביחס לכמות העלים שנחסכת).</p>
+                        <p>בפועל, החוקר משתמש ב<strong>אימות צולב (K-Fold Cross-Validation)</strong>: מריצים את הגיזום עבור מגוון ערכי $\alpha$, ומודדים את שגיאת החיזוי על קבוצות האימות. הערך $\alpha^*$ שמביא למינימום של שגיאת האימות (תחתית עקומת ה-U במאזן Bias-Variance) נבחר כפרמטר הסופי, והעץ המוגזם לפיו נבחר כמודל הייצור.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 4: יתרונות עצי החלטה בעולם הרפואי והמשפטי (Explainability)</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> מדוע עצי החלטה נחשבים למודלים קלים לאינטרפרטציה ומהם היתרונות של הצגתם כחוקי IF-THEN בעולם העסקי והרפואי?</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong> עצי החלטה מחקים את תהליך קבלת ההחלטות האנושי: שאלה &larr; תשובה &larr; שאלת המשך &larr; מסקנה. בעולם הרפואי והמשפטי, לא די בכך שמודל ידייק – חובה להסביר <strong>מדוע</strong> הוא קיבל החלטה (Right to Explanation תחת תקנות GDPR).</p>
+                        <p>המרת מסלול העץ למערכת חוקים לוגית מסוג <code>IF-THEN</code> מאפשרת לרופא לבקר את ההיגיון הקליני, לוודא שהמודל אינו נסמך על מתאמים מזויפים (Spurious Correlations), ולהסביר למטופל את הנימוקים לטיפול המוצע.</p>
+                    </div>
+                </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 5: אלגוריתם בניית עץ החלטה שלם מנתוני טבלת אימון גולמית</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>שאלה מלאה:</strong> סכמו את הצעדים המתמטיים המדויקים הדרושים לבניית עץ החלטה מנתוני טבלת אימון גולמית מתחילתה ועד סופה.</p>
+                        <p><strong>תשובה אקדמית מפורטת:</strong>
+                        1. <strong>חישוב אנטרופיה התחלתית:</strong> חישוב $H(\text{Current})$ לפי התפלגות תוויות המטרה בקבוצה הנוכחית.<br>
+                        2. <strong>חישוב Remainder לכל תכונה:</strong> עבור כל תכונה זמינה $A$, חלוקת הנתונים לתת-קבוצות לפי ערכי $A$, חישוב האנטרופיה המקומית בכל ענף, ושקלול סכום האנטרופיות לפי גודל תת-הקבוצות.<br>
+                        3. <strong>בחירת התכונה הטובה ביותר:</strong> חישוב $IG(A) = H(\text{Current}) - remainder(A)$ ובחירת התכונה הממקסמת $IG$.<br>
+                        4. <strong>יצירת צומת ופיצול:</strong> הצבת התכונה כשורש תת-העץ ויצירת ענף לכל ערך אפשרי שלה.<br>
+                        5. <strong>בדיקת תנאי עצירה בכל ענף:</strong> אם ענף ריק &larr; החזרת רוב האב; אם כל הדוגמאות מאותו סיווג &larr; יצירת עלה טהור; אם נגמרו התכונות &larr; החזרת רוב מקומי; אחרת &larr; קריאה רקורסיבית לשלב 1 עם תת-הקבוצה ומאגר התכונות שהוסרה ממנו התכונה הנוכחית.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <div id="repo-mcq-tab-6">
+            <div class="space-y-6">
+                <!-- MCQ 6.1 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 1: מהו מספר הפונקציות הבוליאניות השונות עבור $n=4$ תכונות בינאריות?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.1')">
+                            <span>א. $2^4 = 16$ פונקציות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '6.1')">
+                            <span>ב. $2^{2^4} = 2^{16} = 65,536$ פונקציות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.1')">
+                            <span>ג. $4^2 = 16$ פונקציות.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.1')">
+                            <span>ד. $16^2 = 256$ פונקציות.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> לפי נוסחת מרחב ההשערות הבוליאני $|\mathcal{H}| = 2^{2^n}$, עבור $n=4$ מקבלים $2^{2^4} = 2^{16} = 65,536$.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 6.2 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 2: מהו התנאי שבו ערך האנטרופיה $B(q)$ של משתנה בוליאני שווה בדיוק ל-0 ביטים?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.2')">
+                            <span>א. כאשר $q = 0.5$ (חלוקה שווה לחלוטין).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '6.2')">
+                            <span>ב. כאשר $q = 0$ או $q = 1$ (כל הדוגמאות שייכות לאותו סיווג).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.2')">
+                            <span>ג. כאשר מספר הדוגמאות בקבוצת האימון שואף לאינסוף.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.2')">
+                            <span>ד. כאשר רווח המידע $IG$ מגיע ל-1.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> כאשר כל הדוגמאות שייכות לאותו סיווג (100% או 0%), אין שום אי-ודאות במערכת והאנטרופיה היא $0$. ב-$q=0.5$ האנטרופיה היא מקסימלית ושווה ל-1.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 6.3 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 3: מה תפקידו של ה-Validation Set בגיזום Reduced Error Pruning (REP)?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.3')">
+                            <span>א. לאמן את העץ הראשוני במקום קבוצת האימון.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '6.3')">
+                            <span>ב. לספק הערכה בלתי מוטה האם קיצוץ תת-עץ משמר או משפר את דיוק הסיווג על נתונים שלא שימשו לבנייתו.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.3')">
+                            <span>ג. לחשב את האנטרופיה של תכונת השורש בשלב ההתחלתי.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.3')">
+                            <span>ד. לשבור שוויונות ברווח המידע בעת בניית העץ.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> קבוצת האימות משמשת מבחן אובייקטיבי כדי לוודא שקיצוץ הענף אינו פוגע ביכולת ההכללה לנתונים חדשים.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 6.4 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 4: איזו תכונה נבחרה לשורש עץ ההמתנה במסעדה (12 דוגמאות אימון) ומדוע?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.4')">
+                            <span>א. תכונת ה-Type כי יש לה 4 ענפים שונים.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '6.4')">
+                            <span>ב. תכונת Patrons (סועדים) משום שהניבה את רווח המידע המקסימלי ($IG = 0.541$ ביטים).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.4')">
+                            <span>ג. תכונת Price משום שהיא תכונה מספרית רציפה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.4')">
+                            <span>ד. תכונת Hungry בגלל בחירה אקראית שרירותית של האלגוריתם.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> Patrons יצרה ענפי None ו-Some טהורים לחלוטין והניבה $IG = 0.541$, הגבוה ביותר מבין כל 10 התכונות.</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 6.5 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 5: מדוע יערות אקראיים (Random Forests) מציגים בדרך כלל ביצועי הכללה עדיפים על עץ החלטה יחיד ומגזום?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.5')">
+                            <span>א. הם מבטלים את הצורך בלמידה מונחית ומסתמכים על למידה בלתי מונחית.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '6.5')">
+                            <span>ב. הם ממצעים תחזיות של מאות עצים עצמאיים שאומנו על תתי-מדגמים ותכונות שונות, ובכך מפחיתים דרמטית את השונות (Variance) ללא עלייה חדה בהטיה.</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.5')">
+                            <span>ג. הם משתמשים אך ורק בעצים בעומק 1 (Decision Stumps).</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '6.5')">
+                            <span>ד. הם מבצעים חיפוש ממצה על כל מרחב ההשערות של $2^{2^n}$ עצים.</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ב'.</strong> שיטת ה-Ensemble של Bagging מנטרלת את אי-היציבות והשונות של עצים בודדים על ידי מיצוע תחזיות רבות, מה שמוביל להכללה יציבה ומדויקת בהרבה.</p>
+                    </details>
+                </div>
+            </div>
+        </div>
+
+    </div>

@@ -34,7 +34,7 @@ window.initSim7_2 = function (containerId) {
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">☢️</span>
                             <h3 class="text-xl font-black text-white">עולם הסוכן הגרעיני וחידת המתקן</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">תרגיל 2 שיעור 7</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">תרגול מודרך מקיף</span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-400 mt-1">
                             מידול עולם סוכן בסריג 2x2, אילוצי חיישנים פיזיקליים, והוכחת היעדר אורניום ברזולוציה.

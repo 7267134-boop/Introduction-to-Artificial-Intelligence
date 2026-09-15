@@ -182,7 +182,7 @@ class Sim15AStarLab {
                         <div class="bg-slate-850/80 rounded-2xl border border-slate-800/80 p-4 flex-1">
                             <h5 class="text-xs font-bold text-amber-300 mb-1 flex items-center gap-1.5">
                                 <span>💡</span>
-                                <span>תובנת המורה הפרטי על ההיוריסטיקה:</span>
+                                <span>תובנה פדגוגית על ההיוריסטיקה:</span>
                             </h5>
                             <div id="sim15-tutor-explanation" class="text-xs text-slate-300 leading-relaxed space-y-1.5">
                                 טוען ניתוח...

@@ -6,10 +6,10 @@
  * 1. Mode 1: מעבדת האחדה ובקרת מופעים (Martelli-Montanari Unification & Occur Check):
  *    - פירוק משוואות (Decomposition), ביטול סמלים זהים, הצבת משתנים.
  *    - הדגמת זיהוי התנגשות (Clash) וזיהוי לולאה אינסופית בבקרת מופעים (Occur Check: x = f(x)).
- * 2. Mode 2: חידת הדר המאושרת (Lucky Hadar - תרגיל 6 משיעור 7):
+ * 2. Mode 2: חידת הדר המאושרת (תרגול מעמיק 6):
  *    - 11 צעדי רזולוציה מלאים עם הצבות האחדה θ = {x/Hadar, y/Math}.
  *    - גזירת סתירה מלאה [] המוכיחה כי הדר מאושרת!
- * 3. Mode 3: חידת הקמפוס, הקורסים והבניינים (תרגיל 5 משיעור 7):
+ * 3. Mode 3: חידת הקמפוס, הקורסים והבניינים (תרגול מעמיק 5):
  *    - הדגמת תהליך הסקולמיזציה: פונקציות סקולם S(x), S_3(x,y) מול קבועים S_0, S_1, S_2.
  *    - הסבר שקילות ספיקות (Equisatisfiability) מול שקילות לוגית.
  */
@@ -117,7 +117,7 @@ window.initSim7_5 = function (containerId) {
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🧬</span>
                             <h3 class="text-xl font-black text-white">מנוע האחדה MGU ועץ רזולוציה ב-FOL</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">תרגילים 5 ו-6 שיעור 7</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">תרגול מודרך מקיף</span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-400 mt-1">
                             אלגוריתם מרטלי-מונטנרי, בקרת מופעים (Occur Check), פונקציות סקולם, והוכחת חידת הדר המאושרת.

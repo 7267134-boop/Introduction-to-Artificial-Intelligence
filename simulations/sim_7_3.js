@@ -82,7 +82,7 @@ window.initSim7_3 = function (containerId) {
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🔍</span>
                             <h3 class="text-xl font-black text-white">חדר החקירות של תעלומת הרצח ומנוע רזולוציה לינארית</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">תרגיל 3 שיעור 7</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">תרגול מודרך מקיף</span>
                         </div>
                         <p class="text-xs md:text-sm text-slate-400 mt-1">
                             חקירת 4 חשודים ברצח של דן, המרת עדויות ל-9 פסוקיות CNF, והוכחה ממוקדת באמצעות Linear & Unit Resolution.
