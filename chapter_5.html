@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="he" dir="rtl">
 
 <head>
@@ -150,6 +150,90 @@
         }
 
         /* Sidebar Toggle Flap */
+                /* Animations for Sidebar Mesh & Shimmer (Inspired by 'Other Courses' button) */
+        @keyframes silver-waves {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .silver-waves-bg {
+            background: linear-gradient(105deg,
+                transparent 20%, rgba(255, 255, 255, 0.35) 25%, transparent 30%,
+                rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0.35) 50%,
+                transparent 55%, rgba(255, 255, 255, 0.25) 70%, transparent 75%);
+            background-size: 200% 100%;
+            animation: silver-waves 3.5s linear infinite;
+        }
+
+        @keyframes warm-ambient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar-animated-mesh {
+            background: linear-gradient(135deg, #fffdf8 0%, #fef8ec 25%, #fff2e0 50%, #fef5e7 75%, #fffbf2 100%);
+            background-size: 250% 250%;
+            animation: warm-ambient-shift 12s ease infinite;
+        }
+
+        /* Sidebar Toggle Flap */
+                /* Animations for Sidebar Mesh & Shimmer (Inspired by 'Other Courses' button) */
+        @keyframes silver-waves {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .silver-waves-bg {
+            background: linear-gradient(105deg,
+                transparent 20%, rgba(255, 255, 255, 0.35) 25%, transparent 30%,
+                rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0.35) 50%,
+                transparent 55%, rgba(255, 255, 255, 0.25) 70%, transparent 75%);
+            background-size: 200% 100%;
+            animation: silver-waves 3.5s linear infinite;
+        }
+
+        @keyframes warm-ambient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar-animated-mesh {
+            background: linear-gradient(135deg, #fffdf8 0%, #fef8ec 25%, #fff2e0 50%, #fef5e7 75%, #fffbf2 100%);
+            background-size: 250% 250%;
+            animation: warm-ambient-shift 12s ease infinite;
+        }
+
+        /* Sidebar Toggle Flap */
+                /* Animations for Sidebar Mesh & Shimmer (Inspired by 'Other Courses' button) */
+        @keyframes silver-waves {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .silver-waves-bg {
+            background: linear-gradient(105deg,
+                transparent 20%, rgba(255, 255, 255, 0.35) 25%, transparent 30%,
+                rgba(255, 255, 255, 0.75) 45%, rgba(255, 255, 255, 0.35) 50%,
+                transparent 55%, rgba(255, 255, 255, 0.25) 70%, transparent 75%);
+            background-size: 200% 100%;
+            animation: silver-waves 3.5s linear infinite;
+        }
+
+        @keyframes warm-ambient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar-animated-mesh {
+            background: linear-gradient(135deg, #fffdf8 0%, #fef8ec 25%, #fff2e0 50%, #fef5e7 75%, #fffbf2 100%);
+            background-size: 250% 250%;
+            animation: warm-ambient-shift 12s ease infinite;
+        }
+
+        /* Sidebar Toggle Flap */
         #sidebar-toggle-btn {
             position: fixed;
             top: 50%;
@@ -157,82 +241,120 @@
             z-index: 45;
             width: 1.6rem;
             height: 4.2rem;
-            background-color: #1e293b;
-            color: #cbd5e1;
+            background: linear-gradient(135deg, #fffdf8, #fef3c7);
+            color: #d97706;
             border-radius: 0.6rem 0 0 0.6rem;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: -3px 0 10px rgba(0, 0, 0, 0.25);
-            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, color 0.2s;
-            border: 1px solid #334155;
+            box-shadow: -3px 0 10px rgba(217, 119, 6, 0.15);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s, color 0.2s;
+            border: 1px solid #fcd34d;
             border-right: none;
         }
-
         #sidebar-toggle-btn:hover {
-            background-color: #3b82f6;
-            color: #ffffff;
+            background: linear-gradient(135deg, #fef3c7, #fed7aa);
+            color: #b45309;
         }
-
         body:not(.sidebar-collapsed) #sidebar-toggle-btn {
             right: 20rem;
         }
-
         body.sidebar-collapsed #sidebar-toggle-btn {
             right: 0;
-            border-right: 1px solid #334155;
+            border-right: 1px solid #fcd34d;
             border-radius: 0.6rem 0 0 0.6rem;
         }
-
         body:not(.sidebar-collapsed) #sidebar-toggle-icon {
             transform: rotate(180deg);
         }
-
         #sidebar-toggle-icon {
             transition: transform 0.3s ease;
         }
 
-        /* Sidebar Nav Buttons */
+        /* Sidebar Nav Buttons & Warm Theme */
+        .warm-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .warm-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .warm-scroll::-webkit-scrollbar-thumb {
+            background: #fde68a;
+            border-radius: 9999px;
+        }
+        .warm-scroll::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
         .nav-group-title {
             font-size: 0.72rem;
             font-weight: 800;
-            color: #64748b;
+            color: #b45309;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            margin-bottom: 0.6rem;
+            margin-bottom: 0.5rem;
             padding-right: 0.5rem;
         }
-
         .nav-btn {
             display: flex;
             align-items: center;
             width: 100%;
             text-align: right;
-            padding: 0.75rem 1rem 0.75rem 2.8rem;
+            padding: 0.65rem 0.85rem 0.65rem 2.8rem;
             border-radius: 0.75rem;
-            color: #cbd5e1;
+            color: #57534e;
             transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            font-size: 0.92rem;
-            font-weight: 500;
-            background: transparent;
-            border: 1px solid transparent;
+            font-size: 0.90rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(251, 191, 36, 0.22);
+            position: relative;
         }
-
         .nav-btn:hover {
-            background-color: #1e293b;
-            color: #ffffff;
-            border-color: #334155;
-            padding-right: 1.25rem;
+            background-color: rgba(254, 243, 199, 0.85);
+            color: #9a3412;
+            border-color: #fcd34d;
+            padding-right: 1.1rem;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08);
+        }
+        .nav-btn.active-nav {
+            background: linear-gradient(135deg, #fed7aa 0%, #fde68a 50%, #fbd38d 100%);
+            color: #7c2d12;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(234, 88, 12, 0.12), 0 1px 3px rgba(245, 158, 11, 0.08);
+            border: 1px solid #fcd34d;
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-btn.active-nav::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg,
+                transparent 20%, rgba(255, 255, 255, 0.6) 40%, transparent 60%);
+            background-size: 200% 100%;
+            animation: silver-waves 3.5s linear infinite;
+            pointer-events: none;
+        }
+        .nav-btn.active-nav span {
+            position: relative;
+            z-index: 1;
+        }
+        .nav-btn.active-nav ~ button.q-btn-hint,
+        .active-nav ~ .q-btn-hint {
+            background-color: #ffffff !important;
+            color: #c2410c !important;
+            border-color: #fcd34d !important;
+            box-shadow: 0 2px 6px rgba(234, 88, 12, 0.15) !important;
         }
 
-        .nav-btn.active-nav {
-            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-            color: #ffffff;
-            font-weight: 700;
-            box-shadow: 0 4px 14px -2px rgba(37, 99, 235, 0.4);
-            border-color: #60a5fa;
-        }
+
+
+
+
+
 
         /* Callout / Concept Boxes */
         .concept-box {
@@ -531,18 +653,21 @@
     <!-- ============================================================== -->
     <!-- 1. SIDEBAR NAVIGATION DRAWER                                   -->
     <!-- ============================================================== -->
-    <aside
-        class="w-80 bg-darker text-slate-300 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-slate-800/80">
+    <aside class="sidebar-animated-mesh w-80 text-stone-700 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-amber-200/80 relative overflow-hidden">
+        <!-- Ambient Silver Waves Shimmer Layer (Inspired by 'Other Courses' button) -->
+        <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-30 z-0"></div>
         <!-- Sidebar Header -->
-        <div class="p-5 border-b border-slate-800/90 bg-darker">
-            <h1 class="text-xl font-black text-white tracking-tight leading-tight whitespace-nowrap">
-                מבוא לבינה <span class="text-blue-500">מלאכותית</span>
+        <div class="relative z-10 p-4 border-b border-amber-200/70 bg-white/45 backdrop-blur-md">
+            <h1 class="text-xl font-black text-stone-900 tracking-tight leading-tight whitespace-nowrap">
+                מבוא לבינה <span class="bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">מלאכותית</span>
             </h1>
-            <p class="text-xs text-slate-400 mt-1.5 font-medium">פרק 5: בעיות סיפוק אילוצים (CSPs)</p>
+            <p class="text-xs text-stone-600 mt-2 font-medium leading-relaxed">
+                פרק 5: הרחבות מתקדמות בסיפוק אילוצים וחיפוש מקומי. אלגוריתם Min-Conflicts, מבני גרף מיוחדים, Tree-CSP, אלגוריתמי כיוון ופתרון בעיות אילוצים מורכבות במרחבי מצבים.
+            </p>
         </div>
 
         <!-- Navigation Links List -->
-        <div class="flex-1 overflow-y-auto dark-scroll p-4 pb-20 space-y-1">
+        <div class="relative z-10 flex-1 overflow-y-auto warm-scroll p-3 space-y-1">
             <div class="nav-group-title">נושאי הלימוד של פרק 5</div>
 
             <!-- Tab 1 -->
@@ -551,7 +676,7 @@
                     <span>🧩 5.1 יסודות פורמליים ו-Factored CSP</span>
                 </button>
                 <button onclick="showQuestions('tab-1', '5.1 יסודות פורמליים ו-Factored CSP', event)"
-                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
                     title="שאלות מנחות ותרגול יחידה 5.1">
                     ❓
                 </button>
@@ -563,7 +688,7 @@
                     <span>⚡ 5.2 הפצת אילוצים (AC-3 עד AC-2001)</span>
                 </button>
                 <button onclick="showQuestions('tab-2', '5.2 הפצת אילוצים (AC-3 עד AC-2001)', event)"
-                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
                     title="שאלות מנחות ותרגול יחידה 5.2">
                     ❓
                 </button>
@@ -575,7 +700,7 @@
                     <span>🌳 5.3 חיפוש Backtracking, יוריסטיקות ומבט לאחור</span>
                 </button>
                 <button onclick="showQuestions('tab-3', '5.3 חיפוש Backtracking, יוריסטיקות ומבט לאחור', event)"
-                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
                     title="שאלות מנחות ותרגול יחידה 5.3">
                     ❓
                 </button>
@@ -587,7 +712,7 @@
                     <span>🌐 5.4 טופולוגיה, עצים, חיפוש מקומי ומעברי פאזה</span>
                 </button>
                 <button onclick="showQuestions('tab-4', '5.4 טופולוגיה, עצים, חיפוש מקומי ומעברי פאזה', event)"
-                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
                     title="שאלות מנחות ותרגול יחידה 5.4">
                     ❓
                 </button>
@@ -599,13 +724,13 @@
                     <span>✍️ 5.5 פתרון בחינות מאסטר (תשבץ ומספרים זרים)</span>
                 </button>
                 <button onclick="showQuestions('tab-5', '5.5 פתרון בחינות מאסטר (תשבץ ומספרים זרים)', event)"
-                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
                     title="שאלות מנחות ותרגול יחידה 5.5">
                     ❓
                 </button>
             </div>
 
-            <hr class="border-slate-800/80 my-3 opacity-60">
+            <hr class="border-amber-200/60 my-2.5 opacity-80">
 
             <div class="nav-group-title">סיכום ואינדקס מושגים</div>
 
@@ -617,17 +742,24 @@
             </div>
         </div>
 
-        <!-- Sidebar Footer Navigation Buttons -->
-        <div class="p-3 border-t border-slate-800/90 bg-darker grid grid-cols-2 gap-2">
-            <a href="chapter_4.html"
-                class="py-2.5 px-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 group border border-slate-700/80 shadow-sm text-center">
-                <span class="transform group-hover:translate-x-0.5 transition-transform font-mono text-xs">→</span>
-                <span>לפרק הקודם</span>
-            </a>
-            <a href="chapter_6.html"
-                class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 group border border-blue-400/30 text-center">
-                <span>לפרק הבא</span>
-                <span class="transform group-hover:-translate-x-0.5 transition-transform font-mono text-xs">←</span>
+        <div class="relative z-10 p-2.5 border-t border-amber-200/70 bg-white/50 backdrop-blur-md space-y-1.5 mt-auto">
+            <!-- Row 1: Previous (Soft Rose) & Next (Soft Sage/Emerald) Buttons with Subtle Shimmer -->
+            <div class="grid grid-cols-2 gap-1.5">
+                <a href="chapter_4.html" class="relative overflow-hidden py-1.5 px-2 rounded-lg bg-gradient-to-r from-rose-100 via-rose-50 to-rose-100 hover:from-rose-200 hover:to-rose-100 text-rose-900 font-bold text-[11px] shadow-xs hover:shadow-rose-400/20 transition-all flex items-center justify-center gap-1 group border border-rose-300/80 text-center">
+                    <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-40"></div>
+                    <span class="relative z-10 transform group-hover:translate-x-0.5 transition-transform font-mono text-xs">→</span>
+                    <span class="relative z-10">לפרק הקודם</span>
+                </a>
+                <a href="chapter_6.html" class="relative overflow-hidden py-1.5 px-2 rounded-lg bg-gradient-to-r from-emerald-100 via-emerald-50 to-teal-100 hover:from-emerald-200 hover:to-teal-100 text-emerald-950 font-bold text-[11px] shadow-xs hover:shadow-emerald-400/20 transition-all flex items-center justify-center gap-1 group border border-emerald-300/80 text-center">
+                    <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-40"></div>
+                    <span class="relative z-10">לפרק הבא</span>
+                    <span class="relative z-10 transform group-hover:-translate-x-0.5 transition-transform font-mono text-xs">←</span>
+                </a>
+            </div>
+            <!-- Row 2: Back to Main Menu (Soft Sky/Blue Full-Width Button with Subtle Shimmer) -->
+            <a href="index.html" class="relative overflow-hidden w-full py-1.5 px-3 rounded-lg bg-gradient-to-r from-blue-100 via-sky-50 to-indigo-100 hover:from-blue-200 hover:to-indigo-100 text-blue-950 font-bold text-[11px] shadow-xs hover:shadow-blue-400/20 transition-all flex items-center justify-center border border-blue-300/80 text-center">
+                <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-40"></div>
+                <span class="relative z-10">בחזרה לתפריט הראשי</span>
             </a>
         </div>
     </aside>

@@ -205,6 +205,30 @@
             if (e.target === document.getElementById('info-modal')) closeModal();
         });
 
+        // Mobile touch & click support for station popovers:
+        // First tap opens popover, second tap (or tapping inside popover) navigates
+        document.querySelectorAll('.station-wrapper').forEach(wrapper => {
+            wrapper.addEventListener('click', function(e) {
+                if (e.target.closest('.station-popover') || wrapper.classList.contains('touch-active')) {
+                    return; // Allow navigation to chapter
+                }
+                if (window.innerWidth < 1024 || 'ontouchstart' in window) {
+                    const isAlreadyActive = wrapper.classList.contains('touch-active');
+                    document.querySelectorAll('.station-wrapper.touch-active').forEach(w => w.classList.remove('touch-active'));
+                    if (!isAlreadyActive) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        wrapper.classList.add('touch-active');
+                    }
+                }
+            });
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.station-wrapper')) {
+                document.querySelectorAll('.station-wrapper.touch-active').forEach(w => w.classList.remove('touch-active'));
+            }
+        });
+
         // Initialize Lucide Icons & MathJax typesetting
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof lucide !== 'undefined') {

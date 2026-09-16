@@ -1,11 +1,11 @@
-$chapters = 1, 2, 3, 4, 5, 7, 8, 9, 10, 11
-foreach ($c in $chapters) {
-    $txt = [System.IO.File]::ReadAllText("chapter_$c.html", [System.Text.Encoding]::UTF8)
-    $m = [regex]::Match($txt, 'function\s+toggleSidebar[\s\S]*?(?=\n\s*function)')
-    Write-Host "=== CH $c toggleSidebar ==="
-    if ($m.Success) {
-        Write-Host $m.Value.Trim()
-    } else {
-        Write-Host "NOT FOUND"
-    }
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+
+8..11 | ForEach-Object {
+    $ch = $_
+    $file = "chapter_$ch.html"
+    $c = [System.IO.File]::ReadAllText($file, [System.Text.Encoding]::UTF8)
+    Write-Host "CH $ch has sidebar-toggle-btn: " $c.Contains("sidebar-toggle-btn")
+    Write-Host "CH $ch has toggleSidebar: " $c.Contains("toggleSidebar")
+    Write-Host "CH $ch has nav-btn: " $c.Contains("nav-btn")
+    Write-Host "CH $ch has .active-nav: " $c.Contains("active-nav")
 }
