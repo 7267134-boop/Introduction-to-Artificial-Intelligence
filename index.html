@@ -1,0 +1,1482 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מבוא לבינה מלאכותית (20551) | מסע למידה אינטראקטיבי</title>
+    <meta name="description" content="שער הכניסה האינטראקטיבי לקורס מבוא לבינה מלאכותית (20551) - מפת מסלול למידה, 11 פרקים מלאים, סימולציות קוד ויזואליות, שאלות אמריקאיות ומאגר הכנה לבחינה">
+
+    <!-- Google Fonts: Heebo & Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- MathJax 3 Configuration & CDN for mathematical formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        calmBg: '#f8fafc',
+                        cardBg: '#ffffff',
+                        textMain: '#1e293b',
+                        textMuted: '#64748b',
+                        accentBlue: '#0ea5e9',
+                        accentIndigo: '#6366f1',
+                        accentEmerald: '#10b981',
+                        accentAmber: '#f59e0b',
+                        accentRose: '#f43f5e',
+                        accentPurple: '#8b5cf6'
+                    },
+                    fontFamily: {
+                        sans: ['Heebo', 'system-ui', 'sans-serif'],
+                        mono: ['Rubik', 'monospace']
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'dash': 'dash 20s linear infinite'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-6px)' }
+                        },
+                        dash: {
+                            'to': { strokeDashoffset: '-1000' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            font-family: 'Heebo', sans-serif;
+            position: relative;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ambient Dot Pattern */
+        .grid-dots {
+            background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.05) 1px, transparent 0);
+            background-size: 28px 28px;
+        }
+
+        /* Glassmorphism Classes */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
+        }
+
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .glass-card-hover:hover {
+            transform: translateY(-4px) scale(1.015);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.12), 0 8px 16px -4px rgba(0, 0, 0, 0.04);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+
+        /* Animations for Other Courses button */
+        @keyframes silver-waves {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .silver-waves-bg {
+            background: linear-gradient(105deg,
+                transparent 20%, rgba(255, 255, 255, 0.4) 25%, transparent 30%,
+                rgba(255, 255, 255, 0.8) 45%, rgba(255, 255, 255, 0.4) 50%,
+                transparent 55%, rgba(255, 255, 255, 0.3) 70%, transparent 75%);
+            background-size: 200% 100%;
+            animation: silver-waves 3s linear infinite;
+        }
+
+        @keyframes spin-gold {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .gold-spin-bg {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            padding: 3px;
+            background: conic-gradient(from 0deg, #f59e0b, #fbbf24, #fef08a, #ea580c, #fed7aa, #ffffff, #f59e0b);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: spin-gold 4s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Track Road Path Styles */
+        .roadmap-track {
+            fill: none;
+            stroke: #fed7aa;
+            stroke-width: 44;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .roadmap-track-border {
+            fill: none;
+            stroke: #fb923c;
+            stroke-width: 52;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.8;
+        }
+
+        .roadmap-track-center {
+            fill: none;
+            stroke: #ffffff;
+            stroke-width: 4;
+            stroke-dasharray: 14 12;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: dash 35s linear infinite;
+        }
+
+        /* Bulletproof Stacking Context for Road Station Rows and Cards */
+        .station-row {
+            position: relative;
+            z-index: 10;
+        }
+        .station-row:hover,
+        .station-row:focus-within {
+            z-index: 50;
+        }
+        .station-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+        .station-wrapper:hover,
+        .station-wrapper:focus-within {
+            z-index: 99999 !important;
+        }
+        .station-popover {
+            z-index: 100000 !important;
+        }
+
+        /* Smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+    </style>
+
+    <!-- Theme Manager Script -->
+    <script src="theme-manager.js"></script>
+</head>
+
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/20 text-slate-800">
+
+    <!-- Soft ambient background dots -->
+    <div class="pointer-events-none fixed inset-0 grid-dots z-0"></div>
+
+    <!-- Header / Hero Section (relative container holding absolute buttons) -->
+    <header class="relative w-full flex flex-col items-center justify-center z-20 pt-16 sm:pt-20 pb-4 px-4">
+        
+        <!-- Theme Toggle Button (Absolute: stays at top, does not scroll over roadmap) -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" title="מצב תצוגה: רגיל (לחץ למצב לילה)"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg transition-all duration-300 hover:scale-110 border border-slate-300/70 bg-white/70 backdrop-blur-md text-slate-800"
+            style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);">
+            ☀️
+        </button>
+
+        <!-- Top Left Glass Button for Other Courses (Absolute: stays at top, does not scroll over roadmap) -->
+        <a href="https://all-the-courses.pages.dev/"
+            class="absolute top-4 left-4 sm:top-6 sm:left-6 z-30 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-2xl hover:shadow-amber-400/30 hover:-translate-y-1 hover:scale-105 w-24 h-24 sm:w-32 sm:h-32 overflow-hidden"
+            title="מעבר לכל הקורסים של התואר">
+            <!-- Spinning Golden Amber Border -->
+            <div class="gold-spin-bg"></div>
+
+            <div class="bg-white/35 backdrop-blur-xl rounded-full w-full h-full relative z-10 flex flex-col items-center justify-center border border-amber-200/60 hover:bg-white/50 transition-all duration-500 shadow-[0_8px_32px_rgba(245,158,11,0.08)] text-center p-2 overflow-hidden">
+                <!-- Silver Waves Layer -->
+                <div class="absolute inset-0 silver-waves-bg pointer-events-none z-0"></div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 mb-1 rounded-full bg-amber-100/80 flex items-center justify-center text-amber-700 group-hover:bg-gradient-to-br group-hover:from-amber-400 group-hover:to-orange-500 group-hover:text-white transition-all duration-500 shadow-inner relative z-20">
+                    <i data-lucide="library" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-[13px] font-bold text-amber-950 group-hover:text-amber-700 transition-colors leading-tight relative z-20">
+                    לקורסים<br>נוספים
+                </span>
+            </div>
+        </a>
+
+        <div class="text-center w-full max-w-4xl mx-auto flex flex-col items-center">
+            
+            <!-- Main Title Glass Container -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full mb-4 relative overflow-hidden transition-all duration-300">
+                <!-- Decorative background radial blob -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Interactive Course Badge -->
+                <div id="course-badge" onclick="toggleWhyCourse()"
+                    class="inline-flex items-center gap-2 cursor-pointer mb-4 px-5 py-1.5 rounded-full bg-amber-50 text-amber-800 hover:bg-amber-600 hover:text-white font-bold tracking-wide text-xs sm:text-sm border border-amber-200 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>ברוכים הבאים :) לחצו כאן למידע על האתר</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-800 mb-3 drop-shadow-sm">
+                    מבוא לבינה מלאכותית
+                </h1>
+                
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-amber-50/80 text-amber-900 font-mono text-xs sm:text-sm font-bold mb-4 border border-amber-200/70">
+                    <span>COURSE: INTRODUCTION TO ARTIFICIAL INTELLIGENCE, 20551</span>
+                </div>
+
+                <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+                    שער הכניסה האינטראקטיבי: מפת מסלול הלמידה המלאה, סיכומים מקיפים לכל 11 הפרקים, סימולציות קוד ויזואליות, מאות שאלות אמריקאיות להטמעה והכנה יסודית למבחן.
+                </p>
+
+                <!-- Collapsible Course Details Accordion -->
+                <div id="course-info-card" class="hidden text-right mt-6 pt-6 border-t border-slate-200/80 transition-all duration-500">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="compass" class="w-4 h-4 text-amber-600"></i>
+                                מבנה הקורס והמסלול
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                11 פרקים המקיפים את עמודי התווך של הבינה המלאכותית: מחיפוש קלאסי, דרך לוגיקה וסיפוק אילוצים, ועד תהליכי החלטה מרקוביים ועצי החלטה.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-4 h-4 text-amber-600"></i>
+                                סימולציות חיות
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                לכל פרק מוטמעת סימולציית JavaScript אינטראקטיבית הממחישה את אופן פעולת האלגוריתמים בזמן אמת, צעד אחר צעד.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="target" class="w-4 h-4 text-amber-600"></i>
+                                מוכנות למבחן
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                מאות שאלות אמריקאיות עם הסבר מפורט לכל מסיח, דפי נוסחאות וטבלאות השוואה מהירות לקראת בחינת הגמר.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Area: Dashboard with Learning Roadmap & Summary/Exam Wings -->
+    <main class="container mx-auto px-4 relative z-10 flex-1 flex flex-col justify-center">
+        <div class="w-full flex flex-col lg:flex-row items-stretch justify-between gap-5 max-w-7xl mx-auto">
+
+            <!-- ============================================== -->
+            <!-- 1. LEFT SIDE: מסלול הפרקים המלא (72% width)    -->
+            <!-- ============================================== -->
+            <section class="w-full lg:w-[72%] flex flex-col items-center relative order-2 lg:order-1 h-full">
+                
+                <!-- Board Frame Container (overflow-visible to prevent popover clipping) -->
+                <div class="glass-card rounded-3xl p-3 sm:p-5 w-full h-full relative overflow-visible border-orange-100/80 shadow-xl flex flex-col justify-between">
+                    
+                    <!-- Roadmap Header Indicator Banner (Compact) -->
+                    <div class="w-full flex items-center justify-between pb-2.5 mb-3 border-b border-orange-200/60 relative z-10">
+                        <div class="flex items-center gap-2">
+                            <span class="flex h-2.5 w-2.5 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+                            </span>
+                            <h2 class="text-sm sm:text-base font-black text-slate-800 tracking-tight">
+                                מפת מסלול הלמידה: פרקים 1 עד 11
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-[11px] font-bold text-slate-500">
+                            <span class="px-2.5 py-0.5 bg-orange-100/90 text-orange-900 rounded-full border border-orange-200/80">11 תחנות • רצף עוקב ומובנה</span>
+                        </div>
+                    </div>
+
+                    <!-- Roadmap Board Interactive Area with SVG Centered Road Track & Animated Shuttles -->
+                    <div class="relative w-full overflow-visible py-1">
+                        
+                        <!-- ============================================== -->
+                        <!-- The SVG Road (Centered Exactly Through Cards)  -->
+                        <!-- ============================================== -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block" preserveAspectRatio="none" viewBox="0 0 1000 410">
+                            <defs>
+                                <linearGradient id="road-surface-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.95" />
+                                    <stop offset="50%" stop-color="#fed7aa" stop-opacity="0.9" />
+                                    <stop offset="100%" stop-color="#ffedd5" stop-opacity="0.95" />
+                                </linearGradient>
+                                <filter id="road-shadow" x="-5%" y="-5%" width="110%" height="110%">
+                                    <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#ea580c" flood-opacity="0.1" />
+                                </filter>
+                            </defs>
+
+                            <!-- Road Outer Border & Shadow -->
+                            <path d="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                  fill="none" stroke="#fdba74" stroke-width="50" stroke-linecap="round" stroke-linejoin="round" filter="url(#road-shadow)" />
+
+                            <!-- Road Main Surface Ribbon -->
+                            <path d="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                  fill="none" stroke="url(#road-surface-grad)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" />
+
+                            <!-- Animated Center Dashed Line -->
+                            <path d="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                  fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="12 10" stroke-linecap="round" stroke-linejoin="round"
+                                  class="roadmap-track-center" />
+
+                            <!-- Crosswalk 1: Between Station 2 and 3 -->
+                            <g transform="translate(615, 45)">
+                                <rect x="0" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="7" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="14" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="21" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <!-- Animated Pedestrian Crossing -->
+                                <circle cx="10" cy="20" r="3.5" fill="#1e293b">
+                                    <animate attributeName="cy" values="6;34;6" dur="6s" repeatCount="indefinite" />
+                                </circle>
+                                <circle cx="10" cy="20" r="1.5" fill="#f59e0b">
+                                    <animate attributeName="cy" values="6;34;6" dur="6s" repeatCount="indefinite" />
+                                </circle>
+                            </g>
+
+                            <!-- Crosswalk 2: Between Station 6 and 7 -->
+                            <g transform="translate(365, 185)">
+                                <rect x="0" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="7" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="14" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="21" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <!-- Animated Pedestrian Crossing -->
+                                <circle cx="12" cy="10" r="3.5" fill="#0284c7">
+                                    <animate attributeName="cy" values="34;6;34" dur="7s" repeatCount="indefinite" />
+                                </circle>
+                                <circle cx="12" cy="10" r="1.5" fill="#ffffff">
+                                    <animate attributeName="cy" values="34;6;34" dur="7s" repeatCount="indefinite" />
+                                </circle>
+                            </g>
+
+                            <!-- Crosswalk 3: Near Station 10 -->
+                            <g transform="translate(485, 325)">
+                                <rect x="0" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="7" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="14" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                                <rect x="21" y="0" width="3.5" height="40" fill="#ffffff" opacity="0.9" rx="1" />
+                            </g>
+
+                            <!-- Autonomous Moving AI Shuttle 1 (Cyan / Tech) -->
+                            <g>
+                                <circle cx="0" cy="0" r="9" fill="#0284c7" stroke="#ffffff" stroke-width="2" />
+                                <circle cx="0" cy="0" r="4" fill="#38bdf8" />
+                                <circle cx="5" cy="0" r="1.5" fill="#ffffff" />
+                                <animateMotion path="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                               dur="18s" repeatCount="indefinite" rotate="auto" />
+                            </g>
+
+                            <!-- Autonomous Moving AI Shuttle 2 (Amber / Fast Agent) -->
+                            <g>
+                                <circle cx="0" cy="0" r="8" fill="#ea580c" stroke="#ffffff" stroke-width="2" />
+                                <circle cx="0" cy="0" r="3.5" fill="#fde047" />
+                                <circle cx="4" cy="0" r="1.5" fill="#ffffff" />
+                                <animateMotion path="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                               dur="22s" begin="-7s" repeatCount="indefinite" rotate="auto" />
+                            </g>
+
+                            <!-- Autonomous Moving AI Shuttle 3 (Emerald / Logic Bot) -->
+                            <g>
+                                <circle cx="0" cy="0" r="7.5" fill="#059669" stroke="#ffffff" stroke-width="1.8" />
+                                <circle cx="0" cy="0" r="3" fill="#34d399" />
+                                <animateMotion path="M 940 65 L 80 65 Q 20 65 20 135 Q 20 205 80 205 L 920 205 Q 980 205 980 275 Q 980 345 920 345 L 200 345" 
+                                               dur="20s" begin="-14s" repeatCount="indefinite" rotate="auto" />
+                            </g>
+                        </svg>
+
+                        <!-- ============================================== -->
+                        <!-- 11 Station Cards (Grid Rows Centered on Track) -->
+                        <!-- ============================================== -->
+                        <div class="relative z-10 space-y-7 sm:space-y-8 py-2">
+
+                            <!-- ================= ROW 1 (Chapters 1 -> 2 -> 3 -> 4, Right to Left) ================= -->
+                            <div class="station-row grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-center relative z-10 hover:z-50">
+                                
+                                <!-- Station 1: Chapter 1 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_1.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-sky-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-sky-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <circle cx="50" cy="20" r="12" fill="#0284c7" />
+                                                <line x1="50" y1="32" x2="25" y2="60" stroke="#0284c7" stroke-width="4" />
+                                                <line x1="50" y1="32" x2="75" y2="60" stroke="#f97316" stroke-width="4" stroke-dasharray="4,3" />
+                                                <circle cx="25" cy="65" r="10" fill="#38bdf8" />
+                                                <circle cx="75" cy="65" r="10" fill="#fdba74" />
+                                            </svg>
+                                        </div>
+                                        <!-- Top Badge & Arrow -->
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200">
+                                                תחנה 1
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-sky-600 transition-colors"></i>
+                                        </div>
+                                        <!-- Title & Short Summary -->
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 1: יסודות וחיפוש עיוור
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                סוכנים רציונליים, מרחב מצבים, ואלגוריתמי BFS, DFS, UCS, DLS ו-IDDFS.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover (Clicking anywhere navigates to chapter) -->
+                                    <div onclick="window.location.href='chapter_1.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-0 translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-sky-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-sky-100 text-sky-800">תחנה 1 מתוך 11</span>
+                                            <span class="text-xs font-bold text-sky-600">מבוא וחיפוש בסיסי</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 1: יסודות, סוכנים וחיפוש עיוור</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            הגדרת סוכן אינטליגנטי (PEAS), מרחב מצבים $S$, עץ חיפוש מול גרף חיפוש, והשוואת ביצועים: שלמות, אופטימליות וסיבוכיות זמן ומקום ($O(b^d)$, $O(bd)$) ב-BFS, DFS, UCS, DLS ו-IDDFS.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">PEAS / סביבות</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">BFS / DFS</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">UCS ($g(n)$)</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">IDDFS</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 1 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 2: Chapter 2 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_2.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-emerald-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-emerald-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <path d="M10 80 Q 30 20 50 60 T 90 20" fill="none" stroke="#059669" stroke-width="4" />
+                                                <circle cx="50" cy="60" r="7" fill="#10b981" />
+                                                <circle cx="90" cy="20" r="8" fill="#f59e0b" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                                תחנה 2
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-emerald-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 2: חיפוש מיודע ו-*A
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                פונקציות יוריסטיות, אלגוריתם *A, קבילות ועקביות, טיפוס גבעות ואופטימיזציה.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_2.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-0 translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-emerald-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800">תחנה 2 מתוך 11</span>
+                                            <span class="text-xs font-bold text-emerald-600">חיפוש יוריסטי ואופטימיזציה</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 2: יוריסטיקות, *A וחיפוש מקומי</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            פונקציית הערכה $f(n) = g(n) + h(n)$, תנאי קבילות ($h(n) \le h^*(n)$) לעצים ותנאי עקביות (מונוטוניות) לגרפים, לצד טיפוס גבעות (Hill Climbing), הרפיה מדומה ואלגוריתמים גנטיים.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">אלגוריתם $A^*$</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">קבילות $h(n) \le h^*$</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">עקביות (מונוטוניות)</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Hill Climbing</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 2 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 3: Chapter 3 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_3.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-amber-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-amber-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <polygon points="50,15 20,45 80,45" fill="#f59e0b" />
+                                                <polygon points="20,55 50,85 80,55" fill="#0284c7" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800 border border-amber-200">
+                                                תחנה 3
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-amber-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 3: משחקים יריבותיים
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                משחקי שני שחקנים סכום-אפס, עצי Minimax, גיזום אלפא-בטא והערכת מצב.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_3.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-0 translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-amber-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-100 text-amber-800">תחנה 3 מתוך 11</span>
+                                            <span class="text-xs font-bold text-amber-600">משחקים ותורת ההחלטות</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 3: עצי משחק, Minimax וגיזום $\alpha$-$\beta$</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            מידול משחקים דטרמיניסטיים סכום-אפס (MAX מול MIN), אלגוריתם Minimax המלא, הוכחת גיזום אלפא-בטא ($\alpha \ge \beta$), חיתוך עומק ופונקציית הערכה יוריסטית $Eval(s)$.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Minimax</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">גיזום $\alpha$-$\beta$</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">הערכת מצב</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">חיתוך עומק</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 3 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 4: Chapter 4 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_4.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-purple-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-purple-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <rect x="25" y="25" width="50" height="50" rx="8" fill="#9333ea" />
+                                                <circle cx="40" cy="40" r="4" fill="#fff" />
+                                                <circle cx="60" cy="60" r="4" fill="#fff" />
+                                                <circle cx="50" cy="50" r="4" fill="#fff" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-800 border border-purple-200">
+                                                תחנה 4
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-purple-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 4: יריבותי מתקדם ו-CSP
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                משחקים עם סיכוי (Expectiminimax), חיתוך עומק, ומבוא לסיפוק אילוצים.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_4.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-0 translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-purple-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-purple-100 text-purple-800">תחנה 4 מתוך 11</span>
+                                            <span class="text-xs font-bold text-purple-600">משחקי מזל ומבוא לאילוצים</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 4: Expectiminimax וגישור ל-CSP</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            שילוב גורמי מזל (קוביות, קלפים), צמתי סיכוי (Chance Nodes), חישוב תוחלת ערך $\sum P(s') \cdot V(s')$, ומבוא לניסוח פורמלי של בעיות סיפוק אילוצים.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Expectiminimax</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">צמתי סיכוי</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">משחקי מזל</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">מבוא ל-CSP</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 4 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- ================= ROW 2 (Chapters 5 -> 6 -> 7 -> 8, Right to Left) ================= -->
+                            <div class="station-row grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-center relative z-10 hover:z-50">
+                                
+                                <!-- Station 5: Chapter 5 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_5.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-rose-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-rose-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <circle cx="30" cy="30" r="8" fill="#e11d48" />
+                                                <circle cx="70" cy="30" r="8" fill="#10b981" />
+                                                <circle cx="50" cy="70" r="8" fill="#3b82f6" />
+                                                <line x1="30" y1="30" x2="70" y2="30" stroke="#f43f5e" stroke-width="3" />
+                                                <line x1="30" y1="30" x2="50" y2="70" stroke="#f43f5e" stroke-width="3" />
+                                                <line x1="70" y1="30" x2="50" y2="70" stroke="#f43f5e" stroke-width="3" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-200">
+                                                תחנה 5
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-rose-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 5: פתרון בעיות CSP
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                אלגוריתם Backtracking, היוריסטיקות MRV, LCV, Degree, ואימות Forward Checking.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_5.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-rose-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800">תחנה 5 מתוך 11</span>
+                                            <span class="text-xs font-bold text-rose-600">סיפוק אילוצים (CSPs)</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 5: חיפוש נסיגה ואילוצי קשתות</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            הגדרת משתנים, תחומים ואילוצים $\langle X, D, C \rangle$, חיפוש נסיגה (Backtracking), יוריסטיקות MRV ו-Degree לבחירת משתנה, LCV לבחירת ערך, Forward Checking ועקביות קשתות AC-3.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Backtracking</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">MRV / Degree</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">LCV</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">AC-3 / FC</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 5 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 6: Chapter 6 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_6.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-blue-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-blue-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <rect x="20" y="20" width="60" height="60" rx="8" fill="none" stroke="#2563eb" stroke-width="4" />
+                                                <text x="35" y="58" font-size="30" font-weight="black" fill="#2563eb">∧</text>
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200">
+                                                תחנה 6
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-blue-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 6: לוגיקה וסוכנים לוגיים
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                עולם הוומפוס, תחשיב הפסוקים, טבלאות אמת, רזולוציה ושרשור קדימה ואחורה.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_6.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-blue-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800">תחנה 6 מתוך 11</span>
+                                            <span class="text-xs font-bold text-blue-600">ייצוג ידע והיסק</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 6: לוגיקה פסוקית וסוכנים לוגיים</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            סביבת Wumpus World, בסיס ידע ($KB$), נביעה לוגית ($\alpha \models \beta$), אלגוריתם רזולוציה להוכחת סתירה, שרשור קדימה/אחורה ופסוקי הורן.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Wumpus World</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">רזולוציה ($CNF$)</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">נביעה $\alpha \models \beta$</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">פסוקי הורן</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 6 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 7: Chapter 7 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_7.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-cyan-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-cyan-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <text x="25" y="70" font-size="55" font-weight="black" fill="#0891b2">∀</text>
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-cyan-100 text-cyan-800 border border-cyan-200">
+                                                תחנה 7
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-cyan-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 7: לוגיקה מסדר ראשון (FOL)
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                תחשיב היחסים, כמתים (כולל וקיום), הצרנה מתמטית ותרגול מעמיק למבחן.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_7.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-cyan-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-cyan-100 text-cyan-800">תחנה 7 מתוך 11</span>
+                                            <span class="text-xs font-bold text-cyan-600">לוגיקה מסדר ראשון</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 7: כמתים, הצרנה ואיחוד (FOL)</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            תחשיב היחסים, כמת כולל ($\forall$) וקיים ($\exists$), תרגול מקיף של שאלות הצרנה מהמבחנים, אלגוריתם Unification (איחוד), ורזולוציה מלאה במסדר ראשון.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">כמתים $\forall, \exists$</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">שאלות הצרנה</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Unification</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">סקולמיזציה</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 7 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 8: Chapter 8 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_8.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-teal-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-teal-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <circle cx="40" cy="50" r="28" fill="none" stroke="#0d9488" stroke-width="4" />
+                                                <circle cx="60" cy="50" r="28" fill="none" stroke="#0d9488" stroke-width="4" stroke-dasharray="4,3" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-teal-100 text-teal-800 border border-teal-200">
+                                                תחנה 8
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-teal-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 8: אי-ודאות והסתברות
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                הסתברות מותנית, חוק בייס, כלל השרשרת ומבוא לרשתות בייסיאניות.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_8.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-teal-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-teal-100 text-teal-800">תחנה 8 מתוך 11</span>
+                                            <span class="text-xs font-bold text-teal-600">הסתברות ואי-ודאות</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 8: הסתברות מותנית וחוק בייס</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            התמודדות עם אי-ודאות בעולם האמיתי: חוק בייס $P(B|A) = \frac{P(A|B)P(B)}{P(A)}$, חוק ההסתברות הכוללת, אי-תלות ואי-תלות מותנית, וכלל השרשרת.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">חוק בייס</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">אי-תלות מותנית</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">התפלגות משותפת</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">כלל השרשרת</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 8 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- ================= ROW 3 (Chapters 9 -> 10 -> 11, Right to Left) ================= -->
+                            <div class="station-row grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 items-center relative z-10 hover:z-50">
+                                
+                                <!-- Station 9: Chapter 9 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_9.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-indigo-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-indigo-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <circle cx="25" cy="30" r="7" fill="#6366f1" />
+                                                <circle cx="75" cy="30" r="7" fill="#6366f1" />
+                                                <circle cx="50" cy="70" r="8" fill="#818cf8" />
+                                                <line x1="25" y1="30" x2="50" y2="70" stroke="#6366f1" stroke-width="3" />
+                                                <line x1="75" y1="30" x2="50" y2="70" stroke="#6366f1" stroke-width="3" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-200">
+                                                תחנה 9
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-indigo-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 9: רשתות בייסיאניות והסקה
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                הפרדת-d, הסקה מדויקת ב-Variable Elimination, ודגימות Rejection ו-Likelihood.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_9.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 bottom-0 -translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-indigo-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800">תחנה 9 מתוך 11</span>
+                                            <span class="text-xs font-bold text-indigo-600">רשתות בייסיאניות והסקה</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 9: מודלים גרפיים והפרדת d-separation</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            מבנה רשת בייסיאנית, טבלאות $CPT$, מבני Causal Chain, Common Cause ו-V-Structure, אלגוריתם Variable Elimination והסקה מקורבת בדגימות.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">הפרדת-d</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">V-Structure</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Variable Elimination</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">דגימות / Gibbs</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 9 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 10: Chapter 10 -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_10.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-violet-200/90 bg-white/90 backdrop-blur-md shadow-sm transition-all duration-300 hover:shadow-xl hover:border-violet-400 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-20 group-hover/station:opacity-45 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <circle cx="35" cy="50" r="14" fill="#7c3aed" />
+                                                <circle cx="75" cy="50" r="14" fill="#a78bfa" />
+                                                <path d="M35 36 A20 20 0 0 1 75 36" fill="none" stroke="#7c3aed" stroke-width="3" marker-end="url(#arrow)" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-violet-100 text-violet-800 border border-violet-200">
+                                                תחנה 10
+                                            </span>
+                                            <i data-lucide="chevron-left" class="w-3.5 h-3.5 text-slate-400 group-hover/station:text-violet-600 transition-colors"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-slate-900 leading-tight">
+                                                פרק 10: תהליכי מרקוב (MDP)
+                                            </h4>
+                                            <p class="text-[10.5px] font-medium text-slate-600 leading-tight line-clamp-2 mt-1">
+                                                משוואות בלמן, איטרציית ערכים ומדיניות, פקטור היוון $\gamma$ ולמידת חיזוק.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_10.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 bottom-0 -translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-violet-300 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-violet-100 text-violet-800">תחנה 10 מתוך 11</span>
+                                            <span class="text-xs font-bold text-violet-600">החלטות סדרתיות (MDP)</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 10: משוואות בלמן ואיטרציית ערכים</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            תהליכי החלטה מרקוביים $\langle S, A, P, R, \gamma \rangle$, משוואות בלמן $V^*(s) = \max_a \sum P(s'|s,a)[R + \gamma V^*(s')]$, אלגוריתמי Value Iteration ו-Policy Iteration, ומבוא ל-Q-Learning.
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">משוואות בלמן</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Value Iteration</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">Policy Iteration</span>
+                                            <span class="px-1.5 py-0.5 bg-slate-100 text-slate-700 text-[10px] font-bold rounded">היוון $\gamma$</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all">
+                                            <span>כניסה ללימוד פרק 10 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Station 11: Chapter 11 (Final Chapter Flag) -->
+                                <div class="station-wrapper relative group/station z-10 hover:z-[99999] focus-within:z-[99999]">
+                                    <div onclick="window.location.href='chapter_11.html'" 
+                                         class="glass-card rounded-2xl p-3 sm:p-3.5 h-[104px] flex flex-col justify-between relative overflow-hidden cursor-pointer border-amber-400/90 bg-gradient-to-br from-amber-50/90 via-white to-amber-100/70 backdrop-blur-md shadow-md transition-all duration-300 hover:shadow-2xl hover:border-amber-500 hover:scale-[1.03]">
+                                        <!-- Watermark Vector SVG in Background -->
+                                        <div class="absolute -bottom-1 left-1.5 w-16 h-16 opacity-25 group-hover/station:opacity-50 transition-opacity pointer-events-none z-0">
+                                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                                <polygon points="50,15 85,85 15,85" fill="#f59e0b" opacity="0.3" />
+                                                <circle cx="50" cy="30" r="6" fill="#d97706" />
+                                                <circle cx="35" cy="65" r="5" fill="#d97706" />
+                                                <circle cx="65" cy="65" r="5" fill="#d97706" />
+                                            </svg>
+                                        </div>
+                                        <div class="flex items-center justify-between relative z-10">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white shadow-sm flex items-center gap-1">
+                                                <span>תחנה 11 • סיום המסלול</span>
+                                                <span>🏁</span>
+                                            </span>
+                                            <i data-lucide="award" class="w-4 h-4 text-amber-600"></i>
+                                        </div>
+                                        <div class="relative z-10">
+                                            <h4 class="text-xs sm:text-[13px] font-black text-amber-950 leading-tight">
+                                                פרק 11: למידה מונחית ועצי החלטה
+                                            </h4>
+                                            <p class="text-[10.5px] font-bold text-amber-800/90 leading-tight line-clamp-2 mt-1">
+                                                עקרונות למידת מכונה, אלגוריתם ID3, אנטרופיה, רווח מידע (Gain) ומניעת Overfitting.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Centered Floating Details Popover -->
+                                    <div onclick="window.location.href='chapter_11.html'"
+                                         class="station-popover absolute z-[100000] left-1/2 bottom-0 -translate-y-1 -translate-x-1/2 w-[320px] sm:w-[350px] pointer-events-none opacity-0 scale-90 transition-all duration-300 group-hover/station:opacity-100 group-hover/station:scale-100 group-hover/station:pointer-events-auto shadow-2xl rounded-2xl p-4 sm:p-5 bg-white/98 backdrop-blur-2xl border-2 border-amber-400 text-right cursor-pointer">
+                                        <div class="flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500 text-white">תחנה 11 מתוך 11 (סיום המסלול)</span>
+                                            <span class="text-xs font-bold text-amber-700">למידת מכונה ועצים</span>
+                                        </div>
+                                        <h4 class="text-sm font-black text-slate-900 mb-1.5">פרק 11: עצי החלטה, אנטרופיה ורווח מידע</h4>
+                                        <p class="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                                            עקרונות למידה מונחית, בניית עצי החלטה באלגוריתם ID3, חישוב אנטרופיה $H(S) = -\sum p_i \log_2 p_i$, רווח מידע $\text{Gain}(S,A)$, גיזום עצים ומניעת התאמת-יתר (Overfitting).
+                                        </p>
+                                        <div class="flex flex-wrap gap-1 mb-3">
+                                            <span class="px-1.5 py-0.5 bg-amber-50 text-amber-800 text-[10px] font-bold rounded border border-amber-200">אלגוריתם ID3</span>
+                                            <span class="px-1.5 py-0.5 bg-amber-50 text-amber-800 text-[10px] font-bold rounded border border-amber-200">אנטרופיה $H(S)$</span>
+                                            <span class="px-1.5 py-0.5 bg-amber-50 text-amber-800 text-[10px] font-bold rounded border border-amber-200">Information Gain</span>
+                                            <span class="px-1.5 py-0.5 bg-amber-50 text-amber-800 text-[10px] font-bold rounded border border-amber-200">Pruning / Overfitting</span>
+                                        </div>
+                                        <div class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md transition-all">
+                                            <span>כניסה ללימוד פרק 11 (לחצו בכל מקום)</span>
+                                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Empty placeholder for 4th column in Row 3 (Road terminus) -->
+                                <div class="hidden xl:flex items-center justify-center p-3 h-[104px] rounded-2xl border-2 border-dashed border-amber-200/60 bg-amber-50/30 text-amber-800/60 text-xs font-bold gap-2">
+                                    <i data-lucide="flag" class="w-4 h-4 text-amber-500"></i>
+                                    <span>סיום מסלול הלמידה המלא</span>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ============================================== -->
+            <!-- 2. The Summary & Exam Zone (אגף סיכום ומבחן)     -->
+            <!-- Perfectly aligned in height with the roadmap    -->
+            <!-- ============================================== -->
+            <div class="w-full lg:w-[28%] flex flex-col justify-between gap-3.5 relative order-1 lg:order-2 h-full">
+
+                <!-- Card 1: Comprehensive Summary (Top Half ~50%) -->
+                <div class="glass-card glass-card-hover rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 flex-1 flex flex-col justify-between items-center text-center bg-white/95 relative overflow-hidden group border-amber-300/80 shadow-md transition-all duration-300">
+                    
+                    <!-- Mature AI Knowledge Graph & Neural Architecture Illustration SVG (Compact Height) -->
+                    <div class="w-full h-16 sm:h-20 mb-2 flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-amber-950/70 rounded-xl p-1 relative overflow-hidden border border-amber-500/30 shadow-inner">
+                        
+                        <!-- Ambient background cyber grid -->
+                        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #f59e0b 1px, transparent 1px), linear-gradient(to bottom, #f59e0b 1px, transparent 1px); background-size: 12px 12px;"></div>
+                        
+                        <svg viewBox="0 0 280 140" class="w-full h-full relative z-10">
+                            <defs>
+                                <linearGradient id="ai-synapse-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.8" />
+                                    <stop offset="50%" stop-color="#f59e0b" stop-opacity="0.9" />
+                                    <stop offset="100%" stop-color="#ef4444" stop-opacity="0.8" />
+                                </linearGradient>
+                                <linearGradient id="core-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fbbf24" />
+                                    <stop offset="100%" stop-color="#ea580c" />
+                                </linearGradient>
+                                <filter id="glow-filter" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+
+                            <!-- Background Synaptic Connections -->
+                            <g stroke="url(#ai-synapse-grad)" stroke-width="1.2" opacity="0.6">
+                                <line x1="35" y1="30" x2="95" y2="40" />
+                                <line x1="35" y1="30" x2="95" y2="70" />
+                                <line x1="35" y1="70" x2="95" y2="40" />
+                                <line x1="35" y1="70" x2="95" y2="70" />
+                                <line x1="35" y1="70" x2="95" y2="100" />
+                                <line x1="35" y1="110" x2="95" y2="70" />
+                                <line x1="35" y1="110" x2="95" y2="100" />
+
+                                <line x1="95" y1="40" x2="155" y2="70" stroke-width="2" stroke="#f59e0b" />
+                                <line x1="95" y1="70" x2="155" y2="70" stroke-width="2.5" stroke="#fbbf24" />
+                                <line x1="95" y1="100" x2="155" y2="70" stroke-width="2" stroke="#f59e0b" />
+
+                                <line x1="155" y1="70" x2="215" y2="40" stroke-width="2" stroke="#38bdf8" />
+                                <line x1="155" y1="70" x2="215" y2="100" stroke-width="2" stroke="#38bdf8" />
+                                <line x1="215" y1="40" x2="255" y2="70" stroke-width="1.5" stroke="#10b981" />
+                                <line x1="215" y1="100" x2="255" y2="70" stroke-width="1.5" stroke="#10b981" />
+                            </g>
+
+                            <!-- Input Layer Nodes -->
+                            <g fill="#0f172a" stroke="#38bdf8" stroke-width="2">
+                                <circle cx="35" cy="30" r="5" />
+                                <circle cx="35" cy="70" r="5" />
+                                <circle cx="35" cy="110" r="5" />
+                            </g>
+                            <circle cx="35" cy="30" r="2" fill="#38bdf8" />
+                            <circle cx="35" cy="70" r="2" fill="#38bdf8" />
+                            <circle cx="35" cy="110" r="2" fill="#38bdf8" />
+
+                            <!-- Hidden Layer Nodes -->
+                            <g fill="#0f172a" stroke="#f59e0b" stroke-width="2">
+                                <circle cx="95" cy="40" r="6" />
+                                <circle cx="95" cy="70" r="6" />
+                                <circle cx="95" cy="100" r="6" />
+                            </g>
+                            <circle cx="95" cy="40" r="2.5" fill="#f59e0b" />
+                            <circle cx="95" cy="70" r="2.5" fill="#f59e0b" />
+                            <circle cx="95" cy="100" r="2.5" fill="#f59e0b" />
+
+                            <!-- Central AI Knowledge Core -->
+                            <circle cx="155" cy="70" r="17" fill="url(#core-glow-grad)" opacity="0.25" filter="url(#glow-filter)" />
+                            <rect x="143" y="58" width="24" height="24" rx="5" fill="#1e1b4b" stroke="url(#core-glow-grad)" stroke-width="2" />
+                            <path d="M149 66 L161 66 M149 71 L161 71 M149 76 L161 76 M155 62 L155 78" stroke="#fde047" stroke-width="1.2" stroke-linecap="round" />
+                            <circle cx="155" cy="70" r="2.5" fill="#ffffff" />
+
+                            <!-- Output Layer Nodes -->
+                            <g fill="#0f172a" stroke="#38bdf8" stroke-width="2">
+                                <circle cx="215" cy="40" r="6" />
+                                <circle cx="215" cy="100" r="6" />
+                            </g>
+                            <circle cx="215" cy="40" r="2.5" fill="#38bdf8" />
+                            <circle cx="215" cy="100" r="2.5" fill="#38bdf8" />
+                            <circle cx="255" cy="70" r="7" fill="#0f172a" stroke="#10b981" stroke-width="2" />
+                            <circle cx="255" cy="70" r="3" fill="#10b981" />
+
+                            <!-- Floating Formula Badges -->
+                            <g transform="translate(14, 6)">
+                                <rect width="58" height="14" rx="3.5" fill="#1e293b" stroke="#f59e0b" stroke-width="0.8" opacity="0.92" />
+                                <text x="29" y="10" font-size="7" font-weight="bold" fill="#fde047" font-family="monospace" text-anchor="middle">∑ wᵢ·xᵢ + b</text>
+                            </g>
+                            <g transform="translate(190, 6)">
+                                <rect width="58" height="14" rx="3.5" fill="#1e293b" stroke="#38bdf8" stroke-width="0.8" opacity="0.92" />
+                                <text x="29" y="10" font-size="7" font-weight="bold" fill="#7dd3fc" font-family="monospace" text-anchor="middle">Q(s,a) / α-β</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Signboard Title Badge -->
+                    <div class="w-full bg-gradient-to-r from-amber-500/15 via-orange-500/20 to-amber-500/15 border border-amber-300/80 rounded-lg py-1 px-2.5 mb-1 shadow-sm">
+                        <h3 class="text-xs sm:text-sm font-black text-amber-950 leading-tight">
+                            סיכום מקיף של כל הפרקים
+                        </h3>
+                    </div>
+
+                    <p class="text-[10px] sm:text-[11px] text-slate-600 leading-tight font-medium mb-2 line-clamp-2">
+                        חזרה מרוכזת וממצה על כל 11 פרקי הקורס: השוואת אלגוריתמים, חוקי לוגיקה, עצי החלטה ודפי נוסחאות מהירים.
+                    </p>
+
+                    <button onclick="openSummaryModal()"
+                        class="w-full py-1.5 sm:py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-amber-500/20 transition-all hover:scale-[1.02]">
+                        <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                        <span>מעבר לסיכום המקיף</span>
+                    </button>
+                </div>
+
+                <!-- Card 2: Main Exam Preparation (Bottom Half ~50%) -->
+                <div class="glass-card glass-card-hover rounded-2xl sm:rounded-3xl p-3 sm:p-3.5 flex-1 flex flex-col justify-between items-center text-center bg-white/95 relative overflow-hidden group border-indigo-300/80 shadow-md transition-all duration-300">
+                    
+                    <!-- Mature Academic Mastery & Exam Strategy Dashboard SVG (Compact Height) -->
+                    <div class="w-full h-16 sm:h-20 mb-2 flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950/80 rounded-xl p-1 relative overflow-hidden border border-indigo-500/30 shadow-inner">
+                        
+                        <!-- Ambient background cyber grid -->
+                        <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: linear-gradient(to right, #6366f1 1px, transparent 1px), linear-gradient(to bottom, #6366f1 1px, transparent 1px); background-size: 12px 12px;"></div>
+                        
+                        <svg viewBox="0 0 280 140" class="w-full h-full relative z-10">
+                            <defs>
+                                <linearGradient id="radar-poly-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6366f1" stop-opacity="0.5" />
+                                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.3" />
+                                </linearGradient>
+                                <linearGradient id="gold-seal-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#fde047" />
+                                    <stop offset="50%" stop-color="#f59e0b" />
+                                    <stop offset="100%" stop-color="#d97706" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- Left Side: 5-Axis Competency Radar Chart -->
+                            <g transform="translate(75, 70)">
+                                <circle cx="0" cy="0" r="40" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="3,3" />
+                                <circle cx="0" cy="0" r="28" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="2,2" />
+                                <circle cx="0" cy="0" r="16" fill="none" stroke="#334155" stroke-width="1" />
+
+                                <line x1="0" y1="0" x2="0" y2="-42" stroke="#475569" stroke-width="1" />
+                                <line x1="0" y1="0" x2="39" y2="-12" stroke="#475569" stroke-width="1" />
+                                <line x1="0" y1="0" x2="25" y2="34" stroke="#475569" stroke-width="1" />
+                                <line x1="0" y1="0" x2="-25" y2="34" stroke="#475569" stroke-width="1" />
+                                <line x1="0" y1="0" x2="-39" y2="-12" stroke="#475569" stroke-width="1" />
+
+                                <polygon points="0,-38 35,-10 20,30 -22,29 -35,-10" fill="url(#radar-poly-grad)" stroke="#38bdf8" stroke-width="1.8" />
+
+                                <circle cx="0" cy="-38" r="2.5" fill="#38bdf8" />
+                                <circle cx="35" cy="-10" r="2.5" fill="#818cf8" />
+                                <circle cx="20" cy="30" r="2.5" fill="#f59e0b" />
+                                <circle cx="-22" cy="29" r="2.5" fill="#10b981" />
+                                <circle cx="-35" cy="-10" r="2.5" fill="#c084fc" />
+
+                                <text x="0" y="-45" font-size="6.5" font-weight="bold" fill="#94a3b8" text-anchor="middle">חיפוש</text>
+                                <text x="44" y="-8" font-size="6.5" font-weight="bold" fill="#94a3b8">CSP/לוגיקה</text>
+                                <text x="28" y="42" font-size="6.5" font-weight="bold" fill="#94a3b8">ML</text>
+                                <text x="-28" y="42" font-size="6.5" font-weight="bold" fill="#94a3b8" text-anchor="end">MDP</text>
+                                <text x="-44" y="-8" font-size="6.5" font-weight="bold" fill="#94a3b8" text-anchor="end">משחקים</text>
+                            </g>
+
+                            <!-- Right Side: Exam Readiness & A+ Mastery Verification Gauge -->
+                            <g transform="translate(208, 70)">
+                                <circle cx="0" cy="0" r="36" fill="#0f172a" stroke="#1e293b" stroke-width="4.5" />
+                                <circle cx="0" cy="0" r="36" fill="none" stroke="url(#gold-seal-grad)" stroke-width="4.5" stroke-dasharray="226" stroke-dashoffset="22" stroke-linecap="round" />
+                                
+                                <path d="M-14 -18 L14 -18 L14 4 Q14 18 0 22 Q-14 18 -14 4 Z" fill="#1e1b4b" stroke="#f59e0b" stroke-width="1.2" />
+                                
+                                <text x="0" y="3" font-size="13" font-weight="900" fill="#fde047" font-family="system-ui, sans-serif" text-anchor="middle">A+</text>
+                                <text x="0" y="13" font-size="6" font-weight="bold" fill="#ffffff" letter-spacing="0.5" text-anchor="middle">מוכנות 100%</text>
+
+                                <g transform="translate(0, -25)">
+                                    <polygon points="0,-4.5 1.5,-1 4.5,-1 2,1 3,4 0,2 -3,4 -2,1 -4.5,-1 -1.5,-1" fill="#fbbf24" />
+                                </g>
+
+                                <g transform="translate(-22, 30)">
+                                    <circle cx="0" cy="0" r="4.5" fill="#10b981" />
+                                    <path d="M-2 0 L-0.7 1.5 L2 -1.5" stroke="#fff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                                </g>
+                                <text x="-14" y="33" font-size="6.5" font-weight="bold" fill="#6ee7b7">מבחנים פתורים</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Signboard Title Badge -->
+                    <div class="w-full bg-gradient-to-r from-indigo-500/15 via-sky-500/20 to-indigo-500/15 border border-indigo-300/80 rounded-lg py-1 px-2.5 mb-1 shadow-sm">
+                        <h3 class="text-xs sm:text-sm font-black text-indigo-950 leading-tight">
+                            הכנה למבחן המרכזי
+                        </h3>
+                    </div>
+
+                    <p class="text-[10px] sm:text-[11px] text-slate-600 leading-tight font-medium mb-2 line-clamp-2">
+                        מאגר בחינות קודמות ופתרונות מודרכים, שאלות אמריקאיות ברמת מבחן, טיפים לניהול זמן ועצות זהב להצלחה.
+                    </p>
+
+                    <button onclick="openExamsModal()"
+                        class="w-full py-1.5 sm:py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm shadow-indigo-500/20 transition-all hover:scale-[1.02]">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>תרגול, מבחנים ועצות</span>
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- ============================================== -->
+    <!-- 3. Modals and Overlays                            -->
+    <!-- ============================================== -->
+
+    <!-- Generic Interactive Info Modal -->
+    <div id="info-modal" class="fixed inset-0 z-[120] bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300 opacity-0 pointer-events-none">
+        <div id="modal-card" class="glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full text-right relative shadow-2xl transform transition-transform duration-300 scale-95 border-white bg-white/95">
+            <button onclick="closeModal()" class="absolute left-6 top-6 p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-badge" class="inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold"></div>
+            <h3 id="modal-title" class="text-xl sm:text-2xl font-black text-slate-800 mb-2"></h3>
+            <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed font-normal mb-6"></p>
+            
+            <div id="modal-content" class="space-y-3 mb-6 bg-slate-50/70 p-4 rounded-2xl border border-slate-100">
+                <!-- Injected dynamically -->
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a id="modal-action-btn" href="#" class="flex-1 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm text-center shadow-md transition-all">
+                    כניסה ללימוד היחידה
+                </a>
+                <button onclick="closeModal()" class="py-3 px-5 rounded-xl border border-slate-200 text-slate-600 font-bold text-sm hover:bg-slate-50 transition-colors">
+                    סגירה
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 4. Footer Section (With GitHub removed)        -->
+    <!-- ============================================== -->
+    <footer class="relative z-20 mt-16 border-t border-slate-200/70 bg-white/40 backdrop-blur-md py-12">
+        <div class="container mx-auto px-4 flex flex-col items-center">
+
+            <h4 class="text-center text-slate-500 font-extrabold text-xs sm:text-sm uppercase tracking-widest mb-6">
+                קישורים מהירים
+            </h4>
+
+            <!-- Social & Contact Circular Glassmorphism Buttons (LinkedIn, WhatsApp, Course Site) -->
+            <div class="flex justify-center items-center gap-5 sm:gap-6 mb-8">
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/yair-kurtzman-382417247" target="_blank" title="LinkedIn"
+                    class="group w-14 h-14 bg-white/40 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/60 hover:border-sky-400 hover:bg-sky-500/20 hover:shadow-lg hover:shadow-sky-100/50 hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-sky-600 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+                        <path fill-rule="evenodd"
+                            d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-1.61 1.61h-.022A1.61 1.61 0 0 1 3.96 6.106a1.61 1.61 0 1 1 3.24 0ZM7.18 19.5H4V8.796h3.18V19.5Z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/972586736525" target="_blank" title="WhatsApp - הצעות לתיקונים"
+                    class="group w-14 h-14 bg-white/40 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/60 hover:border-green-400 hover:bg-green-500/20 hover:shadow-lg hover:shadow-green-100/50 hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-green-500 transition-colors" fill="currentColor"
+                        viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z" />
+                    </svg>
+                </a>
+
+                <!-- אתר הקורס (Course Site / External Link) -->
+                <a href="https://all-the-courses.pages.dev/" target="_blank" title="אתר הקורסים"
+                    class="group w-14 h-14 bg-white/40 backdrop-blur-md rounded-2xl flex items-center justify-center shadow-sm border border-white/60 hover:border-indigo-400 hover:bg-indigo-500/20 hover:shadow-lg hover:shadow-indigo-100/50 hover:-translate-y-2 hover:scale-105 transition-all duration-300 text-slate-600">
+                    <svg class="w-6 h-6 group-hover:text-indigo-500 transition-colors" aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                        stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                    </svg>
+                </a>
+            </div>
+
+            <div class="max-w-3xl text-center px-4">
+                <p class="text-slate-700 text-base md:text-lg leading-relaxed mb-4 font-semibold drop-shadow-sm">
+                    למידה מהנה ובהצלחה! <br>
+                    התוכן של האתר נערך ונסקר מכל הכיוונים על ידי, אבל עדיין האתר נבנה בעזרת בינה מלאכותית ולכן יתכנו
+                    טעויות, אשמח לעדכון אם מצאתם על מנת שאוכל לתקן. <br>
+                </p>
+                <div class="w-16 h-1 bg-slate-300/60 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500 text-sm font-semibold">
+                    © כל הזכויות על המבחנים וחומרי הלמידה שמורות לאוניברסיטה הפתוחה.
+                    האתר מיועד לתלמידי האוניברסיטה הפתוחה בלבד ואין לעשות אף שימוש חיצוני בתכנים
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Toggle Course "Why need site" accordion
+        function toggleWhyCourse() {
+            const card = document.getElementById('course-info-card');
+            if (!card) return;
+            card.classList.toggle('hidden');
+        }
+
+        // Open Summary Modal
+        function openSummaryModal() {
+            document.getElementById('modal-title').textContent = 'סיכום מקיף של כל 11 הפרקים';
+            const badgeEl = document.getElementById('modal-badge');
+            badgeEl.textContent = 'חזרה מרוכזת לבחינה';
+            badgeEl.className = 'inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+            document.getElementById('modal-desc').textContent = 'ריכוז תמציתי של עקרונות המפתח, אלגוריתמי החיפוש, חוקי הלוגיקה, משוואות בלמן ועצי החלטה עבור כל פרק בנפרד:';
+
+            let html = `
+                <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">חיפוש עיוור ויוריסטי ($A^*$) (פרקים 1-2)</span>
+                        <a href="chapter_1.html" class="text-amber-600 font-bold hover:underline text-xs">מעבר</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">משחקים וסיפוק אילוצים (CSP) (פרקים 3-5)</span>
+                        <a href="chapter_3.html" class="text-amber-600 font-bold hover:underline text-xs">מעבר</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">לוגיקה פסוקית ומסדר ראשון (FOL) (פרקים 6-7)</span>
+                        <a href="chapter_6.html" class="text-amber-600 font-bold hover:underline text-xs">מעבר</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">הסתברות ורשתות בייסיאניות (פרקים 8-9)</span>
+                        <a href="chapter_8.html" class="text-amber-600 font-bold hover:underline text-xs">מעבר</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">תהליכי מרקוב (MDP) ועצי החלטה (פרקים 10-11)</span>
+                        <a href="chapter_10.html" class="text-amber-600 font-bold hover:underline text-xs">מעבר</a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-content').innerHTML = html;
+
+            const actionBtn = document.getElementById('modal-action-btn');
+            actionBtn.href = 'chapter_1.html';
+            actionBtn.textContent = 'התחל חזרה מפרק 1';
+
+            showModal();
+            if (window.MathJax) { MathJax.typesetPromise([document.getElementById('modal-content')]); }
+        }
+
+        // Open Exams Modal
+        function openExamsModal() {
+            document.getElementById('modal-title').textContent = 'הכנה למבחן המרכזי בבינה מלאכותית';
+            const badgeEl = document.getElementById('modal-badge');
+            badgeEl.textContent = 'המבחן הגדול';
+            badgeEl.className = 'inline-block mb-3 px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800';
+            document.getElementById('modal-desc').textContent = 'בחינת הקורס כוללת שאלות מעמיקות על אלגוריתמי חיפוש ($A^*$, UCS), גיזום עצי משחק ($\\alpha-\\beta$), עקביות קשתות AC-3, הוכחות ברזולוציה, חישובי הסתברות בייסיאנית, משוואות בלמן ועצי החלטה.';
+
+            let html = `
+                <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                    <div class="p-3 bg-indigo-50/70 rounded-xl border border-indigo-100">
+                        <h5 class="font-bold text-indigo-900 mb-1">💡 דגש זהב לבחינה:</h5>
+                        <p class="text-slate-600 leading-normal">הקפידו לתרגל שאלות אמריקאיות בכל פרק באתר! כל אחד מ-11 הפרקים מצויד בשאלות ברמת מבחן המלוות בהסברים מלאים על כל מסיח ומסיח.</p>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">תרגול שאלות מפרק 5 (CSP ו-AC-3)</span>
+                        <a href="chapter_5.html" class="text-indigo-600 font-bold hover:underline text-xs">תרגל עכשיו</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">תרגול שאלות מפרק 7 (הצרנה ב-FOL)</span>
+                        <a href="chapter_7.html" class="text-indigo-600 font-bold hover:underline text-xs">תרגל עכשיו</a>
+                    </div>
+                    <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex justify-between items-center">
+                        <span class="font-bold">תרגול שאלות מפרק 10 (MDP ובלמן)</span>
+                        <a href="chapter_10.html" class="text-indigo-600 font-bold hover:underline text-xs">תרגל עכשיו</a>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-content').innerHTML = html;
+
+            const actionBtn = document.getElementById('modal-action-btn');
+            actionBtn.href = 'chapter_5.html';
+            actionBtn.textContent = 'תרגול שאלות מבחן ב-CSP';
+
+            showModal();
+            if (window.MathJax) { MathJax.typesetPromise([document.getElementById('modal-content')]); }
+        }
+
+        function showModal() {
+            const modal = document.getElementById('info-modal');
+            const card = document.getElementById('modal-card');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            modal.classList.add('opacity-100');
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('info-modal');
+            const card = document.getElementById('modal-card');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            modal.classList.remove('opacity-100');
+            card.classList.add('scale-95');
+            card.classList.remove('scale-100');
+        }
+
+        // Close modal on escape key or clicking backdrop
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+        document.getElementById('info-modal')?.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('info-modal')) closeModal();
+        });
+
+        // Initialize Lucide Icons & MathJax typesetting
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise();
+            }
+        });
+    </script>
+</body>
+</html>
+

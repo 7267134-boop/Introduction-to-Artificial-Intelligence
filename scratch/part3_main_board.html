@@ -1,0 +1,640 @@
+    <!-- Main Course Board Area -->
+    <main class="relative flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-4 z-20">
+        
+        <!-- Flex Layout: In RTL (dir="rtl"), First child appears on the RIGHT, Second child appears on the LEFT -->
+        <div class="flex flex-col lg:flex-row items-start gap-8">
+
+            <!-- ========================================================================= -->
+            <!-- 1. RIGHT SIDE: אזור הסיכום והמבחן (Summary & Exam - 28% width)           -->
+            <!-- ========================================================================= -->
+            <aside class="w-full lg:w-[28%] flex flex-col gap-6 relative order-1">
+
+                <!-- Card 1: Comprehensive Summary (סיכום מקיף של כל הפרקים) -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col items-center text-center bg-white/95 relative overflow-hidden group border-amber-200/90 shadow-lg">
+                    
+                    <!-- Mature Academic AI Blueprint Illustration SVG -->
+                    <div class="w-full h-44 mb-4 flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-2xl p-3 relative overflow-hidden border border-slate-700/60 shadow-inner">
+                        <svg viewBox="0 0 200 130" class="w-full h-full">
+                            <defs>
+                                <linearGradient id="ai-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="50%" stop-color="#818cf8" />
+                                    <stop offset="100%" stop-color="#f59e0b" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Blueprint grid lines -->
+                            <line x1="10" y1="35" x2="190" y2="35" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2" />
+                            <line x1="10" y1="65" x2="190" y2="65" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2" />
+                            <line x1="10" y1="95" x2="190" y2="95" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2" />
+                            <line x1="65" y1="10" x2="65" y2="120" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2" />
+                            <line x1="135" y1="10" x2="135" y2="120" stroke="#334155" stroke-width="0.8" stroke-dasharray="2,2" />
+
+                            <!-- Header Formula Tag -->
+                            <rect x="25" y="8" width="150" height="18" rx="4" fill="rgba(30, 41, 59, 0.9)" stroke="#475569" stroke-width="1" />
+                            <text x="100" y="21" font-size="8" font-family="monospace" font-weight="bold" fill="#38bdf8" text-anchor="middle">f(n) = g(n) + h(n) | KB ⊨ α</text>
+
+                            <!-- AI Neural & Graph Nodes -->
+                            <circle cx="35" cy="50" r="7" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" />
+                            <text x="35" y="53" font-size="6" font-family="sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">x₁</text>
+
+                            <circle cx="35" cy="80" r="7" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5" />
+                            <text x="35" y="83" font-size="6" font-family="sans-serif" font-weight="bold" fill="#fff" text-anchor="middle">x₂</text>
+
+                            <!-- Center Math Processing Node -->
+                            <circle cx="100" cy="65" r="14" fill="#4f46e5" stroke="url(#ai-glow)" stroke-width="2" />
+                            <text x="100" y="62" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">∑ wᵢxᵢ</text>
+                            <text x="100" y="72" font-size="6" font-family="monospace" fill="#a5b4fc" text-anchor="middle">σ(z)</text>
+
+                            <!-- Output Activation Node -->
+                            <circle cx="165" cy="65" r="8" fill="#10b981" stroke="#6ee7b7" stroke-width="1.5" />
+                            <text x="165" y="68" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">y</text>
+
+                            <!-- Connecting weights with arrows -->
+                            <line x1="42" y1="50" x2="86" y2="65" stroke="#7dd3fc" stroke-width="1.5" />
+                            <line x1="42" y1="80" x2="86" y2="65" stroke="#7dd3fc" stroke-width="1.5" />
+                            <line x1="114" y1="65" x2="157" y2="65" stroke="#34d399" stroke-width="2" />
+
+                            <!-- Bottom Formula Strip: Decision Tree Entropy & Perceptron -->
+                            <rect x="20" y="102" width="160" height="18" rx="4" fill="rgba(15, 23, 42, 0.9)" stroke="#64748b" stroke-width="1" />
+                            <text x="100" y="114" font-size="7.5" font-family="monospace" font-weight="bold" fill="#fbbf24" text-anchor="middle">Entropy: H(S) = -∑ pᵢ log₂(pᵢ)</text>
+                        </svg>
+                    </div>
+
+                    <!-- Card Title Badge -->
+                    <div class="w-full bg-gradient-to-r from-amber-500/10 via-amber-500/20 to-orange-500/10 border border-amber-300/80 rounded-2xl py-2.5 px-3 mb-3 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-black text-amber-950 leading-snug">
+                            סיכום מקיף של כל הפרקים
+                        </h3>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium mb-5">
+                        חזרה מרוכזת וממצה על כל 12 פרקי הקורס: טבלאות השוואה בין אלגוריתמי חיפוש, חוקי לוגיקה, עצי החלטה ודפי נוסחאות מהירים למבחן.
+                    </p>
+
+                    <button onclick="openSummaryModal()"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-orange-300/30 transition-all hover:scale-[1.02] active:scale-98">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>מעבר לסיכום המקיף</span>
+                    </button>
+                </div>
+
+                <!-- Card 2: Main Exam Preparation (הכנה למבחן המרכזי) -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col items-center text-center bg-white/95 relative overflow-hidden group border-indigo-200/90 shadow-lg">
+                    
+                    <!-- Mature Academic Exam & Evaluation Illustration SVG -->
+                    <div class="w-full h-44 mb-4 flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-3 relative overflow-hidden border border-slate-700/60 shadow-inner">
+                        <svg viewBox="0 0 200 130" class="w-full h-full">
+                            <!-- Official Exam Document Sheet -->
+                            <rect x="25" y="10" width="115" height="110" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+                            
+                            <!-- Header of Exam -->
+                            <rect x="35" y="18" width="95" height="10" rx="2" fill="#e2e8f0" />
+                            <text x="82" y="25" font-size="6.5" font-weight="bold" fill="#1e293b" text-anchor="middle">מבחן סמסטר - 20551</text>
+
+                            <!-- Question 1 (MCQ with marked correct choice) -->
+                            <text x="35" y="40" font-size="6" font-weight="bold" fill="#334155">שאלה 1: אלגוריתם A*</text>
+                            <circle cx="45" cy="50" r="3.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                            <text x="45" y="52" font-size="5" fill="#64748b" text-anchor="middle">א</text>
+                            <circle cx="65" cy="50" r="3.5" fill="#10b981" stroke="#059669" stroke-width="1.5" />
+                            <text x="65" y="52" font-size="5" font-weight="bold" fill="#fff" text-anchor="middle">✓</text>
+                            <circle cx="85" cy="50" r="3.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                            <text x="85" y="52" font-size="5" fill="#64748b" text-anchor="middle">ג</text>
+                            <circle cx="105" cy="50" r="3.5" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1" />
+                            <text x="105" y="52" font-size="5" fill="#64748b" text-anchor="middle">ד</text>
+
+                            <!-- Question 2 (Alpha-Beta Tree question) -->
+                            <text x="35" y="68" font-size="6" font-weight="bold" fill="#334155">שאלה 2: גיזום α/β</text>
+                            <!-- Mini Game Tree -->
+                            <polygon points="75,76 69,86 81,86" fill="#f59e0b" />
+                            <line x1="72" y1="86" x2="55" y2="98" stroke="#cbd5e1" stroke-width="1.5" />
+                            <line x1="78" y1="86" x2="95" y2="98" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2,2" />
+                            <polygon points="55,108 49,98 61,98" fill="#3b82f6" />
+                            <text x="105" y="96" font-size="6.5" font-weight="bold" fill="#ef4444">✂ Pruned</text>
+
+                            <!-- Score Stamp / Grade Badge -->
+                            <g transform="translate(145, 45)">
+                                <circle cx="18" cy="18" r="22" fill="#047857" stroke="#34d399" stroke-width="2" />
+                                <circle cx="18" cy="18" r="19" fill="none" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="2,2" />
+                                <text x="18" y="16" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">100</text>
+                                <text x="18" y="27" font-size="7" font-weight="bold" fill="#a7f3d0" text-anchor="middle">ציון סופי</text>
+                            </g>
+
+                            <!-- Graduation Cap Icon in top corner -->
+                            <g transform="translate(150, 92)">
+                                <polygon points="15,4 2,10 15,16 28,10" fill="#f59e0b" />
+                                <path d="M 7 13 L 7 20 Q 15 24 23 20 L 23 13" fill="#d97706" />
+                                <line x1="26" y1="11" x2="26" y2="24" stroke="#fbbf24" stroke-width="1.5" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Card Title Badge -->
+                    <div class="w-full bg-gradient-to-r from-indigo-500/10 via-indigo-500/20 to-sky-500/10 border border-indigo-300/80 rounded-2xl py-2.5 px-3 mb-3 shadow-sm">
+                        <h3 class="text-base sm:text-lg font-black text-indigo-950 leading-snug">
+                            הכנה למבחן המרכזי
+                        </h3>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed font-medium mb-5">
+                        מאגר בחינות קודמות ופתרונות מודרכים שלב-אחר-שלב, שאלות אמריקאיות ברמת מבחן, טיפים לניהול זמן ועצות זהב להתמודדות עם שאלות מורכבות.
+                    </p>
+
+                    <button onclick="openExamsModal()"
+                        class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-md shadow-indigo-300/30 transition-all hover:scale-[1.02] active:scale-98">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>תרגול, מבחנים קודמים, עצות</span>
+                    </button>
+                </div>
+
+            </aside>
+
+            <!-- ========================================================================= -->
+            <!-- 2. LEFT SIDE: מסלול הפרקים המלא (Chapters Roadmap - 72% width)            -->
+            <!-- ========================================================================= -->
+            <section class="w-full lg:w-[72%] flex flex-col items-center relative order-2">
+                
+                <!-- Board Frame Container -->
+                <div class="glass-card rounded-3xl p-4 sm:p-7 w-full relative overflow-hidden border-orange-100/70 shadow-xl">
+                    
+                    <!-- Roadmap Header Indicator Banner -->
+                    <div class="w-full flex items-center justify-between pb-4 mb-6 border-b border-orange-200/60 relative z-10">
+                        <div class="flex items-center gap-2.5">
+                            <span class="flex h-3 w-3 relative">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
+                            </span>
+                            <h2 class="text-base sm:text-lg font-black text-slate-800">
+                                מפת מסלול הלמידה: פרקים 1 עד 12
+                            </h2>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-bold text-slate-500">
+                            <span class="px-2.5 py-1 bg-orange-100/80 text-orange-800 rounded-lg">מסלול עוקב ומובנה</span>
+                        </div>
+                    </div>
+
+                    <!-- Decorative Background Track SVG (Connecting the rows in S-curve) -->
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block" preserveAspectRatio="none" viewBox="0 0 1000 820">
+                        <defs>
+                            <filter id="track-shadow" x="-5%" y="-5%" width="110%" height="110%">
+                                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#ea580c" flood-opacity="0.12" />
+                            </filter>
+                        </defs>
+                        <!-- Main Winding S-Track Ribbon -->
+                        <path d="M 920 125 L 80 125 Q 20 125 20 225 L 20 255 Q 20 355 80 355 L 920 355 Q 980 355 980 455 L 980 485 Q 980 585 920 585 L 80 585" 
+                              class="roadmap-track-border" filter="url(#track-shadow)" />
+                        <path d="M 920 125 L 80 125 Q 20 125 20 225 L 20 255 Q 20 355 80 355 L 920 355 Q 980 355 980 455 L 980 485 Q 980 585 920 585 L 80 585" 
+                              class="roadmap-track" />
+                        <!-- Animated Center Dotted Line -->
+                        <path d="M 920 125 L 80 125 Q 20 125 20 225 L 20 255 Q 20 355 80 355 L 920 355 Q 980 355 980 455 L 980 485 Q 980 585 920 585 L 80 585" 
+                              class="roadmap-track-center" />
+                    </svg>
+
+                    <!-- Chapters Container (Strict Sequential Flow: 1 -> 2 -> 3 -> 4, 5 -> 6 -> 7 -> 8, 9 -> 10 -> 11 -> 12) -->
+                    <div class="relative z-10 space-y-10 sm:space-y-14 py-2">
+
+                        <!-- ================= ROW 1 (Chapters 1 -> 2 -> 3 -> 4) ================= -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 px-2">
+                                <span class="w-6 h-6 rounded-full bg-amber-500 text-white font-black text-xs flex items-center justify-center shadow-sm">1</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-600">שלב א': חיפוש במרחב מצבים וסיפוק אילוצים</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                                
+                                <!-- Chapter 1: Blind Search -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-sky-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1">
+                                        <span>תחנה 1</span>
+                                        <span>🚩 זינוק</span>
+                                    </div>
+                                    <!-- Diagram: BFS/DFS tree -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-sky-50/70 rounded-xl p-2 border border-sky-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <circle cx="80" cy="15" r="8" fill="#38bdf8" />
+                                            <text x="80" y="18" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">S</text>
+                                            <line x1="80" y1="23" x2="45" y2="45" stroke="#94a3b8" stroke-width="2" />
+                                            <line x1="80" y1="23" x2="115" y2="45" stroke="#f97316" stroke-width="2.5" stroke-dasharray="3,2" />
+                                            <circle cx="45" cy="48" r="7" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5" />
+                                            <text x="45" y="51" font-size="7" fill="#0369a1" text-anchor="middle">BFS</text>
+                                            <circle cx="115" cy="48" r="7" fill="#fed7aa" stroke="#ea580c" stroke-width="1.5" />
+                                            <text x="115" y="51" font-size="7" fill="#c2410c" text-anchor="middle">DFS</text>
+                                            <line x1="45" y1="55" x2="30" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="45" y1="55" x2="60" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="115" y1="55" x2="130" y2="70" stroke="#f97316" stroke-width="2" />
+                                            <circle cx="30" cy="72" r="4" fill="#cbd5e1" />
+                                            <circle cx="60" cy="72" r="4" fill="#cbd5e1" />
+                                            <circle cx="130" cy="72" r="5" fill="#10b981" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-sky-600 transition-colors">
+                                        פרק 1: חיפוש עיוור
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        חיפוש לרוחב (BFS), חיפוש לעומק (DFS), עלות אחידה (UCS) והעמקה איטרטיבית.
+                                    </p>
+                                    <a href="chapter_1.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-sky-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 2: Heuristic Search -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-emerald-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                        תחנה 2
+                                    </div>
+                                    <!-- Diagram: A* Heuristic -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-emerald-50/70 rounded-xl p-2 border border-emerald-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <circle cx="30" cy="40" r="10" fill="#34d399" />
+                                            <text x="30" y="44" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">S</text>
+                                            <circle cx="80" cy="20" r="9" fill="#a7f3d0" stroke="#059669" stroke-width="1.5" />
+                                            <text x="80" y="23" font-size="7" fill="#047857" text-anchor="middle">f=g+h</text>
+                                            <circle cx="80" cy="60" r="9" fill="#e2e8f0" stroke="#64748b" stroke-width="1" />
+                                            <circle cx="130" cy="40" r="10" fill="#10b981" />
+                                            <text x="130" y="44" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">G</text>
+                                            <line x1="39" y1="33" x2="72" y2="24" stroke="#059669" stroke-width="2.5" />
+                                            <text x="50" y="24" font-size="7" font-weight="bold" fill="#059669">g(n)</text>
+                                            <line x1="89" y1="24" x2="121" y2="34" stroke="#059669" stroke-width="2.5" stroke-dasharray="3,2" />
+                                            <text x="108" y="24" font-size="7" font-weight="bold" fill="#059669">h*(n)</text>
+                                            <line x1="39" y1="46" x2="72" y2="56" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="89" y1="56" x2="121" y2="46" stroke="#94a3b8" stroke-width="1.5" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-emerald-600 transition-colors">
+                                        פרק 2: חיפוש יוריסטי
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        אלגוריתם A*, אלגוריתם חמדן, פונקציית הערכה, קבילות ועקביות יוריסטיקות.
+                                    </p>
+                                    <a href="chapter_2.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-emerald-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 3: Adversarial Search & Games -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-amber-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                                        תחנה 3
+                                    </div>
+                                    <!-- Diagram: Minimax tree with pruning -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-amber-50/70 rounded-xl p-2 border border-amber-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <polygon points="80,10 70,26 90,26" fill="#f59e0b" />
+                                            <text x="80" y="24" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">▲</text>
+                                            <line x1="75" y1="26" x2="45" y2="44" stroke="#d97706" stroke-width="2" />
+                                            <line x1="85" y1="26" x2="115" y2="44" stroke="#d97706" stroke-width="2" />
+                                            <polygon points="45,56 35,40 55,40" fill="#fbbf24" />
+                                            <polygon points="115,56 105,40 125,40" fill="#fbbf24" />
+                                            <line x1="45" y1="56" x2="30" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="45" y1="56" x2="60" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="115" y1="56" x2="105" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="115" y1="56" x2="128" y2="70" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="2,2" />
+                                            <text x="135" y="66" font-size="10" fill="#ef4444" font-weight="bold">✂ α/β</text>
+                                            <circle cx="30" cy="72" r="3" fill="#cbd5e1" />
+                                            <circle cx="60" cy="72" r="3" fill="#cbd5e1" />
+                                            <circle cx="105" cy="72" r="3" fill="#cbd5e1" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-amber-600 transition-colors">
+                                        פרק 3: משחקים וסוכנים
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        משחקי סכום אפס, אלגוריתם מינימקס (Minimax), גיזום אלפא-בטא והערכת עמדות.
+                                    </p>
+                                    <a href="chapter_3.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-amber-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 4: CSP Constraint Satisfaction -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-rose-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-200">
+                                        תחנה 4
+                                    </div>
+                                    <!-- Diagram: CSP graph & constraints -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-rose-50/70 rounded-xl p-2 border border-rose-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <circle cx="80" cy="18" r="10" fill="#f43f5e" />
+                                            <text x="80" y="22" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">X1</text>
+                                            <circle cx="45" cy="58" r="10" fill="#fb7185" />
+                                            <text x="45" y="62" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">X2</text>
+                                            <circle cx="115" cy="58" r="10" fill="#fb7185" />
+                                            <text x="115" y="62" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">X3</text>
+                                            <line x1="72" y1="24" x2="52" y2="50" stroke="#e11d48" stroke-width="2" />
+                                            <line x1="88" y1="24" x2="108" y2="50" stroke="#e11d48" stroke-width="2" />
+                                            <line x1="55" y1="58" x2="105" y2="58" stroke="#e11d48" stroke-width="2" stroke-dasharray="3,2" />
+                                            <text x="80" y="52" font-size="8" font-weight="bold" fill="#be123c">≠</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-rose-600 transition-colors">
+                                        פרק 4: סיפוק אילוצים (CSP)
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        בדיקת עקביות קשתות (AC-3), Forward Checking, יוריסטיקות MRV ו-LCV.
+                                    </p>
+                                    <a href="chapter_4.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-rose-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- ================= ROW 2 (Chapters 5 -> 6 -> 7 -> 8) ================= -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 px-2">
+                                <span class="w-6 h-6 rounded-full bg-indigo-600 text-white font-black text-xs flex items-center justify-center shadow-sm">2</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-600">שלב ב': לוגיקה, הסקה אוטומטית ולמידת מכונה</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                                
+                                <!-- Chapter 5: Logic -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-purple-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-700 border border-purple-200">
+                                        תחנה 5
+                                    </div>
+                                    <!-- Diagram: Logic AND/OR gate -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-purple-50/70 rounded-xl p-2 border border-purple-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="20" y="24" width="36" height="32" rx="6" fill="#c084fc" />
+                                            <text x="38" y="44" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">AND</text>
+                                            <rect x="104" y="24" width="36" height="32" rx="6" fill="#a855f7" />
+                                            <text x="122" y="44" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">OR</text>
+                                            <line x1="56" y1="40" x2="104" y2="40" stroke="#7e22ce" stroke-width="2" />
+                                            <circle cx="80" cy="40" r="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.5" />
+                                            <text x="80" y="16" font-size="10" font-weight="bold" fill="#6b21a8" text-anchor="middle">(A ∧ B) ⇒ C</text>
+                                            <text x="80" y="70" font-size="9" font-mono fill="#9333ea" text-anchor="middle">CNF / Horn</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-purple-600 transition-colors">
+                                        פרק 5: לוגיקה וייצוג ידע
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        תחשיב הפסוקים והיחסים, טבלאות אמת, מודלים, צורת CNF וייצוג ידע.
+                                    </p>
+                                    <a href="chapter_5.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-purple-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 6: Automated Inference -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-indigo-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">
+                                        תחנה 6
+                                    </div>
+                                    <!-- Diagram: Resolution Tree -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-indigo-50/70 rounded-xl p-2 border border-indigo-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="25" y="10" width="38" height="18" rx="4" fill="#818cf8" />
+                                            <text x="44" y="22" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">A ∨ B</text>
+                                            <rect x="97" y="10" width="38" height="18" rx="4" fill="#818cf8" />
+                                            <text x="116" y="22" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">¬A ∨ C</text>
+                                            <line x1="44" y1="28" x2="80" y2="48" stroke="#4f46e5" stroke-width="2" />
+                                            <line x1="116" y1="28" x2="80" y2="48" stroke="#4f46e5" stroke-width="2" />
+                                            <rect x="61" y="48" width="38" height="18" rx="4" fill="#4f46e5" />
+                                            <text x="80" y="60" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">B ∨ C</text>
+                                            <rect x="74" y="70" width="12" height="8" rx="1" fill="#10b981" />
+                                            <text x="80" y="77" font-size="7" font-weight="bold" fill="#fff" text-anchor="middle">□</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-indigo-600 transition-colors">
+                                        פרק 6: הסקה אוטומטית
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        עקרון הרזולוציה, שרשור קדימה ואחורה, אלגוריתם האחדה (MGU) והוכחה בשלילה.
+                                    </p>
+                                    <a href="chapter_6.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-indigo-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 7: Machine Learning -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-blue-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700 border border-blue-200">
+                                        תחנה 7
+                                    </div>
+                                    <!-- Diagram: Linear Regression & Perceptron -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-blue-50/70 rounded-xl p-2 border border-blue-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <line x1="20" y1="70" x2="140" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="20" y1="70" x2="20" y2="10" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="25" y1="65" x2="135" y2="15" stroke="#2563eb" stroke-width="2.5" />
+                                            <circle cx="40" cy="55" r="3.5" fill="#f43f5e" />
+                                            <circle cx="50" cy="60" r="3.5" fill="#f43f5e" />
+                                            <circle cx="65" cy="42" r="3.5" fill="#3b82f6" />
+                                            <circle cx="85" cy="38" r="3.5" fill="#3b82f6" />
+                                            <circle cx="100" cy="25" r="3.5" fill="#3b82f6" />
+                                            <circle cx="120" cy="18" r="3.5" fill="#3b82f6" />
+                                            <text x="110" y="60" font-size="8" font-mono font-bold fill="#1d4ed8">y = wx + b</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-blue-600 transition-colors">
+                                        פרק 7: למידת מכונה
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        רגרסיה ליניארית, פרספטרון, הפרדה ליניארית, פונקציות הפסד ו-Gradient Descent.
+                                    </p>
+                                    <a href="chapter_7.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-blue-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 8: Decision Trees -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-teal-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-700 border border-teal-200">
+                                        תחנה 8
+                                    </div>
+                                    <!-- Diagram: Decision Tree -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-teal-50/70 rounded-xl p-2 border border-teal-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="62" y="8" width="36" height="18" rx="4" fill="#0d9488" />
+                                            <text x="80" y="20" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">Outlook</text>
+                                            <line x1="70" y1="26" x2="35" y2="44" stroke="#14b8a6" stroke-width="1.5" />
+                                            <line x1="90" y1="26" x2="125" y2="44" stroke="#14b8a6" stroke-width="1.5" />
+                                            <rect x="20" y="44" width="30" height="15" rx="3" fill="#2dd4bf" />
+                                            <text x="35" y="54" font-size="7" fill="#134e4a" text-anchor="middle">Sunny</text>
+                                            <rect x="110" y="44" width="30" height="15" rx="3" fill="#2dd4bf" />
+                                            <text x="125" y="54" font-size="7" fill="#134e4a" text-anchor="middle">Rain</text>
+                                            <line x1="28" y1="59" x2="15" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <line x1="42" y1="59" x2="55" y2="70" stroke="#94a3b8" stroke-width="1.5" />
+                                            <circle cx="15" cy="72" r="5" fill="#10b981" />
+                                            <text x="15" y="75" font-size="7" fill="#fff" text-anchor="middle">Yes</text>
+                                            <circle cx="55" cy="72" r="5" fill="#f43f5e" />
+                                            <text x="55" y="75" font-size="7" fill="#fff" text-anchor="middle">No</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-teal-600 transition-colors">
+                                        פרק 8: עצי החלטה
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        אלגוריתם ID3, חישובי אנטרופיה ורווח מידע (Gain), עצירה וגיזום ענפים.
+                                    </p>
+                                    <a href="chapter_8.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-teal-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- ================= ROW 3 (Chapters 9 -> 10 -> 11 -> 12) ================= -->
+                        <div>
+                            <div class="flex items-center gap-2 mb-3 px-2">
+                                <span class="w-6 h-6 rounded-full bg-cyan-600 text-white font-black text-xs flex items-center justify-center shadow-sm">3</span>
+                                <h3 class="text-xs sm:text-sm font-bold text-slate-600">שלב ג': רשתות נוירונים, למידה עמוקה ויישומים מתקדמים</h3>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+                                
+                                <!-- Chapter 9: Neural Networks -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-cyan-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-cyan-100 text-cyan-800 border border-cyan-200">
+                                        תחנה 9
+                                    </div>
+                                    <!-- Diagram: Neural Network Layer Connections -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-cyan-50/70 rounded-xl p-2 border border-cyan-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <circle cx="30" cy="20" r="5" fill="#38bdf8" />
+                                            <circle cx="30" cy="40" r="5" fill="#38bdf8" />
+                                            <circle cx="30" cy="60" r="5" fill="#38bdf8" />
+                                            <circle cx="80" cy="15" r="5.5" fill="#0284c7" />
+                                            <circle cx="80" cy="32" r="5.5" fill="#0284c7" />
+                                            <circle cx="80" cy="48" r="5.5" fill="#0284c7" />
+                                            <circle cx="80" cy="65" r="5.5" fill="#0284c7" />
+                                            <circle cx="130" cy="30" r="6" fill="#0369a1" />
+                                            <circle cx="130" cy="50" r="6" fill="#0369a1" />
+                                            <line x1="35" y1="20" x2="75" y2="15" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="35" y1="20" x2="75" y2="32" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="35" y1="40" x2="75" y2="32" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="35" y1="40" x2="75" y2="48" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="35" y1="60" x2="75" y2="48" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="35" y1="60" x2="75" y2="65" stroke="#bae6fd" stroke-width="1.2" />
+                                            <line x1="85" y1="32" x2="124" y2="30" stroke="#7dd3fc" stroke-width="1.5" />
+                                            <line x1="85" y1="48" x2="124" y2="50" stroke="#7dd3fc" stroke-width="1.5" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-cyan-600 transition-colors">
+                                        פרק 9: רשתות נוירונים
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        רשתות MLP, פונקציות שפעול (ReLU, Sigmoid), אלגוריתם Backpropagation ועדכון משקולות.
+                                    </p>
+                                    <a href="chapter_9.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-cyan-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 10: Deep Learning -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-violet-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700 border border-violet-200">
+                                        תחנה 10
+                                    </div>
+                                    <!-- Diagram: Deep Conv Grid -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-violet-50/70 rounded-xl p-2 border border-violet-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="25" y="15" width="26" height="50" rx="3" fill="#c4b5fd" stroke="#8b5cf6" stroke-width="1.5" />
+                                            <rect x="65" y="22" width="22" height="36" rx="3" fill="#a78bfa" stroke="#7c3aed" stroke-width="1.5" />
+                                            <rect x="100" y="28" width="18" height="24" rx="3" fill="#8b5cf6" stroke="#6d28d9" stroke-width="1.5" />
+                                            <line x1="51" y1="40" x2="65" y2="40" stroke="#7c3aed" stroke-width="2" />
+                                            <line x1="87" y1="40" x2="100" y2="40" stroke="#7c3aed" stroke-width="2" />
+                                            <line x1="118" y1="40" x2="135" y2="40" stroke="#7c3aed" stroke-width="2" />
+                                            <circle cx="138" cy="40" r="4" fill="#10b981" />
+                                            <text x="80" y="74" font-size="7" font-mono fill="#6d28d9" text-anchor="middle">CNN / Transformers</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-violet-600 transition-colors">
+                                        פרק 10: למידה עמוקה
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        רשתות קונבולוציה (CNN), רשתות חוזרות (RNN), ארכיטקטורות עמוקות ו-Regularization.
+                                    </p>
+                                    <a href="chapter_10.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-violet-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 11: Computer Vision -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-emerald-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                                        תחנה 11
+                                    </div>
+                                    <!-- Diagram: Camera & Bounding Box Scene -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-emerald-50/70 rounded-xl p-2 border border-emerald-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="25" y="15" width="110" height="50" rx="6" fill="#f0fdf4" stroke="#10b981" stroke-width="1.5" />
+                                            <rect x="35" y="24" width="36" height="32" rx="2" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="3,2" />
+                                            <text x="36" y="20" font-size="6" font-bold fill="#ef4444">person 0.95</text>
+                                            <rect x="85" y="32" width="40" height="26" rx="2" fill="none" stroke="#3b82f6" stroke-width="2" stroke-dasharray="3,2" />
+                                            <text x="86" y="28" font-size="6" font-bold fill="#3b82f6">car 0.91</text>
+                                            <circle cx="53" cy="40" r="3" fill="#ef4444" />
+                                            <circle cx="105" cy="45" r="3" fill="#3b82f6" />
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-emerald-600 transition-colors">
+                                        פרק 11: ראייה ממוחשבת
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        פילטרים מרחביים, גילוי קצוות (Sobel/Canny), זיהוי אובייקטים וסגמנטציה.
+                                    </p>
+                                    <a href="chapter_11.html" class="mt-auto w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-emerald-200">
+                                        <span>כניסה לפרק</span>
+                                        <i data-lucide="arrow-left" class="w-3.5 h-3.5 transition-transform group-hover:-translate-x-1"></i>
+                                    </a>
+                                </div>
+
+                                <!-- Chapter 12: Natural Language Processing -->
+                                <div class="glass-card glass-card-hover rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center bg-white/95 group relative border-amber-200">
+                                    <div class="absolute -top-3 right-3 px-3 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-white shadow-sm flex items-center gap-1">
+                                        <span>תחנה 12</span>
+                                        <span>🏆 סיום</span>
+                                    </div>
+                                    <!-- Diagram: NLP Syntax Parse Tree -->
+                                    <div class="w-full h-24 mb-3 flex items-center justify-center bg-amber-50/70 rounded-xl p-2 border border-amber-100/80">
+                                        <svg viewBox="0 0 160 80" class="w-full h-full">
+                                            <rect x="73" y="8" width="14" height="14" rx="3" fill="#f59e0b" />
+                                            <text x="80" y="18" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">S</text>
+                                            <line x1="75" y1="22" x2="48" y2="35" stroke="#d97706" stroke-width="1.5" />
+                                            <line x1="85" y1="22" x2="112" y2="35" stroke="#d97706" stroke-width="1.5" />
+                                            <rect x="40" y="35" width="16" height="13" rx="2" fill="#fbbf24" />
+                                            <text x="48" y="44" font-size="7" font-weight="bold" fill="#78350f" text-anchor="middle">NP</text>
+                                            <rect x="104" y="35" width="16" height="13" rx="2" fill="#fbbf24" />
+                                            <text x="112" y="44" font-size="7" font-weight="bold" fill="#78350f" text-anchor="middle">VP</text>
+                                            <line x1="48" y1="48" x2="48" y2="60" stroke="#94a3b8" stroke-width="1" />
+                                            <line x1="112" y1="48" x2="112" y2="60" stroke="#94a3b8" stroke-width="1" />
+                                            <text x="48" y="70" font-size="8" font-bold fill="#1e293b" text-anchor="middle">הרובוט</text>
+                                            <text x="112" y="70" font-size="8" font-bold fill="#1e293b" text-anchor="middle">לומד</text>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-base font-black text-slate-800 mb-1 group-hover:text-amber-600 transition-colors">
+                                        פרק 12: עיבוד שפה טבעית
+                                    </h4>
+                                    <p class="text-xs text-slate-500 font-medium line-clamp-2 mb-3">
+                                        ניתוח מורפולוגי ותחבירי, Tokenization, שיבוצי מילים (Embeddings) ומודלי שפה.
+                                    </p>
+                                    <button onclick="openChapterPreview(12)" class="mt-auto w-full py-2 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all shadow-amber-200">
+                                        <span>סקירת יחידה</span>
+                                        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>

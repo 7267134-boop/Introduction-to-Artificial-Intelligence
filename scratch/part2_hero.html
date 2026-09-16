@@ -1,0 +1,102 @@
+<body class="min-h-screen flex flex-col selection:bg-indigo-500/20 text-slate-800">
+
+    <!-- Soft ambient background dots -->
+    <div class="pointer-events-none fixed inset-0 grid-dots z-0"></div>
+
+    <!-- Header / Hero Section (relative container holding absolute buttons) -->
+    <header class="relative w-full flex flex-col items-center justify-center z-20 pt-16 sm:pt-20 pb-4 px-4">
+        
+        <!-- Theme Toggle Button (Absolute: stays at top, does not scroll over roadmap) -->
+        <button id="theme-toggle-btn" onclick="toggleTheme()" title="מצב תצוגה: רגיל (לחץ למצב לילה)"
+            class="absolute top-4 right-4 sm:top-6 sm:right-6 z-30 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-xl sm:text-2xl shadow-lg transition-all duration-300 hover:scale-110 border border-slate-300/70 bg-white/70 backdrop-blur-md text-slate-800"
+            style="box-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);">
+            ☀️
+        </button>
+
+        <!-- Top Left Glass Button for Other Courses (Absolute: stays at top, does not scroll over roadmap) -->
+        <a href="https://all-the-courses.pages.dev/"
+            class="absolute top-4 left-4 sm:top-6 sm:left-6 z-30 group block bg-transparent rounded-full p-[3px] transition-all duration-500 hover:shadow-2xl hover:shadow-amber-400/30 hover:-translate-y-1 hover:scale-105 w-24 h-24 sm:w-32 sm:h-32 overflow-hidden"
+            title="מעבר לכל הקורסים של התואר">
+            <!-- Spinning Golden Amber Border -->
+            <div class="gold-spin-bg"></div>
+
+            <div class="bg-white/35 backdrop-blur-xl rounded-full w-full h-full relative z-10 flex flex-col items-center justify-center border border-amber-200/60 hover:bg-white/50 transition-all duration-500 shadow-[0_8px_32px_rgba(245,158,11,0.08)] text-center p-2 overflow-hidden">
+                <!-- Silver Waves Layer -->
+                <div class="absolute inset-0 silver-waves-bg pointer-events-none z-0"></div>
+
+                <div class="w-8 h-8 sm:w-10 sm:h-10 mb-1 rounded-full bg-amber-100/80 flex items-center justify-center text-amber-700 group-hover:bg-gradient-to-br group-hover:from-amber-400 group-hover:to-orange-500 group-hover:text-white transition-all duration-500 shadow-inner relative z-20">
+                    <i data-lucide="library" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                </div>
+                <span class="text-[11px] sm:text-[13px] font-bold text-amber-950 group-hover:text-amber-700 transition-colors leading-tight relative z-20">
+                    לקורסים<br>נוספים
+                </span>
+            </div>
+        </a>
+
+        <div class="text-center w-full max-w-4xl mx-auto flex flex-col items-center">
+            
+            <!-- Main Title Glass Container -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 w-full mb-4 relative overflow-hidden transition-all duration-300">
+                <!-- Decorative background radial blob -->
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-amber-200/40 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+                <!-- Interactive Course Badge -->
+                <div id="course-badge" onclick="toggleWhyCourse()"
+                    class="inline-flex items-center gap-2 cursor-pointer mb-4 px-5 py-1.5 rounded-full bg-amber-50 text-amber-800 hover:bg-amber-600 hover:text-white font-bold tracking-wide text-xs sm:text-sm border border-amber-200 shadow-sm transition-all duration-300 hover:scale-105 active:scale-95">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span>ברוכים הבאים :) לחצו כאן למידע על האתר</span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-800 mb-3 drop-shadow-sm">
+                    מבוא לבינה מלאכותית
+                </h1>
+                
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-amber-50/80 text-amber-900 font-mono text-xs sm:text-sm font-bold mb-4 border border-amber-200/70">
+                    <span>COURSE: INTRODUCTION TO ARTIFICIAL INTELLIGENCE, 20551</span>
+                </div>
+
+                <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
+                    שער הכניסה האינטראקטיבי: מפת מסלול הלמידה המלאה, סיכומים מקיפים לכל 11 הפרקים, סימולציות קוד ויזואליות, מאות שאלות אמריקאיות להטמעה והכנה יסודית למבחן.
+                </p>
+
+                <!-- Collapsible Course Details Accordion -->
+                <div id="course-info-card" class="hidden text-right mt-6 pt-6 border-t border-slate-200/80 transition-all duration-500">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="compass" class="w-4 h-4 text-amber-600"></i>
+                                מבנה הקורס והמסלול
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                11 פרקים המקיפים את עמודי התווך של הבינה המלאכותית: מחיפוש קלאסי, דרך לוגיקה וסיפוק אילוצים, ועד תהליכי החלטה מרקוביים ועצי החלטה.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="cpu" class="w-4 h-4 text-amber-600"></i>
+                                סימולציות חיות
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                לכל פרק מוטמעת סימולציית JavaScript אינטראקטיבית הממחישה את אופן פעולת האלגוריתמים בזמן אמת, צעד אחר צעד.
+                            </p>
+                        </div>
+                        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200/60">
+                            <h4 class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="target" class="w-4 h-4 text-amber-600"></i>
+                                מוכנות למבחן
+                            </h4>
+                            <p class="text-slate-600 font-normal leading-relaxed">
+                                מאות שאלות אמריקאיות עם הסבר מפורט לכל מסיח, דפי נוסחאות וטבלאות השוואה מהירות לקראת בחינת הגמר.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Main Content Area: Dashboard with Learning Roadmap & Summary/Exam Wings -->
+    <main class="container mx-auto px-4 relative z-10 flex-1 flex flex-col justify-center">
+        <div class="w-full flex flex-col lg:flex-row items-stretch justify-between gap-5 max-w-7xl mx-auto">
