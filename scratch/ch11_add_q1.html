@@ -1,0 +1,344 @@
+<!-- Additional Questions Tab 11.1 (Open 1.6 to 1.10) -->
+<!-- Open Q 1.6 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.6: גודל מרחב ההשערות של פונקציות בוליאניות ומשפט "אין ארוחות חינם" (No Free Lunch)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>כמה פונקציות בוליאניות שונות קיימות מעל $n$ משתנים בוליאניים, ומדוע למידה ללא כל הנחה מוקדמת (הטיה אינדוקטיבית) היא בלתי אפשרית מתמטית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נחשב את מספר שורות טבלת האמת עבור $n$ משתנים בוליאניים: ישנם $2^n$ צירופי קלט שונים.<br>
+            2. כל פונקציה בוליאנית מקצה ערך $\{0, 1\}$ לכל אחת מ-$2^n$ השורות.<br>
+            3. נחשב את מספר ההשמות האפשריות ונקשר למרחב הדוגמאות הלא-נצפות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>עבור $n$ משתנים בוליאניים, מרחב הקלטים מכיל $|X| = 2^n$ נקודות. מאחר שכל נקודה יכולה לקבל פלט $0$ או $1$, מספר הפונקציות הבוליאניות האפשריות הוא:
+            $$|\mathcal{H}_{\text{all}}| = 2^{|X|} = 2^{2^n}$$
+            זהו מספר אקספוננציאלי כפול (Doubly Exponential)! לדוגמה, עבור $n=6$, מספר הפונקציות הוא $2^{64} \approx 1.84 \times 10^{19}$.
+            אם ראינו מדגם אימון בגודל $m$ דוגמאות מתוך $2^n$, נותרו $2^n - m$ שורות בטבלת האמת שאינן ידועות. עבור שורות אלו, ישנן $2^{2^n - m}$ השערות שונות שמתאימות ב-100% לנתוני האימון אך נותנות תחזיות סותרות לחלוטין על שאר הנקודות!
+            ללא <strong>הטיה אינדוקטיבית (Inductive Bias)</strong> – העדפה מובנית של סוג מסוים של פונקציות על פני אחרות (כמו העדפת פונקציות פשוטות לפי תער אוקאם) – אין שום בסיס מתמטי להעדיף ניחוש אחד על פני אחר, ודיוק המודל על דוגמאות חדשות יהיה שקול להטלת מטבע מקרית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>בלבול בין מספר הצירופים האפשריים ($2^n$) לבין מספר הפונקציות האפשריות ($2^{2^n}$). בבחינה שימו לב האם שואלים על גודל מרחב הקלט או על גודל מרחב ההיפותזות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>למידה אינדוקטיבית מחייבת בהגדרה הטיה (Bias). אלגוריתם "חסר הנחות מוקדמות" אינו מסוגל להכליל כלל מעבר לנתוני האימון שראה.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 1.7 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: מדדי הערכה מתקדמים במדגמים בלתי-מאוזנים (Precision, Recall, F1 vs Accuracy)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>במדגם לגילוי מחלה נדירה שבה רק 1% מהאוכלוסייה חולים, מודל שמנחש תמיד "בריא" משיג דיוק של 99%. מדוע מדד ה-Accuracy מטעה, ואילו מדדים יש לחשב במקומו?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר מטריצת בלבול (Confusion Matrix): TP, FP, TN, FN.<br>
+            2. נגדיר את המדדים: Accuracy, Precision (דיוק חיובי), Recall (רגישות / כיסוי), ו-F1-Score.<br>
+            3. נחשב את ערכי המדדים עבור המודל הטריוויאלי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>במדגם של 1,000 נבדקים: 10 חולים (חיוביים) ו-990 בריאים (שליליים).
+            מודל המנחש תמיד שלילי יפיק: $TP = 0, FP = 0, TN = 990, FN = 10$.
+            - <strong>דיוק כללי (Accuracy):</strong> $\frac{TP + TN}{TP + TN + FP + FN} = \frac{990}{1000} = 99\%$. המדד גבוה מאוד אך חסר תועלת לחלוטין!
+            - <strong>רגישות / תזכורת (Recall):</strong> $\frac{TP}{TP + FN} = \frac{0}{0 + 10} = 0\%$. המודל החמיץ 100% מהחולים!
+            - <strong>דיוק סגולי (Precision):</strong> $\frac{TP}{TP + FP} = \frac{0}{0}$ (מוגדר כ-0).
+            - <strong>מדד F1 (ממוצע הרמוני של Precision ו-Recall):</strong>
+            $$F_1 = 2 \cdot \frac{\text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}} = 0$$
+            הממוצע ההרמוני מעניש בחומרה כאשר אחד המדדים שואף לאפס, ולכן חושף מיד את כישלונו המוחלט של המודל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>שימוש בממוצע אריתמטי רגיל בין Precision ל-Recall במקום ממוצע הרמוני: אם Precision=1 ו-Recall=0, ממוצע רגיל ייתן 0.5, בעוד F1 נותן 0 כראוי!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>בשאלות על נתונים לא מאוזנים (Imbalanced Classes) – תמיד ציינו את Recall (מניעת False Negatives) ו-F1-score כחלופות מחייבות ל-Accuracy.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 1.8 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: חלוקת הנתונים (Train, Validation, Test) ותופעת דליפת המידע (Data Leakage)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מדוע חובה לחלק את המאגר ל-3 קבוצות נפרדות (אימון, אימות, בחינה), וכיצד כוונון היפר-פרמטרים על קבוצת הבחינה גורם לדליפת מידע?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את התפקיד הבלעדי של כל אחת מ-3 הקבוצות.<br>
+            2. ננתח את ההשלכה של בחירת עומק עץ החלטה או ספי גיזום על סמך קבוצת הבחינה.<br>
+            3. נציג את פתרון ה-K-Fold Cross-Validation כאשר הנתונים מועטים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>1. <strong>קבוצת אימון (Training Set, כ-60%-70%):</strong> משמשת לבניית מבנה העץ ולמידת הפיצולים.
+            2. <strong>קבוצת אימות (Validation Set, כ-15%-20%):</strong> משמשת לבחירת היפר-פרמטרים (כגון עומק מקסימלי, סף רווח מידע מינימלי, וגיזום REP).
+            3. <strong>קבוצת מבחן (Test Set, כ-15%-20%):</strong> שמורה בכספת אטומה ומיועדת אך ורק להערכת ביצועי ההכללה הסופיים של המודל הנבחר.
+            אם נשתמש בקבוצת המבחן כדי להחליט מתי לגזום את העץ, המידע מקבוצת המבחן "דולף" אל תהליך הלמידה (Data Leakage). המודל יותאם יתר על המידה לקבוצת המבחן הספציפית, והערכת השגיאה תהיה אופטימית באופן מטעה (Optimism Bias).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>טענה שגויה: "אם יש מעט נתונים, אפשר להשתמש באותן דוגמאות גם לאימון וגם לגיזום". גיזום על נתוני האימון לעולם לא יגזום אף עלה, כי כל פיצול רק משפר או משמר את השגיאה על נתוני האימון!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>במבחן תמיד הדגישו: קבוצת ה-Test נמדדת <strong>פעם אחת בלבד</strong> בסוף התהליך כולו!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 1.9 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: מודל הלמידה בקירוב בהסתברות גבוהה (PAC Learning) וגודל המדגם הנדרש</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהו הניסוח הפורמלי של מודל PAC (Probably Approximately Correct), ומהו מספר דוגמאות האימון $m$ הנדרש כדי להבטיח שגיאה קטנה מ-$\epsilon$ בהסתברות של לפחות $1-\delta$ במרחב השערות סופי $|\mathcal{H}|$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר השערה רעה כהשערה בעלת שגיאת הכללה $\text{error}(h) > \epsilon$.<br>
+            2. נחשב את ההסתברות שהשערה רעה אחת תהיה עקבית עם מדגם בגודל $m$.<br>
+            3. נפעיל את חסם האיחוד (Union Bound) על כל ההשערות במרחב ונחלץ את $m$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>ההסתברות שהשערה בעלת שגיאה גדולה מ-$\epsilon$ תסווג נכון דוגמה אקראית אחת היא לכל היותר $1 - \epsilon$.
+            עבור $m$ דוגמאות בלתי-תלויות, ההסתברות שהיא תסווג נכון את כולן (כלומר תיראה מושלמת באימון) היא:
+            $$P(\text{bad } h \text{ consistent}) \le (1 - \epsilon)^m \le e^{-\epsilon m}$$
+            לפי חסם האיחוד (Union Bound), ההסתברות ש<strong>קיימת</strong> לפחות השערה רעה אחת בתוך $\mathcal{H}$ שתהיה עקבית עם כל $m$ הדוגמאות חסומה ע"י:
+            $$P(\exists h_{\text{bad}} \text{ consistent}) \le |\mathcal{H}| e^{-\epsilon m}$$
+            אנו דורשים שהסתברות זו לא תעלה על רמת הביטחון $\delta$:
+            $$|\mathcal{H}| e^{-\epsilon m} \le \delta \implies e^{-\epsilon m} \le \frac{\delta}{|\mathcal{H}|} \implies -\epsilon m \le \ln \frac{\delta}{|\mathcal{H}|} = -\ln \frac{|\mathcal{H}|}{\delta}$$
+            נחלק ב-$-\epsilon$ ונהפוך את סימן אי-השוויון:
+            $$m \ge \frac{1}{\epsilon} \left( \ln |\mathcal{H}| + \ln \frac{1}{\delta} \right)$$
+            נוסחה זו מגדירה את סיבוכיות המדגם (Sample Complexity) הנדרשת ללמידה מובטחת במודל PAC.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>במרחב פונקציות בוליאניות כללי, $\ln |\mathcal{H}| = \ln(2^{2^n}) = 2^n \ln 2$, ולכן מספר הדוגמאות הדרוש הוא אקספוננציאלי ב-$n$ ($m \ge O(2^n)$), מה שמוכיח שוב שלמידה כללית אינה אפשרית בזמן פולינומי ללא הגבלת מרחב ההיפותזות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>שימו לב לתלות: $m$ גדל ליניארית ב-$\frac{1}{\epsilon}$ ולוגריתמית בלבד ב-$\frac{1}{\delta}$ ובגודל המרחב $|\mathcal{H}|$.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 1.10 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: סיווג מרחבי השערות לפי כושר ביטוי (Expressiveness) מול סיבוכיות למידה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>השוו בין עצי החלטה, מפרידים ליניאריים (Linear Classifiers), וטבלאות התאמה מלאות מבחינת כושר הביטוי שלהם (איזה פונקציות הם יכולים לייצג) ומבחינת הסיכון ל-Overfitting.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את מרחב ההשערות של כל אחת מ-3 המשפחות.<br>
+            2. ננתח את גבולות ההחלטה הגיאומטריים שהן מייצרות במרחב הקלט.<br>
+            3. נסכם את היתרונות והחסרונות בטבלה השוואתית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>1. מפריד ליניארי (Hyperplane):</strong>
+            - גבול החלטה: על-מישור יחיד $\sum w_i x_i + b = 0$.
+            - כושר ביטוי: מוגבל (פונקציות ניתנות להפרדה ליניארית בלבד, נכשל ב-XOR).
+            - הטיה (Bias): גבוהה. שונות (Variance): נמוכה מאוד. עמיד מאוד בפני רעש והתאמת-יתר.
+            <br><strong>2. עצי החלטה (Decision Trees):</strong>
+            - גבול החלטה: חלוקה מלבנית של המרחב (Axis-aligned hyper-rectangles) בעזרת חיתוכים מקבילים לצירים.
+            - כושר ביטוי: אוניברסלי בדיסקרטי (עץ עמוק מספיק יכול לייצג כל פונקציה בוליאנית).
+            - הטיה: נמוכה בעצים עמוקים. שונות: גבוהה מאוד ללא גיזום.
+            <br><strong>3. טבלת חיפוש מלאה (Lookup Table / Memorization):</strong>
+            - כושר ביטוי: מקסימלי מוחלט.
+            - יכולת הכללה: אפס (Zero Generalization). אינה לומדת שום חוקיות ומציגה ביצועים מקריים על נתונים חדשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>הסברה השגויה שעץ החלטה יכול לחתוך את המרחב באלכסון בקלות. עץ החלטה יכול ליצור גבול אלכסוני רק כקירוב בצורת "מדרגות" (Staircase) הדורש עומק רב ומספר עצום של צמתים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>אם הנתונים ניתנים להפרדה באמצעות שילוב של תנאי "וגם" ו"או" מקבילים לצירים – עץ החלטה הוא המודל הטבעי והמתאים ביותר!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 11.1 (MCQ 1.6 to 1.10) -->
+<!-- MCQ 1.6 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 1.6: גודל מרחב הפונקציות הבוליאניות</div>
+    <p class="font-bold text-slate-800 text-sm">כמה פונקציות בוליאניות שונות $f: \{0,1\}^n \to \{0,1\}$ ניתן להגדיר מעל $n$ משתנים בוליאניים?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q1_6')">
+            <span>א. $2^{2^n}$ פונקציות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_6')">
+            <span>ב. $2^n$ פונקציות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_6')">
+            <span>ג. $n^2$ פונקציות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_6')">
+            <span>ד. $2^{n-1}$ פונקציות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 1.6
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> ישנן $2^n$ שורות שונות בטבלת האמת. עבור כל שורה ישנן 2 אפשרויות לפלט (0 או 1). לכן מספר ההשמות האפשריות הכולל הוא $2 \times 2 \times \dots \times 2 = 2^{2^n}$.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מייצג את מספר שורות טבלת האמת (מרחב הקלט), ולא את מספר הפונקציות האפשריות מעליו.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 1.7 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 1.7: מדדי הערכה בנתונים לא מאוזנים</div>
+    <p class="font-bold text-slate-800 text-sm">מדוע מדד ה-Accuracy אינו מתאים להערכת ביצועי מודל במערכות זיהוי הונאות אשראי שבהן רק 0.1% מהעסקאות הן הונאה?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q1_7')">
+            <span>א. כי מסווג טריוויאלי שמסווג את כל העסקאות כחוקיות יקבל דיוק מטעה של 99.9% למרות שלא זיהה אף הונאה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_7')">
+            <span>ב. כי עצי החלטה אינם מסוגלים לרוץ על נתונים לא מאוזנים ללא חישוב הפוך.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_7')">
+            <span>ג. כי אנטרופיית המערכת הופכת לשלילית כאשר קבוצה אחת קטנה מ-1%.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_7')">
+            <span>ד. כי לא ניתן לחשב False Positives כאשר הנתונים דיגיטליים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 1.7
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> כאשר התפלגות המחלקות מוטה מאוד, סיווג עיוור לפי מחלקת הרוב מניב Accuracy גבוה באופן מלאכותי אך חסר ערך מעשי. יש להשתמש ב-Recall, Precision ו-F1-score או PR-AUC.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי (אלגוריתמים רצים אך דורשים משקולות); ג' שגוי (אנטרופיה תמיד אי-שלילית $H \ge 0$); ד' מופרך.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 1.8 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 1.8: חסם PAC לגודל מדגם האימון</div>
+    <p class="font-bold text-slate-800 text-sm">במודל הלמידה PAC, כיצד מושפע מספר הדוגמאות המינימלי הנדרש $m$ כאשר דורשים שגיאה $\epsilon$ קטנה פי 2 (למשל מ-0.1 ל-0.05)?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q1_8')">
+            <span>א. מספר הדוגמאות הנדרש יוכפל בקירוב (גדל ביחס ישר ל-$\frac{1}{\epsilon}$).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_8')">
+            <span>ב. מספר הדוגמאות יגדל פי 4 (ריבועית).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_8')">
+            <span>ג. מספר הדוגמאות יישאר זהה כי הוא תלוי אך ורק ב-$\delta$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_8')">
+            <span>ד. מספר הדוגמאות יקטן בחצי עקב התכנסות מהירה יותר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 1.8
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> החסם במודל PAC הוא $m \ge \frac{1}{\epsilon} (\ln |\mathcal{H}| + \ln \frac{1}{\delta})$. התלות ב-$\epsilon$ היא ליניארית בהופכי ($\frac{1}{\epsilon}$), ולכן חלוקת $\epsilon$ ב-2 מכפילה את גודל המדגם הנדרש.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מתאים לחסמי מדגם של שיעורי התכנסות מסדר שני; ג' ו-ד' סותרים ישירות את נוסחת החסם.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 1.9 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 1.9: תפקיד קבוצת ה-Validation</div>
+    <p class="font-bold text-slate-800 text-sm">מהו תפקידה הראשי של קבוצת האימות (Validation Set) בתהליך הלמידה של עצי החלטה?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q1_9')">
+            <span>א. בחירת היפר-פרמטרים אופטימליים (כגון החלטה על עומק הגיזום) מבלי להשתמש בקבוצת המבחן הסופית.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_9')">
+            <span>ב. הגדלת כמות נתוני האימון כדי שהעץ יוכל לגדול לעומק מקסימלי.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_9')">
+            <span>ג. חישוב האנטרופיה הראשונית של השורש.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_9')">
+            <span>ד. מתן תיוגים לדוגמאות בלתי-מתויגות בלמידה לא מונחית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 1.9
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> קבוצת האימות מאפשרת להעריך מודלים עם היפר-פרמטרים שונים (כגון רמות גיזום שונות) על נתונים שלא שימשו לבניית הפיצולים, וכך לבחור את המודל שמכליל בצורה הטובה ביותר מבלי "לזהם" את קבוצת המבחן.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי כי שימוש בה לאימון ישלול את ייעודה כקבוצת בקרה; ג' מחושב מנתוני האימון בלבד; ד' מתאר למידה חצי-מונחית.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 1.10 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 1.10: גבולות החלטה גיאומטריים של עץ החלטה</div>
+    <p class="font-bold text-slate-800 text-sm">איזה סוג של גבולות החלטה גיאומטריים מייצר עץ החלטה סטנדרטי במרחב תכונות רציף?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q1_10')">
+            <span>א. מחיצות מקבילות לצירי התכונות (Axis-aligned Hyper-rectangles).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_10')">
+            <span>ב. משטחים מעגליים או כדוריים חלקים סביב מרכזי מסה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_10')">
+            <span>ג. על-מישור אלכסוני יחיד החוצה את המרחב בזווית כלשהי.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q1_10')">
+            <span>ד. עקומות סינוסאידליות גמישות ללא מגבלת צירים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 1.10
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> בכל צומת פנימי, עץ החלטה בודק תכונה בודדת מול סף ($x_i \le \theta$). בדיקה זו מייצגת מישור הניצב לציר $x_i$, ולכן צירוף כל הבדיקות מחלק את המרחב להיפר-מלבנים המקבילים לצירים.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מאפיין RBF Networks; ג' מאפיין רגרסיה לוגיסטית ו-Linear SVM; ד' אינו גבול של עץ החלטה.</p>
+        </div>
+    </details>
+</div>

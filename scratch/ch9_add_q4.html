@@ -1,0 +1,348 @@
+<!-- Additional Questions Tab 9.4 (Open 4.6 to 4.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.6: מכפלת פקטורים (Pointwise Product) ודחיקה מתוך פקטור (Summing Out)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהן שתי הפעולות האלגבריות היסודיות שעליהן מושתת אלגוריתם Variable Elimination וכיצד הן מוגדרות פורמלית מעל פקטורים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>פקטור הוא טבלת מספרים שאינה בהכרח מסתכמת ל-1. כשיש שני פקטורים בעלי משתנים משותפים, מכפילים שורות תואמות (Pointwise Product). כשרוצים להיפטר ממשתנה, סוכמים את שורותיו (Summing Out).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>מכפלת פקטורים נקודתית (Pointwise Product):</strong><br>
+            יהיו פקטור $\psi_1(X, Y)$ ופקטור $\psi_2(Y, Z)$. הפקטור המאוחד $\psi_3(X, Y, Z) = \psi_1 \times \psi_2$ מוגדר לכל השמה $x, y, z$:
+            $$\psi_3(x, y, z) = \psi_1(x, y) \cdot \psi_2(y, z)$$
+            מרחב המצבים של הפקטור החדש הוא מכפלת האיחוד של קבוצות המשתנים.<br>
+            2. <strong>דחיקת משתנה החוצה (Summing Out / Marginalization):</strong><br>
+            נניח שרוצים להעלים את המשתנה $Y$ מתוך הפקטור $\psi_3(X, Y, Z)$. הפקטור החדש $\psi_4(X, Z) = \sum_y \psi_3(X, y, Z)$ מוגדר לכל השמה $x, z$:
+            $$\psi_4(x, z) = \sum_{y \in \text{dom}(Y)} \psi_3(x, y, z)$$
+            המשתנה $Y$ נמחק ממרחב המשתנים של הפקטור, וגודל הטבלה מצטמצם פי $|\text{dom}(Y)|$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>סכימה על משתנה לפני שמכפילים את כל הפקטורים שמכילים אותו! חובה לאסוף קודם את <strong>כל</strong> הפקטורים שבהם המשתנה משתתף, להכפילם יחד, ורק אז לבצע סיגמא.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אלגוריתם VE מורכב מחזרות עוקבות של Pointwise Product של כל הפקטורים המכילים את המשתנה הנבחר ולאחריו Summing Out של אותו משתנה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.7: רוחב עץ (Treewidth), גרף מושרה (Induced Graph) ומילוי קשתות (Fill-in Edges)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מה מגדיר את מושג רוחב העץ של רשת בייסיאנית, וכיצד סדר העלמת המשתנים יוצר קשתות מילוי (Fill-in Edges) בגרף המושרה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר מעלימים משתנה, כל שכניו בגרף המושרה חייבים להתחבר בקשתות כי הם הופכים לחלק מאותו פקטור משותף חדש. אם שני שכנים לא היו מחוברים קודם, נוצרת קשת מילוי חדשה (Fill-in Edge). הקליקה הגדולה ביותר שנוצרת קובעת את גודל הפקטור הענק ביותר שהמחשב יצטרך להחזיק בזיכרון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>גרף מוסרי (Moral Graph):</strong> מחברים בקשת בלתי-מכוונת כל שני הורים של ילד משותף ומשמיטים את כיווני החצים.<br>
+            2. <strong>גרף מושרה (Induced Graph $G_\pi$):</strong> תחת סדר העלמה $\pi = (X_1, \dots, X_n)$, כאשר מוחקים את $X_i$, מוסיפים קשת בלתי-מכוונת בין כל זוג שכנים של $X_i$ שעדיין לא נמחקו.<br>
+            3. <strong>רוחב הסדר $w(\pi)$:</strong> גודל הקליקה הגדולה ביותר ב-$G_\pi$ פחות 1.<br>
+            4. <strong>רוחב העץ (Treewidth $w^*$):</strong> המינימום של $w(\pi)$ על פני כל הסידורים האפשריים:
+            $$w^* = \min_{\pi} w(\pi)$$
+            סיבוכיות הזמן והמקום של VE תחת סידור $\pi$ היא $O(N \cdot d^{w(\pi)+1})$, כאשר $d$ הוא גודל התחום המקסימלי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם רוחב העץ קטן (כמו בפולי-עץ שבו $w^* = \text{max degree}$ קבוע), VE רץ בזמן ליניארי. ברשתות צפופות עם מעגלים רבים, רוחב העץ יכול להגיע ל-$O(N)$ ואז החישוב מעריכי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רוחב העץ הוא החסם התחתון התיאורטי על גודל הפקטור המקסימלי, והוא הקובע את כדאיות ההסקה המדויקת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.8: יוריסטיקות לבחירת סדר העלמת משתנים: Min-Degree מול Min-Fill</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מציאת סדר העלמה שממזער את רוחב העץ היא בעיית NP-קשה. באילו יוריסטיקות חמדניות (Greedy Heuristics) משתמשים בפועל במערכות AI?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בכל צעד של האלגוריתם בוחרים את המשתנה ה"זול ביותר" למחיקה. יוריסטיקה אחת מעדיפה את מי שיש לו הכי מעט שכנים (Min-Degree), ויוריסטיקה חזקה עוד יותר מעדיפה את מי שמחיקתו תוסיף הכי מעט קשתות חדשות לגרף (Min-Fill).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Min-Degree (דרגה מינימלית):</strong><br>
+            בכל שלב בוחרים להעלים צומת $X$ בעל מספר השכנים הנוכחי הקטן ביותר בגרף המושרה. יוריסטיקה זו שואפת לשמור על פקטורים קטנים בשלבים המוקדמים.<br>
+            2. <strong>Min-Fill (מילוי מינימלי):</strong><br>
+            בכל שלב בוחרים צומת שמחיקתו תוסיף את המספר המינימלי של קשתות מילוי (Fill-in Edges) בין שכניו. זוהי אחת היוריסטיקות המוצלחות ביותר בעולם המעשי ומניבה רוחב עץ קרוב מאוד לאופטימלי.<br>
+            3. <strong>Min-Weight:</strong><br>
+            הרחבה למשתנים בעלי גדלי תחום שונים, הבוחרת צומת שממזער את מכפלת גדלי התחומים של שכניו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסדר האופטימלי תלוי גם בשאילתה הספציפית ובראיות $e$, שכן משתני השאילתה והראיות לעולם אינם מועלמים ולכן אינם מועמדים לבחירה במהלך הריצה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>יוריסטיקת Min-Fill מספקת קירוב מעולה לרוחב עץ אופטימלי בזמן פולינומי קצר וחוסכת נפחי זיכרון עצומים בריצת VE.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.9: זיהוי ומחיקת צמתים עקרים (Barren Nodes) וצמצום מוקדם של הרשת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד ניתן לקצץ מראש חלקים שלמים מהרשת לפני שמתחילים לחשב פקטורים באלגוריתם VE?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>תחשבו על צומת עלה שלא שאלנו עליו (אינו בשאילתה) וגם לא קיבלנו עליו מידע (אינו ראיה). מכיוון שסכום ההסתברויות שלו לכל השמה של הוריו הוא בדיוק 1, הוא מתאדה מהמשוואה מבלי להשפיע על אף צומת אחר! מחיקתו עשויה להפוך גם את הוריו לעלים עקרים שניתן למחוק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p><strong>הגדרה:</strong> צומת $X$ נקרא צומת עקר (Barren Node) ביחס לשאילתה $Q$ וראיות $E$ אם:<br>
+            1. $X \notin Q \cup E$.<br>
+            2. ל-$X$ אין צאצאים ב-$Q \cup E$ (כלומר כל ילדיו הם עקרים בעצמם או שאין לו ילדים כלל).<br>
+            <strong>משפט:</strong> מחיקת כל הצמתים העקרים מהרשת אינה משנה את ערך $P(Q \mid E)$.<br>
+            <strong>אלגוריתם הגיזום:</strong><br>
+            חוזרים בלולאה: כל עוד קיים עלה ברשת שאינו שייך ל-$Q \cup E$, מוחקים אותו מהגרף ומסירים את טבלת ה-CPT שלו מחישוב ה-VE.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם לעלה יש ראיה (למשל $JohnCalls=1$), אסור בשום אופן למחוק אותו! הוא צומת ראיה, ולכן הוא משפיע אבחנתית על הוריו דרך חוק בייס.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>גיזום צמתים עקרים הוא שלב קדם-עיבוד (Pre-processing) מהיר וחיוני המפחית דרמטית את מספר המשתנים שיש להעלים ב-VE.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.10: אלגוריתם עץ הצמתים (Junction Tree) מול Variable Elimination</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מתי עדיף להמיר את הרשת ל-Junction Tree (עץ קליקות) ומתי להסתפק ב-Variable Elimination רגיל?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>VE מעולה כשיש שאילתה בודדת ($P(Q \mid e)$). אבל אם רוצים לעדכן את מצבם של כל 100 הצמתים ברשת בעקבות ראיה חדשה, הרצת VE מאה פעמים תבצע את אותם חישובים שוב ושוב. עץ קליקות מאפשר לבצע זאת בפעימה אחת של שני מעברים בלבד!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Variable Elimination:</strong><br>
+            מותאם לשאילתה נקודתית $P(Q \mid e)$. סיבוכיות $O(N \cdot d^{w+1})$ עבור כל שאילתה בנפרד. אם יש $N$ שאילתות, הזמן הוא $O(N^2 \cdot d^{w+1})$.<br>
+            2. <strong>Junction Tree (Shafer-Shenoy / Hugin):</strong><br>
+            שלבי הבנייה: מוסריזציה $\to$ מיתור (Triangulation) $\to$ זיהוי קליקות מקסימליות $\to$ בניית עץ צמתים בעל תכונת החיתוך הרץ (Running Intersection Property).<br>
+            לאחר אתחול הפוטנציאלים, מריצים פרוטוקול העברת הודעות (Belief Propagation): מעבר איסוף אחד לשורש ומעבר הפצה אחד לכל העלים.<br>
+            בסיום שני המעברים (זמן $O(N \cdot d^{w+1})$ בלבד!), כל קליקה מכילה את ההתפלגות השולית המדויקת של כל משתניה סימולטנית!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בניית ה-Junction Tree כרוכה בתקורה (Overhead) הנדסית ומבנית גדולה. עבור שאילתה חד-פעמית ברשת קטנה, VE עדיף בהרבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Variable Elimination עדיף לשאילתות בודדות; Junction Tree חיוני למערכות מקוונות הדורשות עדכון שולי של כל צמתי הרשת (All-Marginals).</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 9.4 (MCQ 4.6 to 4.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.6: סיבוכיות Variable Elimination ורוחב עץ</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">סיבוכיות VE</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי סיבוכיות הזמן והמקום של אלגוריתם Variable Elimination תחת סדר העלמה בעל רוחב עץ מושרה $w$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>1. ליניארית ב-$w$: $O(N \cdot w)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-4-6')" data-correct="true" class="mcq-option-btn">
+            <span>2. מעריכית ברוחב העץ: $O(N \cdot d^{w+1})$ כאשר $d$ הוא גודל התחום המקסימלי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>3. תמיד פולינומית ממעלה 2: $O(N^2)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>4. תלויה אך ורק במספר הקשתות ברשת המקורית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> גודל הפקטור המקסימלי הנוצר במהלך החישוב.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> רוחב העץ $w$ קובע את מספר המשתנים בפקטור הגדול ביותר ($w+1$). טבלה של $w+1$ משתנים בדידים דורשת $d^{w+1}$ ערכים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.7: פעולת העלמת משתנה מתוך פקטורים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">אלגוריתם VE</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כאשר נדרש להעלים את המשתנה $X$ באלגוריתם Variable Elimination, מהו סדר הפעולות הנכון?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>1. סוכמים את $X$ מכל פקטור בנפרד, ואז מכפילים את התוצאות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-4-7')" data-correct="true" class="mcq-option-btn">
+            <span>2. מכפילים (Pointwise Product) את כל הפקטורים המכילים את $X$, ורק אז סוכמים (Sum Out) את $X$ מהפקטור המאוחד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>3. מוחקים את שורות $X$ ללא חיבור או הכפלה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>4. מציבים ערך ממוצע במקום המשתנה $X$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוק הפילוג בהסרת משתנה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לא ניתן לחלק סכימה על פני מכפלה של פקטורים שתלויים שניהם באותו משתנה. חובה להכפילם תחילה לפקטור אחד ורק אז לסכום על $X$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.8: צומת עקר (Barren Node)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">גיזום רשת</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזה צומת מוגדר כ"צומת עקר" (Barren Node) שניתן למחוק בבטחה לפני תחילת ההסקה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. צומת שאינו בשאילתה, אינו בראיות, ואין לו אף צאצא בשאילתה או בראיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>2. כל צומת שאין לו ילדים, גם אם הוא נצפה כראיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>3. צומת שורש ללא הורים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>4. צומת בעל טבלת CPT של ערכים אחידים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת צומת עקר שסכימתו מתנוונת ל-1.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאינו ראיה ואינו שאילתה ואין לו צאצאים כאלו, הסכימה עליו שווה זהותית ל-1 ואינה משפיעה על יתרת החישוב.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.9: יוריסטיקת Min-Fill לבחירת סדר</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">Min-Fill</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        לפי איזה קריטריון בוחרת יוריסטיקת Min-Fill את המשתנה הבא להעלמה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>1. הצומת בעל מספר ההורים הקטן ביותר ברשת המקורית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-4-9')" data-correct="true" class="mcq-option-btn">
+            <span>2. הצומת שהעלמתו תיצור את מספר קשתות המילוי (Fill-in Edges) הקטן ביותר בין שכניו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>3. הצומת המופיע ראשון בסדר האלפביתי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>4. הצומת בעל שטח ה-CPT הגדול ביותר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> צמצום קשתות מושרות לשמירה על גרף דליל.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> Min-Fill שואף למנוע יצירת קליקות גדולות על ידי בחירת צומת ששכניו כבר כמעט מחוברים ביניהם.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.10: פעולת המוסריזציה (Moralization)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">Junction Tree</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע השלב הראשון בהמרת רשת בייסיאנית ל-Junction Tree מחייב מוסריזציה ("חיתון הורים")?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. כדי להבטיח שכל פקטור מותנה מקומי $P(X \mid Parents(X))$ יוכל להיכלל במלואו בתוך קליקה אחת לפחות בגרף הבלתי מכוון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>2. כדי למנוע יצירת מעגלים בגרף.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>3. כדי להפוך את כל המשתנים לבינאריים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>4. כדי למחוק את כל הראיות מהרשת.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שימור הפקטורים המקוריים בקליקות של הגרף המושרה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> פקטור $P(X \mid Parents)$ כולל את $X$ ואת כל הוריו. כדי שקבוצה זו תהיה קליקה בגרף בלתי מכוון, כל זוג הורים חייב להיות מחובר בקשת.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

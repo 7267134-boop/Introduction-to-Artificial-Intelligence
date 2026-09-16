@@ -149,21 +149,85 @@
             padding: 0.75rem 0.85rem 0.25rem;
         }
 
-        /* Collapsible Sidebar States */
-        aside.sidebar-collapsed {
-            margin-right: -20rem !important;
+        /* Sidebar transitions */
+        aside {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, min-width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .sidebar-collapsed aside {
+            width: 0 !important;
+            min-width: 0 !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
         }
 
+        /* Sidebar Toggle Flap */
         #sidebar-toggle-btn {
             position: fixed;
-            top: 1.25rem;
-            right: 20.75rem;
-            z-index: 50;
-            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 45;
+            width: 1.6rem;
+            height: 4.2rem;
+            background-color: #1e293b;
+            color: #cbd5e1;
+            border-radius: 0.6rem 0 0 0.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: -3px 0 10px rgba(0, 0, 0, 0.25);
+            transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s, color 0.2s;
+            border: 1px solid #334155;
+            border-right: none;
+        }
+        #sidebar-toggle-btn:hover {
+            background-color: #3b82f6;
+            color: #ffffff;
+        }
+        body:not(.sidebar-collapsed) #sidebar-toggle-btn {
+            right: 20rem;
+        }
+        body.sidebar-collapsed #sidebar-toggle-btn {
+            right: 0;
+            border-right: 1px solid #334155;
+            border-radius: 0.6rem 0 0 0.6rem;
+        }
+        body:not(.sidebar-collapsed) #sidebar-toggle-icon {
+            transform: rotate(180deg);
+        }
+        #sidebar-toggle-icon {
+            transition: transform 0.3s ease;
         }
 
-        #sidebar-toggle-btn.btn-collapsed {
-            right: 1.25rem !important;
+        /* Callout / Concept Boxes (Golden Standard) */
+        .concept-box {
+            border-right: 4px solid #3b82f6;
+            background: linear-gradient(to left, rgba(239, 246, 255, 0.7), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+        }
+        .warning-box {
+            border-right: 4px solid #f59e0b;
+            background: linear-gradient(to left, rgba(254, 243, 199, 0.5), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 2px 8px -2px rgba(245, 158, 11, 0.08);
+        }
+        .math-box {
+            border-right: 4px solid #8b5cf6;
+            background: linear-gradient(to left, rgba(245, 243, 255, 0.6), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 2px 8px -2px rgba(139, 92, 246, 0.08);
+        }
+        .insight-box {
+            border-right: 4px solid #10b981;
+            background: linear-gradient(to left, rgba(236, 253, 245, 0.6), rgba(255, 255, 255, 0.9));
+            box-shadow: 0 2px 8px -2px rgba(16, 185, 129, 0.08);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+        }
+        .q-feedback-box {
+            transition: all 0.3s ease;
         }
 
         /* MCQ Options State */
@@ -227,20 +291,7 @@
     <script>
         // Toggle Sidebar Drawer
         function toggleSidebar() {
-            const sidebar = document.querySelector('aside');
-            const toggleBtn = document.getElementById('sidebar-toggle-btn');
-            const icon = document.getElementById('sidebar-toggle-icon');
-
-            if (!sidebar || !toggleBtn) return;
-
-            sidebar.classList.toggle('sidebar-collapsed');
-            toggleBtn.classList.toggle('btn-collapsed');
-
-            if (sidebar.classList.contains('sidebar-collapsed')) {
-                icon?.classList.add('rotate-180');
-            } else {
-                icon?.classList.remove('rotate-180');
-            }
+            document.body.classList.toggle('sidebar-collapsed');
         }
 
         // Switch Active Sub-Chapter Tab
@@ -370,34 +421,37 @@
             const parent = btn.closest('.mcq-card');
             if (!parent) return;
 
-            // Disable all option buttons in this question
-            const allBtns = parent.querySelectorAll('.mcq-option-btn');
-            allBtns.forEach(b => {
-                b.disabled = true;
-                b.classList.remove('hover:border-blue-300', 'hover:bg-slate-50');
-            });
-
-            // Highlight chosen button
             if (isCorrect) {
-                btn.classList.add('correct-opt');
-                btn.innerHTML += ' <span class="text-emerald-600 font-bold text-base mr-2">✓ תשובה נכונה!</span>';
-            } else {
-                btn.classList.add('wrong-opt');
-                btn.innerHTML += ' <span class="text-rose-600 font-bold text-base mr-2">✗ שגוי</span>';
-
-                // Highlight the correct one
-                allBtns.forEach(b => {
-                    if (b.getAttribute('data-correct') === 'true') {
-                        b.classList.add('correct-opt');
-                        b.innerHTML += ' <span class="text-emerald-600 font-bold text-base mr-2">✓ (התשובה הנכונה)</span>';
-                    }
+                const buttons = parent.querySelectorAll('.mcq-option-btn');
+                buttons.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('hover:bg-slate-50', 'hover:border-slate-300', 'hover:border-blue-300');
                 });
-            }
 
-            // Automatically open explanation accordion
-            const explanation = parent.querySelector('.mcq-explanation');
-            if (explanation) {
-                explanation.open = true;
+                btn.classList.add('correct-opt');
+                if (!btn.querySelector('.badge-feedback')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'text-emerald-600 font-bold mr-2 badge-feedback';
+                    badge.textContent = 'ג“ ׳×׳©׳•׳‘׳” ׳ ׳›׳•׳ ׳”!';
+                    btn.appendChild(badge);
+                }
+
+                const explanation = parent.querySelector('.mcq-explanation');
+                if (explanation) {
+                    explanation.open = true;
+                    if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                        MathJax.typesetPromise([explanation]).catch(err => console.error(err));
+                    }
+                }
+            } else {
+                btn.disabled = true;
+                btn.classList.add('wrong-opt');
+                if (!btn.querySelector('.badge-feedback')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'text-rose-600 font-bold mr-2 badge-feedback';
+                    badge.textContent = 'ג— ׳©׳’׳•׳™ (׳ ׳¡׳• ׳©׳•׳‘)';
+                    btn.appendChild(badge);
+                }
             }
         }
 
@@ -412,13 +466,10 @@
 
 <body class="bg-slate-50 text-slate-800 antialiased flex min-h-screen">
 
-    <!-- Collapsible Sidebar Toggle Flap Button -->
-    <button id="sidebar-toggle-btn" onclick="toggleSidebar()"
-        class="bg-slate-900 text-slate-300 hover:text-white border border-slate-700/80 shadow-2xl p-2.5 rounded-2xl flex items-center justify-center transition-all duration-300 hover:bg-slate-800 cursor-pointer"
-        title="פתח/סגור תפריט צדדי">
-        <svg id="sidebar-toggle-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor"
-            viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
+    <!-- Sidebar Toggle Flap Button -->
+    <button id="sidebar-toggle-btn" onclick="toggleSidebar()" title="הסתר/הצג תפריט ניווט">
+        <svg class="h-4 w-4" fill="none" id="sidebar-toggle-icon" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
         </svg>
     </button>
 
@@ -561,6 +612,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">🤖</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: לפצח את עולם ה-MDP – קבלת החלטות תחת אי-ודאות סטוכסטית</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            ברוכים הבאים לפרק 10! אם עד כה עסקנו בסוכנים שחיפשו מסלול דטרמיניסטי או הסתברויות פסיביות ברשת, כאן אנו נכנסים למודל החזק ביותר בבינה מלאכותית: תהליכי החלטה מרקוביים (MDP). נלמד כיצד סוכן מחליט מה הפעולה המשתלמת ביותר כשהסביבה "מתנגדת" ומגיבה בהסתברויות שונות, ונבין בדיוק מדוע פקטור ההיוון $\gamma$ הוא המפתח למניעת לולאות אינסופיות של צבירת ניקוד.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: שחקן שחמט והעבר שנשכח</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            חשבו על תכונת מרקוב (Markov Property) כמו משחק שחמט: לא משנה אם הגעתם לעמדה הנוכחית אחרי 50 מהלכים מבריקים או אחרי שרשרת טעויות מביכות – כל מה שחשוב כדי לבחור את המהלך הטוב ביותר הבא הוא המצב הקיים על הלוח כרגע ($s_t$)! העבר "מתמצה" כולו בתוך המצב הנוכחי, מה שמשחרר אותנו מהצורך לזכור את היסטוריית המסלול ומאפשר פתרון אלגנטי ופשוט.
+                        </p>
+                    </div>
+
+
 
                 <!-- 1. Motivation & Context Card -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -819,6 +893,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">📐</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: משוואות בלמן – הלב הפועם של תכנון דינמי</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            ביחידה זו נפגוש את המשוואה החשובה ביותר בלמידת חיזוק: משוואת בלמן. נלמד להבחין בחדות בין שני מושגים שלעתים קרובות מבלבלים סטודנטים במבחן: משוואת בלמן להערכת מדיניות נתונה (שהיא ליניארית וקלה לפתרון כמערכת משוואות $V = R + \gamma P V$) מול משוואת בלמן לאופטימליות (שהיא לא-ליניארית בגלל אופרטור ה-$\max$). נשלוט במעברים בין ערכי מצב $V(s)$ לבין ערכי פעולה-מצב $Q(s,a)$.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: מנה ראשונה מול ארוחה שלמה</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            תגמול מיידי ($R$) הוא כמו המנה הראשונה שמוגשת לשולחן – טעים ומיידי, אך אינו מעיד על טיב המסעדה כולה. תועלת ($V$) היא ההנאה המצטברת מכל הארוחה מתחילתה ועד סופה. עקרון בלמן אומר דבר גאוני בפשטותו: כדי לדעת כמה שווה הארוחה כולה ממצב מסוים, קחו את המנה הראשונה עכשיו, והוסיפו לה את הציון הממוצע של שאר המנות שיגיעו בעתיד (בהנחה ששאר המנות מהוונות בפקטור $\gamma$).
+                        </p>
+                    </div>
+
+
 
                 <!-- 1. Policy Concept -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1056,6 +1153,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">⚡</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: הקרב הגדול – איטרציית ערך (VI) מול איטרציית מדיניות (PI)</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            ביחידה זו נבחן את שני האלגוריתמים המרכזיים לפתרון MDPs. נבין את היופי המתמטי של אופרטור בלמן כהעתקת כיווץ ($\gamma$-contraction) המבטיחה התכנסות לנקודת שבת יחידה, נלמד לחשב במדויק את חסם השגיאה של בלמן לקביעת תנאי עצירה, ונראה מדוע אלגוריתם איטרציית מדיניות (Policy Iteration) מתכנס לרוב במספר צעדים זעום בהשוואה לאיטרציית ערך.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: שיוף פסל מול החלפת הרכב מנצח</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            חשבו על ההבדל בין שני האלגוריתמים כך: איטרציית ערך (VI) היא כמו פַסָּל שמשייף גוש שיש שכבה אחר שכבה במיקרונים (עדכוני מספרים מתמשכים עד שהם מתייצבים). לעומת זאת, איטרציית מדיניות (PI) היא כמו מאמן כדורסל: במקום להעריך שחקנים בדיוק של שלוש ספרות אחרי הנקודה, הוא בודק "האם יש חילוף בודד שישפר את הקבוצה?". מרחב המדינויות הוא סופי ($|A|^{|S|}$), ולכן המאמן מוצא את ההרכב האופטימלי בקפיצות ענק ובמעט מאוד סבבים!
+                        </p>
+                    </div>
+
+
 
                 <!-- 1. Value Iteration Deep Dive -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1296,6 +1416,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">🎯</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: פיצוח תרגילי הדגל הקלאסיים של המבחנים</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            יחידה זו היא סדנת המבחן המעשית שלכם לפרק 10. ריכזנו כאן את חמשת מקרי הבוחן המפורסמים והחוזרים ביותר במבחני האוניברסיטה: עולם המשבצות (GridWorld 3x3) של פקמן, גרף 4 המצבים עם פעולות דטרמיניסטיות מול סטוכסטיות, סוכן הביטים הדיגיטלי, מערכת 3 המצבים תחת אופק אינסופי ללא היוון ($\gamma=1$), ותרחיש עולם ה-101. נלמד לפתור כל אחד מהם שלב-אחר-שלב תוך הימנעות ממוקשי חישוב נפוצים.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: אישיותו המשתנה של פקמן במבוך</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            האם ידעתם ששינוי קטן במספר בודד – תגמול המעבר השוטף $R(s)$ – מעצב לחלוטין את "אישיותו" של הסוכן? אם "עלות החיים" קשה ומעיקה (למשל $R(s) = -2$), פקמן הופך ל"נואש" ומעדיף לקפוץ מיד לבור הקרוב של $-10$ כדי לקצר את סבלו! מנגד, אם אין כלל עלות תנועה ($R(s) = 0$), פקמן הופך לזהיר ופחדן במיוחד: הוא ייסע במסלולים ארוכים ומפותלים של עשרות צעדים רק כדי לא להסתכן בהחלקה למלכודת.
+                        </p>
+                    </div>
+
+
 
                 <!-- Case Study 1: Pacman 3x3 Grid World -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1646,6 +1789,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">🔮</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: חזית המחקר – תכנות ליניארי, מרחב אמונה ב-POMDP ועיצוב תגמולים</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            ביחידה מתקדמת זו אנו מרחיבים את ה-MDP לעולם האמיתי: נלמד כיצד למנף תכנות ליניארי (Linear Programming) למציאת התועלת האופטימלית בפעימה יחידה של פותר סימפלקס/נקודה פנימית, נכיר את עולם ה-POMDP שבו הסוכן אינו רואה את המצב ישירות אלא מחזיק וקטור הסתברויות של "אמונות" (Belief State), ונבין את התיאוריה המבריקה של Potential-Based Reward Shaping המאפשרת להאיץ למידה מבלי לקלקל את המדיניות המקורית.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: עיצוב תגמולים וכוח כבידה משמר</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            תארו לעצמכם שאתם רוצים ללמד סוכן לרוץ קדימה, ומחליטים "לעזור לו" בתגמול ביניים על כל הרמת רגל. אם לא תיזהרו, הסוכן ילמד מהר מאוד לרקוד במקום ולנפנף רגליים לנצח, כי הוא גילה דרך להרוויח ניקוד אינסופי בלולאה סגורה! משפט נג (Ng et al. 1999) מוכיח שאם מעצבים את התגמול לפי הפרש פוטנציאלים ($\gamma \Phi(s') - \Phi(s)$), המודל מתנהג כמו שדה כבידה משמר: בכל לולאה סגורה סך התגמול הנוסף מתאפס במדויק, והסוכן אינו יכול לרמות!
+                        </p>
+                    </div>
+
+
 
                 <!-- 1. Linear Programming for MDPs -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1847,6 +2013,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">🏆</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: ארגז הכלים המנצח לבחינה בתהליכי החלטה מרקוביים</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            הגעתם ליחידת הסיכום המרכזית של פרק 10! כאן תמצאו את כל מה שצריך כדי להגיע מוכנים ב-100% למבחן בנושא MDP: מטריצת החלטה לבחירת האלגוריתם המתאים, ריכוז כל נוסחאות בלמן ($V$ ו-$Q$), הוכחת תנאי העצירה, וסיכום של כל תוצאות התרגילים המרכזיים. שמרו דף זה כצ'ק-ליסט חובה לחזרה מהירה לפני כל פתרון מבחן.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: המצפן המהיר לבחירת נתיב פתרון במבחן</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            בכל שאלת מבחן ב-MDP, שאלו את עצמכם שתי שאלות מפתח בלבד: (1) האם המדיניות $\pi$ נתונה וקבועה? אם כן – יש לפניכם מערכת משוואות ליניאריות פשוטה ללא פעולת $\max$! פתרו אותה ישירות באלגברה. (2) האם מחפשים את המדיניות האופטימלית $\pi^*$? אם כן – יש לפניכם אופרטור $\max$, ועליכם לבחור בין איטרציית ערך (VI) לאיטרציית מדיניות (PI). ההבחנה הזו חוסכת דקות יקרות ומונעת כתיבת משוואות שגויות.
+                        </p>
+                    </div>
+
+
 
                 <!-- 1. Master Formula Table -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -2246,7 +2435,187 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 10.1 (Open 1.6 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.6: הוכחה פורמלית של חסם התועלת העליון באופק אינסופי באמצעות טור הנדסי</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע פקטור ההיוון $\gamma < 1$ מבטיח כי התועלת המצטברת לעולם לא תתבדר לאינסוף, ומהו החסם המתמטי המדויק על $V(s)$?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>גם אם סוכן יקבל את התגמול המקסימלי האפשרי בכל צעד לנצח, הערך של התגמולים בעתיד הרחוק דועך אקספוננציאלית. תגמול בעוד 100 צעדים שווה כמעט אפס, ולכן סכום כל התגמולים האינסופיים חסום במספר סופי קבוע.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נגדיר $R_{\max} = \max_{s,a} |R(s,a)|$. התועלת המצטברת בכל מסלול $s_0, s_1, \dots$ חסומה על ידי:
+            $$V(s) = \sum_{t=0}^\infty \gamma^t R(s_t) \le \sum_{t=0}^\infty \gamma^t R_{\max} = R_{\max} \sum_{t=0}^\infty \gamma^t$$
+            זהו טור הנדסי אינסופי עם מנה $\gamma \in [0, 1)$. לפי נוסחת סכום טור הנדסי מתכנס:
+            $$\sum_{t=0}^\infty \gamma^t = \frac{1}{1 - \gamma}$$
+            לכן מתקיים החסם האוניברסלי:
+            $$|V(s)| \le \frac{R_{\max}}{1 - \gamma}$$
+            בנוסף, אם קיים תגמול מינימלי $R_{\min}$, התועלת חסומה מלמטה על ידי $\frac{R_{\min}}{1-\gamma}$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הצבת $\gamma = 1$ בנוסחה גוררת חלוקה באפס. כאשר $\gamma = 1$, הטור מתבדר לאינסוף אלא אם כן מובטח שהסוכן יגיע למצב סופג (טרמינלי) בעל תגמול 0.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>החסם $\frac{R_{\max}}{1-\gamma}$ מבטיח מרחב פתרונות קומפקטי וחסום המאפשר התכנסות מובטחת של כל אלגוריתמי התכנון הדינמי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: התנאים המאפשרים שימוש בפקטור היוון גמא שווה 1 (Undiscounted MDP)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>באילו תנאים מתמטיים מוגדרים היטב ניתן לפתור MDP עם $\gamma = 1$ באופק אינסופי מבלי שערכי התועלת יתפוצצו לאינסוף?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר למשחק יש סיום ודאי (מצב טרמינלי סופג), המשחק מסתיים תמיד במספר סופי של צעדים. לאחר הסיום הסוכן אינו מקבל תגמולים נוספים, ולכן אין צורך ב"קנס זמן" $\gamma$ כדי למנוע סכומים אינסופיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>תהליך MDP עם $\gamma = 1$ נקרא <strong>Stochastic Shortest Path (SSP)</strong>. תנאי ההתכנסות ההכרחיים והמספיקים הם:<br>
+            1. קיים לפחות מצב טרמינלי סופג אחד $s_{\text{term}}$ שבו $R(s_{\text{term}}) = 0$ ו-$P(s_{\text{term}} \mid s_{\text{term}}, a) = 1$.<br>
+            2. <strong>קיום מדיניות תקינה (Proper Policy):</strong> קיימת מדיניות שבה מכל מצב התחלתי, ההסתברות להגיע למצב טרמינלי בזמן סופי שווה ל-1:
+            $$\lim_{t \to \infty} P(s_t = s_{\text{term}} \mid s_0) = 1$$
+            3. לכל מדיניות לא-תקינה (Improper Policy) שנלכדת בלולאה, התגמול המצטבר שואף ל-$-\infty$ (עלות חיובית בכל צעד), מה שמבטיח שאלגוריתם האופטימיזציה יפסול אותה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם קיים מעגל בעל תגמול חיובי עם $\gamma = 1$, הסוכן יסתובב במעגל לנצח ויצבור תועלת $+\infty$, מה שהופך את משוואת בלמן לחסרת פתרון יחיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>היוון $\gamma = 1$ חוקי ומדויק אך ורק במודלי SSP שבהם הגעה למצב סופג מובטחת בהסתברות 1 ואין מעגלים בעלי תגמול אי-שלילי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: שקילות מתמטית בין שלוש צורות הגדרת פונקציית התגמול ברשת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בספרות פוגשים לעתים $R(s)$, לעתים $R(s,a)$, ולעתים $R(s,a,s')$. האם מדובר במודלים שונים, וכיצד ממירים ביניהם במדויק?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>תגמול שניתן במעבר ($s \to a \to s'$) תמיד יכול להיתרגם לתגמול ממוצע צפוי לפני המעבר, על ידי שקלול הסתברויות המעבר לכל המצבים הבאים האפשריים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>מעבר מ-$R(s,a,s')$ ל-$R(s,a)$ באמצעות תוחלת:</strong>
+            $$R(s, a) = \sum_{s' \in S} T(s, a, s') R(s, a, s')$$
+            2. <strong>מעבר מ-$R(s,a)$ ל-$R(s)$ תחת מדיניות נתונה $\pi$:</strong>
+            $$R^\pi(s) = \sum_{a \in A} \pi(a \mid s) R(s, a)$$
+            3. <strong>השפעה על משוואת בלמן:</strong><br>
+            משוואת בלמן תחת $R(s,a,s')$:
+            $$V(s) = \max_a \sum_{s'} T(s, a, s') [R(s, a, s') + \gamma V(s')]$$
+            משוואת בלמן תחת $R(s,a)$:
+            $$V(s) = \max_a [R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s')]$$
+            שני הניסוחים זהים אלגברית לחלוטין מכיוון שתוחלת סכום שווה לסכום התוחלות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>חישוב $R(s)$ ללא תלות במדיניות אינו אפשרי אם התגמול תלוי בבחירת הפעולה של הסוכן (למשל עלות דלק שונה לכל פעולה).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>כל צורות התגמול שקולות מתמטית לחלוטין בהסקה, וניתן להמיר ביניהן על ידי חישוב התוחלת לפי $T(s,a,s')$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: אינווריאנטיות של המדיניות האופטימלית תחת טרנספורמציה ליניארית של תגמולים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם הכפלת כל התגמולים בקבוע $c > 0$ או הוספת קבוע $b$ לכל התגמולים משנה את המדיניות האופטימלית $\pi^*$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם נעביר את כל המחירים והמשכורות מדולרים לשקלים (הכפלה ב-3.7), ההחלטה הכלכלית הנבונה ביותר נשארת בדיוק אותה החלטה. אך שימו לב: הוספת קבוע למשחק עם מצבים סופיים עשויה לעודד או להרתיע את הסוכן מסיום מהיר!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>הכפלה בסקלר חיובי $R'(s) = c \cdot R(s)$ ($c > 0$):</strong><br>
+            התועלת של כל מסלול מוכפלת בדיוק ב-$c$: $V'(s) = c \cdot V(s)$. מכיוון ש-$c > 0$, יחס הסדר בין כל שתי פעולות נשמר במדויק:
+            $$\arg\max_a Q'(s, a) = \arg\max_a [c \cdot Q(s, a)] = \arg\max_a Q(s, a)$$
+            המדיניות האופטימלית $\pi^*$ אינה משתנה לעולם!<br>
+            2. <strong>הוספת קבוע $R'(s) = R(s) + b$ באופק אינסופי ללא מצב טרמינלי:</strong><br>
+            התועלת עולה בקבוע אחיד לכל המצבים:
+            $$V'(s) = V(s) + \sum_{t=0}^\infty \gamma^t b = V(s) + \frac{b}{1 - \gamma}$$
+            היות והתוספת אחידה לכל הפעולות, המדיניות האופטימלית נשמרת.<br>
+            3. <strong>חריג קריטי במודל עם מצב טרמינלי:</strong><br>
+            אם קיימים מצבים סופיים, מספר הצעדים עד הסיום משתנה בין מסלולים. הוספת $b > 0$ מעניקה פרס על כל צעד חיים, ולכן תגרום לסוכן לדחות את סיום המשחק!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הוספת קבוע $b > 0$ בעולם עם מצב טרמינלי אינה שומרת מדיניות ועלולה להפוך סוכן שאמור לסיים במהירות לסוכן שמתחמק ממצב הסיום לנצח.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הכפלה חיובית משמרת מדיניות תמיד; הוספת קבוע משמרת מדיניות באופק אינסופי ללא מצב טרמינלי, אך משבשת מדיניות בעולם עם סיום.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: תכונת מרקוב מסדר גבוה ושיטת שרשור תמונות (Frame Stacking)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד סוכן Deep Q-Network (DQN) במשחקי וידאו (כגון פונג או ברייקאאוט) מתגבר על כך שתמונה בודדת אינה מכילה את כיוון ומהירות תנועת הכדור?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם מראים לכם צילום סטילס בודד של כדור באוויר, אין לכם מושג אם הוא עולה, יורד, נע ימינה או שמאלה. אבל אם מראים לכם 4 תמונות עוקבות זו אחר זו, אתם רואים מיד את מסלול הכדור ומהירותו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>כאשר הסביבה היא מרקובית מסדר $k$:
+            $$P(s_{t+1} \mid s_t, s_{t-1}, \dots, s_0) = P(s_{t+1} \mid s_t, s_{t-1}, \dots, s_{t-k+1})$$
+            אנו מגדירים מצב-על חדש $S_t$ שהוא טנזור של $k$ התצפיות האחרונות:
+            $$S_t = (o_t, o_{t-1}, \dots, o_{t-k+1})$$
+            ברשת DQN של DeepMind נבחר $k=4$ פריימים עוקבים. כעת, התפלגות המעברים מקיימת את תכונת מרקוב מסדר ראשון במרחב המורחב:
+            $$P(S_{t+1} \mid S_t, a_t)$$
+            משום ש-$S_t$ מכיל מידע מספיק על הנגזרות הראשונה (מהירות) והשנייה (תאוצה) של כל האובייקטים בסביבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם ההיסטוריה הנדרשת ארוכה מאוד (למשל מפתח שנאסף לפני 1,000 צעדים), שיטת Frame Stacking קורסת עקב פיצוץ בממדי הקלט, ומחייבת שימוש ברשתות זיכרון חוזרות כגון LSTM/GRU (Recurrent MDP).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שרשור $k$ תצפיות אחרונות (Frame Stacking) ממיר מערכת לא-מרקובית מסדר $k$ ל-MDP מרקובי מלא ותקני.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-1" class="space-y-6">
             <!-- MCQ 1.1 -->
@@ -2398,7 +2767,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.1 (MCQ 1.6 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.6: חסם התועלת באופק אינסופי</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">חסם עליון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתון MDP בעל תגמול מקסימלי $R_{\max} = 10$ לצעד, ופקטור היוון $\gamma = 0.9$. מהו החסם העליון התיאורטי על תועלת המצב $V(s)$ באופק אינסופי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>1. 10</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>2. 90</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-6')" data-correct="true" class="mcq-option-btn">
+            <span>3. 100 (לפי הנוסחה $R_{\max} / (1-\gamma) = 10 / 0.1 = 100$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>4. אינסוף $\infty$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> סכום טור הנדסי מתכנס של תגמולים מהוונים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $V(s) \le \sum_{t=0}^\infty \gamma^t R_{\max} = R_{\max}/(1-\gamma) = 10/(1-0.9) = 100$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: תנאי היוון גמא שווה 1</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">פקטור היוון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מתי מותר להגדיר פקטור היוון $\gamma = 1$ בתהליך MDP באופק אינסופי מבלי לפגוע בהתכנסות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>1. בכל בעיה שבה התגמולים חיוביים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>2. רק כאשר מובטח שהסוכן יגיע בהסתברות 1 למצב סופג (טרמינלי) בעל תגמול 0 בזמן סופי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>3. לעולם אסור לבחור $\gamma = 1$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. רק אם מרחב הפעולות מכיל פעולה אחת בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת בעיות SSP (Stochastic Shortest Path).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> קיום מצב טרמינלי המושג בהסתברות 1 מבטיח שמספר הצעדים בעלי תגמול שאינו אפס הוא סופי, ולכן התועלת חסומה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: שינוי קנה מידה של תגמולים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אינווריאנטיות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        אם נכפיל את כל התגמולים ברשת MDP בקבוע חיובי $c > 0$ ($R'(s,a) = c \cdot R(s,a)$), מה יקרה למדיניות האופטימלית $\pi^*$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. המדיניות האופטימלית תישאר זהה לחלוטין ללא כל שינוי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>2. המדיניות תתהפך לפעולות המינימום.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>3. הסוכן יעדיף פעולות אקראיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. המדיניות תשתנה רק אם $c > 1$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> טרנספורמציה ליניארית מונוטונית עולה של ערכי Q.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כפל בסקלר חיובי אינו משנה את יחס הסדר בין הפעולות: $\arg\max_a [c \cdot Q(s,a)] = \arg\max_a Q(s,a)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: מהות תכונת מרקוב</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תכונת מרקוב</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה הפירוש המתמטי המדויק של תכונת מרקוב במודל MDP?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(s_{t+1} \mid s_t, a_t, s_{t-1}, a_{t-1}, \dots) = P(s_{t+1} \mid s_t, a_t)$ (העתיד מותנה אך ורק במצב ובפעולה הנוכחיים).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. שכל הפעולות מבוצעות בדטרמיניסטיות מוחלטת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. שתגמול הסוכן שווה תמיד להסתברות המעבר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. שאין מצבים טרמינליים בגרף.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוסר זיכרון (Memorylessness) של תהליכים מרקוביים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המצב הנוכחי $s_t$ מכיל את כל המידע הרלוונטי על העבר, ולכן היסטוריית המסלול אינה תורמת שום כוח חיזוי נוסף.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: גודל טבלת פונקציית המעברים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">טבלת מעברים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        במודל MDP בעל $|S|$ מצבים בדידים ו-$|A|$ פעולות בדידות, מהו מספר ערכי ההסתברות הדרושים להגדרת פונקציית המעברים $T(s, a, s')$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. $|S|^2 \cdot |A|$ ערכים (מטריצת מעבר בגודל $|S| \times |S|$ עבור כל פעולה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>2. $|S| \cdot |A|$ ערכים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>3. $2^{|S|} \cdot |A|$ ערכים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. $|S| + |A|$ ערכים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ממדי טבלת $T(s, a, s')$.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לכל צמד $(s, a)$ קיימת התפלגות מעבר מעל כל המצבים הבאים $s'$, ולכן גודל הטבלה הוא $|S| \times |A| \times |S|$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.2: מדיניות ופונקציית תועלת - משוואות בלמן      -->
@@ -2555,7 +3100,192 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 10.2 (Open 2.6 to 2.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.6: הקשר ההדדי והמעברים הדו-כיווניים בין פונקציית V לפונקציית Q</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד נגזרת פונקציית ערך המצב $V(s)$ מתוך פונקציית ערך הפעולה $Q(s,a)$, וכיצד נגזרת $Q(s,a)$ מתוך $V(s)$?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>$V(s)$ מודדת "כמה טוב להימצא במצב $s$". $Q(s,a)$ מודדת "כמה טוב לבצע פעולה $a$ מתוך מצב $s$". $V$ הוא פשוט הציון של הפעולה הטובה ביותר מתוך סל ה-$Q$, בעוד $Q$ הוא התגמול המיידי ועוד הממוצע של ערכי ה-$V$ של המצבים שאליהם אפשר לנחות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>חילוץ $V$ מתוך $Q$ תחת אופטימליות:</strong>
+            $$V^*(s) = \max_{a \in A} Q^*(s, a)$$
+            ותחת מדיניות נתונה $\pi$:
+            $$V^\pi(s) = \sum_{a \in A} \pi(a \mid s) Q^\pi(s, a)$$
+            2. <strong>חילוץ $Q$ מתוך $V$:</strong>
+            $$Q^*(s, a) = R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') V^*(s')$$
+            3. <strong>הצבה הדדית לקבלת משוואת בלמן השלמה:</strong>
+            בהצבת הביטוי של $Q^*$ לתוך $V^*$, מקבלים את משוואת בלמן הידועה:
+            $$V^*(s) = \max_{a \in A} \left[ R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') V^*(s') \right]$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שכחת פקטור ההיוון $\gamma$ במעבר מ-$V$ ל-$Q$, או הכללת פעולת המקסימום בתוך $Q(s,a)$ במקום בתוך $V(s)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>$V$ ו-$Q$ הן שתי פנים של אותה תועלת: $V$ הוא מקסימום על פעולות, ו-$Q$ הוא תוחלת על מצבי המעבר הבאים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.7: פתרון מטריצי סגור של משוואות בלמן הליניאריות להערכת מדיניות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד פותרים הערכת מדיניות נתונה $\pi$ בפעימה יחידה באמצעות אלגברה ליניארית, ומדוע המטריצה המעורבת מובטחת להיות הפיכה תמיד?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר המדיניות קבועה, אין פעולת מקסימום ש"מעקמת" את המשוואות. יש מערכת של $|S|$ משוואות עם $|S|$ נעלמים (ערכי $V(s)$). זוהי מערכת ליניארית $Ax = b$ שניתנת לפתרון מדויק על ידי היפוך מטריצה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נרשום את משוואת בלמן למדיניות דטרמיניסטית $\pi$ בכתיב וקטורי-מטריצי:
+            $$V^\pi = R^\pi + \gamma P^\pi V^\pi$$
+            כאשר:<br>
+            - $V^\pi \in \mathbb{R}^{|S|}$ הוא וקטור התועלות.<br>
+            - $R^\pi \in \mathbb{R}^{|S|}$ הוא וקטור התגמולים: $R^\pi_i = R(s_i, \pi(s_i))$.<br>
+            - $P^\pi \in \mathbb{R}^{|S| \times |S|}$ היא מטריצת המעברים הסטוכסטית תחת $\pi$: $P^\pi_{ij} = T(s_i, \pi(s_i), s_j)$.<br>
+            נעביר אגפים:
+            $$(I - \gamma P^\pi) V^\pi = R^\pi \implies V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$$
+            <strong>הוכחת הפיכות:</strong><br>
+            מכיוון ש-$P^\pi$ היא מטריצה סטוכסטית (סכום כל שורה שווה 1), הערך העצמי המקסימלי שלה בערך מוחלט הוא 1 (הרדיוס הספקטרלי $\rho(P^\pi) = 1$). מכיוון ש-$\gamma < 1$, מתקיים:
+            $$\rho(\gamma P^\pi) = \gamma < 1$$
+            לפי משפט נוימן (Neumann Series), המטריצה $I - \gamma P^\pi$ הפיכה תמיד, וההופכי שלה ניתן לפיתוח כטור מתכנס:
+            $$(I - \gamma P^\pi)^{-1} = \sum_{k=0}^\infty (\gamma P^\pi)^k$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסיבוכיות של היפוך מטריצה היא $O(|S|^3)$ (אלימינציית גאוס). עבור מרחבי מצבים גדולים ($|S| > 10,000$), היפוך ישיר אינו מעשי ומחייב שיטות איטרטיביות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הערכת מדיניות נפתרת אנליטית בזמן $O(|S|^3)$ על ידי $V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$, והפיכות המטריצה מובטחת לכל $\gamma < 1$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.8: הוכחת משפט שיפור המדיניות (Policy Improvement Theorem)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוכיחים מתמטית שפעולה חמדנית ביחס למדיניות קיימת ($\pi'(s) = \arg\max_a Q^\pi(s,a)$) מניבה בהכרח מדיניות טובה יותר או שווה לה בכל מצב: $V^{\pi'}(s) \ge V^\pi(s)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם נשנה את הפעולה שלנו רק בצעד הראשון לפעולה טובה יותר ואז נמשיך לפי המדיניות הישנה, התועלת תעלה. ואם נשנה את הפעולה בכל הצעדים לנצח, לפי אינדוקציה התועלת רק תלך ותגדל!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>לפי הגדרת המדיניות החמדנית החדשה $\pi'$:
+            $$Q^\pi(s, \pi'(s)) = \max_a Q^\pi(s, a) \ge Q^\pi(s, \pi(s)) = V^\pi(s)$$
+            נפתח את אי-השוויון צעד אחר צעד:
+            $$V^\pi(s) \le Q^\pi(s, \pi'(s)) = R(s, \pi'(s)) + \gamma \sum_{s'} T(s, \pi'(s), s') V^\pi(s')$$
+            נציב שוב את אי-השוויון עבור $V^\pi(s')$ באגף ימין:
+            $$\le R(s, \pi'(s)) + \gamma \sum_{s'} T(s, \pi'(s), s') \left[ R(s', \pi'(s')) + \gamma \sum_{s''} T(s', \pi'(s'), s'') V^\pi(s'') \right]$$
+            בהרחבה אינדוקטיבית אינסופית ($k \to \infty$):
+            $$V^\pi(s) \le \lim_{k \to \infty} \mathbb{E}_{\pi'} \left[ \sum_{t=0}^{k-1} \gamma^t R(s_t, \pi'(s_t)) + \gamma^k V^\pi(s_k) \right]$$
+            מכיוון ש-$\gamma < 1$, הגורם $\gamma^k V^\pi(s_k) \to 0$, ונותרנו בדיוק עם הגדרת התועלת של המדיניות החדשה:
+            $$V^\pi(s) \le V^{\pi'}(s) \quad \forall s \in S$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם $V^{\pi'}(s) = V^\pi(s)$ לכל $s$, הגענו לשוויון מלא בכל המצבים, מה שמוכיח לפי משוואת בלמן ש-$\pi$ היא כבר המדיניות האופטימלית $\pi^*$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>משפט שיפור המדיניות מבטיח עלייה מונוטונית קפדנית בתועלת בכל צעד של Policy Iteration עד להתכנסות לאופטימום גלובלי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.9: קיום ויחידות של פתרון משוואות בלמן ומספר המדינויות האופטימליות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם וקטור התועלת האופטימלי $V^*(s)$ הוא יחיד? והאם קיימת בהכרח מדיניות אופטימלית יחידה $\pi^*$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>וקטור הציונים האופטימלי הוא תמיד אחד ויחיד (אין שתי אופטימליות שונות עם ציונים שונים). אבל עשויות להיות כמה דרכים שוות ערך להגיע לאותו ציון מושלם (למשל לפנות ימינה או שמאלה כששני הנתיבים סימטריים לחלוטין).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>יחידות וקטור התועלת $V^*$:</strong><br>
+            אופרטור בלמן לאופטימליות $T^*$ הוא העתקת כיווץ הדוקה בנורמת $L_\infty$ עם קבוע $\gamma < 1$. לפי משפט נקודת השבת של בנך (Banach Fixed-Point Theorem), קיימת נקודת שבת <strong>יחידה בהחלט</strong>:
+            $$\exists! V^* \in \mathbb{R}^{|S|} \quad \text{s.t.} \quad T^*(V^*) = V^*$$
+            2. <strong>ריבוי מדינויות אופטימליות $\pi^*$:</strong><br>
+            המדיניות האופטימלית מוגדרת כבחירת ארגומנט המקסימום:
+            $$\pi^*(s) \in \arg\max_{a \in A} Q^*(s, a)$$
+            אם עבור מצב מסוים $s$ קיימות שתי פעולות $a_1 \neq a_2$ בעלות אותו ערך $Q^*(s, a_1) = Q^*(s, a_2) = V^*(s)$, כל אחת מהן מגדירה מדיניות אופטימלית דטרמיניסטית חוקית ושונה. יתרה מכך, כל שילוב סטוכסטי שלהן הוא גם אופטימלי!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>טענה במבחן ש"אם יש שתי מדינויות שונות, אחת חייבת להיות טובה יותר מהשנייה". לא נכון! הן יכולות להיות שקולות לחלוטין בערכי התועלת שלהן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>וקטור התועלת $V^*$ הוא יחיד לחלוטין; המדיניות האופטימלית $\pi^*$ אינה בהכרח יחידה, אך תמיד קיימת לפחות מדיניות דטרמיניסטית אופטימלית אחת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.10: תכונות אי-ליניאריות של אופרטור בלמן וההבדל בין תכנון דינמי להסקה ליניארית</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע לא ניתן לפתור את משוואת בלמן לאופטימליות באמצעות היפוך מטריצה ישיר כמו שעשינו עבור מדיניות נתונה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>פעולת מקסימום ($\max$) היא פעולה לא-ליניארית (אינה מקיימת $\max(x+y) = \max(x) + \max(y)$ ואינה מקיימת כפל בסקלר שלילי). היא שוברת את מבנה המטריצה ומאלצת אותנו לחפש את השילוב הנכון של הפעולות באיטרציות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>אי-ליניאריות של אופרטור בלמן $T^*$:</strong>
+            $$(T^* V)(s) = \max_{a \in A} \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s') \right]$$
+            פונקציית המקסימום היא ליניארית למקוטעין וקמורה (Piecewise Linear Convex), אך אינה טרנספורמציה ליניארית.<br>
+            2. <strong>השלכה חישובית:</strong><br>
+            לא ניתן לייצג את המשוואה כ-$M V^* = b$. אם היינו יודעים מראש מהי הפעולה האופטימלית $a^* = \pi^*(s)$ בכל מצב, היינו יכולים לבטל את ה-$\max$ ולהפוך מטריצה! אך מציאת אותן פעולות היא בדיוק לב הבעיה, ולכן נדרשים אלגוריתמים איטרטיביים (VI, PI) או תכנות ליניארי (LP).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>החלפת אופרטור המקסימום בסכום או בממוצע. החלפה כזו מגדירה הילוך אקראי ולא סוכן תבוני שבוחר את הטוב ביותר.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>נוכחות ה-$\max$ הופכת את האופטימליות לבעיה לא-ליניארית המחייבת חיפוש במרחב המדינויות או איטרציות ערך.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-2" class="space-y-6">
             <!-- MCQ 2.1 -->
@@ -2707,7 +3437,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.2 (MCQ 2.6 to 2.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.6: קשר מתמטי בין V ל-Q</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">V ו-Q</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו הקשר המתמטי המדויק בין ערך המצב האופטימלי $V^*(s)$ לבין ערכי הפעולה-מצב $Q^*(s,a)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. $V^*(s) = \max_{a \in A} Q^*(s, a)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>2. $V^*(s) = \sum_{a \in A} Q^*(s, a)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>3. $V^*(s) = Q^*(s, a) / |A|$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>4. $V^*(s) = \min_{a \in A} Q^*(s, a)$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> תועלת המצב היא תועלת הפעולה המשתלמת ביותר בו.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> סוכן רציונלי בוחר את הפעולה בעלת ה-$Q$ המקסימלי, ולכן ערך המצב שווה בדיוק ל-$Q$ המקסימלי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.7: פתרון מטריצי סגור למדיניות נתונה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אלגברה ליניארית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי הנוסחה המטריצית הסגורה לחישוב וקטור התועלות $V^\pi$ עבור מדיניות נתונה $\pi$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $V^\pi = (I - \gamma P^\pi)^{-1} R^\pi$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>2. $V^\pi = (I + \gamma P^\pi) R^\pi$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>3. $V^\pi = \gamma (P^\pi)^{-1} R^\pi$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>4. $V^\pi = R^\pi / (1 - \gamma)$ לכל המצבים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פתרון מערכת משוואות בלמן ליניארית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $V^\pi = R^\pi + \gamma P^\pi V^\pi \implies (I - \gamma P^\pi)V^\pi = R^\pi \implies V^\pi = (I - \gamma P^\pi)^{-1}R^\pi$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.8: משפט שיפור המדיניות</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Policy Improvement</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מבטיח משפט שיפור המדיניות (Policy Improvement Theorem) עבור מדיניות חמדנית חדשה $\pi'(s) = \arg\max_a Q^\pi(s,a)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. מובטח ש-$V^{\pi'}(s) \ge V^\pi(s)$ לכל מצב $s \in S$, עם שוויון בכל המצבים אם ורק אם $\pi$ כבר אופטימלית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>2. מובטח ש-$\pi'$ תהיה שונה מ-$\pi$ תמיד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>3. מובטח שהתועלת תוכפל פי 2.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>4. המדיניות החדשה תהיה סטוכסטית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מונוטוניות השיפור ב-Policy Iteration.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המשפט מוכיח שהחלפת פעולה לפעולה עם $Q$ גבוה יותר משפרת את התועלת לאורך כל האופק האינסופי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.9: קיום מדיניות דטרמיניסטית אופטימלית</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">דטרמיניזם</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        האם בכל MDP בדיד, סטציונרי ובעל תצפית מלאה (Fully Observable) קיימת בהכרח מדיניות דטרמיניסטית שהיא אופטימלית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. כן, תמיד קיימת לפחות מדיניות דטרמיניסטית אופטימלית אחת $\pi^*: S \to A$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>2. לא, בסביבה סטוכסטית המדיניות האופטימלית חייבת להיות אקראית (סטוכסטית).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>3. רק אם $\gamma = 0$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>4. רק אם כל התגמולים חיוביים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> משפט היסוד של תכנון דינמי ב-MDP.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$V^*(s) = \max_a Q^*(s,a)$, בחירה דטרמיניסטית בכל מצב בפעולה הממקסמת מבטיחה תועלת אופטימלית מקסימלית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.10: מדוע משוואת בלמן לאופטימליות אינה ליניארית?</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אי-ליניאריות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזה רכיב במשוואת בלמן לאופטימליות $V^*(s) = \max_a [R(s,a) + \gamma \sum_{s'} T(s,a,s') V^*(s')]$ גורם לה להיות לא-ליניארית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. אופרטור המקסימום ($\max_{a \in A}$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>2. פקטור ההיוון $\gamma$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>3. פונקציית התגמול $R(s,a)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>4. סכום ההסתברויות $\sum_{s'}$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פונקציית המקסימום שוברת ליניאריות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> בעוד שסכומים וכפל בקבוע הם פעולות ליניאריות, פעולת המקסימום אינה אדיטיבית ואינה הומוגנית לסקלרים שליליים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.3: אלגוריתמים: VI מול PI                      -->
@@ -2875,7 +3781,197 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 10.3 (Open 3.6 to 3.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.6: הוכחה פורמלית מלאה שאופרטור בלמן הוא העתקת כיווץ (Contraction Mapping) בנורמת מקסימום</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>הוכח כי לכל שני וקטורי תועלת $U, V \in \mathbb{R}^{|S|}$, אופרטור בלמן לאופטימליות $T^*$ מקיים $\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$.</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>העתקת כיווץ אומרת שבכל פעם שמפעילים את משוואת בלמן על שני ניחושים שונים, המרחק ביניהם מתכווץ לפחות פי $\gamma$. מכיוון ש-$\gamma < 1$, הניחושים הולכים ומתקרבים זה לזה במהירות גיאומטרית עד שהם נפגשים בנקודה אחת יחידה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נבחן מצב שרירותי $s \in S$. נניח בה"כ כי $(T^* U)(s) \ge (T^* V)(s)$.<br>
+            תהי $a^* = \arg\max_a [R(s,a) + \gamma \sum_{s'} T(s,a,s') U(s')]$. אז:
+            $$(T^* U)(s) - (T^* V)(s) = R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') U(s') - \max_a \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s') \right]$$
+            מכיוון שפעולת המקסימום גדולה או שווה לערך עבור הפעולה הספציפית $a^*$:
+            $$\le R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') U(s') - \left[ R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') V(s') \right]$$
+            איברי התגמול $R(s, a^*)$ מתקזזים:
+            $$= \gamma \sum_{s'} T(s, a^*, s') [U(s') - V(s')]$$
+            נשתמש באי-שוויון המשולש ובנורמת $L_\infty$:
+            $$\le \gamma \sum_{s'} T(s, a^*, s') |U(s') - V(s')| \le \gamma \sum_{s'} T(s, a^*, s') \|U - V\|_\infty$$
+            מכיוון ש-$T(s, a^*, \cdot)$ היא התפלגות הסתברות חוקית, $\sum_{s'} T(s, a^*, s') = 1$:
+            $$= \gamma \|U - V\|_\infty$$
+            באופן סימטרי, אם $(T^* V)(s) \ge (T^* U)(s)$, נקבל $(T^* V)(s) - (T^* U)(s) \le \gamma \|U - V\|_\infty$. לכן לכל מצב $s$:
+            $$|(T^* U)(s) - (T^* V)(s)| \le \gamma \|U - V\|_\infty$$
+            בלקיחת מקסימום על פני כל $s \in S$:
+            $$\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההוכחה נכונה בנורמת $L_\infty$ (נורמת המקסימום). בנורמות אחרות כגון $L_1$ או $L_2$, אופרטור בלמן אינו בהכרח העתקת כיווץ!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אופרטור בלמן הוא $\gamma$-כיווץ בנורמת $L_\infty$, מה שמבטיח התכנסות גיאומטרית בקצב $\gamma$ לפתרון האופטימלי לפי משפט נקודת השבת של בנך.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.7: הוכחת תנאי העצירה של בלמן (Bellman Error Stopping Criterion)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע עצירה כאשר $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1-\gamma}{2\gamma}$ מבטיחה שהמדיניות החמדנית $\pi$ הנגזרת מ-$V_{k+1}$ מקיימת $\|V^\pi - V^*\|_\infty < \epsilon$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הסוכן לא מכיר את $V^*$ האמיתי מראש, ולכן הוא לא יכול למדוד את המרחק אליו. הוא יכול למדוד רק כמה הערכים השתנו בין האיטרציה הנוכחית לקודמתה. תנאי העצירה מתרגם את השינוי הנמדד בין שתי איטרציות לחסם מובטח על המרחק מהפתרון המושלם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>קשר בין מרחק עוקב למרחק מהאופטימום:</strong><br>
+            נפתח לפי אי-שוויון המשולש ותכונת הכיווץ:
+            $$\|V_{k+1} - V^*\|_\infty \le \sum_{j=1}^\infty \|V_{k+j+1} - V_{k+j}\|_\infty \le \sum_{j=1}^\infty \gamma^j \|V_{k+1} - V_k\|_\infty$$
+            $$= \frac{\gamma}{1 - \gamma} \|V_{k+1} - V_k\|_\infty$$
+            2. <strong>הערכת איבוד התועלת של המדיניות הנגזרת $\pi$:</strong><br>
+            ידוע שחסם איבוד התועלת של מדיניות חמדנית ביחס לקירוב $V_{k+1}$ הוא:
+            $$\|V^\pi - V^*\|_\infty \le \frac{2\gamma}{1 - \gamma} \|V_{k+1} - V^*\|_\infty \le \frac{2\gamma}{1 - \gamma} \left( \frac{\gamma}{1 - \gamma} \|V_{k+1} - V_k\|_\infty \right)$$
+            ובניסוח ישיר של בלמן: אם נדרוש $\|V_{k+1} - V^*\|_\infty \le \frac{\epsilon(1-\gamma)}{2\gamma}$, מובטח ש-$V^\pi$ תהיה $\epsilon$-אופטימלית:
+            $$\|V^\pi - V^*\|_\infty \le \epsilon$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>עצירה פשוטה כאשר $\|V_{k+1} - V_k\|_\infty < \epsilon$ ללא תיקון המכנה $(1-\gamma)$! כאשר $\gamma = 0.99$, המרחק ל-$V^*$ גדול פי 100 מהשינוי העוקב, ועצירה כזו תגרום לשגיאה ענקית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>פקטור התיקון $\frac{1-\gamma}{\gamma}$ או $\frac{1-\gamma}{2\gamma}$ חיוני לקביעת תנאי עצירה אמין שמונע עצירה מוקדמת ככל ש-$\gamma$ קרוב ל-1.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.8: איטרציית מדיניות מותאמת (Modified Policy Iteration - MPI) ויתרונה הפרקטי</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד משלב אלגוריתם Modified Policy Iteration (Puterman & Shin 1978) את יתרונותיהם של VI ו-PI תוך הימנעות מהחסרונות של שניהם?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>איטרציית מדיניות רגילה (PI) מבזבזת זמן עצום על היפוך מטריצה כדי לחשב את הערך המדויק של מדיניות גרועה בשלבים הראשונים. MPI אומר: למה לחשב הכל עד הסוף? נבצע רק 5-10 צעדי החלקה מהירים, נשפר את המדיניות, ונמשיך הלאה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>במקום לפתור $V^{\pi_k} = (I - \gamma P^{\pi_k})^{-1} R^{\pi_k}$ בזמן $O(|S|^3)$ בכל סיבוב:<br>
+            1. <strong>שלב שיפור המדיניות (Policy Improvement):</strong>
+            $$\pi_{k+1}(s) = \arg\max_{a \in A} \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V_k(s') \right]$$
+            2. <strong>שלב הערכה חלקי (Truncated Evaluation):</strong><br>
+            מפעילים את אופרטור בלמן הליניארי של המדיניות החדשה $T^{\pi_{k+1}}$ מספר קבוע $m$ פעמים בלבד:
+            $$V_{k+1} = (T^{\pi_{k+1}})^m V_k$$
+            כל צעד כזה לוקח $O(|S|^2)$ בלבד במקום $O(|S|^3)$.<br>
+            - אם $m = 1$: האלגוריתם מתנוון ל-Value Iteration רגיל.<br>
+            - אם $m \to \infty$: האלגוריתם מתנוון ל-Policy Iteration מלא.<br>
+            עבור ערכי ביניים (כגון $m \in [5, 20]$), MPI מציג זמני ריצה מהירים בפקטורים רבים מכל שיטה אחרת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התכנסות MPI מובטחת מתמטית לכל בחירה של $m \ge 1$ בזכות העובדה שאופרטור ההערכה החלקי הוא מונוטוני ומכווץ.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Modified Policy Iteration הוא האלגוריתם הדומיננטי ביישומים תעשייתיים כיוון שהוא מונע היפוכו של מטריצות ענקיות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.9: איטרציות ערך אסינכרוניות וסריקה מתועדפת (Prioritized Sweeping)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע עדכון סינכרוני של כל המצבים ברשת מבזבז משאבי חישוב, וכיצד Prioritized Sweeping מייעל את התהליך פי עשרות מונים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בעולם גדול, תגמול חדש (למשל מציאת אוצר) משפיע מיד רק על המשבצות הסמוכות אליו. אין טעם לעדכן משבצות הנמצאות בקצה השני של המפה שעדיין לא מודעות אליו. סריקה מתועדפת מעדכנת קודם את המצבים שערכם צפוי להשתנות הכי הרבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>ב-Prioritized Sweeping מנהלים תור עדיפויות (Max-Priority Queue) של מצבים לפי <strong>שגיאת בלמן המקומית (Bellman Residual)</strong>:
+            $$\Delta(s) = \left| V(s) - \max_a \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s') \right] \right|$$
+            1. בכל שלב, שולפים את המצב $s$ בעל $\Delta(s)$ המקסימלי מראש התור.<br>
+            2. מעדכנים את $V(s)$ לפי משוואת בלמן (השגיאה שלו מתאפסת).<br>
+            3. לכל מצב קודם $p$ שיכול להוביל ל-$s$ ($T(p, a, s) > 0$): מחשבים את תרומת השינוי ב-$V(s)$ לשגיאת בלמן של $p$. אם השינוי עולה על סף $\theta$, מכניסים את $p$ לתור העדיפויות עם העדיפות החדשה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>תקורת הניהול של תור העדיפויות (עץ בינארי / ערימה בגודל $|S|$) דורשת $O(\log |S|)$ לכל שליפה. אם הגרף צפוף מאוד, התקורה עלולה לקזז את החיסכון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Prioritized Sweeping מפיץ גלי מידע מהתגמולים אחורה ומאיץ את ההתכנסות פי סדרי גודל בגרפים דלילים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.10: הוכחת סופיות ההתכנסות של Policy Iteration והיעדר לולאות אינסופיות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוכיחים שאלגוריתם Policy Iteration חייב להתכנס למדיניות אופטימלית במספר סופי של צעדים ולעולם אינו יכול להיכנס ללולאה אינסופית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>יש מספר סופי של תוכניות פעולה אפשריות. בכל צעד, האלגוריתם מוצא תוכנית שהיא strictly טובה יותר מקודמתה. מכיוון שאי אפשר להשתפר בלי סוף ומכיוון שאי אפשר לחזור לתוכנית גרועה שכבר נפסלה, התהליך חייב להסתיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>מרחב מדינויות סופי:</strong><br>
+            עבור מרחב מצבים סופי $S$ ומרחב פעולות סופי $A$, מספר המדינויות הדטרמיניסטיות האפשריות הוא בדיוק $|A|^{|S|}$ (מספר סופי).<br>
+            2. <strong>מונוטוניות קפדנית:</strong><br>
+            לפי משפט שיפור המדיניות, לכל איטרציה $k$:
+            $$V^{\pi_{k+1}}(s) \ge V^{\pi_k}(s) \quad \forall s \in S$$
+            יתרה מכך, כל עוד $\pi_k$ אינה אופטימלית, קיים לפחות מצב אחד $s$ שבו מתקיים אי-שוויון חזק:
+            $$V^{\pi_{k+1}}(s) > V^{\pi_k}(s)$$
+            3. <strong>מניעת מעגלים (No Cycles):</strong><br>
+            מכיוון שהתועלת עולה באופן מונוטוני קפדני (במובן של וקטור התועלות תחת סדר חלקי שבו לפחות רכיב אחד גדל), לא ייתכן שנגיע אי פעם למדיניות שכבר נבדקה קודם ($\pi_m \neq \pi_k$ לכל $m > k$).<br>
+            לכן, האלגוריתם חייב להסתיים במספר צעדים שאינו עולה על $|A|^{|S|}$, והסיום מתרחש כאשר $\pi_{k+1} = \pi_k$, כלומר כאשר המדיניות היא אופטימלית לחלוטין $\pi^*$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>למרות שהחסם הגרוע ביותר הוא $|A|^{|S|}$, במציאות PI מתכנס במספר צעדים פולינומי קטן ביותר (לרוב עשרות בודדות של איטרציות בלבד אפילו עבור אלפי מצבים!).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מונוטוניות קפדנית במרחב מדינויות סופי מבטיחה מתמטית התכנסות מדויקת ללא שגיאת קירוב במספר צעדים סופי.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-3" class="space-y-6">
             <!-- MCQ 3.1 -->
@@ -3027,7 +4123,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.3 (MCQ 3.6 to 3.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.6: קבוע הכיווץ של אופרטור בלמן</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">כיווץ בלמן</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו קבוע הכיווץ של אופרטור בלמן לאופטימליות $T^*$ בנורמת המקסימום $\| \cdot \|_\infty$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. פקטור ההיוון $\gamma$ (כלומר $\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>2. $\gamma^2$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>3. $1 / (1 - \gamma)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>4. $R_{\max} \cdot \gamma$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> העתקת כיווץ של אופרטור בלמן.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שסכום ההסתברויות בכל שורה הוא 1, המרחק בין שני וקטורי תועלת מתכווץ בדיוק ביחס של פקטור ההיוון $\gamma$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.7: תנאי העצירה של בלמן באיטרציית ערך</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תנאי עצירה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באלגוריתם איטרציית ערך (Value Iteration), כדי להבטיח ששגיאת התועלת מהאופטימום תהיה לכל היותר $\epsilon$ ($\|V_{k+1} - V^*\|_\infty \le \epsilon$), מתי יש לעצור את האיטרציות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כאשר השינוי העוקב מקיים $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1 - \gamma}{\gamma}$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>2. כאשר השינוי העוקב מקיים $\|V_{k+1} - V_k\|_\infty < \epsilon$ ללא תלות ב-$\gamma$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>3. כאשר כל התועלות הופכות לחיוביות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>4. לאחר 100 איטרציות בדיוק.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסם השגיאה של בלמן עבור סדרות מתכנסות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> היות והטור ההנדסי מצטבר, השגיאה מהאופטימום חסומה על ידי $\frac{\gamma}{1-\gamma} \|V_{k+1} - V_k\|_\infty$, ולכן דרוש סף של $\epsilon \frac{1-\gamma}{\gamma}$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.8: מהות Modified Policy Iteration</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">MPI</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        במה שונה אלגוריתם Modified Policy Iteration (MPI) מ-Policy Iteration סטנדרטי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. שלב הערכת המדיניות אינו פותר מערכת משוואות מלאה אלא מבצע מספר קבוע $m$ של איטרציות בלמן חלקיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>2. הוא משתמש בערכי פעולות אקראיות בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>3. הוא פועל ללא פקטור היוון כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>4. הוא אינו משפר את המדיניות לעולם.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חיסכון חישובי בשלב ההערכה ב-MPI.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> MPI קוטע את שלב ההערכה לאחר מספר קבוע של החלקות, ובכך חוסך את עלות היפוך המטריצה $O(|S|^3)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.9: עקרון הפעולה של Prioritized Sweeping</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Prioritized Sweeping</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        לפי איזה קריטריון קובע אלגוריתם Prioritized Sweeping את סדר עדכון המצבים?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. לפי גודל שגיאת בלמן המקומית (Bellman Residual) – מצבים שערכם צפוי להשתנות הכי הרבה מעודכנים ראשונים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>2. לפי סדר אלפביתי של שמות המצבים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>3. לפי מספר הפעולות האפשריות בכל מצב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>4. בסדר אקראי לחלוטין.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מיקוד משאבי החישוב במקומות בעלי השינוי הגדול ביותר.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> תור עדיפויות מנוהל לפי שגיאת בלמן כדי להפיץ שינויי תועלת באופן ממוקד אחורה מהמטרות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.10: סופיות ההתכנסות של Policy Iteration</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">התכנסות סופית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם Policy Iteration מובטח להתכנס למדיניות האופטימלית המדויקת במספר צעדים סופי, בניגוד ל-Value Iteration?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. מכיוון שמספר המדינויות הדטרמיניסטיות הוא סופי ($|A|^{|S|}$) וכל איטרציה מביאה לשיפור מונוטוני קפדני.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>2. מכיוון שפקטור ההיוון $\gamma$ מתאפס בסוף.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>3. כי הוא בודק רק מצב יחיד בכל פעם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>4. כי פונקציית התגמול אינה מוגבלת.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> סופיות מרחב החיפוש ב-PI.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאין מעגלים והמרחב סופי, האלגוריתם חייב להגיע למדיניות שלא ניתן לשפרה עוד, שהיא $\pi^*$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.4: ניתוח עומק של מקרי בוחן ותרגילים          -->
@@ -3196,7 +4468,189 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 10.4 (Open 4.6 to 4.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.6: 4 משטרי המדיניות של פקמן ב-GridWorld 3x3 בהשפעת תגמול המעבר</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד משתנה המדיניות האופטימלית בלוח GridWorld 3x3 (עם יציאה חיובית $+1$, יציאה שלילית $-1$, ומעברים סטוכסטיים של 80%/10%/10%) כאשר משנים את תגמול הצעד השוטף $R(s)$ בארבעה טווחים שונים?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>תגמול הצעד $R(s)$ הוא "שעון החול" של הסוכן. אם החיים נעימים, הוא לא ממהר לשום מקום ומוכן להקיף קירות כדי לא להסתכן. אם החיים הופכים לעינוי יקר, הוא מוכן להסתכן כדי לסיים, ובמקרים קיצוניים יעדיף לקפוץ למלכודת מיד רק כדי להפסיק לשלם על כל שניה של נשימה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>משטר $R(s) > 0$ (סוכן נהנתן):</strong> הסוכן מרוויח על עצם קיומו! הוא יתחמק מכל מצב סיום ($+1$ ו-$-1$ כאחד), ויסתובב לנצח במעגלים כדי לצבור תגמול חיובי אינסופי.<br>
+            2. <strong>משטר $R(s) \in [-0.01, 0]$ (סוכן זהיר ופחדן):</strong> "עלות החיים" זניחה. הסוכן רוצה להגיע ל-$+1$, אך מעדיף לנסוע בדרכים עוקפות ארוכות הרחק מבור ה-$-1$. במשבצת הסמוכה לבור הוא יעדיף להתנגש בקיר ולא לפנות לכיוון הבור אפילו אם יש סיכוי קטן להחלקה.<br>
+            3. <strong>משטר $R(s) \in [-0.4, -0.04]$ (סוכן מאוזן והרפתקן):</strong> עלות החיים משמעותית. הסוכן בוחר במסלול הקצר ביותר אל $+1$, ומוכן לקחת סיכון מחושב של החלקה ל-$-1$ כדי לא לבזבז צעדים יקרים.<br>
+            4. <strong>משטר $R(s) < -1.5$ (סוכן אובדני / נואש):</strong> כל צעד עולה יותר מהקנס של הבור! הסוכן יעדיף לצלול מיד ל-$-1$ בצעד הראשון (אם הוא קרוב אליו) מאשר ללכת 3 צעדים עד ל-$+1$ בעלות של $3 \times 1.5 = 4.5$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הנחה מוטעית שהסוכן תמיד שואף להגיע ל-$+1$. כאשר $R(s)$ שלילי מאוד, העלות המצטברת של הדרך עולה על הרווח, והסוכן פונה במודע אל ה-$-1$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ערך $R(s)$ שולט ישירות באיזון שבין מהירות לסיכון (Speed vs Risk Tradeoff) וקובע את בחירת המסלולים של הסוכן.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.7: ניתוח תרחיש עולם ה-101 ומציאת סף ההיוון הקריטי גמא כוכב</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>במצב $s_0$ עומדות בפני הסוכן שתי פעולות דטרמיניסטיות: פעולה $A$ מעניקה תגמול מיידי של 1 ומסיימת את המשחק; פעולה $B$ מעניקה תגמול 0 בצעד הראשון, ותגמול של 101 בצעד השני ולאחריו סיום. עבור אילו ערכי $\gamma$ עדיפה פעולה $B$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>זוהי שאלת דחיית סיפוקים קלאסית: 1 עכשיו או 101 מחר? אם פקטור ההיוון $\gamma$ נמוך מאוד (הסוכן קצר-רואי וחסר סבלנות), 101 מחר שווה פחות מ-1 היום! נחפש את סף הסבלנות המדויק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. נחשב את ערך ה-$Q$ עבור פעולה $A$ (פרס מיידי):
+            $$Q(s_0, A) = 1 + \gamma \cdot 0 = 1$$
+            2. נחשב את ערך ה-$Q$ עבור פעולה $B$ (פרס מהוון בצעד הבא):
+            $$Q(s_0, B) = 0 + \gamma \cdot 101 = 101 \gamma$$
+            3. נדרוש שפעולה $B$ תהיה עדיפה בקפדנות:
+            $$Q(s_0, B) > Q(s_0, A) \iff 101 \gamma > 1 \iff \gamma > \frac{1}{101} \approx 0.0099$$
+            4. אם נוסיף עיכוב של $k$ צעדים: $Q(s_0, B) = \gamma^k \cdot M$, והתנאי הכללי הוא:
+            $$\gamma > \left( \frac{R_A}{M} \right)^{1/k}$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>טעות בחזקת ההיוון (למשל הנחה שה-101 מגיע בצעד $t=2$ עם $\gamma^2$ במקום $t=1$ עם $\gamma^1$). שימו לב תמיד האם הצעד הראשון הוא $t=0$ או $t=1$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סף השוויון הקריטי הוא $\gamma^* = 1/101$; לכל $\gamma > 1/101$ הסוכן יעדיף לדחות סיפוקים ולבחור בפעולה $B$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.8: תרגיל סוכן הביטים: מודל אוגר דיגיטלי תחת רעש היפוך</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>סוכן ביטים מנהל ביט יחיד $s \in \{0, 1\}$. שהייה במצב 1 מעניקה תגמול $+10$, שהייה ב-0 מעניקה 0. פעולת Flip עולה $C$, ופעולת No-Op עולה 0. בכל צעד יש סיכוי של $p$ לרעש שהופך את הביט באופן ספונטני. מתי כדאי לסוכן להפוך את הביט כשהוא במצב 0?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם עלות ההיפוך $C$ יקרה מדי, או אם הרעש כה חזק שמיד אחרי שנתקן את הביט הוא יתקלקל שוב, לא משתלם להשקיע מאמץ בתיקון ועדיף להישאר ב-0.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נשווה את שתי המדיניות האפשריות במצב 0:<br>
+            1. <strong>מדיניות פסיבית $\pi_{\text{passive}}$ (לעולם No-Op):</strong><br>
+            המערכת תלויה רק ברעש הספונטני. זהו שרשרת מרקוב שבה מעבר מ-0 ל-1 מתרחש בהסתברות $p$, ומ-1 ל-0 בהסתברות $p$.<br>
+            התפלגות יציבה: $P(1) = 1/2$. התועלת הממוצעת היא $5$ לצעד, ו-$V(0) = \frac{10p}{(1-\gamma)(2p)}$ (או לפי מערכת משוואות ליניארית).<br>
+            2. <strong>מדיניות אקטיבית $\pi_{\text{active}}$ (ביצוע Flip במצב 0):</strong><br>
+            במצב 0 מבצעים Flip בעלות $-C$, מה שמבטיח כניסה למצב 1 (בכפוף לרעש).<br>
+            השוואת ערכי בלמן מובילה לתנאי סף על העלות:
+            $$C < \gamma (1 - 2p) \frac{10}{1 - \gamma (1 - 2p)}$$
+            אם $p \ge 0.5$, הרעש הורס כל ניסיון שליטה ולכן שום תיקון אינו כדאי לכל $C > 0$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התעלמות מכך שפעולת ה-Flip בעצמה חשופה לרעש ספונטני מיד לאחריה באותו צעד זמן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הכדאיות לפעולה אקטיבית יורדת עם עלות הפעולה $C$ ועם רמת הרעש $p$, ונעלמת לחלוטין כאשר הרעש עולה על 50%.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.9: ניתוח גרף 4 המצבים: פעולות דטרמיניסטיות לעומת סטוכסטיות והעדפת סיכון</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בגרף 4 המצבים, מסלול עליון מעניק תגמול בטוח של $+5$ בדטרמיניסטיות, ומסלול תחתון מעניק $+10$ בהסתברות $0.6$ ו-$-10$ בהסתברות $0.4$. כיצד תלויות החלטות הסוכן בתוחלת מול שונות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>סוכן MDP סטנדרטי הוא אדיש לסיכון (Risk-Neutral) – הוא מסתכל אך ורק על התוחלת המתמטית! הוא לא "מפחד" מהפסד של 10 אם הממוצע יוצא חיובי וגבוה יותר מהחלופה הבטוחה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נחשב את תוחלת התגמול עבור כל מסלול:<br>
+            1. <strong>מסלול עליון (בטוח):</strong>
+            $$\mathbb{E}[R_{\text{top}}] = 5$$
+            2. <strong>מסלול תחתון (מסוכן):</strong>
+            $$\mathbb{E}[R_{\text{bottom}}] = 0.6 \times 10 + 0.4 \times (-10) = 6 - 4 = +2$$
+            מכיוון ש-$5 > 2$, סוכן MDP יבחר במסלול העליון לא בגלל שהוא "פוחד מהסיכון", אלא אך ורק בגלל שהתוחלת שלו גבוהה יותר!<br>
+            אך אם נשנה את ההסתברויות ל-$0.8$ מול $0.2$:
+            $$\mathbb{E}[R_{\text{bottom}}] = 0.8 \times 10 + 0.2 \times (-10) = 8 - 2 = +6$$
+            כעת $6 > 5$, וסוכן MDP יבחר במסלול המסוכן ללא היסוס, למרות שיש בו 20% סיכוי להתרסקות מוחלטת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ייחוס תכונות פסיכולוגיות אנושיות (שנאת סיכון / Risk Aversion) לסוכן MDP רגיל. לשנאת סיכון נדרשת פונקציית תועלת קעורה (Utility Function) מעל התגמולים (תורת התועלת של פון-נוימן ומורגנשטרן).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סוכן MDP קלאסי מונחה תוחלת בלבד (Risk-Neutral); החלטות נקבעות אך ורק לפי גודל ה-Expected Value ללא תלות בשונות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.10: תרחיש מערכת 3 המצבים והלולאה האינסופית ללא היוון (Undiscounted Loop Failure)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מערכת מעגלית סגורה של 3 מצבים עם $\gamma=1$ ותגמול חיובי מפרה את תנאי קיום פתרון יחיד למשוואות בלמן, וכיצד מזהים מעגל כזה במבחן?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם תסתובבו במעגל שנותן 1 ש"ח בכל סיבוב ללא ריבית או היוון, תוכלו להרוויח אינסוף כסף. כל מספר אינסופי שווה לכל מספר אינסופי אחר, והמשוואות מאבדות כל משמעות מתמטית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח 3 מצבים $s_1 \to s_2 \to s_3 \to s_1$ עם $R=1$ בכל מעבר ו-$\gamma=1$.<br>
+            נרשום את משוואות בלמן:
+            $$V(s_1) = 1 + V(s_2)$$
+            $$V(s_2) = 1 + V(s_3)$$
+            $$V(s_3) = 1 + V(s_1)$$
+            נציב את $V(s_2)$ ו-$V(s_3)$ לתוך המשוואה הראשונה:
+            $$V(s_1) = 1 + (1 + (1 + V(s_1))) = 3 + V(s_1) \iff 0 = 3$$
+            סתירה מתמטית מוחלטת! למערכת אין שום פתרון בעל ערכים ממשיים ($V(s) = \infty$).<br>
+            המטריצה $(I - \gamma P)$ עבור $\gamma=1$ ו-$P$ סטוכסטית מקיימת:
+            $$(I - P) \mathbf{1} = \mathbf{1} - \mathbf{1} = \mathbf{0}$$
+            וקטור של אחדות הוא וקטור עצמי השייך לערך עצמי 0, ולכן הדטרמיננטה $\det(I - P) = 0$ והמטריצה אינה הפיכה לעולם!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם התגמולים בכל המעברים במעגל הם בדיוק 0, אז $V(s_1) = V(s_2) = V(s_3) = c$ לכל קבוע $c \in \mathbb{R}$ – קיימים אינסוף פתרונות שונים ולא קיים פתרון יחיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מעגל ללא היוון ($\gamma=1$) מוביל לסתירה ($0=k$) אם סכום התגמולים חיובי, או לאינסוף פתרונות אם הסכום אפס. היוון $\gamma < 1$ הכרחי למניעת סינגולריות זו.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-4" class="space-y-6">
             <!-- MCQ 4.1 -->
@@ -3348,7 +4802,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.4 (MCQ 4.6 to 4.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.6: התנהגות פקמן תחת עלות מעבר כבדה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">GridWorld</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        בלוח GridWorld שבו יש יציאה מנצחת ($+1$) ויציאת מלכודת ($-1$), אם נקבע עלות מחיה כבדה מאוד של $R(s) = -2.0$ בכל צעד רגיל, מה יעשה הסוכן?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. ירוץ מיד למצב הסיום הקרוב ביותר (כולל למלכודת של $-1$) כדי לסיים את המשחק בהפסד קל במקום לספוג עלויות צעדים כבדות יותר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>2. יסרב לזוז ויישאר במשבצת הפתיחה לנצח.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>3. יקיף את הלוח ויחפש את ה-$+1$ ללא התחשבות בזמן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>4. יקפוץ מעל קירות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> צמצום הפסדים תחת עלות צעד גבוהה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הליכה של 3 צעדים ל-$+1$ תעלה $3 \times (-2) + 1 = -5$. קפיצה מידית בצעד אחד ל-$-1$ תעלה $-2 - 1 = -3$. לכן $-3 > -5$ והסוכן מעדיף לסיים בבור.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.7: סף שוויון בתרחיש עולם 101</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">עולם 101</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        פעולה $A$ מעניקה 1 מיד ומסיימת. פעולה $B$ מעניקה 0 מיד ו-101 בצעד הבא. עבור איזה פקטור היוון $\gamma$ מתקיים שוויון תועלות מלא $Q(s,A) = Q(s,B)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $\gamma = 1 / 101 \approx 0.0099$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>2. $\gamma = 0.5$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>3. $\gamma = 0.99$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>4. $\gamma = 1.01$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פתרון משוואת שוויון תועלות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $Q(s, A) = 1$, $Q(s, B) = 101\gamma$. השוואה: $101\gamma = 1 \implies \gamma = 1/101$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.8: תועלת במצב טרמינלי</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">מצב טרמינלי</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מוגדרת התועלת $V(s_{\text{term}})$ של מצב סופג/טרמינלי בכל שלבי האלגוריתם?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. קבועה תמיד ושווה לתגמול הסיום של אותו מצב (או 0 אם התגמול ניתן בכניסה), ללא שום היוון עתידי ($\gamma \cdot 0$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>2. גדלה בכל איטרציה של בלמן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>3. שווה לממוצע כל המצבים השכנים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>4. תלויה בפעולה שהסוכן יבצע בעתיד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מצב טרמינלי מסיים את התהליך.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> אין פעולות נוספות ואין מצבים עתידיים, ולכן תועלתו קבועה ואינה מתעדכנת באיטרציות בלמן.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.9: יחס הסוכן לסיכון ב-MDP</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שנאת סיכון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי עמדת הסיכון המובנית (Risk Attitude) של סוכן הפועל תחת מודל תהליך החלטה מרקובי (MDP) סטנדרטי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. אדיש לסיכון לחלוטין (Risk-Neutral) – בוחר אך ורק לפי מקסום התוחלת המתמטית $\mathbb{E}[R]$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>2. שונא סיכון תמיד (Risk-Averse).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>3. אוהב סיכון תמיד (Risk-Seeking).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>4. בוחר בפעולה בעלת השונות הנמוכה ביותר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת פונקציית המטרה ב-MDP.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> פונקציית המטרה ממקסמת את תוחלת סכום התגמולים המהוונים בלבד, ללא שום קנס או פרס על שונות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.10: מעגל חיובי ללא היוון</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">מעגל ללא היוון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קורה למשוואות בלמן במערכת מעגלית שבה סכום התגמולים במעגל הוא חיובי ופקטור ההיוון הוא $\gamma = 1$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. נוצרת סתירה מתמטית (למשל $0 = 3$), למערכת אין פתרון סופי בממשיים, והתועלת היא אינסוף $\infty$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>2. המשוואות מתכנסות ל-0.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>3. המערכת הופכת לליניארית בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>4. המדיניות מתהפכת לכיוון הנגדי.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> התבדרות טור התגמולים במעגל חיובי ללא היוון.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאין דעיכה, כל סיבוב מוסיף תגמול קבוע. במערכת המשוואות נוצרת סתירה מהצורה $V(s) = c + V(s)$ כאשר $c \neq 0$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.5: הרחבות: LP, POMDP ו-Shaping               -->
@@ -3507,7 +5137,192 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 10.5 (Open 5.6 to 5.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.6: ניסוח פורמלי מלא של MDP כבעיית תכנות ליניארי (Linear Programming)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד "עוקפים" את אופרטור המקסימום הלא-ליניארי של משוואת בלמן באמצעות בעיית תכנות ליניארי (LP), ומדוע הפתרון האופטימלי של ה-LP שווה בדיוק ל-$V^*$?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במקום לכתוב ש-$V(s)$ שווה למקסימום מבין כל הפעולות, כותבים ש-$V(s)$ חייב להיות <strong>גדול או שווה</strong> מכל אחת מהפעולות בנפרד (אוסף של אי-שוויונות ליניאריים פשוטים!). לאחר מכן, פונקציית המטרה מנסה למזער את סכום כל ה-$V(s)$, מה ש"דוחף" את $V(s)$ כלפי מטה עד שהוא נוגע בדיוק בערך המקסימלי האפשרי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נגדיר את בעיית ה-LP הפרימאלית עבור וקטור הנעלמים $V \in \mathbb{R}^{|S|}$:<br>
+            <strong>פונקציית מטרה:</strong>
+            $$\min_{V} \sum_{s \in S} \alpha(s) V(s)$$
+            כאשר $\alpha(s) > 0$ הם משקלים חיוביים קבועים (למשל $\alpha(s) = 1/|S|$ או התפלגות המצבים ההתחלתית).<br>
+            <strong>בכפוף ל-$|S| \times |A|$ אילוצים ליניאריים:</strong>
+            $$V(s) \ge R(s, a) + \gamma \sum_{s' \in S} T(s, a, s') V(s') \quad \forall s \in S, \forall a \in A$$
+            <strong>הוכחת שקילות:</strong><br>
+            כל וקטור $V$ המקיים את האילוצים מקיים בהכרח $V(s) \ge (T^* V)(s)$ לכל $s$. מכיוון שאופרטור בלמן מונוטוני, הפעלתו החוזרת ונשנית מראה ש-$V \ge V^*$ ברמת כל רכיב. מכיוון שכל המקדמים $\alpha(s) > 0$, המינימום של הסכום מתקבל אם ורק אם $V(s) = V^*(s)$ לכל $s \in S$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הגדרה שגויה של פונקציית המטרה כ-$\max$ במקום $\min$. אם ממקסמים, ה-$V(s)$ יברח ל-$+\infty$ מבלי שהאילוצים יעצרו אותו!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ניסוח ה-LP פותר את ה-MDP בפעימה אחת בזמן פולינומי חזק באמצעות אלגוריתמי נקודה פנימית (Interior Point Methods).</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.7: הוכחה מלאה של משפט עיצוב תגמולים מבוסס פוטנציאל (Ng, Harada & Russell 1999)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוכיחים שתוספת פונקציית עיצוב $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$ לתגמול המקורי משמרת במדויק את המדיניות האופטימלית $\pi^*$ בכל סביבה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>פונקציית פוטנציאל $\Phi(s)$ היא כמו גובה מעל פני הים. הוספת הפרש הגבהים לתגמול בכל צעד יוצרת "טור טלסקופי": בכל מסלול, כל הגבהים בדרך מתבטלים זה עם זה חוץ מנקודת ההתחלה ונקודת הסיום! כתוצאה מכך, הציון היחסי בין כל שתי פעולות במצב נתון נשמר במדויק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נגדיר את ה-MDP המעוצב $M'$ שבו פונקציית התגמול היא $R'(s, a, s') = R(s, a, s') + F(s, a, s')$, כאשר:
+            $$F(s, a, s') = \gamma \Phi(s') - \Phi(s)$$
+            נבחן את פונקציית ה-$Q$ תחת $M'$ עבור מדיניות כלשהי $\pi$:
+            $$Q'_{M'}(s, a) = \mathbb{E} \left[ \sum_{t=0}^\infty \gamma^t R'(s_t, a_t, s_{t+1}) \right] = \mathbb{E} \left[ \sum_{t=0}^\infty \gamma^t \left( R(s_t, a_t, s_{t+1}) + \gamma \Phi(s_{t+1}) - \Phi(s_t) \right) \right]$$
+            נפתח את הטור הטלסקופי של הפוטנציאלים:
+            $$\sum_{t=0}^\infty \gamma^t (\gamma \Phi(s_{t+1}) - \Phi(s_t)) = -\Phi(s_0) + \gamma \Phi(s_1) - \gamma \Phi(s_1) + \gamma^2 \Phi(s_2) - \dots = -\Phi(s_0) + \lim_{T \to \infty} \gamma^T \Phi(s_T)$$
+            מכיוון ש-$\gamma < 1$ ו-$\Phi$ חסומה, הגבול שואף לאפס, ונותרנו עם:
+            $$Q'_{M'}(s, a) = Q_M(s, a) - \Phi(s)$$
+            נבחן את בחירת הפעולה האופטימלית במצב $s$:
+            $$\arg\max_a Q'_{M'}(s, a) = \arg\max_a [Q_M(s, a) - \Phi(s)]$$
+            מכיוון ש-$\Phi(s)$ אינו תלוי בפעולה $a$, חיסורו אינו משנה את ארגומנט המקסימום:
+            $$= \arg\max_a Q_M(s, a) = \pi^*(s)$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שכחת פקטור ההיוון $\gamma$ בפוטנציאל העתידי ($F = \Phi(s') - \Phi(s)$ במקום $\gamma \Phi(s') - \Phi(s)$). ללא $\gamma$, הטור אינו טלסקופי והאינווריאנטיות נהרסת לחלוטין!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>משפט נג מוכיח כי $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$ הוא התנאי ההכרחי והמספיק לעיצוב תגמולים שמשמר במדויק את המדיניות האופטימלית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.8: תהליכי החלטה מרקוביים בתצפית חלקית (POMDP) ומרחב האמונה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהו מודל POMDP, כיצד מוגדר וקטור האמונה (Belief State), וכיצד הוא ממיר בעיה תחת תצפית חלקית ל-MDP רציף מלא?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ברובוטיקה אמיתית, הרובוט לא יודע בוודאות איפה הוא נמצא כי החיישנים שלו רועשים ומטושטשים. במקום מצב בודד, הוא מחזיק "ענן הסתברות" (וקטור אמונה) שאומר: 70% שאני בסלון, 20% במסדרון ו-10% במטבח. הוא מקבל החלטות על פי ענן ההסתברות כולו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>הגדרת POMDP:</strong> שביעייה $(S, A, T, R, \Omega, O, \gamma)$, כאשר $\Omega$ הוא מרחב התצפיות ו-$O(o \mid s', a)$ הוא מודל החיישן.<br>
+            2. <strong>וקטור האמונה $b \in \Delta(S)$:</strong> התפלגות הסתברות מעל $S$: $b(s) = P(s_t = s \mid h_t)$.<br>
+            3. <strong>עדכון אמונה בייסיאני בעקבות פעולה $a$ ותצפית $o$:</strong>
+            $$b'(s') = \frac{O(o \mid s', a) \sum_{s \in S} T(s, a, s') b(s)}{P(o \mid b, a)}$$
+            כאשר המכנה הוא קבוע נרמול:
+            $$P(o \mid b, a) = \sum_{s' \in S} O(o \mid s', a) \sum_{s \in S} T(s, a, s') b(s)$$
+            4. <strong>Belief MDP:</strong> וקטור האמונה $b$ משמש כמצב מרקובי מלא במרחב רציף אינסופי, המקיים את משוואת בלמן מעל מרחב האמונות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>פתרון POMDP מדויק הוא בעיית PSPACE-קשה (או בלתי כריעה באופק אינסופי), ולכן בפועל משתמשים באלגוריתמי קירוב כמו PBVI (Point-Based Value Iteration) או POMCP.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>וקטור האמונה $b$ מהווה סטטיסטי מספיק (Sufficient Statistic) לעבר כולו, וממיר את ה-POMDP ל-MDP רציף מעל סימפלקס ההסתברות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.9: הבעיה הדואלית של תכנות ליניארי ב-MDP ומשמעות משתני התפוסה (Occupancy Measures)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהי הבעיה הדואלית של ניסוח ה-LP עבור MDP, ומה המשמעות הפיזיקלית של משתני ההחלטה הדואליים $x(s, a)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בעוד שהבעיה הפרימאלית שואלת "כמה שווה כל מצב?", הבעיה הדואלית שואלת "כמה זמן בממוצע יבלה הסוכן בכל מצב ויבצע כל פעולה לאורך חייו?". זוהי תמונת ראי מושלמת בין ערך כספי לתדירות תנועה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>הבעיה הדואלית מוגדרת מעל משתני התפוסה המהוונים $x(s, a) \ge 0$:
+            $$\max_{x} \sum_{s \in S} \sum_{a \in A} x(s, a) R(s, a)$$
+            <strong>בכפוף לאילוצי שימור זרימה (Flow Conservation):</strong>
+            $$\sum_{a \in A} x(s, a) - \gamma \sum_{s' \in S} \sum_{a' \in A} x(s', a') T(s', a', s) = \alpha(s) \quad \forall s \in S$$
+            כאשר $\alpha(s)$ היא התפלגות המצב ההתחלתי $P(s_0 = s)$.<br>
+            <strong>חילוץ המדיניות מתוך הפתרון הדואלי:</strong>
+            $$\pi^*(a \mid s) = \frac{x^*(s, a)}{\sum_{a' \in A} x^*(s, a')}$$
+            אם המכנה שווה ל-0 (מצב שאינו נגיש לעולם), הפעולה במצב זה שרירותית ואינה משפיעה על התועלת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההנחה שמשתני התפוסה מסתכמים ל-1. שימו לב: סכום כל ה-$x(s,a)$ שווה ל-$\frac{1}{1-\gamma}$ (אורך החיים המהוון הכולל של הסוכן)!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הדואל של ה-LP ממקסם תגמול צפוי לפי תדירות ביקור במצבים, ומאפשר חילוץ ישיר של המדיניות האופטימלית $\pi^*$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.10: תהליכי החלטה מרקוביים תחת אילוצים (Constrained MDPs - CMDP) ומדיניות סטוכסטית</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע בבעיות MDP עם אילוצי בטיחות או תקציב (CMDP) המדיניות האופטימלית עשויה להיות בהכרח סטוכסטית, בניגוד מוחלט ל-MDP רגיל שבו תמיד קיימת מדיניות דטרמיניסטית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>נניח שרובוט צריך להגיע למטרה במהירות, אך אסור לו לעבור תוחלת פליטת חום של 50 מעלות. פעולה איטית פולטת 40 מעלות (בטוח אך איטי), ופעולה מהירה פולטת 60 מעלות (מהיר אך מסוכן ומפר את האילוץ). אף פעולה דטרמיניסטית אינה משיגה פתרון מושלם על סף האילוץ; רק הגרלה של 50% מהירה ו-50% איטית פוגעת בדיוק ב-50 מעלות ומשיגה את המקסימום המותר!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>ב-CMDP נתונות פונקציית תגמול $R(s,a)$ ו-$K$ פונקציות עלות $C_k(s,a)$ עם חסמי תקציב $d_k$:
+            $$\max_\pi V_R^\pi(s_0) \quad \text{s.t.} \quad V_{C_k}^\pi(s_0) \le d_k, \quad k=1, \dots, K$$
+            1. <strong>פתרון באמצעות ה-LP הדואלי:</strong><br>
+            מוסיפים את $K$ האילוצים הליניאריים ישירות לבעיית ה-LP הדואלית של תדירויות התפוסה $x(s,a)$:
+            $$\sum_{s, a} x(s, a) C_k(s, a) \le d_k$$
+            2. <strong>סטוכסטיות של הפתרון:</strong><br>
+            בקדקוד של פאון האילוצים (Basic Feasible Solution), מספר המשתנים החיוביים עולה ב-$K$ ביחס למספר המצבים. לכן, עבור לכל היותר $K$ מצבים, הפותר יבחר שילוב קמור של שתי פעולות ומעלה:
+            $$\pi^*(a \mid s) \in (0, 1)$$
+            כך שהמדיניות האופטימלית היא אקראית בחלק מהמצבים לצורך עמידה מדויקת באילוץ.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שימוש ב-Value Iteration רגיל עבור CMDP. איטרציית ערך אינה עובדת ישירות על CMDP כי אופרטור בלמן הסטנדרטי אינו כולל את אילוצי התקציב הגלובליים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ב-CMDP נדרשת מדיניות סטוכסטית כדי לפגוע בדיוק על סף האילוץ, והפתרון מושג בקלות באמצעות הניסוח הדואלי של תכנות ליניארי.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-5" class="space-y-6">
             <!-- MCQ 5.1 -->
@@ -3659,7 +5474,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.5 (MCQ 5.6 to 5.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.6: פונקציית המטרה ב-LP של MDP</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Linear Programming</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי פונקציית המטרה בניסוח התכנות הליניארי (LP) הפרימאלי לפתרון MDP?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. מזעור סכום התועלות $\min \sum_s V(s)$ בכפוף לאילוצים $V(s) \ge R(s,a) + \gamma \sum_{s'} T(s,a,s') V(s')$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>2. מקסום סכום התועלות $\max \sum_s V(s)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>3. איפוס כל ערכי התועלת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>4. מזעור פקטור ההיוון $\gamma$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> דחיפת ערכי התועלת מלמעלה למטה עד למפגש עם האילוצים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> האילוצים דורשים ש-$V(s)$ יהיה חסם עליון על כל פעולה, והמזעור בוחר את החסם ההדוק ביותר האפשרי, שהוא בדיוק $V^*$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.7: נוסחת משפט נג לעיצוב תגמולים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Reward Shaping</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        לפי משפט Ng et al. (1999), איזו צורה של פונקציית עיצוב תגמולים $F(s, a, s')$ מבטיחה אינווריאנטיות מוחלטת של המדיניות האופטימלית $\pi^*$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$ לכל פונקציית פוטנציאל חסומה $\Phi: S \to \mathbb{R}$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>2. $F(s, a, s') = \Phi(s') + \Phi(s)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>3. $F(s, a, s') = \Phi(s) / \gamma$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>4. $F(s, a, s') = R(s,a) \cdot \gamma$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פוטנציאל טלסקופי שמתבטל לאורך מסלולים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הפרש הפוטנציאלים המהוון מבטיח שתוספת התגמול הכוללת במסלול תלויה רק במצב ההתחלתי ולכן אינה משפיעה על בחירת הפעולות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.8: תכונות פונקציית התועלת ב-POMDP</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">POMDP</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי התכונה הגאומטרית היסודית של פונקציית התועלת $V^*(b)$ מעל מרחב האמונה $b$ באופק סופי ב-POMDP (משפט Smallwood & Sondik)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. היא ליניארית למקוטעין וקמורה (Piecewise Linear and Convex - PWLC).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>2. היא קעורה תמיד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>3. היא פונקציה מדרגית בדידה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>4. היא ליניארית פשוטה בלבד בכל המרחב.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מקסימום של היפר-מישורים (Alpha-Vectors).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לכל עץ מדיניות יש תועלת ליניארית ב-$b$. פונקציית התועלת האופטימלית היא המקסימום על פני כל העצים, ולכן היא PWLC.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.9: משמעות משתני התפוסה הדואליים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Occupancy Measure</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מייצג המשתנה הדואלי $x(s, a)$ בבעיית התכנות הליניארי של MDP?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. מספר הפעמים המהוון הצפוי שהסוכן יבקר במצב $s$ ויבצע פעולה $a$: $\sum_{t=0}^\infty \gamma^t P(s_t=s, a_t=a)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>2. את תועלת המצב $V(s)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>3. את השגיאה של אופרטור בלמן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>4. את עלות הדלק של הרובוט.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מדידת תפוסה במרחב מצב-פעולה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הדואל מחשב את משקלי הזמן המהוונים של שהייה בכל פעולה ומצב, שמהם מחלצים ישירות את המדיניות $\pi(a \mid s) = x(s,a)/\sum_{a'} x(s,a')$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.10: מדיניות סטוכסטית ב-Constrained MDP</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">CMDP</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע ב-Constrained MDP (CMDP) המדיניות האופטימלית עשויה לחייב פעולות סטוכסטיות (אקראיות)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. כדי לאזן במדויק על סף האילוץ (תקציב או בטיחות), כאשר אף פעולה דטרמיניסטית אינה משיגה שוויון מדויק.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>2. כי הסביבה אינה מכילה תגמולים כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>3. כי פקטור ההיוון $\gamma = 0$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>4. כדי להטעות יריב במשחק לשני שחקנים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> אופטימיזציה קמורה תחת אילוצים פעילים (Active Constraints).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> ב-CMDP האילוצים עשויים לחתוך את פאון המדינויות בדיוק בתווך שבין שני פתרונות דטרמיניסטיים, מה שמחייב ערבוב סטוכסטי ביניהם.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.6: סיכום מאסטר ואינטגרציה                      -->
@@ -3697,7 +5688,369 @@
                     </div>
                 </div>
             </details>
+        
+<!-- === OPEN QUESTIONS 6.2 TO 6.10 === -->
+<!-- Open Q 6.2 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.2: הוכחת יחידות הפתרון ומשפט נקודת השבת (Banach Contraction Mapping)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מדוע מובטח כי קיים פתרון יחיד למשוואות בלמן האופטימליות $U^*(s)$, וכיצד אופרטור בלמן $\mathcal{T}$ מהווה אופרטור כיווץ (Contraction)?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את אופרטור בלמן: $(\mathcal{T}U)(s) = R(s) + \gamma \max_{a} \sum_{s'} P(s'|s,a) U(s')$.<br>
+            2. נמדוד את המרחק בין שתי פונקציות תועלת $U, V$ לפי נורמת מקסימום (נורמת אינסוף): $\|U - V\|_\infty = \max_s |U(s) - V(s)|$.<br>
+            3. נוכיח כי עבור כל זוג $U, V$ מתקיים: $\|\mathcal{T}U - \mathcal{T}V\|_\infty \le \gamma \|U - V\|_\infty$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>לכל מצב $s$ מתקיים לפי אי-שוויון המשולש ותכונת המקסימום:
+            $$|(\mathcal{T}U)(s) - (\mathcal{T}V)(s)| = \gamma \left| \max_a \sum_{s'} P(s'|s,a) U(s') - \max_{a'} \sum_{s'} P(s'|s,a') V(s') \right|$$
+            ידוע כי $|\max_a f(a) - \max_a g(a)| \le \max_a |f(a) - g(a)|$. לכן:
+            $$\le \gamma \max_a \left| \sum_{s'} P(s'|s,a) (U(s') - V(s')) \right| \le \gamma \max_a \sum_{s'} P(s'|s,a) |U(s') - V(s')|$$
+            ומכיוון ש-$|U(s') - V(s')| \le \|U - V\|_\infty$ וסכום ההסתברויות שווה 1:
+            $$\le \gamma \cdot \|U - V\|_\infty \sum_{s'} P(s'|s,a) = \gamma \|U - V\|_\infty$$
+            מאחר ש-$0 \le \gamma < 1$, אופרטור בלמן הוא $\gamma$-כיווץ במרחב בנך מלא. לפי משפט נקודת השבת של בנך (Banach Fixed Point Theorem), קיים וקטור יחיד $U^*$ שעבורו $\mathcal{T}U^* = U^*$, ולכל וקטור התחלתי $U_0$, הסדרה $U_{k+1} = \mathcal{T}U_k$ מתכנסת גיאומטרית אל $U^*$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>בחישוב ללא דעיכה ($\gamma = 1$), האופרטור אינו מכווץ בקפדנות ($\gamma < 1$ אינו מתקיים), ויכולים להיות אינסוף פתרונות (למשל הוספת קבוע לכל המצבים במסלול אינסופי ללא מצב מסיים).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>הכיווץ מבטיח התכנסות גיאומטרית בקצב $\gamma^k$: $\|U_k - U^*\|_\infty \le \frac{\gamma^k}{1-\gamma} \|U_1 - U_0\|_\infty$. שימו לב לנוסחה זו בחישובי חסמי שגיאה!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.3 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.3: הוספת קבוע לתגמול (Reward Shift Invariance) והשפעתה על המדיניות האופטימלית</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>נתון MDP עם פקטור הנחה $\gamma < 1$. מגדירים תגמול חדש $R'(s,a) = R(s,a) + c$ כאשר $c$ קבוע ממשי. כיצד משתנה פונקציית התועלת $U^*(s)$, והאם המדיניות האופטימלית $\pi^*$ משתנה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נפתח את התוחלת של סכום התגמולים המהוונים תחת המערכת החדשה לאורך אופק אינסופי.<br>
+            2. נבדוק האם הסטת הערכים אחידה לכל מצב ולכל פעולה.<br>
+            3. נבחן את פעולת ה-$\arg\max$ בבחירת הפעולה האופטימלית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>התוחלת המהוונת עבור כל מסלול באופק אינסופי עם תגמול מוסט היא:
+            $$U'(s) = \mathbb{E} \left[ \sum_{t=0}^\infty \gamma^t R'(s_t, a_t) \right] = \mathbb{E} \left[ \sum_{t=0}^\infty \gamma^t (R(s_t, a_t) + c) \right]$$
+            מלינאריות התוחלת וסכום טור הנדסי אינסופי עם מנה $\gamma < 1$:
+            $$U'(s) = U(s) + \sum_{t=0}^\infty \gamma^t c = U(s) + \frac{c}{1-\gamma}$$
+            כעת נבדוק את בחירת הפעולה לפי משוואת בלמן:
+            $$\pi'^*(s) = \arg\max_a \left[ R(s,a) + c + \gamma \sum_{s'} P(s'|s,a) \left( U^*(s') + \frac{c}{1-\gamma} \right) \right]$$
+            האיברים הקבועים יוצאים מחוץ ל-$\arg\max$:
+            $$c + \gamma \frac{c}{1-\gamma} = c \left( 1 + \frac{\gamma}{1-\gamma} \right) = \frac{c}{1-\gamma}$$
+            מכיוון שהקבוע מתווסף לכל פעולה $a$ באופן זהה בדיוק, סדר העדיפויות בין הפעולות אינו משתנה: $\pi'^*(s) = \pi^*(s)$. המדיניות האופטימלית נשמרת במלואה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>אם המודל כולל <strong>מצב מסיים (Terminal State)</strong> שבו התהליך נפסק ולא צוברים יותר תגמולים, הוספת קבוע חיובי גדול תגרום לסוכן <strong>להימנע</strong> מסיום (כדי להמשיך לקבל $+c$ בכל צעד), ובכך המדיניות תשתנה לחלוטין!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>המשפט תקף לאופק אינסופי ללא סיום. באופק סופי באורך $H$, התועלת עולה ב-$c \cdot \frac{1-\gamma^H}{1-\gamma}$, והמדיניות נשמרת רק אם כל המסלולים באותו אורך.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.4 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.4: השוואה חישובית עמוקה בין Value Iteration ל-Policy Iteration ול-LP</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהן סיבוכיות הזמן והמקום של שלושת האלגוריתמים המרכזיים לפתרון MDP: תכנון לינארי (LP), איטרציית ערך (VI), ואיטרציית מדיניות (PI)? מתי נעדיף כל אחד במבחן?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. ננתח את העלות לכל איטרציה ואת מספר האיטרציות הנדרש בכל שיטה.<br>
+            2. נגדיר את הפרמטרים: $|S|$ מספר המצבים, $|A|$ מספר הפעולות, $\gamma$ פקטור הדעיכה.<br>
+            3. נסכם בטבלת השוואה קריטית למבחן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>1. Value Iteration:</strong>
+            - עלות איטרציה: $O(|S|^2 |A|)$ (לכל מצב ולכל פעולה סוכמים על כל המצבים הבאים).
+            - מספר איטרציות: תלוי ב-$\gamma$ ובדיוק $\epsilon$, חסם $O\left( \frac{1}{1-\gamma} \log \frac{1}{\epsilon} \right)$.
+            - מתכנס אסימפטוטית לערכים המדויקים, אך המדיניות לרוב מתייצבת הרבה קודם.
+            <br><strong>2. Policy Iteration:</strong>
+            - הערכת מדיניות מדויקת: פתרון מערכת משוואות לינאריות בגודל $|S| \times |S|$ שעלותו $O(|S|^3)$.
+            - שיפור מדיניות: עלות $O(|S|^2 |A|)$. עלות איטרציה כוללת: $O(|S|^3 + |S|^2 |A|)$.
+            - מספר איטרציות: קטן מאוד בפועל (לרוב פחות מ-10-20 איטרציות), חסום תיאורטית ע"י $|A|^{|S|}$, אך מובטחת התכנסות מדויקת בזמן סופי!
+            <br><strong>3. Linear Programming (LP):</strong>
+            - ניסוח עם $|S|$ משתנים ו-$|S| \cdot |A|$ אילוצים.
+            - פתרון בשיטת פנים (Interior Point) בזמן פולינומיאלי חלש, אך עבור $|S|$ גדול מאוד זמן הריצה גבוה משמעותית מ-VI.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>טענה נפוצה שגויה: "ב-PI מספר האיטרציות תמיד מעריכי כי יש $|A|^{|S|}$ מדיניויות". בפועל, כל איטרציה משפרת ממש את המדיניות ואין חזרה על מדיניות, ובפרקטיקה PI דורש מעט מאוד איטרציות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>במבחן אמריקאי: אם שואלים איזה אלגוריתם מוצא את התועלת <strong>המדויקת</strong> (ללא קירוב $\epsilon$) בזמן סופי — התשובה היא Policy Iteration (באמצעות פתרון מערכת משוואות) או LP, אך לא Value Iteration!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.5 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.5: עיצוב תגמולים (Reward Shaping) ומשפט Ng, Harada & Russell</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>כיצד ניתן להוסיף פונקציית בונוס $F(s,a,s')$ לתגמול כדי להאיץ למידה מבלי לשנות את המדיניות האופטימלית $\pi^*$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את תנאי שמירת המדיניות (Policy Invariance).<br>
+            2. נציג את פוטנציאל המצב $\Phi(s)$.<br>
+            3. נוכיח שפונקציית עיצוב מבוססת פוטנציאל מתבטלת בסכום הטלסקופי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>לפי משפט Ng et al. (1999), פונקציית עיצוב תגמולים שומרת על המדיניות האופטימלית אם ורק אם היא בצורת הפרש פוטנציאלים מהוון:
+            $$F(s, a, s') = \gamma \Phi(s') - \Phi(s)$$
+            כאשר $\Phi: S \to \mathbb{R}$ היא פונקציית פוטנציאל שרירותית של המצב.
+            תחת תגמול מעוצב $R'(s,a,s') = R(s,a,s') + F(s,a,s')$, מתקיים לכל מסלול:
+            $$\sum_{t=0}^\infty \gamma^t R'(s_t, a_t, s_{t+1}) = \sum_{t=0}^\infty \gamma^t R(s_t, a_t, s_{t+1}) + \sum_{t=0}^\infty \gamma^t (\gamma \Phi(s_{t+1}) - \Phi(s_t))$$
+            הטור הימני הוא טור טלסקופי שבו כל איבר מתבטל עם הבא אחריו:
+            $$(\gamma \Phi(s_1) - \Phi(s_0)) + \gamma(\gamma \Phi(s_2) - \Phi(s_1)) + \dots = -\Phi(s_0)$$
+            לכן, פונקציית ה-Q המעוצבת מקיימת בדיוק:
+            $$Q'*(s, a) = Q^*(s, a) - \Phi(s)$$
+            מכיוון ש-$\Phi(s)$ אינו תלוי בפעולה $a$, הפעולה שממקסמת את $Q'$ זהה לפעולה שממקסמת את $Q$:
+            $$\arg\max_a Q'^*(s, a) = \arg\max_a (Q^*(s, a) - \Phi(s)) = \arg\max_a Q^*(s, a) = \pi^*(s)$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>עיצוב תגמול נאיבי שאינו מבוסס פוטנציאל (למשל מתן פרס קבוע על התקרבות למטרה ללא דעיכה $\gamma$) עלול לגרום ל-Positive Feedback Loops שבהם הסוכן נע הלוך וחזור במעגל אינסופי כדי לצבור פרסים אינסופיים במקום לסיים את המשימה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>אם נבחר $\Phi(s) = U^*(s)$, אז $Q'^*(s,a) = Q^*(s,a) - U^*(s) \le 0$, והפעולה האופטימלית תניב $Q'^*(s,\pi^*(s)) = 0$. הלמידה מתכנסת מיידית!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.6 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.6: ניתוח מצב בולע (Absorbing State) לעומת מצב מסיים (Terminal State) במשוואות בלמן</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>כיצד ממדלים מצב מסיים ב-MDP מתמטית, ומה ההבדל בין מצב בעל לולאה עצמית לבין מצב סופי שבו התועלת מתאפסת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר מצב סופי כ-Absorbing state עם $P(s_{abs}|s_{abs}, a) = 1$ ו-$R(s_{abs}, a) = 0$.<br>
+            2. נחשב את התועלת של מצב כזה במשוואת בלמן.<br>
+            3. נשווה למצב שבו נשאר תגמול חיובי/שלילי קבוע בכל צעד בלולאה עצמית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>במודל פורמלי של MDP, כל תהליך הוא אינסופי. מצב יעד (Goal) ממודל כמצב בולע $s_G$:
+            $$U(s_G) = R(s_G) + \gamma U(s_G) \implies U(s_G)(1-\gamma) = R(s_G) \implies U(s_G) = \frac{R(s_G)}{1-\gamma}$$
+            אם בכניסה למצב היעד ניתן תגמול חד-פעמי $+100$ ולאחריו התגמול הוא 0:
+            $$U(s_G) = 0$$
+            ועבור המצב $s$ המוביל אליו ישירות בפעולה $a$:
+            $$U(s) = R(s,a) + \gamma \cdot 100$$
+            לעומת זאת, אם המצב הבולע מניב $R(s_G) = r \ne 0$ לנצח, אז ערכו הוא טור הנדסי $\frac{r}{1-\gamma}$. אם $r > 0$ ו-$\gamma \to 1$, התועלת שואפת לאינסוף.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>ערבוב בין התגמול על <strong>המעבר לתוך מצב המטרה</strong> לבין התגמול על <strong>השהייה בתוך מצב המטרה</strong>. במבחנים רבים, הגעה למטרה מזכה ב-$+1$, אך התועלת של מצב המטרה עצמו מוגדרת כ-$0$ כי המשחק הסתיים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>תמיד בדקו בניסוח השאלה: האם במצב הסופי $U(Term) = 0$ בהגדרה? אם כן, במשוואת בלמן של המצב הקודם כותבים פשוט $\gamma \cdot 0 = 0$ ברכיב העתידי.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.7 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.7: יחס המונוטוניות ב-Policy Iteration והוכחת שיפור ממשי ($\pi_{k+1} \ge \pi_k$)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>הוכיחו את משפט שיפור המדיניות (Policy Improvement Theorem): אם עבור מדיניות $\pi'$ מתקיים לכל $s$: $Q^\pi(s, \pi'(s)) \ge U^\pi(s)$, אזי בהכרח לכל מצב $s$: $U^{\pi'}(s) \ge U^\pi(s)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נשתמש בהגדרה הרקורסיבית של פונקציית $Q$.<br>
+            2. נציב את אי-השוויון באיטרציות עוקבות ונפעיל דעיכה $\gamma$.<br>
+            3. נפתח סכום אינסופי ונגיע לקשר הרצוי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>נתון כי לכל $s$:
+            $$U^\pi(s) \le Q^\pi(s, \pi'(s)) = R(s, \pi'(s)) + \gamma \sum_{s'} P(s'|s, \pi'(s)) U^\pi(s')$$
+            נפעיל אי-שוויון זה על $U^\pi(s')$ בתוך הסכום:
+            $$U^\pi(s) \le R(s, \pi'(s)) + \gamma \sum_{s'} P(s'|s, \pi'(s)) \left[ R(s', \pi'(s')) + \gamma \sum_{s''} P(s''|s', \pi'(s')) U^\pi(s'') \right]$$
+            $$= \mathbb{E}_{\pi'} [R_0 + \gamma R_1 + \gamma^2 U^\pi(s_2) \mid s_0 = s]$$
+            נמשיך בהצבה חוזרת לאורך $k$ צעדים:
+            $$U^\pi(s) \le \mathbb{E}_{\pi'} \left[ \sum_{t=0}^{k-1} \gamma^t R_t + \gamma^k U^\pi(s_k) \;\middle|\; s_0 = s \right]$$
+            כאשר $k \to \infty$, מאחר ו-$0 \le \gamma < 1$ והתגמולים חסומים, האיבר $\gamma^k U^\pi(s_k) \to 0$. לכן:
+            $$U^\pi(s) \le \mathbb{E}_{\pi'} \left[ \sum_{t=0}^{\infty} \gamma^t R_t \;\middle|\; s_0 = s \right] = U^{\pi'}(s)$$
+            מ.ש.ל. מכאן נובע ישירות ששלב שיפור המדיניות $\pi_{new}(s) = \arg\max_a Q^{\pi_{old}}(s,a)$ לעולם אינו מקלקל את התועלת, ומבטיח מונוטוניות מלאה: $U^{\pi_{new}} \ge U^{\pi_{old}}$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>אם קיים שוויון מדויק לכל המצבים $Q^\pi(s, \pi'(s)) = U^\pi(s)$, אזי המדיניות כבר אופטימלית ואין שיפור נוסף ($\pi = \pi^*$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>המונוטוניות החזקה גוררת שאלגוריתם Policy Iteration לעולם אינו נכנס למעגל אינסופי (Loop) בין מדיניויות שונות!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.8 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.8: רגישות המדיניות לפרמטר הדעיכה $\gamma$ (Threshold Analysis)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>נתון עולם רשת שבו מסלול קצר מניב פרס מיידי קטן $+2$, בעוד מסלול ארוך של 3 צעדים מניב פרס גדול $+10$. כיצד מוצאים במבחן את ערך הסף הקריטי של $\gamma^*$ שעבורו המדיניות האופטימלית מתהפכת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נבטא את התועלת של כל אחת משתי המדיניויות כפונקציה של $\gamma$.<br>
+            2. נשווה את שתי התועלות כדי למצוא את נקודת השוויון (Indifference Point).<br>
+            3. ננתח את התנהגות המערכת כאשר $\gamma < \gamma^*$ לעומת $\gamma > \gamma^*$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>נסמן את הפעולה הראשונה: $a_{short}$ המובילה למטרה בצעד אחד עם תגמול $R = 2$. התועלת היא $U_1 = 2$.<br>
+            הפעולה השנייה: $a_{long}$ דורשת 3 מעברים דטרמיניסטיים עם עלות צעד 0 ותגמול סופי $+10$. התועלת היא $U_2 = \gamma^2 \cdot 10$ (או $\gamma^3 \cdot 10$ כתלות בהגדרת הצעדים).<br>
+            נשווה את שתי התועלות:
+            $$2 = 10 \gamma^2 \implies \gamma^2 = 0.2 \implies \gamma^* = \sqrt{0.2} \approx 0.447$$
+            מסקנה אנליטית:
+            - עבור $\gamma < \gamma^* \approx 0.447$: הסוכן קצר-רואי (Myopic), מעדיף את הפרס המיידי הקטן, ובוחר ב-$a_{short}$.
+            - עבור $\gamma > \gamma^* \approx 0.447$: הסוכן רואה למרחוק (Farsighted), מוכן להמתין למען הפרס הגדול, ובוחר ב-$a_{long}$.
+            - בנקודה $\gamma = \gamma^*$: שתי הפעולות שקולות לחלוטין.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>שכחה של עלויות הצעדים בדרך למטרה הרחוקה! אם יש עלות צעד של $-0.1$, יש להפחית $-0.1(1 + \gamma)$ מהמסלול הארוך.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>בכל שאלת "עבור אילו ערכי $\gamma$ הסוכן יבחר במסלול X": תמיד כותבים משוואה $U(Path_A) = U(Path_B)$, מוצאים את השורש, ובודקים ערך קצה קל ($\gamma = 0$ או $\gamma = 0.99$) כדי לוודא את כיוון אי-השוויון!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.9 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.9: טיפול באי-ודאות במעברים (Stochastic Gridworld) ושקלול תוחלות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>בעולם רשת סטוכסטי, פעולת "צפון" מצליחה בהסתברות 0.8, ומחליקה ימינה (מזרח) או שמאלה (מערב) בהסתברות 0.1 לכל צד. כיצד מחושב צעד הערכת תועלת כאשר החלקה גורמת להתנגשות בקיר?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את חוק ההתנגשות בקיר: החלקה לקיר משאירה את הסוכן במקומו ($s' = s$).<br>
+            2. נרכז את כל ההסתברויות המובילות לאותו מצב.<br>
+            3. נחשב את התוחלת $\sum_{s'} P(s'|s,a) U(s')$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>נניח שהסוכן נמצא במצב $(1,2)$ ומשמאלו יש קיר. פעולת "מעלה" (North):
+            - בהסתברות 0.8 מגיע ל-$(1,3)$ בעל תועלת $U(1,3) = 0.8$.
+            - בהסתברות 0.1 מחליק ימינה ל-$(2,2)$ בעל תועלת $U(2,2) = 0.5$.
+            - בהסתברות 0.1 מחליק שמאלה לעבר קיר $\implies$ נשאר במצב הנוכחי $(1,2)$ בעל תועלת $U(1,2)$.
+            משוואת בלמן למצב זה עם עלות צעד $R = -0.04$ ו-$\gamma = 0.9$:
+            $$U(1,2) = -0.04 + 0.9 \cdot \left[ 0.8 \cdot 0.8 + 0.1 \cdot 0.5 + 0.1 \cdot U(1,2) \right]$$
+            $$U(1,2) = -0.04 + 0.9 \cdot (0.64 + 0.05) + 0.09 \cdot U(1,2) = -0.04 + 0.621 + 0.09 U(1,2)$$
+            $$U(1,2) \cdot (1 - 0.09) = 0.581 \implies 0.91 U(1,2) = 0.581 \implies U(1,2) = \frac{0.581}{0.91} \approx 0.638$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>איחוד הסתברויות שגוי כשנשארים במקום: אם יש קיר גם מאחור וגם משמאל, כל ההחלקות לקירות מצטברות להסתברות ההישארות במקום!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>במשוואות עם נעלם $U(s)$ בשני האגפים בגלל התנגשות בקיר — תמיד העבירו אגפים ובודדו את $U(s)$ בעזרת החלוקה ב-$(1 - \gamma P(s|s,a))$.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.10 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.10: תכנון לינארי (LP) לפתרון MDP — הניסוח הדואלי והפרשנות הכלכלית</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>הסבירו מדוע הניסוח הפרימאלי של MDP כבעיית תכנון לינארי הוא $\min \sum_s U(s)$ בכפוף ל-$U(s) \ge R(s,a) + \gamma \sum_{s'} P(s'|s,a) U(s')$, וכיצד משתני הדואל מייצגים תדירות ביקורים במצבים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. ננתח את תפקיד אילוצי אי-השוויון בפרימאל.<br>
+            2. נסביר מדוע מינימיזציה דוחפת את הערכים בדיוק אל $U^*(s)$.<br>
+            3. נציג את הבעיה הדואלית עם משתני זרימה (Occupancy Measures) $x(s,a)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>הבעיה הפרימאלית (Primal LP):</strong>
+            $$\min_{U} \sum_{s \in S} \alpha(s) U(s)$$
+            $$\text{s.t. } U(s) \ge R(s,a) + \gamma \sum_{s'} P(s'|s,a) U(s'), \quad \forall s \in S, a \in A$$
+            כאשר $\alpha(s) > 0$ הם משקולות חיוביות (למשל התפלגות התחלתית).
+            מאחר ש-$U(s)$ חייב להיות גדול או שווה לכל פעולה $a$, הוא בהכרח חסום מלמטה ע"י המקסימום:
+            $$U(s) \ge \max_a \left[ R(s,a) + \gamma \sum_{s'} P(s'|s,a) U(s') \right]$$
+            מכיוון שאנו עושים <strong>מינימיזציה</strong> של פונקציה בעלת מקדמים חיוביים, הפתרון האופטימלי יידחף כלפי מטה עד שיתלכד עם המקסימום המדויק בכל המצבים!
+            <br><strong>הבעיה הדואלית (Dual LP):</strong>
+            $$\max_{x \ge 0} \sum_{s, a} x(s,a) R(s,a)$$
+            $$\text{s.t. } \sum_a x(s', a) - \gamma \sum_{s, a} x(s,a) P(s'|s,a) = \alpha(s'), \quad \forall s' \in S$$
+            משתני הדואל $x(s,a)$ הם מספר הביקורים המהוון הצפוי במצב $s$ ובביצוע פעולה $a$. אילוצי הדואל הם אילוצי שימור זרימה (Flow Conservation): סך הביקורים במצב $s'$ שווה להסתברות ההתחלתית ב-$s'$ ועוד זרימת המעברים מכל המצבים הקודמים מהוונת ב-$\gamma$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>סימון שגוי של פונקציית המטרה בפרימאל: כתיבת $\max \sum U(s)$ תהפוך את הבעיה לבלתי חסומה (ערכי $U$ ישאפו ל-$+\infty$)!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>בפרימאל מחפשים <strong>חסם עליון מינימלי</strong> (תועלות), ובדואל מחפשים <strong>מקסום תגמול מצטבר ממושקל זרימות</strong>. משפט הדואליות החזקה מבטיח ששני הערכים שווים בדיוק בפתרון האופטימלי!</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-6" class="space-y-6">
             <!-- MCQ 6.1 -->
@@ -3729,7 +6082,278 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 10.6 (MCQ 6.2 to 6.10) -->
+<!-- MCQ 6.2 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.2: כיווץ אופרטור בלמן (Contraction Mapping)</div>
+    <p class="font-bold text-slate-800 text-sm">מהו המאפיין המתמטי המרכזי המבטיח שאלגוריתם Value Iteration יתכנס תמיד לפתרון יחיד עבור כל וקטור התחלה $U_0$ כאשר $0 \le \gamma < 1$?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_2')">
+            <span>א. אופרטור בלמן הוא $\gamma$-כיווץ בנורמת מקסימום ($\|\cdot\|_\infty$), ולכן לפי משפט בנך קיימת נקודת שבת יחידה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_2')">
+            <span>ב. מרחב המצבים והפעולות הוא דיסקרטי, ולכן מספר המדיניויות סופי.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_2')">
+            <span>ג. התגמולים בכל המצבים חייבים להיות חיוביים ממש ($R(s) > 0$).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_2')">
+            <span>ד. אופרטור בלמן מהווה פונקציה קמורה וגזירה של וקטור התועלות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.2
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> אופרטור בלמן $\mathcal{T}$ מקיים $\|\mathcal{T}U - \mathcal{T}V\|_\infty \le \gamma \|U - V\|_\infty$. מאחר ש-$\gamma \in [0,1)$, זהו אופרטור כיווץ במרחב בנך שלם, ומשפט נקודת השבת מבטיח נקודת שבת יחידה $U^*$ והתכנסות גיאומטרית מכל נקודת התחלה.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' נכון ל-Policy Iteration אך אינו מסביר את התכנסות הערכים ב-VI; ג' שגוי כי תגמולים יכולים להיות שליליים או אפס; ד' שגוי כי פעולת המקסימום אינה גזירה בכל נקודה.</p>
         </div>
+    </details>
+</div>
+
+<!-- MCQ 6.3 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.3: שמירת מדיניות בהוספת קבוע (Reward Shift)</div>
+    <p class="font-bold text-slate-800 text-sm">ב-MDP אינסופי ללא מצב מסיים ועם פקטור הנחה $\gamma$, הוחלט להוסיף קבוע $c > 0$ לכל התגמולים: $R'(s,a) = R(s,a) + c$. מה תהיה ההשפעה על התועלות האופטימליות $U^*$ ועל המדיניות האופטימלית $\pi^*$?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_3')">
+            <span>א. התועלות יעלו כולן ב-$\frac{c}{1-\gamma}$, והמדיניות האופטימלית $\pi^*$ תישאר ללא שינוי.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_3')">
+            <span>ב. התועלות יעלו ב-$c$, והמדיניות האופטימלית תשתנה למדיניות המבצעת פחות צעדים.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_3')">
+            <span>ג. המדיניות האופטימלית תשתנה כי כעת עדיף לבצע פעולות בעלות הסתברות שרידות גבוהה יותר.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_3')">
+            <span>ד. התועלות יישארו ללא שינוי, אך המדיניות האופטימלית תהפוך לאקראית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.3
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> סכום טור הנדסי של $c$ מהוון לאורך אינסוף צעדים הוא $\sum_{t=0}^\infty \gamma^t c = \frac{c}{1-\gamma}$. תוספת זו אחידה לכל פעולה ולכל מצב, ולכן אינה משנה את ה-$\arg\max$ בבחירת הפעולה האופטימלית.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שוכח את הסיכום ההנדסי לאורך זמן; ג' נכון רק אם יש מצב מסיים שקוטע את צבירת התגמול (מה שנשלל מפורשות בשאלה); ד' חסר שחר מתמטי.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.4 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.4: תנאי עצירה ב-Value Iteration</div>
+    <p class="font-bold text-slate-800 text-sm">אם באלגוריתם Value Iteration מתקיים בשלב $k$ שאי-השוויון $\|U_{k+1} - U_k\|_\infty < \beta$ מתקיים, מה צריך להיות ערכו של $\beta$ כדי להבטיח שהשגיאה מהתועלת האופטימלית המדויקת תהיה קטנה מ-$\epsilon$ (כלומר $\|U_{k+1} - U^*\|_\infty < \epsilon$)?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_4')">
+            <span>א. $\beta = \epsilon \frac{1-\gamma}{2\gamma}$ (או $\epsilon \frac{1-\gamma}{\gamma}$ עבור חסם שגיאת המדיניות הנגזרת).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_4')">
+            <span>ב. $\beta = \epsilon (1-\gamma)^2$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_4')">
+            <span>ג. $\beta = \epsilon \cdot \gamma$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_4')">
+            <span>ד. $\beta = \epsilon / |S|$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.4
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> מאיטרציית הכיווץ נובע $\|U_{k+1} - U^*\|_\infty \le \frac{\gamma}{1-\gamma} \|U_{k+1} - U_k\|_\infty$. כדי שערך זה יהיה קטן מ-$\epsilon$, נדרוש $\|U_{k+1} - U_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$. עבור חסם על הפסד התועלת של המדיניות הנגזרת $\|U^{\pi_k} - U^*\|_\infty \le \frac{2\gamma}{1-\gamma}\|U_k-U^*\|_\infty$, נדרש פקטור 2 במכנה.</p>
+            <p><strong>למה מסיחים שגויים:</strong> יתר האפשרויות אינן נגזרות מטור הנדסי של אופרטור הכיווץ של בלמן.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.5 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.5: פוטנציאל עיצוב תגמולים (Potential-based Reward Shaping)</div>
+    <p class="font-bold text-slate-800 text-sm">איזו מפונקציות הבונוס הבאות $F(s, a, s')$ מבטיחה שמירה מלאה על המדיניות האופטימלית $\pi^*$ בכל MDP?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_5')">
+            <span>א. $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$ עבור כל פונקציית מצב $\Phi: S \to \mathbb{R}$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_5')">
+            <span>ב. $F(s, a, s') = \Phi(s') - \gamma \Phi(s)$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_5')">
+            <span>ג. $F(s, a, s') = \Phi(s') - \Phi(s)$ ללא תלות ב-$\gamma$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_5')">
+            <span>ד. $F(s, a, s') = \gamma (\Phi(s') + \Phi(s))$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.5
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> משפט Ng et al. קובע שעיצוב תגמול מבוסס פוטנציאל חייב להיות מהצורה $F(s,a,s') = \gamma \Phi(s') - \Phi(s)$. צורה זו מבטיחה שהסכום המהוון לאורך כל מסלול יתקפל בטור טלסקופי ויוסיף קבוע $-\Phi(s_0)$ שאינו תלוי בפעולות הנבחרות.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' ו-ד' אינם יוצרים ביטול טלסקופי עם משקולת $\gamma^t$; ג' תקף רק כאשר אין דעיכה כלל ($\gamma = 1$).</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.6 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.6: התכנסות Policy Iteration במרחב סופי</div>
+    <p class="font-bold text-slate-800 text-sm">מדוע מובטח שאלגוריתם Policy Iteration יתכנס אל המדיניות האופטימלית $\pi^*$ במספר סופי של צעדים ב-MDP עם מספר מצבים $|S|$ ופעולות $|A|$ סופי?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_6')">
+            <span>א. מספר המדיניויות האפשריות חסום ע"י $|A|^{|S|}$, ומשפט השיפור מבטיח שיפור מונוטוני ממש ללא חזרות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ב. בכל איטרציה מחשבים את אופרטור בלמן והוא מכווץ בנורמת אינסוף.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ג. כי מערכת המשוואות הלינאריות נפתרת תמיד ב-3 איטרציות בדיוק.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ד. כי פקטור ההנחה $\gamma$ שואף ל-0 כאשר מספר הצעדים גדל.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.6
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> ישנן סה"כ $|A|^{|S|}$ מדיניויות דטרמיניסטיות אפשריות. בכל שלב שיפור שבו $\pi_{k+1} \ne \pi_k$, מתקיים $U^{\pi_{k+1}}(s) \ge U^{\pi_k}(s)$ עם אי-שוויון חמור לפחות במצב אחד. לכן לא ייתכן מעגל, ומספר המדיניויות הסופי מבטיח עצירה במדיניות האופטימלית בזמן סופי.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מתאר את VI (שמתכנס אסימפטוטית, לאו דווקא בזמן סופי); ג' שגוי (עלות פתרון היא $O(|S|^3)$, אך מספר האיטרציות אינו קבוע 3); ד' שגוי לחלוטין כי $\gamma$ הוא קבוע קבוע.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.7 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.7: פתרון תכנון לינארי של MDP (Primal LP)</div>
+    <p class="font-bold text-slate-800 text-sm">בבעיית התכנון הלינארי הפרימאלית למציאת $U^*(s)$, מהי מטרת האופטימיזציה?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_7')">
+            <span>א. $\min \sum_{s} U(s)$ בכפוף ל-$U(s) \ge R(s,a) + \gamma \sum_{s'} P(s'|s,a) U(s')$ לכל $s, a$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ב. $\max \sum_{s} U(s)$ בכפוף ל-$U(s) \le R(s,a) + \gamma \sum_{s'} P(s'|s,a) U(s')$ לכל $s, a$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ג. $\min \sum_{s,a} Q(s,a)$ בכפוף ל-$Q(s,a) = U(s)$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ד. $\max \sum_{s} R(s)$ בכפוף ל-$\gamma < 1$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.7
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> האילוץ $U(s) \ge R(s,a) + \gamma \sum P U$ מבטיח ש-$U(s) \ge \max_a [\dots]$. ביצוע מינימיזציה דוחק את ערכי $U(s)$ כלפי מטה עד לשוויון מדויק עם המקסימום, ומכאן נקבל $U(s) = U^*(s)$.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' יהיה בלתי חסום מלמטה או שגוי כיוונית; ג' ו-ד' אינם ניסוחים תקניים של בעיית LP ל-MDP.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.8 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.8: Modified Policy Iteration (MPI)</div>
+    <p class="font-bold text-slate-800 text-sm">מהו העקרון המנחה של אלגוריתם Modified Policy Iteration (MPI) המשלב בין VI ל-PI?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_8')">
+            <span>א. ביצוע מספר קבוע $m$ של איטרציות בלמן ללא מקסימום (הערכה חלקית) במקום פתרון מלא של מערכת המשוואות הלינאריות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ב. עדכון המדיניות רק בחלק מהמצבים באופן אקראי כדי לחסוך מקום זיכרון.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ג. שימוש בפקטור הנחה משתנה $\gamma_k$ שגדל בכל איטרציה מ-0 ל-1.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ד. החלפת פעולת המקסימום בפונקציית Softmax רציפה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.8
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> פתרון מערכת משוואות לינאריות ב-PI דורש $O(|S|^3)$ ועלול להיות כבד מאוד עבור $|S|$ גדול. MPI מחליף פתרון מדויק זה ב-$m$ צעדי החלקה (איטרציות הערכה של המדיניות הנוכחית בעלות $O(m |S|^2)$) לפני ביצוע שיפור מדיניות חדש.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מתאר Asynchronous DP; ג' ו-ד' מתארים שיטות אופטימיזציה אחרות (כמו Annealing או Policy Gradient) ולא MPI קלאסי.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.9 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.9: השוואת תועלות $Q(s,a)$ מול $U(s)$</div>
+    <p class="font-bold text-slate-800 text-sm">מהו הקשר המתמטי המדויק בין פונקציית התועלת של המצב $U^*(s)$ לבין פונקציית איכות הפעולה $Q^*(s,a)$ תחת המדיניות האופטימלית?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_9')">
+            <span>א. $U^*(s) = \max_{a} Q^*(s,a)$, וכן $Q^*(s,a) = R(s,a) + \gamma \sum_{s'} P(s'|s,a) U^*(s')$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ב. $Q^*(s,a) = \max_{s} U^*(s) + R(s,a)$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ג. $U^*(s) = \sum_a Q^*(s,a) \pi(a|s)$ רק אם כל התגמולים אפס.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ד. $Q^*(s,a) = U^*(s) / (1-\gamma)$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.9
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> בהגדרה, $Q^*(s,a)$ מייצג את התועלת הצפויה בביצוע פעולה $a$ במצב $s$ ומשם המשך באופן אופטימלי, ולכן $U^*(s)$ הוא פשוט המקסימום של $Q^*(s,a)$ על פני כל הפעולות האפשריות.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב', ג', ד' מסלפים את משוואות בלמן הבסיסיות.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.10 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.10: השפעת פקטור ההנחה $\gamma \to 1$ במערכות עם מעגלים חיוביים ושליליים</div>
+    <p class="font-bold text-slate-800 text-sm">סוכן פועל בסביבה אינסופית שבה כל צעד עולה $R(s,a) = -1$, וקיימת אפשרות לסיים במצב יעד עם פרס $+100$ או להסתובב במעגל אינסופי. כיצד ישפיע שינוי של $\gamma$ מ-0.9 ל-0.9999 על מסלול הסוכן?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_10')">
+            <span>א. הסוכן יהיה מוכן לבצע מסלול עוקף ארוך בהרבה אם הוא מבטיח בטיחות גבוהה יותר והימנעות ממלכודת, שכן דעיכת הפרס הסופי $+100$ איטית בהרבה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ב. הסוכן יעדיף להיתקע במעגל אינסופי כדי לצבור עלויות של $-1$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ג. המדיניות לעולם אינה יכולה להשתנות כאשר משנים את $\gamma$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ד. התועלת של כל המצבים תרד למינוס אינסוף באופן מיידי.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.10
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> כאשר $\gamma \to 1$, ערכו של הפרס העתידי נשמר כמעט במלואו גם על פני עשרות ומאות צעדים ($\gamma^{100} \approx 0.9999^{100} \approx 0.99$). לכן הסוכן מוכן לשלם עלויות צעד נוספות כדי לבחור במסלול בטוח ללא סיכון של נפילה למלכודת.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי כי עלות שלילית היא עונש שהסוכן מנסה למזער; ג' שגוי כי המדיניות רגישה מאוד ל-$\gamma$; ד' שגוי כי קיים מסלול מסיים שמבטיח תועלת סופית חיובית.</p>
+        </div>
+    </details>
+</div>
+</div>
 
     </div><!-- /questions-repo -->
 
@@ -3744,7 +6368,7 @@
     <script src="simulations/sim_10_5.js"></script>
 
     <!-- Theme Manager (Dark Mode / Reading Mode Toggle) -->
-    <script src="theme-manager.js"></script>
+    
 
     <!-- Global Initialization -->
     <script>

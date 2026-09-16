@@ -1,0 +1,357 @@
+<!-- Additional Questions Tab 10.4 (Open 4.6 to 4.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.6: 4 משטרי המדיניות של פקמן ב-GridWorld 3x3 בהשפעת תגמול המעבר</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד משתנה המדיניות האופטימלית בלוח GridWorld 3x3 (עם יציאה חיובית $+1$, יציאה שלילית $-1$, ומעברים סטוכסטיים של 80%/10%/10%) כאשר משנים את תגמול הצעד השוטף $R(s)$ בארבעה טווחים שונים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>תגמול הצעד $R(s)$ הוא "שעון החול" של הסוכן. אם החיים נעימים, הוא לא ממהר לשום מקום ומוכן להקיף קירות כדי לא להסתכן. אם החיים הופכים לעינוי יקר, הוא מוכן להסתכן כדי לסיים, ובמקרים קיצוניים יעדיף לקפוץ למלכודת מיד רק כדי להפסיק לשלם על כל שניה של נשימה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>משטר $R(s) > 0$ (סוכן נהנתן):</strong> הסוכן מרוויח על עצם קיומו! הוא יתחמק מכל מצב סיום ($+1$ ו-$-1$ כאחד), ויסתובב לנצח במעגלים כדי לצבור תגמול חיובי אינסופי.<br>
+            2. <strong>משטר $R(s) \in [-0.01, 0]$ (סוכן זהיר ופחדן):</strong> "עלות החיים" זניחה. הסוכן רוצה להגיע ל-$+1$, אך מעדיף לנסוע בדרכים עוקפות ארוכות הרחק מבור ה-$-1$. במשבצת הסמוכה לבור הוא יעדיף להתנגש בקיר ולא לפנות לכיוון הבור אפילו אם יש סיכוי קטן להחלקה.<br>
+            3. <strong>משטר $R(s) \in [-0.4, -0.04]$ (סוכן מאוזן והרפתקן):</strong> עלות החיים משמעותית. הסוכן בוחר במסלול הקצר ביותר אל $+1$, ומוכן לקחת סיכון מחושב של החלקה ל-$-1$ כדי לא לבזבז צעדים יקרים.<br>
+            4. <strong>משטר $R(s) < -1.5$ (סוכן אובדני / נואש):</strong> כל צעד עולה יותר מהקנס של הבור! הסוכן יעדיף לצלול מיד ל-$-1$ בצעד הראשון (אם הוא קרוב אליו) מאשר ללכת 3 צעדים עד ל-$+1$ בעלות של $3 \times 1.5 = 4.5$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הנחה מוטעית שהסוכן תמיד שואף להגיע ל-$+1$. כאשר $R(s)$ שלילי מאוד, העלות המצטברת של הדרך עולה על הרווח, והסוכן פונה במודע אל ה-$-1$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ערך $R(s)$ שולט ישירות באיזון שבין מהירות לסיכון (Speed vs Risk Tradeoff) וקובע את בחירת המסלולים של הסוכן.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.7: ניתוח תרחיש עולם ה-101 ומציאת סף ההיוון הקריטי גמא כוכב</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>במצב $s_0$ עומדות בפני הסוכן שתי פעולות דטרמיניסטיות: פעולה $A$ מעניקה תגמול מיידי של 1 ומסיימת את המשחק; פעולה $B$ מעניקה תגמול 0 בצעד הראשון, ותגמול של 101 בצעד השני ולאחריו סיום. עבור אילו ערכי $\gamma$ עדיפה פעולה $B$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>זוהי שאלת דחיית סיפוקים קלאסית: 1 עכשיו או 101 מחר? אם פקטור ההיוון $\gamma$ נמוך מאוד (הסוכן קצר-רואי וחסר סבלנות), 101 מחר שווה פחות מ-1 היום! נחפש את סף הסבלנות המדויק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. נחשב את ערך ה-$Q$ עבור פעולה $A$ (פרס מיידי):
+            $$Q(s_0, A) = 1 + \gamma \cdot 0 = 1$$
+            2. נחשב את ערך ה-$Q$ עבור פעולה $B$ (פרס מהוון בצעד הבא):
+            $$Q(s_0, B) = 0 + \gamma \cdot 101 = 101 \gamma$$
+            3. נדרוש שפעולה $B$ תהיה עדיפה בקפדנות:
+            $$Q(s_0, B) > Q(s_0, A) \iff 101 \gamma > 1 \iff \gamma > \frac{1}{101} \approx 0.0099$$
+            4. אם נוסיף עיכוב של $k$ צעדים: $Q(s_0, B) = \gamma^k \cdot M$, והתנאי הכללי הוא:
+            $$\gamma > \left( \frac{R_A}{M} \right)^{1/k}$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>טעות בחזקת ההיוון (למשל הנחה שה-101 מגיע בצעד $t=2$ עם $\gamma^2$ במקום $t=1$ עם $\gamma^1$). שימו לב תמיד האם הצעד הראשון הוא $t=0$ או $t=1$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סף השוויון הקריטי הוא $\gamma^* = 1/101$; לכל $\gamma > 1/101$ הסוכן יעדיף לדחות סיפוקים ולבחור בפעולה $B$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.8: תרגיל סוכן הביטים: מודל אוגר דיגיטלי תחת רעש היפוך</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>סוכן ביטים מנהל ביט יחיד $s \in \{0, 1\}$. שהייה במצב 1 מעניקה תגמול $+10$, שהייה ב-0 מעניקה 0. פעולת Flip עולה $C$, ופעולת No-Op עולה 0. בכל צעד יש סיכוי של $p$ לרעש שהופך את הביט באופן ספונטני. מתי כדאי לסוכן להפוך את הביט כשהוא במצב 0?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם עלות ההיפוך $C$ יקרה מדי, או אם הרעש כה חזק שמיד אחרי שנתקן את הביט הוא יתקלקל שוב, לא משתלם להשקיע מאמץ בתיקון ועדיף להישאר ב-0.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נשווה את שתי המדיניות האפשריות במצב 0:<br>
+            1. <strong>מדיניות פסיבית $\pi_{\text{passive}}$ (לעולם No-Op):</strong><br>
+            המערכת תלויה רק ברעש הספונטני. זהו שרשרת מרקוב שבה מעבר מ-0 ל-1 מתרחש בהסתברות $p$, ומ-1 ל-0 בהסתברות $p$.<br>
+            התפלגות יציבה: $P(1) = 1/2$. התועלת הממוצעת היא $5$ לצעד, ו-$V(0) = \frac{10p}{(1-\gamma)(2p)}$ (או לפי מערכת משוואות ליניארית).<br>
+            2. <strong>מדיניות אקטיבית $\pi_{\text{active}}$ (ביצוע Flip במצב 0):</strong><br>
+            במצב 0 מבצעים Flip בעלות $-C$, מה שמבטיח כניסה למצב 1 (בכפוף לרעש).<br>
+            השוואת ערכי בלמן מובילה לתנאי סף על העלות:
+            $$C < \gamma (1 - 2p) \frac{10}{1 - \gamma (1 - 2p)}$$
+            אם $p \ge 0.5$, הרעש הורס כל ניסיון שליטה ולכן שום תיקון אינו כדאי לכל $C > 0$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התעלמות מכך שפעולת ה-Flip בעצמה חשופה לרעש ספונטני מיד לאחריה באותו צעד זמן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הכדאיות לפעולה אקטיבית יורדת עם עלות הפעולה $C$ ועם רמת הרעש $p$, ונעלמת לחלוטין כאשר הרעש עולה על 50%.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.9: ניתוח גרף 4 המצבים: פעולות דטרמיניסטיות לעומת סטוכסטיות והעדפת סיכון</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בגרף 4 המצבים, מסלול עליון מעניק תגמול בטוח של $+5$ בדטרמיניסטיות, ומסלול תחתון מעניק $+10$ בהסתברות $0.6$ ו-$-10$ בהסתברות $0.4$. כיצד תלויות החלטות הסוכן בתוחלת מול שונות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>סוכן MDP סטנדרטי הוא אדיש לסיכון (Risk-Neutral) – הוא מסתכל אך ורק על התוחלת המתמטית! הוא לא "מפחד" מהפסד של 10 אם הממוצע יוצא חיובי וגבוה יותר מהחלופה הבטוחה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נחשב את תוחלת התגמול עבור כל מסלול:<br>
+            1. <strong>מסלול עליון (בטוח):</strong>
+            $$\mathbb{E}[R_{\text{top}}] = 5$$
+            2. <strong>מסלול תחתון (מסוכן):</strong>
+            $$\mathbb{E}[R_{\text{bottom}}] = 0.6 \times 10 + 0.4 \times (-10) = 6 - 4 = +2$$
+            מכיוון ש-$5 > 2$, סוכן MDP יבחר במסלול העליון לא בגלל שהוא "פוחד מהסיכון", אלא אך ורק בגלל שהתוחלת שלו גבוהה יותר!<br>
+            אך אם נשנה את ההסתברויות ל-$0.8$ מול $0.2$:
+            $$\mathbb{E}[R_{\text{bottom}}] = 0.8 \times 10 + 0.2 \times (-10) = 8 - 2 = +6$$
+            כעת $6 > 5$, וסוכן MDP יבחר במסלול המסוכן ללא היסוס, למרות שיש בו 20% סיכוי להתרסקות מוחלטת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ייחוס תכונות פסיכולוגיות אנושיות (שנאת סיכון / Risk Aversion) לסוכן MDP רגיל. לשנאת סיכון נדרשת פונקציית תועלת קעורה (Utility Function) מעל התגמולים (תורת התועלת של פון-נוימן ומורגנשטרן).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סוכן MDP קלאסי מונחה תוחלת בלבד (Risk-Neutral); החלטות נקבעות אך ורק לפי גודל ה-Expected Value ללא תלות בשונות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.10: תרחיש מערכת 3 המצבים והלולאה האינסופית ללא היוון (Undiscounted Loop Failure)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מערכת מעגלית סגורה של 3 מצבים עם $\gamma=1$ ותגמול חיובי מפרה את תנאי קיום פתרון יחיד למשוואות בלמן, וכיצד מזהים מעגל כזה במבחן?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם תסתובבו במעגל שנותן 1 ש"ח בכל סיבוב ללא ריבית או היוון, תוכלו להרוויח אינסוף כסף. כל מספר אינסופי שווה לכל מספר אינסופי אחר, והמשוואות מאבדות כל משמעות מתמטית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח 3 מצבים $s_1 \to s_2 \to s_3 \to s_1$ עם $R=1$ בכל מעבר ו-$\gamma=1$.<br>
+            נרשום את משוואות בלמן:
+            $$V(s_1) = 1 + V(s_2)$$
+            $$V(s_2) = 1 + V(s_3)$$
+            $$V(s_3) = 1 + V(s_1)$$
+            נציב את $V(s_2)$ ו-$V(s_3)$ לתוך המשוואה הראשונה:
+            $$V(s_1) = 1 + (1 + (1 + V(s_1))) = 3 + V(s_1) \iff 0 = 3$$
+            סתירה מתמטית מוחלטת! למערכת אין שום פתרון בעל ערכים ממשיים ($V(s) = \infty$).<br>
+            המטריצה $(I - \gamma P)$ עבור $\gamma=1$ ו-$P$ סטוכסטית מקיימת:
+            $$(I - P) \mathbf{1} = \mathbf{1} - \mathbf{1} = \mathbf{0}$$
+            וקטור של אחדות הוא וקטור עצמי השייך לערך עצמי 0, ולכן הדטרמיננטה $\det(I - P) = 0$ והמטריצה אינה הפיכה לעולם!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם התגמולים בכל המעברים במעגל הם בדיוק 0, אז $V(s_1) = V(s_2) = V(s_3) = c$ לכל קבוע $c \in \mathbb{R}$ – קיימים אינסוף פתרונות שונים ולא קיים פתרון יחיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מעגל ללא היוון ($\gamma=1$) מוביל לסתירה ($0=k$) אם סכום התגמולים חיובי, או לאינסוף פתרונות אם הסכום אפס. היוון $\gamma < 1$ הכרחי למניעת סינגולריות זו.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 10.4 (MCQ 4.6 to 4.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.6: התנהגות פקמן תחת עלות מעבר כבדה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">GridWorld</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        בלוח GridWorld שבו יש יציאה מנצחת ($+1$) ויציאת מלכודת ($-1$), אם נקבע עלות מחיה כבדה מאוד של $R(s) = -2.0$ בכל צעד רגיל, מה יעשה הסוכן?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. ירוץ מיד למצב הסיום הקרוב ביותר (כולל למלכודת של $-1$) כדי לסיים את המשחק בהפסד קל במקום לספוג עלויות צעדים כבדות יותר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>2. יסרב לזוז ויישאר במשבצת הפתיחה לנצח.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>3. יקיף את הלוח ויחפש את ה-$+1$ ללא התחשבות בזמן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-6')" class="mcq-option-btn">
+            <span>4. יקפוץ מעל קירות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> צמצום הפסדים תחת עלות צעד גבוהה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הליכה של 3 צעדים ל-$+1$ תעלה $3 \times (-2) + 1 = -5$. קפיצה מידית בצעד אחד ל-$-1$ תעלה $-2 - 1 = -3$. לכן $-3 > -5$ והסוכן מעדיף לסיים בבור.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.7: סף שוויון בתרחיש עולם 101</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">עולם 101</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        פעולה $A$ מעניקה 1 מיד ומסיימת. פעולה $B$ מעניקה 0 מיד ו-101 בצעד הבא. עבור איזה פקטור היוון $\gamma$ מתקיים שוויון תועלות מלא $Q(s,A) = Q(s,B)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $\gamma = 1 / 101 \approx 0.0099$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>2. $\gamma = 0.5$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>3. $\gamma = 0.99$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>4. $\gamma = 1.01$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פתרון משוואת שוויון תועלות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $Q(s, A) = 1$, $Q(s, B) = 101\gamma$. השוואה: $101\gamma = 1 \implies \gamma = 1/101$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.8: תועלת במצב טרמינלי</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">מצב טרמינלי</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מוגדרת התועלת $V(s_{\text{term}})$ של מצב סופג/טרמינלי בכל שלבי האלגוריתם?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. קבועה תמיד ושווה לתגמול הסיום של אותו מצב (או 0 אם התגמול ניתן בכניסה), ללא שום היוון עתידי ($\gamma \cdot 0$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>2. גדלה בכל איטרציה של בלמן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>3. שווה לממוצע כל המצבים השכנים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>4. תלויה בפעולה שהסוכן יבצע בעתיד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מצב טרמינלי מסיים את התהליך.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> אין פעולות נוספות ואין מצבים עתידיים, ולכן תועלתו קבועה ואינה מתעדכנת באיטרציות בלמן.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.9: יחס הסוכן לסיכון ב-MDP</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שנאת סיכון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי עמדת הסיכון המובנית (Risk Attitude) של סוכן הפועל תחת מודל תהליך החלטה מרקובי (MDP) סטנדרטי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. אדיש לסיכון לחלוטין (Risk-Neutral) – בוחר אך ורק לפי מקסום התוחלת המתמטית $\mathbb{E}[R]$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>2. שונא סיכון תמיד (Risk-Averse).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>3. אוהב סיכון תמיד (Risk-Seeking).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>4. בוחר בפעולה בעלת השונות הנמוכה ביותר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת פונקציית המטרה ב-MDP.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> פונקציית המטרה ממקסמת את תוחלת סכום התגמולים המהוונים בלבד, ללא שום קנס או פרס על שונות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.10: מעגל חיובי ללא היוון</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">מעגל ללא היוון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קורה למשוואות בלמן במערכת מעגלית שבה סכום התגמולים במעגל הוא חיובי ופקטור ההיוון הוא $\gamma = 1$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. נוצרת סתירה מתמטית (למשל $0 = 3$), למערכת אין פתרון סופי בממשיים, והתועלת היא אינסוף $\infty$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>2. המשוואות מתכנסות ל-0.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>3. המערכת הופכת לליניארית בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>4. המדיניות מתהפכת לכיוון הנגדי.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> התבדרות טור התגמולים במעגל חיובי ללא היוון.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאין דעיכה, כל סיבוב מוסיף תגמול קבוע. במערכת המשוואות נוצרת סתירה מהצורה $V(s) = c + V(s)$ כאשר $c \neq 0$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

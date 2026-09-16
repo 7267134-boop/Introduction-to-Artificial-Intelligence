@@ -1,0 +1,346 @@
+<!-- Additional Questions Tab 9.1 (Open 1.6 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.6: ספירת פרמטרים ברשת פולי-עץ לעומת DAG מלא והשלכות של מעגלים לא מכוונים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מה ההבדל בין רשת שבה לכל צומת לכל היותר $k$ הורים (כגון פולי-עץ דליל) לבין רשת מלאה לחלוטין (Fully Connected DAG) מבחינת נפח אחסון וסיבוכיות הסקה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ברשת מלאה, כל משתנה מחובר לכל קודמיו בסידור הטופולוגי, ולכן המשתנה האחרון דורש טבלה בגודל מעריכי $2^{N-1}$. לעומת זאת, בפולי-עץ דליל שבו מספר ההורים חסום בקבוע $k \ll N$, הסיבוכיות צונחת ממעריכית לליניארית במספר המשתנים ($O(N \cdot 2^k)$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. רשת מלאה של $N$ משתנים בינאריים:<br>
+            הצומת ה-$i$ תלוי ב-$i-1$ קודמיו, ולכן דורש $2^{i-1}$ פרמטרים. סך הפרמטרים ברשת הוא:
+            $$\sum_{i=1}^N 2^{i-1} = 2^N - 1$$
+            זהו בדיוק גודל מרחב המצבים המלא ללא הנחות אי-תלות כלל.<br>
+            2. רשת עם מספר הורים חסום ב-$k$:<br>
+            כל צומת דורש לכל היותר $2^k$ ערכים, ולכן סך הפרמטרים הוא לכל היותר $N \cdot 2^k \in O(N)$.<br>
+            3. מעגלים לא מכוונים (Undirected Loops): כאשר קיימים מספר מסלולים בלתי מכוונים בין שני צמתים, פולי-עץ הופך ל-Multiply Connected Network, מה שמחייב אלגוריתמים מתקדמים כמו Junction Tree או Cutset Conditioning.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אי הבחנה בין מעגל מכוון (שאסור לחלוטין ברשת בייסיאנית – DAG) לבין מעגל לא מכוון (מבנה מעוין כגון $A \to B \to D$ וגם $A \to C \to D$). מעגל לא מכוון מותר וחוקי, אך שולל את הגדרת הרשת כפולי-עץ.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רשת דלילה עם חסם על דרגת הכניסה חוסכת זיכרון מעריכי. רשת פולי-עץ מאפשרת הסקה מדויקת בליניאריות, בעוד מעגלים בלתי מכוונים מעלים את הסיבוכיות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: השפעת סדר המשתנים על מספר הקשתות והדלילות של הרשת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע בניית רשת מכלל השרשרת לפי סדר סיבתי מייצרת רשת דלילה וקומפקטית, בעוד סדר לא-טבעי מייצר רשת צפופה ומסורבלת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בטבע, סיבות גורמות לתוצאות. אם מציבים את הסיבות ראשונות (למשל: רעידת אדמה ופריצה), הן בלתי תלויות זו בזו ולכן אין ביניהן קשת. אם מציבים תוצאות ראשונות (האזעקה פעלה, ואז ג'ון התקשר, ואז פריצה), נאלצים להוסיף קשתות בין כל הגורמים כדי לייצג את התלויות שנוצרו בדיעבד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>הסמנטיקה של רשת מחייבת שכל צומת יותנה בקבוצת הורים מינימלית שתהפוך אותו לבלתי תלוי בשאר קודמיו בסדר שנבחר:<br>
+            $$P(X_i \mid X_{i-1}, \dots, X_1) = P(X_i \mid Parents(X_i))$$
+            1. <strong>סדר סיבתי:</strong> $Burglary, Earthquake \to Alarm \to JohnCalls, MaryCalls$. סך הקשתות: 4. גודל CPT כולל: $1 + 1 + 4 + 2 + 2 = 10$ פרמטרים.<br>
+            2. <strong>סדר הפוך (סימפטומים תחילה):</strong> $MaryCalls, JohnCalls \to Alarm \to Burglary, Earthquake$. נדרשות קשתות נוספות כדי לייצג את התלות בין ג'ון למרי שנובעת מהאזעקה המשותפת, וקשת בין פריצה לרעידת אדמה, סך הכל עד 10 קשתות וטבלאות גדולות בהרבה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההתפלגות המשותפת המיוצגת זהה מתמטית לחלוטין! שתי הרשתות מייצגות את אותה התפלגות, אך הרשת בסדר הלא-סיבתי מסתירה חלק מאי-התלויות ומנפחת את גודל הטבלאות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>תמיד יש להעדיף סדר סיבתי (Causes before Effects). סדר שגוי שומר על נכונות ההתפלגות אך גורר פיצוץ במספר הקשתות ובטבלאות ה-CPT.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: מודלי Noisy-OR, Noisy-AND והרחבה למשתנים רב-ערכיים (Noisy-MAX)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד פועל מודל Noisy-OR מבחינה חישובית, וכיצד מרחיבים אותו כאשר המשתנים אינם רק דלוק/כבוי אלא בעלי עוצמות שונות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ב-Noisy-OR מניחים שלכל סיבה יש סיכוי עצמאי לגרום לתוצאה, אך קיים "מעכב" (Inhibitor) עם הסתברות $q_i$ שהסיבה תפעל אך התוצאה לא תקרה. התוצאה לא תקרה אך ורק אם כל הסיבות הפעילות נכשלו בעצמן. ב-Noisy-MAX, כל סיבה תורמת עוצמה מסוימת, והתוצאה מקבלת את העוצמה המקסימלית שנוצרה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>הנוסחה היסודית של Noisy-OR עם מקדם דליפה (Leak Probability $q_0$):
+            $$P(Y = 0 \mid X_1, \dots, X_n) = q_0 \prod_{i: X_i = 1} q_i$$
+            $$P(Y = 1 \mid X_1, \dots, X_n) = 1 - q_0 \prod_{i: X_i = 1} q_i$$
+            כאשר $q_i = P(Y=0 \mid X_i=1, \forall_{j \neq i} X_j=0)$ מייצג את ההסתברות שמעכב $i$ מנע את התרחשות האפקט.<br>
+            במודל <strong>Noisy-MAX</strong> עבור משתנים רב-ערכיים בדידים $\{0, 1, \dots, m\}$:
+            $$P(Y \le y \mid x_1, \dots, x_n) = \prod_{i=1}^n P(Y_i \le y \mid x_i)$$
+            כך שחישוב ההסתברות המצטברת מפרק את התלויות בצורה פשוטה וליניארית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם אף הורה אינו פעיל ($X_i=0$ לכל $i$), המכפלה ריקה ושווה ל-1, ולכן $P(Y=0) = q_0$ ו-$P(Y=1) = 1 - q_0$. אם אין גורם דליפה ($q_0 = 1$), אז בהכרח $P(Y=1) = 0$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Noisy-OR ו-Noisy-MAX מצמצמים את טבלת ה-CPT מ-$2^k$ ל-$k$ פרמטרים בלבד, תוך שימור היגיון סיבתי טבעי וחישוב מהיר.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: הוכחת תקיפות משפט הפירוק של רשת בייסיאנית (Chain Rule Factorization)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוכיחים פורמלית שמכפלת הטבלאות המקומיות $\prod_{i=1}^N P(X_i \mid Parents(X_i))$ מגדירה פונקציית התפלגות הסתברות חוקית שסכומה בדיוק 1?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מכיוון שהגרף חסר מעגלים (DAG), תמיד קיים לפחות עלה אחד (צומת ללא ילדים). כאשר מסכמים על העלה הזה, כל שאר הצמתים ברשת משמשים כקבועים, והסכום על העלה שווה בדיוק ל-1 ונעלם. באינדוקציה מוחקים צומת אחר צומת עד שנשאר 1.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נסדר את המשתנים בסדר טופולוגי $X_1, X_2, \dots, X_N$ כך שההורים של כל $X_i$ כלולים ב-$\{X_1, \dots, X_{i-1}\}$. נחשב את סכום כל הערכים האפשריים:
+            $$\sum_{x_1} \dots \sum_{x_N} \prod_{i=1}^N P(x_i \mid parents(X_i))$$
+            נוציא מחוץ לסיגמא של $x_N$ את כל האיברים שאינם תלויים ב-$x_N$:
+            $$= \sum_{x_1} \dots \sum_{x_{N-1}} \left( \prod_{i=1}^{N-1} P(x_i \mid parents(X_i)) \cdot \sum_{x_N} P(x_N \mid parents(X_N)) \right)$$
+            מכיוון ש-$P(X_N \mid parents(X_N))$ היא התפלגות הסתברות מותנית תקפה עבור כל הצבה של ההורים:
+            $$\sum_{x_N} P(x_N \mid parents(X_N)) = 1$$
+            האיבר מתנוון ל-1, ונותרנו עם סכום על $N-1$ משתנים. חזרה על פעולה זו באינדוקציה מובילה לתוצאה 1 בדיוק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הוכחה זו קורסת לחלוטין אם בגרף יש מעגל מכוון ($A \to B \to A$), כי אז לא קיים סדר טופולוגי ולא קיים עלה שאינו משפיע על קודמיו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>היות הגרף DAG היא תנאי הכרחי ומספיק להבטחת עקביות מתמטית וסכום התפלגות השווה ל-1 באמצעות סכימה טופולוגית לאחור.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: אי-תלות תלוית-הקשר (Context-Specific Independence) ודחיסת CPT באמצעות עצי החלטה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מתמודדים עם מצב שבו צומת תלוי בהורה מסוים רק כאשר הורה אחר מקבל ערך מסוים (Context-Specific Independence)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>דמיינו תשלום מקוון: אם המשתנה "סוג תשלום" הוא "מזומן", המשתנה "תוקף כרטיס אשראי" הופך ללא רלוונטי לחלוטין. ברשת רגילה, טבלת ה-CPT נאלצת לשכפל שורות מיותרות עבור כל תוקף כרטיס אפשרי גם במזומן. ייצוג בעץ החלטה מונע את השכפול הזה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בטבלה מלאה, צומת $Y$ עם 3 הורים בינאריים $A, B, C$ דורש $2^3 = 8$ פרמטרים.<br>
+            אך אם מתקיים התנאי שבהינתן $A=0$, המשתנה $Y$ אינו תלוי כלל ב-$B$ וב-$C$ ($P(Y \mid A=0, B, C) = P(Y \mid A=0)$), אזי:<br>
+            עבור $A=0$: נדרש פרמטר 1 בלבד (במקום 4).<br>
+            עבור $A=1$: נדרשים 4 פרמטרים עבור שילובי $B, C$.<br>
+            סך הכל נדרשים $1 + 4 = 5$ פרמטרים במקום 8. ייצוג זה נשמר בתוך עץ החלטה או גרף החלטה (BDD) במקום טבלה שטוחה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אי-תלות תלוית-הקשר אינה ניתנת לביטוי באמצעות מבנה הקשתות בגרף ה-DAG, שכן הקשתות מייצגות תלויות שמתקיימות בלפחות הקשר אחד. היא מיוצגת ברמת המיקרו בתוך טבלת ה-CPT עצמה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Context-Specific Independence מאפשרת דחיסה מקומית של טבלאות CPT מעבר לחסמי הגרף הטופולוגיים באמצעות ייצוג עץ.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 9.1 (MCQ 1.6 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.6: ספירת פרמטרים בשרשרת מרקוב</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">סיבוכיות פרמטרית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתונה שרשרת מכוונת של 4 משתנים בינאריים: $X_1 \to X_2 \to X_3 \to X_4$. כמה פרמטרים חופשיים נדרשים לאחסון כלל טבלאות ה-CPT ברשת?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>1. 15 פרמטרים (כמו בהתפלגות משותפת מלאה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-6')" data-correct="true" class="mcq-option-btn">
+            <span>2. 7 פרמטרים: 1 עבור המשתנה הראשון, ו-2 עבור כל אחד מ-3 המשתנים הבאים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>3. 4 פרמטרים (1 לכל משתנה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>4. 8 פרמטרים (2 לכל משתנה).</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ספירת פרמטרים חופשיים לכל משתנה בנפרד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $X_1$ ללא הורים: $2-1=1$. עבור כל $X_i$ ($i \ge 2$) עם הורה יחיד: $(2-1) \times 2 = 2$. סך הכל: $1 + 2 + 2 + 2 = 7$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: סדר הוספת משתנים ברשת בייסיאנית</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">טופולוגיה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קורה כאשר בונים רשת בייסיאנית מכלל השרשרת באמצעות סדר שבו תוצאות (Effects) נבחרות לפני סיבות (Causes)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>1. הרשת שמתקבלת אינה תקיפה מתמטית ולא ניתן לחשב בה הסתברויות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>2. הרשת שמתקבלת תהיה תמיד מעגלית ולכן תיפסל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>3. הרשת תייצג את אותה התפלגות משותפת בדיוק, אך תכיל קשתות רבות יותר וטבלאות CPT גדולות בהרבה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. מספר הקשתות תמיד יקטן כי לתוצאות יש פחות ילדים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שקילות ההתפלגות מול צפיפות הטופולוגיה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כלל השרשרת מדויק לכל סדר משתנים. אך סדר שאינו סיבתי מייצר תלויות מזויפות המאלצות הוספת קשתות מיותרות שגוזלות נפח זיכרון עצום.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: חישוב Noisy-OR</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Noisy-OR</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתון צומת בינארי $Y$ עם 2 הורים פעילים ($X_1=1, X_2=1$), ללא דליפה ($q_0=1$). הסתברויות המעכבים הן $q_1 = 0.2$ ו-$q_2 = 0.4$. מה ההסתברות $P(Y=1 \mid X_1=1, X_2=1)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>1. 0.08</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>2. 0.60</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>3. 0.92</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. 0.96</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ההסתברות לאי-התרחשות היא מכפלת המעכבים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $P(Y=0 \mid X_1=1, X_2=1) = q_1 \cdot q_2 = 0.2 \times 0.4 = 0.08$. לכן ההסתברות להתרחשות האפקט היא המשלים: $1 - 0.08 = 0.92$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: אי-תלות מלאה וגודל CPT</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אי-תלות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        אם כל $N$ המשתנים הבינאריים ברשת בייסיאנית בלתי תלויים לחלוטין זה בזה (גרף ללא קשתות כלל), כמה פרמטרים חופשיים נדרשים לייצוג המערכת?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. $N$ פרמטרים (פרמטר 1 בלבד עבור כל משתנה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. $2^N - 1$ פרמטרים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. $2N$ פרמטרים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. 0 פרמטרים כי אין תלויות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פירוק התפלגות משותפת בהיעדר קשתות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $P(X_1, \dots, X_N) = \prod_{i=1}^N P(X_i)$. כל משתנה בינארי דורש $2-1=1$ פרמטר. סך הכל $N$ פרמטרים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: הגדרת רשת פולי-עץ (Polytree)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">פולי-עץ</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי ההגדרה המדויקת של רשת פולי-עץ (Polytree) ברשתות בייסיאניות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>1. רשת שבה לכל צומת יש הורה אחד בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. גרף מכוון שבו בגרף הבלתי-מכוון התואם (Underlying Undirected Graph) אין מעגלים כלל (קיים לכל היותר מסלול יחיד בין כל שני צמתים).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>3. רשת שבה אין צמתים עם יותר משני ילדים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. רשת שבה כל המשתנים מקבלים ערכים בינאריים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פולי-עץ מאפשר ריבוי הורים, אך אוסר מעגלים בלתי מכוונים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> בניגוד לעץ רגיל שבו מותר לכל צומת לכל היותר הורה יחיד, בפולי-עץ צומת יכול להכיל מספר הורים, בתנאי שלא נוצר מעגל בלתי מכוון ברשת.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>

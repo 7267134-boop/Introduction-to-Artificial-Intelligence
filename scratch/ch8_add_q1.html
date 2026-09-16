@@ -1,0 +1,343 @@
+<!-- Additional Questions Tab 8.1 (Open 1.6 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.6: מהו משפט הספר ההולנדי (Dutch Book Theorem) וכיצד הוא מוכיח שרציונליות מחייבת ציות לאקסיומות קולמוגורוב?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע סוכן אינטליגנטי אינו יכול לבחור חוקי הסתברות "חלופיים" כרצונו לניהול אי-ודאות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>משפט הולנדי מראה שאם סוכן מחזיק במידות אמונה שמפרות את אקסיומות קולמוגורוב (למשל סכום הסתברויות של מאורעות זרים שונה מ-1), יריב פיקח יכול להציע לו סדרת הימורים שבה הסוכן <strong>יפסיד כסף בוודאות של 100%</strong>, ללא תלות בתוצאת המאורע במציאות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח שסוכן מאמין ש-$P(A) = 0.6$ וגם $P(\neg A) = 0.6$ (סכומם 1.2 במקום 1.0).<br>
+            היריב מציע לסוכן שני כרטיסי הימור:<br>
+            1. הימור על $A$: הסוכן קונה כרטיס ב-0.6 ש"ח שמזכה ב-1 ש"ח אם $A$ יקרה.<br>
+            2. הימור על $\neg A$: הסוכן קונה כרטיס ב-0.6 ש"ח שמזכה ב-1 ש"ח אם $\neg A$ יקרה.<br>
+            הסוכן שילם מראש 1.2 ש"ח. בסיום, או ש-$A$ קרה או ש-$\neg A$ קרה – בכל מקרה הסוכן יזכה בדיוק ב-1 ש"ח. ההפסד הנקי של הסוכן הוא 0.2 ש"ח מובטח!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>המשפט מוכיח שאקסיומות ההסתברות אינן מוסכמה שרירותית, אלא תנאי הכרחי לרציונליות תחת אי-ודאות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סוכן שמפר את אקסיומות קולמוגורוב נידון להפסד ודאי תחת הימורים. ציות לאקסיומות מגן על הסוכן מפני ניצול כספי בלתי נמנע.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: כיצד נגזר כלל ההסתברות הכוללת (Law of Total Probability) מתוך שלוש אקסיומות היסוד?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מחשבים את ההסתברות הא-פריורית של מאורע $A$ בעזרת חלוקה זרה של מרחב המדגם?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר קשה להעריך את $P(A)$ ישירות, מפרקים את המציאות למספר תרחישים זרים וממצים $B_1, \dots, B_k$ (חלוקה - Partition) שבהם קל לחשב את ההסתברות המותנית, ומשקללים לפי ההסתברות של כל תרחיש.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>מאחר ש-$\bigcup_{i=1}^k B_i = \Omega$ ו-$B_i \cap B_j = \emptyset$ לכל $i \ne j$, ניתן לכתוב:<br>
+            $A = A \cap \Omega = A \cap \left(\bigcup_{i=1}^k B_i\right) = \bigcup_{i=1}^k (A \cap B_i)$.<br>
+            מאקסיומת החיבוריות (אקסיומה 3): $P(A) = \sum_{i=1}^k P(A \cap B_i)$.<br>
+            מהגדרת הסתברות מותנית $P(A \cap B_i) = P(A \mid B_i) P(B_i)$, נקבל:<br>
+            $$P(A) = \sum_{i=1}^k P(A \mid B_i) P(B_i)$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הכלל תקף אך ורק כאשר המאורעות $B_i$ זרים לחלוטין ומכסים יחד את כל מרחב המדגם ($P(\sum B_i) = 1$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>כלל ההסתברות הכוללת מאפשר לחשב $P(A)$ כממוצע משוקלל של הסתברויות מותנות מעל חלוקה זרה של המרחב.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: מהו ההבדל המהותי בין אי-ודאות אפיסטמית (Epistemic) לבין אי-ודאות אליאטורית (Aleatory)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם כל אי-ודאות ניתנת לצמצום באמצעות איסוף מידע נוסף?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p><strong>אי-ודאות אפיסטמית (של ידע):</strong> נובעת מחוסר ידע של הסוכן (למשל האם המטבע בארגז סגור הוא פלי או עץ). פתיחת הארגז וצפייה תבטל את אי-הוודאות לחלוטין.<br>
+            <strong>אי-ודאות אליאטורית (סטוכסטית/פיזיקלית):</strong> נובעת מאקראיות אינהרנטית בתהליך הפיזי (למשל תוצאת הטלת מטבע עתידית באוויר). איסוף מידע נוסף על העבר אינו מבטל את האקראיות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>במערכות AI (כמו למידת מכונה ורובוטיקה):<br>
+            • אי-ודאות אפיסטמית ניתנת להפחתה עם הגדלת כמות נתוני האימון ($N \to \infty$).<br>
+            • אי-ודאות אליאטורית מייצגת את רמת הרעש המינימלית בנתונים (שגיאת בייס הבלתי ניתנת לצמצום - Irreducible Bayes Error).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסתברות בייסיאנית מטפלת בשני הסוגים באמצעות אותו מנגנון מתמטי, אך הבנת המקור קריטית להחלטה האם להשקיע משאבים בחיישנים נוספים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אי-ודאות אפיסטמית מצטמצמת עם איסוף נתונים; אי-ודאות אליאטורית היא אקראיות אינהרנטית בלתי ניתנת לצמצום.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: מדוע הסתברות איננה שקולה ללוגיקה עמומה (Fuzzy Logic)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>הן הסתברות והן לוגיקה עמומה משתמשות במספרים ממשיים בקטע $[0, 1]$. מהו ההבדל הסמנטי המכריע ביניהן?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p><strong>הסתברות עוסקת בדרגת אי-ודאות (Degree of Uncertainty):</strong> המאורע הוא חד-משמעית True או False בעולם, אך איננו יודעים מהו. לדוגמה: $P(\text{הבקבוק מורעל}) = 0.9$ פירושו שהבקבוק כנראה קטלני לחלוטין.<br>
+            <strong>לוגיקה עמומה עוסקת בדרגת אמת (Degree of Truth):</strong> המושג עצמו עמום. לדוגמה: $\mu_{\text{רעיל}}(\text{מים})=0.9$ פירושו שהמים בעלי רמת עכירות גבוהה מעט אך אינם קטלניים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בלוגיקה עמומה ערכי האמת מחושבים פונקציונלית: $T(A \land B) = \min(T(A), T(B))$.<br>
+            בהסתברות, $P(A \land B)$ אינו יכול להיקבע רק לפי $P(A)$ ו-$P(B)$, אלא תלוי בתלות ההדדית ביניהם ($P(A \land B) = P(A)P(B \mid A)$). ניסיון לחשב הסתברות באמצעות $\min$ מוביל לסתירות לוגיות והסתברותיות קשות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הבלבול הנפוץ הוא לחשוב שלוגיקה עמומה היא "הסתברות משוכללת". מדובר בשתי תורות נפרדות למטרות שונות לחלוטין.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הסתברות מודדת חוסר ידע על עובדות חדות; לוגיקה עמומה מודדת השתייכות מעורפלת לקבוצות מושגיות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: מהם היתרונות של שימוש ב-Log-Odds במקום בהסתברויות במערכות היסק ממוחשבות?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מערכות AI מעשיות (כגון מסנני דואר זבל ורובוטים ניידים) מייצגות הסתברויות באמצעות יחס סיכויים לוגריתמי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר מכפילים עשרות הסתברויות קטנות (למשל $0.01 \times 0.005 \times \dots$), המחשב סובל מתת-גלישה מספרית (Floating Point Underflow) והערך מתאפס. Log-Odds הופך כפל לחיבור פשוט וממפה את הקטע $[0, 1]$ לציר הממשי כולו $(-\infty, +\infty)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>הגדרת סיכויים (Odds): $Odds(A) = \frac{P(A)}{1 - P(A)}$.<br>
+            הגדרת Log-Odds: $L(A) = \ln \left(\frac{P(A)}{1 - P(A)}\right)$.<br>
+            עדכון בייסיאני עם עדות $E$: $Odds(A \mid E) = Odds(A) \times \frac{P(E \mid A)}{P(E \mid \neg A)}$.<br>
+            בלוגריתם: $L(A \mid E) = L(A) + \ln \left(\frac{P(E \mid A)}{P(E \mid \neg A)}\right)$.<br>
+            כל עדות מוסיפה פשוט משקל קבוע לחיבור, מה שמעניק יציבות נומרית מושלמת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>כדי לשחזר את ההסתברות: $P(A) = \frac{1}{1 + e^{-L(A)}}$ (פונקציית הסיגמואיד המפורסמת בלמידת מכונה!).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Log-Odds מונע Underflow נומרי והופך עדכונים בייסיאניים לרצף פעולות חיבור יציבות ומהירות.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 8.1 (MCQ 1.6 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.6: משפט הספר ההולנדי והימורים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">רציונליות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מוכיח משפט הספר ההולנדי (Dutch Book Theorem) בנוגע לסוכן AI?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. סוכן שמידות אמונתו מפרות את אקסיומות קולמוגורוב חשוף לסדרת הימורים שיגרמו לו להפסיד כסף בכל תרחיש אפשרי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>2. סוכן רציונלי תמיד מנצח בכל הימור בקזינו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>3. משפט הולנדי תקף רק עבור הימורי ספורט בהולנד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>4. שהסתברויות חייבות תמיד להיות מספרים שלמים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הצדקת אקסיומות ההסתברות ככורח רציונלי מעשי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            משפט הולנדי מבסס את תורת ההסתברות לא כהעדפה אסתטית אלא כמערכת היחידה המבטיחה עקביות כלכלית והיסקית תחת אי-ודאות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: כלל ההסתברות הכוללת</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">חישוביות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        בהינתן חלוקה זרה וממצה $B_1, B_2, \dots, B_k$, כיצד מוגדר כלל ההסתברות הכוללת לחישוב $P(A)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(A) = \sum_{i=1}^k P(A \mid B_i) P(B_i)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>2. $P(A) = \prod_{i=1}^k P(A \mid B_i)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>3. $P(A) = \max_i P(A \mid B_i)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. $P(A) = \frac{\sum P(B_i)}{k}$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חישוב $P(A)$ כממוצע משוקלל על פני כל התרחישים האפשריים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            כל איבר במכפלה מייצג את ההסתברות לחיתוך $P(A \cap B_i)$. מכיוון ש-$B_i$ זרים, סכומם שווה בדיוק ל-$P(A)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: אי-ודאות אפיסטמית ב-AI</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אי-ודאות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מאפיין אי-ודאות אפיסטמית (Epistemic Uncertainty) במודל AI?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. היא נובעת מחוסר ידע של המודל, וניתנת לצמצום על ידי איסוף נתוני אימון נוספים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>2. היא אקראיות פיזיקלית שאינה ניתנת לצמצום לעולם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>3. היא מתרחשת רק במחשבים שאין להם כרטיס מסך.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. היא תמיד שווה בדיוק ל-0.5.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוסר ידע מול אקראיות טבעית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            אי-ודאות אפיסטמית מייצגת פערים בהבנת המודל באזורים שבהם הנתונים דלילים. תוספת דוגמאות מצמצמת אותה לקראת אפס.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: לוגיקה עמומה מול הסתברות</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">השוואת מודלים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזה הבדל מבחין בין לוגיקה עמומה (Fuzzy Logic) לבין הסתברות קלאסית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. לוגיקה עמומה מודדת דרגת אמת של מושג מעורפל, בעוד שהסתברות מודדת דרגת אי-ודאות לגבי עובדה חדה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. הסתברות תמיד מחייבת מספרים שלמים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. לוגיקה עמומה אינה משתמשת במספרים כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. אין שום הבדל ביניהן, מדובר באותו מדע בדיוק.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> עמימות מושגית מול אי-ודאות עובדתית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            הסתברות מניחה שערך האמת בעולם הוא 0 או 1 אך אינו ידוע. לוגיקה עמומה מאפשרת ערכי ביניים רציפים המייצגים שייכות חלקית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: יתרון ייצוג Log-Odds</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">נומריקה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע משתמשים במערכות חישוביות ב-Log-Odds במקום בהסתברויות רגילות בקטע $[0, 1]$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. מניעת תת-גלישה מספרית (Floating-Point Underflow) והמרת פעולות כפל חוזרות לחיבור פשוט ויציב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>2. כי מחשבים אינם מסוגלים לבצע פעולת חילוק.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>3. כדי להבטיח שכל ההסתברויות יהיו תמיד שליליות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. זהו אילוץ של שפת JavaScript בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> יציבות נומרית בחישובים בייסיאניים עמוקים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            המרה ללוגריתם יחס הסיכויים ($L = \ln \frac{p}{1-p}$) הופכת את גורמי העדכון הבייסיאני לתוספות חיבוריות, ללא סכנת התאפסות מספרים קטנים במחשב.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

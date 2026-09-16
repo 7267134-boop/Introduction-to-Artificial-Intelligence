@@ -1,0 +1,335 @@
+<!-- Additional Questions Tab 7.6 (Open 6.6 to 6.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.6: מהו היתרון המכריע של מנועי SMT (Satisfiability Modulo Theories) על פני רזולוציה טהורה מסדר ראשון באימות תוכנה וחומרה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>תוכניות מחשב מעשיות כוללות מערכים, מספרים שלמים, אריתמטיקה של נקודה צפה ומצביעים. מדוע רזולוציה טהורה מסדר ראשון מתקשה במשימות אלו וכיצד פותר זאת SMT?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>רזולוציה טהורה רואה סמלים אריתמטיים (כמו $+$ או $\times$) כפונקציות מופשטות ללא משמעות מובנית, וכדי שהיא תדע ש-$1+1=2$, עלינו להאכיל אותה באלפי אקסיומות פאנו מסורבלות המפוצצות את החיפוש. מנוע SMT (כגון Z3 של מיקרוסופט) משלב מנוע SAT בוליאני מהיר עם "מומחי תוכן" ייעודיים (Theory Solvers) המכירים אריתמטיקה ישירות ברמת האלגוריתם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. ארכיטקטורת DPLL(T): מנוע ה-SAT הבוליאני מפשט את המבנה הלוגי ומקצה ערכים למשתנים מופשטים.<br>
+            2. המערכת האריתמטית מועברת ישירות למנוע סימפלקס ייעודי (Linear Arithmetic Theory Solver).<br>
+            3. מערכים מטופלים באמצעות תאוריית האקסטנסיונליות של מקארתי (Read/Write Theory).<br>
+            4. אם נוצר קונפליקט בתיאוריה, מנוע ה-SAT מייצר פסוקית סתירה (Theory Lemma) וממשיך בחיפוש ללא התבדרות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>SMT אינו פותר את כל בעיות החישוביות: עבור אריתמטיקה לא-ליניארית מעל מספרים שלמים (כפל משתנים $x \cdot y = z$), הבעיה חוזרת להיות בלתי-כריעה (הבעיה העשירית של הילברט).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>SMT Solvers הם עמוד השדרה של אימות מערכות קריטיות כיום, בזכות השילוב של מהירות בוליאנית ואלגוריתמי תיאוריה ייעודיים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.7: כיצד מגשרת תורת ההסתברות (פרק 8) על המגבלות המובנות של לוגיקה דדוקטיבית (פרקים 6–7)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מערכת מומחה מבוססת כללים לוגיים קורסת כאשר מנסים ליישם אותה בעולם הרפואה, הרכב האוטונומי או החיזוי הפיננסי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>לוגיקה דורשת ביטחון מוחלט: כלל הוא True או False. אך בעולם האמיתי ישנם שלושה מחסומים: עצלות מידולית (בלתי אפשרי לכתוב את כל יוצאי הדופן), בורות תיאורטית (המדע אינו מכיר את כל החוקים), ובורות מעשית (חיישנים רועשים וראייה חלקית). תורת ההסתברות מאפשרת לסוכן לכמת את "מידת האמונה" שלו במקום לדרוש ודאות עיוורת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בלוגיקה: טענה $A$ או מתקיימת או לא מתקיימת ($A \in \{0, 1\}$).<br>
+            בהסתברות: הסוכן מחזיק התפלגות $P(A \mid \mathbf{e}) \in [0, 1]$ בהינתן כל הראיות $\mathbf{e}$ שנאספו עד כה.<br>
+            חוק בייס והרשתות הבייסיאניות שיילמדו בפרק 8 מאפשרים עדכון מתמיד של האמונות עם הגעת ראיות חדשות, תוך התמודדות טבעית עם רעש ואי-ודאות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסתברות אינה סותרת לוגיקה – היא מכלילה אותה! כאשר ההסתברות היא 1 או 0, כל חוקי ההסתברות קורסים בדיוק לחוקי הלוגיקה הקלאסית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>המעבר לפרק 8 הוא המעבר מאפיסטמולוגיה של ודאות דדוקטיבית לקבלת החלטות תבונית תחת אי-ודאות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.8: מהי ההגדרה הפורמלית של בסיס הרברנד (Herbrand Base) ויקום הרברנד (Herbrand Universe)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד ניתן להוכיח טענות על כל המודלים האפשריים של FOL כאשר מרחב המודלים הפיזיקליים עשוי להיות אינסופי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ז'אק הרברנד הראה ב-1930 שאין צורך לבדוק עולמות מציאותיים שונים. ניתן לבנות "עולם תחבירי טהור" שבו האובייקטים היחידים הם שמות המונחים עצמם!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>יקום הרברנד ($H_U$):</strong> קבוצת כל המונחים הסגורים (Ground Terms) שניתן להרכיב מסמלי הקבועים והפונקציות בבסיס הידע (אם אין קבועים, מוסיפים קבוע שרירותי $c_0$).<br>
+            2. <strong>בסיס הרברנד ($H_B$):</strong> קבוצת כל הפסוקים האטומיים הסגורים שניתן לבנות על ידי החלת הפרדיקטים על איברי $H_U$.<br>
+            משפט הרברנד קובע: קבוצת פסוקיות היא ספיקה אם ורק אם קיים לה מודל הרברנד. הדבר מאפשר לצמצם את בעיית הספיקות של FOL לסדרה של בעיות פסוקיות סופיות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם בסיס הידע מכיל לפחות פונקציה אחת, יקום הרברנד הוא אינסופי בן-מנייה ($c, f(c), f(f(c)), \dots$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מודלי הרברנד מהווים את הבסיס התאורטי שהופך את הרזולוציה ב-FOL לשיטה שלמה ואלגוריתמית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.9: מהו מודל Datalog ומדוע הוא מבוקש כל כך במערכות מסדי נתונים לוגיים?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מקבלים את כוח ההבעה של לוגיקה מסדר ראשון מבלי ליפול למלכודת אי-הכריעות (Undecidability)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>Datalog היא תת-שפה נקייה של FOL ו-Prolog: היא מתירה פסוקיות הורן מוגדרות עם משתנים וקבועים, אך **אוסרת לחלוטין סמלי פונקציות מורכבות**!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בהיעדר פונקציות, יקום הרברנד מוגבל אך ורק למספר הקבועים הסופי הקיים במסד הנתונים ($N$). כתוצאה מכך:<br>
+            • מרחב העובדות שניתן להסיק הוא סופי וחסום פולינומית.<br>
+            • שרשור קדימה מובטח לעצור תמיד בזמן פולינומי ($O(N^k)$).<br>
+            • המערכת כריעה לחלוטין (Decidable) ומאפשרת שאילתות רקורסיביות (כמו מציאת מסלולים ברשתות חברתיות) שאינן אפשריות ב-SQL רגיל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>איסור הפונקציות מונע מ-Datalog למדל מבני נתונים אינסופיים (כמו רשימות מקושרות או עצים מקוננים), ולכן היא אינה שפת תכנות מלאה (Turing Complete) אלא שפת שאילתות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Datalog משיגה שילוב מושלם של עושר לוגי וכריעות פולינומית מובטחת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.10: סכמו את עץ ההחלטה האלגוריתמי: מתי נבחר בטבלת אמת, DPLL, WalkSAT, רזולוציה או SMT?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>איזה אלגוריתם הסקה הוא המתאים ביותר לכל סוג משימה בבינה מלאכותית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אין אלגוריתם יחיד שמנצח בהכל. הבחירה תלויה בשפת הייצוג (פסוקים מול FOL), בדרישה לשלמות (הוכחת אי-ספיקות מול מציאת השמה), ובקיומם של אילוצים מספריים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>טבלת אמת:</strong> רק לבעיות זעירות ($N \le 15$) לשם הוראה והמחשה אינטואיטיבית.<br>
+            2. <strong>DPLL / CDCL:</strong> בעיות SAT בוליאניות תעשייתיות (תכנון, CSP, מעגלים). שלם ומהיר ביותר.<br>
+            3. <strong>WalkSAT:</strong> בעיות SAT ענקיות שבהן ידוע שיש פתרון ומחפשים מודל מספק מהר ללא צורך בהוכחת אי-ספיקות.<br>
+            4. <strong>רזולוציה ב-FOL:</strong> הוכחת משפטים מתמטיים ואימות בבסיסי ידע סימבוליים עם כמתים.<br>
+            5. <strong>SMT:</strong> אימות תוכנה, חומרה ואבטחת סייבר המערבים שילוב של לוגיקה בוליאנית עם אריתמטיקה ומערכים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ניסיון להשתמש ברזולוציה טהורה לאימות תוכנה עם חשבון מספרי יוביל לכישלון מובטח עקב התבדרות אקסיומטית – לשם כך בדיוק נועד SMT.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>התאמת האלגוריתם למבנה הבעיה היא המפתח להצלחה בפתרון בעיות היסק ממוחשבות.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 7.6 (MCQ 6.6 to 6.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.6: יתרון SMT באימות תוכנה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">SMT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד ארכיטקטורת DPLL(T) בפותרי SMT מונעת את התפוצצות החיפוש בטיפול באריתמטיקה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. היא מפרידה בין המבנה הבוליאני למנוע תיאוריה ייעודי (Theory Solver) הפותר אילוצים מספריים ישירות ללא צורך באקסיומות פאנו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>2. היא ממירה את כל המספרים למחרוזות טקסט.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>3. היא משתמשת רק בטבלאות אמת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>4. היא מגבילה את המשתנים לערכים חיוביים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חלוקת עבודה בין מנוע בוליאני למנוע תיאוריה מתמטי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> מנוע ה-SAT מטפל בקשרים הלוגיים ($\land, \lor, \neg$), בעוד שמנוע התיאוריה מוודא עקביות אריתמטית בזמן פולינומי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.7: יקום הרברנד</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">הרברנד</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מכיל יקום הרברנד ($H_U$) של בסיס הידע הכולל את הקבוע $A$ ואת סמל הפונקציה החד-מקומית $f$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. קבוצה אינסופית בת-מנייה של כל המונחים הסגורים: $\{A, f(A), f(f(A)), f(f(f(A))), \dots\}$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>2. רק את הקבוע $A$ בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>3. את כל המספרים הממשיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>4. קבוצה ריקה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> בנייה רקורסיבית של מונחים ללא משתנים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> יקום הרברנד מורכב מכל הביטויים התחביריים שניתן להרכיב מהקבועים ע"י הפעלת פונקציות שוב ושוב.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.8: תכונת הכריעות של Datalog</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">Datalog</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע שאילתות בשפת Datalog הן תמיד כריעות (Decidable) בזמן פולינומי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. מכיוון ש-Datalog אוסרת שימוש בסמלי פונקציות, ולכן יקום הרברנד נשאר סופי וחסום בגודל בסיס הנתונים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>2. מכיוון שהיא אינה תומכת ברקורסיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>3. כי היא פועלת רק על מעבדים קוונטיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>4. כי Datalog שקולה לטבלת אמת עם 2 משתנים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסימת יקום הרברנד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> ללא פונקציות, מספר המונחים הקיימים שווה בדיוק למספר הקבועים במסד, מה שמבטיח עצירה בזמן פולינומי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.9: לוגיקה ככיסוי קצה של הסתברות</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">הסתברות ולוגיקה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מוגדר הקשר הפורמלי בין גרירה לוגית ($KB \models \alpha$) לבין אקסיומות ההסתברות של קולמוגורוב?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. גרירה לוגית שקולה למקרה קצה שבו $P(\alpha \mid KB) = 1.0$, כלומר קבוצת המודלים של $KB$ מוכלת לחלוטין בקבוצת המודלים של $\alpha$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>2. גרירה לוגית מתקיימת רק כאשר ההסתברות שווה ל-0.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>3. הסתברות אינה יכולה לייצג עובדות לוגיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>4. הקשר מתקיים רק אם מוותרים על משפט בייס.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הכלה סמנטית של מרחבי מודלים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $M(KB) \subseteq M(\alpha) \iff P(\alpha \land KB) = P(KB) \iff P(\alpha \mid KB) = 1$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.10: בחירת אלגוריתם היסק</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">אינטגרציה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        עבור בעיה תעשייתית גדולה עם 50,000 משתנים בוליאניים שבה נדרש להוכיח כי לא קיים אף כשל במערכת (אי-ספיקות), איזה אלגוריתם הוא המתאים ביותר?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. פותר SAT מודרני מבוסס CDCL (Conflict-Driven Clause Learning) המשלב לימוד פסוקיות וקפיצות אחורה לא-כרונולוגיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>2. טבלת אמת מלאה של $2^{50000}$ שורות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>3. WalkSAT אקראי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>4. בדיקת מודלים ידנית בעזרת עט ונייר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פותרי SAT מודרניים להוכחת UNSAT.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> CDCL הוא האלגוריתם המוביל בעולם לאימות תעשייתי. WalkSAT אינו מסוגל להוכיח אי-ספיקות, וטבלת אמת אינה ישימה חישובית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

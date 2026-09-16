@@ -1,0 +1,641 @@
+<!-- Additional Questions Tab 9.6 (Open 6.2 to 6.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.2: השוואת עומק של 3 המבנים הטופולוגיים היסודיים ברשתות בייסיאניות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהם שלושת המבנים המרכיבים כל מסלול ברשת בייסיאנית, מהם תנאי החסימה והפתיחה של כל אחד, וכיצד מזהים אותם מיד?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כל מסלול ברשת הוא שרשרת של שלשות צמתים. שרשרת ומזלג מעבירים מידע בחופשיות עד שמניחים מחסום (ראיה) על הצומת האמצעי. מבנה התכנסות (קוליידר) הוא בדיוק ההפך: הוא חסום כברירת מחדל, ורק ראיה על האמצע (או צאצאיו) פותחת אותו!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>שרשרת סיבתית (Causal Chain):</strong> $X \to Y \to Z$<br>
+            - ללא ראיה על $Y$: המסלול פתוח ($X \not\perp Z$).<br>
+            - בהינתן ראיה $Y \in E$: המסלול חסום ($X \perp Z \mid Y$).<br>
+            2. <strong>סיבה משותפת / מזלג (Common Cause / Fork):</strong> $X \leftarrow Y \to Z$<br>
+            - ללא ראיה על $Y$: המסלול פתוח ($X \not\perp Z$).<br>
+            - בהינתן ראיה $Y \in E$: המסלול חסום ($X \perp Z \mid Y$).<br>
+            3. <strong>מבנה התכנסות / קוליידר (Common Effect / Collider):</strong> $X \to Y \leftarrow Z$<br>
+            - ללא ראיה על $Y$ ועל צאצאיו: המסלול חסום ($X \perp Z$).<br>
+            - בהינתן ראיה על $Y$ או על אחד מצאצאיו: המסלול נפתח ($X \not\perp Z \mid Y$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>חסימת מסלול דורשת ש<strong>לפחות צומת אחד</strong> לאורך המסלול יחסום את המידע. אם מסלול כולל 5 צמתים ומתוכם 4 פתוחים אך אחד חסום – המסלול כולו חסום!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>כלל האצבע: שרשרת ומזלג נחסמים על ידי ראיה; קוליידר נפתח על ידי ראיה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.3: השוואת 4 שיטות הדגימה המקורבות: Prior, Rejection, Likelihood Weighting ו-Gibbs</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מתי משתמשים בכל אחת מארבע שיטות ההסקה המקורבת ומהן נקודות התורפה של כל אחת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>דגימה רגילה מייצרת עולמות אקראיים. דגימת דחייה זורקת כל עולם שלא תואם את הראיות. שקילת נראות מקבעת את הראיות ונותנת משקל לכל עולם. דגימת גיבס משוטטת בין עולמות תואמים על ידי החלפת ערך של משתנה בודד בכל פעם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Prior Sampling:</strong> דוגמת לפי סדר טופולוגי $P(X_i \mid parents)$. יעילה רק לחישוב התפלגות פריורית ללא ראיות.<br>
+            2. <strong>Rejection Sampling:</strong> דוגמת הכל ופוסלת דגימות שבהן $E \neq e$. קורסת כאשר $P(e)$ נמוך (יחס דחייה של 99.99%).<br>
+            3. <strong>Likelihood Weighting:</strong> מקבעת את משתני הראיות לערכם, ודוגמת רק את שאר המשתנים. כל דגימה מקבלת משקל:
+            $$w = \prod_{Z_i \in E} P(Z_i = e_i \mid parents(Z_i))$$
+            אינה זורקת דגימות, אך סובלת מביצועים גרועים כאשר הראיות נמצאות בעלים עמוקים וההורים נדגמים ללא מודעות אליהן.<br>
+            4. <strong>Gibbs Sampling (MCMC):</strong> מתחילה ממצב אקראי התואם את הראיות, ובכל צעד דוגמת מחדש משתנה בודד $X_i$ מתוך ההתפלגות המותנית שלו בהינתן השריון המרקובי:
+            $$P(X_i \mid MB(X_i)) = \alpha P(X_i \mid parents(X_i)) \prod_{Y_j \in children(X_i)} P(Y_j \mid parents(Y_j))$$
+            מתמודדת מעולה עם ראיות נדירות בעלים, אך דורשת זמן חימום (Burn-in) ועשויה להיתקע במישורים מנותקים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הנחה שדגימת גיבס מייצרת דגימות בלתי תלויות. דגימות עוקבות בגיבס מתואמות מאוד (Autocorrelation), ולכן נדרש דילול (Thinning).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>לראיות נדירות בעלות סבירות נמוכה, MCMC / Gibbs Sampling עדיפה בהרבה על Likelihood Weighting.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.4: פרוטוקול פתרון מהיר ב-3 צעדים לשאלות הסקה מדויקת במבחן</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד פותרים שאלת הסקה הסתברותית מורכבת במבחן בתוך 5 דקות ללא שגיאות חישוב אלגבריות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במקום לכתוב משוואות ענק של כלל השרשרת עם 6 משתנים, עוברים על הגרף ומנקים מראש צמתים לא רלוונטיים. כל צומת שנמחק חוסך חצי מנפח החישוב!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>שלב 1: מחיקת צמתים עקרים (Barren Nodes):</strong><br>
+            מוחקים כל צומת עלה שאינו מופיע בשאילתה $Q$ ואינו בראיות $E$. חוזרים על כך עד שכל העלים ברשת הם צמתי שאילתה או ראיות.<br>
+            2. <strong>שלב 2: בידוד באמצעות שריון מרקובי ו-d-separation:</strong><br>
+            בודקים האם השאילתה מופרדת מותנית מחלק מראיות הרשת בהינתן שאר הראיות. אם כן, משמיטים את הראיות הבלתי-תלויות.<br>
+            3. <strong>שלב 3: כתיבת ביטוי לא מנורמל ונרמול סופי:</strong><br>
+            מחשבים את המונה בלבד עבור כל ערך אפשרי של $Q$:
+            $$w(q) = \sum_{\text{hidden}} \prod P(X_i \mid parents(X_i))$$
+            מחברים את המשקלים $S = \sum_q w(q)$, והתוצאה המדויקת היא $P(q \mid e) = w(q) / S$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ניסיון לחשב ישירות את הסתברות הראיה $P(e)$ במכנה. זוהי מלכודת זמן במבחנים! חישוב המונה ונרמול בסוף מהיר פי 3.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>גיזום צמתים עקרים $\to$ חסימת משתנים $\to$ חישוב מונה ונרמול: הפרוטוקול המהיר והבטוח ביותר במבחן.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.5: שריון מרקובי ברשתות גנריות כבסיס להחלטות אופטימליות בסוכנים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע סוכן תבוני שצריך לפעול בעולם אינו צריך לאסוף נתונים על כל הסביבה, אלא אך ורק על השריון המרקובי של משתנה ההחלטה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>איסוף מידע עולה זמן וכסף (בדיקות רפואיות, חיישנים). השריון המרקובי הוא "קבוצת החיישנים המספיקה המינימלית": ברגע שהם מדדו, כל חיישן נוסף בעולם הוא בזבוז משאבים מוחלט שלא ישנה את החלטת הסוכן בפסיק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>ערך המידע (Value of Information - VPI):
+            $$\text{VPI}(E_j \mid MB(T)) = 0$$
+            לכל משתנה $E_j \notin MB(T)$, בהינתן שערכי כל המשתנים ב-$MB(T)$ כבר ידועים.<br>
+            הוכחה מתמטית:<br>
+            לפי הגדרת השריון המרקובי, $T \perp E_j \mid MB(T)$. לכן:
+            $$P(T \mid MB(T), E_j) = P(T \mid MB(T))$$
+            התוחלת של תועלת ההחלטה אינה משתנה, ולכן ערך המידע הנוסף שווה לאפס זהותית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>משפט זה תקף אך ורק כאשר <strong>כל</strong> משתני השריון המרקובי ידועים בוודאות. אם אפילו משתנה אחד מהשריון חסר, צמתים מרוחקים עשויים לספק מידע עקיף בעל ערך חיובי!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>השריון המרקובי מאפס את ערך המידע (VPI=0) של כל שאר הרשת ומאפשר קבלת החלטות מבוזרת ומקומית בסוכנים אוטונומיים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.6: שקילות מרקובית הלכה למעשה: מיון 5 גרפים מועמדים למחלקות שקילות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד ממיינים במבחן במהירות 5 גרפים שונים למחלקות שקילות מרקובית (CPDAG)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מוחקים בראש את ראשי החצים ובודקים שלד. אם השלד אינו תואם, הם לא שקולים. אם השלד תואם, מחפשים מבני V ששני הקצוות שלהם אינם מחוברים זה לזה (קוליידרים בלתי מוגנים). גרפים בעלי אותו שלד ואותם קוליידרים בלתי מוגנים שייכים לאותה מחלקה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח 3 משתנים $A, B, C$ בשלד $A - B - C$ (ללא קשת בין $A$ ל-$C$):<br>
+            - גרף 1: $A \to B \to C$ (אין קוליידרים בלתי מוגנים).<br>
+            - גרף 2: $A \leftarrow B \leftarrow C$ (אין קוליידרים בלתי מוגנים).<br>
+            - גרף 3: $A \leftarrow B \to C$ (אין קוליידרים בלתי מוגנים).<br>
+            גרפים 1, 2 ו-3 שקולים מרקובית ומייצגים את אותה מחלקה עם CPDAG יחיד: $A - B - C$.<br>
+            - גרף 4: $A \to B \leftarrow C$ (מכיל קוליידר בלתי מוגן ב-$B$!).<br>
+            גרף 4 יוצר מחלקת שקילות נפרדת בגודל 1 שאינה שקולה לשלושת הראשונים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>מבנה V מוגן: אם יש קשת $A \to C$, אז גם $A \to B \leftarrow C$ שקול ל-$A \leftarrow B \to C$ ולקשתות הפוכות, כי הקשת בין $A$ ל-$C$ "מגינה" על המבנה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שקילות נקבעת לפי שלד זהה וזהות מוחלטת של קוליידרים בלתי מוגנים בלבד.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.7: רשתות בייסיאניות (מכוונות) מול שדות אקראיים מרקוביים (MRF - בלתי מכוונות)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מתי עדיף להשתמש ברשת בייסיאנית מכוונת ומתי בשדה אקראי מרקובי בלתי מכוון (Markov Random Field / MRF)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>רשת מכוונת מתארת סיבתיות וזרימת זמן (עישון $\to$ סרטן). מודל בלתי מכוון מתאר אילוצים מרחביים סימטריים ללא כיווניות טבעית (למשל: פיקסלים סמוכים בתמונה נוטים להיות בעלי צבע דומה).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>רשת בייסיאנית (Bayesian Network):</strong><br>
+            פירוק לפי הסתברויות מותנות מקומיות מנורמלות:
+            $$P(X) = \prod_{i=1}^N P(X_i \mid Parents(X_i))$$
+            סכום המכפלות הוא אוטומטית 1, ללא צורך בקבוע חלוקה גלובלי.<br>
+            2. <strong>שדה מרקובי (MRF):</strong><br>
+            פירוק לפי פוטנציאלים חיוביים מעל קליקות מקסימליות $C$:
+            $$P(X) = \frac{1}{Z} \prod_{c \in C} \phi_c(X_c)$$
+            כאשר $Z = \sum_x \prod_c \phi_c(x_c)$ הוא פונקציית החלוקה (Partition Function). חישוב $Z$ הוא בעיית NP-קשה שמונעת למידה קלה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>קיימות התפלגויות שניתנות לייצוג מדויק ב-BN אך לא ב-MRF (מבנה V בלתי מוגן), ולהפך (מעגל בלתי מכוון באורך 4 ללא מיתרים ניתן לייצוג ב-MRF אך לא ב-DAG ללא תוספת קשתות).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>BN מתאים לסיבתיות ואינו דורש חישוב $Z$; MRF מתאים לתלויות מרחביות סימטריות אך מחייב חישוב פונקציית חלוקה $Z$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.8: סימון משטחים (Plate Notation) ורשתות בייסיאניות דינמיות (DBN)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מייצגים מודלים הסתברותיים הכוללים אלפי דוגמאות i.i.d או תהליכים לאורך זמן (סדרות עתיות) באמצעות משטח יחיד (Plate Notation)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במקום לצייר 1,000 עיגולים עבור 1,000 מטופלים שונים, מציירים מלבן עם המספר $N=1000$ ובתוכו צומת יחיד. כל מה שבתוך המלבן משוכפל $N$ פעמים, בעוד פרמטרי המודל המשותפים נשארים מחוץ למלבן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Plate Notation:</strong><br>
+            מלבן המקיף תת-גרף עם אינדקס $i \in \{1, \dots, M\}$. מייצג הנחת אי-תלות מותנית בשוויון התפלגותי (i.i.d) בהינתן הפרמטרים הגלובליים $\theta$:
+            $$P(X_1, \dots, X_M \mid \theta) = \prod_{i=1}^M P(X_i \mid \theta)$$
+            2. <strong>רשת בייסיאנית דינמית (Dynamic Bayesian Network - DBN):</strong><br>
+            הרחבה של רשתות בייסיאניות לסדרות זמן $t = 0, 1, 2, \dots$. מוגדרת על ידי שני רכיבים:<br>
+            - רשת אתחול $P(X_0)$.<br>
+            - מודל מעבר דו-שלבי (2-TBN) המגדיר את $P(X_{t+1} \mid X_t)$ הקבוע לכל $t$ (הנחת הומוגניות בזמן והנחת מרקוב מסדר 1).<br>
+            מודל מרקוב חבוי (HMM) ומסנן קלמן (Kalman Filter) הם מקרים פרטיים פשוטים של DBN.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אי הבחנה בין משתנים המשוכפלים בתוך המשטח לבין היפר-פרמטרים הנמצאים מחוצה לו ומשפיעים על כולם סימולטנית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Plate Notation מאפשר ייצוג קומפקטי של מודלים מרובי דגימות, ו-DBN מרחיב את הרשת הבייסיאנית לתהליכים דינמיים בזמן.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.9: ניתוח מוקש Base Rate Fallacy: חישוב מדויק של הסתברות מחלה נדירה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>נתונה מחלה בעלת שכיחות $P(D)=0.0001$ (1 ל-10,000). בדיקת מעבדה מזהה חולים בדיוק של 99% ($TPR=0.99$) ובעלת אזעקת שווא של 0.5% ($FPR=0.005$). מה ההסתברות לחלות בהינתן תוצאה חיובית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>למרות שהבדיקה מדויקת מאוד, המחלה כל כך נדירה שרוב המוחלט של התוצאות החיוביות באוכלוסייה מגיעות מאזעקות שווא של אנשים בריאים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נחשב לפי חוק בייס:
+            $$P(D \mid +) = \frac{P(+ \mid D) P(D)}{P(+)}$$
+            נפרק את המכנה לפי חוק ההסתברות השלמה:
+            $$P(+) = P(+ \mid D)P(D) + P(+ \mid \neg D)P(\neg D)$$
+            הצבת מספרים:<br>
+            - $P(+ \mid D)P(D) = 0.99 \times 0.0001 = 0.000099$<br>
+            - $P(+ \mid \neg D)P(\neg D) = 0.005 \times (1 - 0.0001) = 0.005 \times 0.9999 \approx 0.0049995$<br>
+            סך המכנה: $0.000099 + 0.0049995 = 0.0050985$<br>
+            ההסתברות הא-פוסטריורית:
+            $$P(D \mid +) = \frac{0.000099}{0.0050985} \approx \mathbf{0.0194} \quad (1.94\%)$$
+            הסיכוי למחלה הוא פחות מ-2%!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התשובה האינטואיטיבית השגויה של נבחנים רבים היא לטעון שהסיכוי הוא 99% או 98.5%, תוך התעלמות מוחלטת מהשכיחות הפריורית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שכיחות א-פריורית נמוכה מכריעה בדיקות מעבדה מדויקות; תוצאה חיובית יחידה אינה מספיקה לאבחון מחלה נדירה ויש לבצע בדיקה חוזרת בלתי תלויה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.10: נוסחת האצבע המוחלטת לספירת פרמטרים חופשיים ברשת עם משתנים רב-ערכיים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהי הנוסחה הכללית האחת והיחידה שפותרת כל שאלת ספירת פרמטרים ברשת בייסיאנית עם משתנים מעורבים (בינאריים ורב-ערכיים)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>לכל צומת יש מספר דרגות חופש מקומיות: מספר הערכים שהוא יכול לקבל פחות 1 (כי סכום כל עמודה בהתפלגות מותנית הוא 1). את דרגות החופש הללו מכפילים במספר כל הקונפיגורציות האפשריות של הוריו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>סך כל הפרמטרים החופשיים ברשת בייסיאנית $G = (V, E)$ הוא סכום הפרמטרים של כל צומת $X_i \in V$:
+            $$\text{Total Parameters} = \sum_{i=1}^{|V|} \left( |\text{dom}(X_i)| - 1 \right) \prod_{P \in Parents(X_i)} |\text{dom}(P)|$$
+            <strong>כללים יישומיים למבחן:</strong><br>
+            1. צומת שורש ללא הורים: המכפלה הריקה שווה ל-1, ולכן נותר $(|\text{dom}(X)| - 1)$. עבור בינארי: $2 - 1 = 1$. עבור 5 מצבים: $5 - 1 = 4$.<br>
+            2. צומת עם הורים: מכפילים את כל גדלי התחום של ההורים זה בזה, ואז מכפילים ב-$(|\text{dom}(X)| - 1)$.<br>
+            3. התפלגות משותפת מלאה ללא רשת (קנה מידה להשוואה):
+            $$\text{Full Joint} = \left( \prod_{i=1}^{|V|} |\text{dom}(X_i)| \right) - 1$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>חיסור 1 מההורים במקום מהצומת עצמו: זכרו שחיסור ה-1 מתבצע <strong>רק עבור הצומת הנמדד</strong>, בעוד גדלי תחום ההורים נלקחים <strong>במלואם</strong> ללא חיסור 1!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הנוסחה $(|\text{dom}(X)| - 1) \prod |\text{dom}(Parents)|$ פותרת כל שאלת נפח CPT במבחן בדיוק של 100%.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 9.6 (MCQ 6.2 to 6.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.2: חסימת מסלולים במבנים יסודיים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">d-separation</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באיזה מבין המבנים הבאים תצפית על צומת האמצע $Y$ חוסמת את זרימת המידע בין $X$ ל-$Z$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-2')" data-correct="true" class="mcq-option-btn">
+            <span>1. בשרשרת ($X \to Y \to Z$) ובמזלג ($X \leftarrow Y \to Z$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+            <span>2. רק במבנה התכנסות ($X \to Y \leftarrow Z$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+            <span>3. באף מבנה – ראיה תמיד פותחת מסלולים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-2')" class="mcq-option-btn">
+            <span>4. בכל שלושת המבנים באופן זהה לחלוטין.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.2</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוקי d-separation היסודיים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> שרשרת ומזלג נחסמים בעת התניה על צומת האמצע. קוליידר פועל בדיוק הפוך – הוא נפתח בעת התניה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.3: יתרון Likelihood Weighting על Rejection Sampling</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">דגימה מקורבת</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו היתרון המרכזי של שיטת שקילת נראות (Likelihood Weighting) על פני דגימת דחייה (Rejection Sampling)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-3')" data-correct="true" class="mcq-option-btn">
+            <span>1. אף דגימה אינה נזרקת לפח; כל דגימה נשמרת ומשוקללת בהתאם להסתברות הראיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-3')" class="mcq-option-btn">
+            <span>2. היא מחזירה תמיד פתרון מדויק ולא מקורב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-3')" class="mcq-option-btn">
+            <span>3. היא אינה דורשת שימוש בטבלאות ה-CPT כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-3')" class="mcq-option-btn">
+            <span>4. היא פועלת רק על עצים ולא על DAG כללי.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.3</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ניצול מלא של הדגימות בשקילת נראות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> Rejection sampling פוסלת דוגמאות שלא תואמות את $E$, בעוד ש-Likelihood Weighting מקבעת את הראיות מראש ומשקללת את התוצאה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.4: משמעות Plate Notation</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Plate Notation</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מייצג מלבן משטח (Plate) במודל גרפי הסתברותי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-4')" data-correct="true" class="mcq-option-btn">
+            <span>1. שכפול של תת-הגרף והמשתנים שבתוכו $N$ פעמים כדגימות בלתי תלויות בשוויון התפלגותי (i.i.d).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+            <span>2. קבוצת צמתים שמבוצעת עליהם פעולת OR לוגי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+            <span>3. צמתים שערכם מוסתר (Latent Variables) תמיד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-4')" class="mcq-option-btn">
+            <span>4. מעגל מכוון בגרף.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.4</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> כתיב מקוצר במודלים בייסיאניים גרפיים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המשטח מייצג חזרה קומפקטית על דגימות נתונים החולקות את אותם פרמטרי מודל גלובליים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.5: שריון מרקובי של שורש ללא הורים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שריון מרקובי</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתון צומת שורש $R$ שאין לו הורים, ויש לו ילד יחיד $C$, ול-$C$ אין שום הורה נוסף מלבד $R$. מהו השריון המרקובי של $R$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-5')" data-correct="true" class="mcq-option-btn">
+            <span>1. $\{C\}$ בלבד (הילד היחיד שלו).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+            <span>2. קבוצה ריקה $\emptyset$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+            <span>3. כל צמתי הרשת כולה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-5')" class="mcq-option-btn">
+            <span>4. $\{R, C\}$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.5</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פירוק רכיבי השריון המרקובי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> אין הורים, אין הורים שותפים, הילד היחיד הוא $C$. לכן השריון מכיל את $\{C\}$ בלבד.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.6: שדות אקראיים מרקוביים (MRF)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">MRF</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מאפיין שדות אקראיים מרקוביים (Markov Random Fields) בהשוואה לרשתות בייסיאניות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. מודל גרפי בלתי-מכוון המפורק לפוטנציאלים מקומיים על קליקות עם פונקציית נרמול גלובלית $Z$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>2. גרף מכוון ללא מעגלים עם טבלאות מותנות מקומיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>3. מודל שאינו מאפשר אי-ודאות כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>4. מודל שבו כל המשתנים חייבים להיות רציפים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ההגדרה המתמטית של MRF.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> MRF הוא מודל בלתי מכוון המתבסס על פוטנציאלים ועל קבוע חלוקה גלובלי $Z$, בניגוד לרשת בייסיאנית שהיא DAG מכוון ומנורמל מקומית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.7: נוסחת פרמטרים חופשיים בצומת</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">נוסחת CPT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו מספר הפרמטרים החופשיים של צומת $X$ בעל תחום ערכים $|\text{dom}(X)|$ וקבוצת הורים $Parents(X)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $(|\text{dom}(X)| - 1) \prod_{P \in Parents(X)} |\text{dom}(P)|$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>2. $|\text{dom}(X)| \prod_{P \in Parents(X)} (|\text{dom}(P)| - 1)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>3. $|\text{dom}(X)| + \sum_{P} |\text{dom}(P)|$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>4. $2^{|Parents(X)|} - 1$ לכל סוגי המשתנים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> דרגות חופש מקומיות ומספר שילובי הורים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לכל קונפיגורציה של ההורים יש התפלגות מותנית מלאה עם $|\text{dom}(X)|-1$ דרגות חופש.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.8: דגימת גיבס והשריון המרקובי</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">דגימת גיבס</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באלגוריתם Gibbs Sampling, מתוך איזו התפלגות נדגם מחדש כל משתנה $X_i$ בכל צעד?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. מתוך ההתפלגות המותנית בהינתן השריון המרקובי שלו: $P(X_i \mid MB(X_i))$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>2. מתוך ההתפלגות הא-פריורית $P(X_i)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>3. בהתפלגות אחידה תמיד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>4. מתוך התפלגות ילדיו בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> תכונת ההסקה המקומית בגיבס.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> השריון המרקובי מספק את כל המידע הדרוש לדגימת המשתנה במדויק מתוך שרשרת מרקוב המקומית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.9: תכונת החיתוך הרץ (Running Intersection) בעץ צמתים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Junction Tree</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה דורשת תכונת החיתוך הרץ (Running Intersection Property) בעץ Junction Tree?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. אם משתנה מופיע בשתי קליקות בעץ, הוא חייב להופיע בכל הקליקות לאורך המסלול היחיד המחבר ביניהן בעץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>2. שכל הקליקות יהיו בעלות אותו מספר משתנים בדיוק.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>3. שכל צומת בעץ יהיה מחובר לשלושה צמתים אחרים לפחות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>4. שסכום כל הפוטנציאלים בכל קליקה יהיה בדיוק 1.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הבטחת עקביות גלובלית בהעברת הודעות מקומיות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> תכונת החיתוך הרץ מבטיחה שהודעות המועברות בין קליקות שכנות ישמרו על עקביות ההסתברות המשותפת בכל רחבי העץ.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.10: מדוע רשת בייסיאנית חייבת להיות DAG?</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">הגדרת DAG</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע רשת בייסיאנית אינה יכולה להכיל מעגלים מכוונים (Directed Cycles)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. קיום מעגל מכוון מונע הגדרת סדר טופולוגי, גורם למעגליות סיבתית אינסופית ($A$ גורם ל-$B$ שגורם ל-$A$), ולא מאפשר להוכיח שההתפלגות המשותפת תסתכם ל-1.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>2. כי שפת JavaScript אינה תומכת במעגלים בגרפים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>3. כי מעגל מכוון מכפיל תמיד את גודל טבלת ה-CPT באפס.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>4. מותר שיהיו מעגלים מכוונים כל עוד אין בהם צמתי שורש.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ההגדרה האקסיומטית של רשת בייסיאנית כ-DAG.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> ללא סדר טופולוגי, לא ניתן לפרק את ההתפלגות המשותפת לפי כלל השרשרת ולא מובטחת עקביות מתמטית של המודל.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

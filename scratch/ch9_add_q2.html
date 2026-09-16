@@ -1,0 +1,352 @@
+<!-- Additional Questions Tab 9.2 (Open 2.6 to 2.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.6: הסקה אבחנתית רב-שלבית בשרשרת סיבתית עמוקה ועדכון אמונות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מעדכנים את ההסתברות של גורם שורש (למשל מחלה $D$) כאשר הראיה מתקבלת בעלה מרוחק דרך שרשרת מתווכים (למשל: מחלה $\to$ ממצא רנטגן $\to$ דו"ח רדיולוג)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בשרשרת $D \to X \to R$, המידע זורם אחורה מהדו"ח $R$ אל ממצא הרנטגן $X$, וממנו אל המחלה $D$. כל שלב בשרשרת מוסיף אי-ודאות ו"מעמעם" את עוצמת הראיה עקב טעויות מדידה אפשריות בכל תחנה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נחשב את ההסתברות המותנית $P(D \mid R=r)$ בעזרת חוק בייס ודחיקה לשוליים מעל $X$:
+            $$P(D \mid R=r) = \alpha P(D) P(R=r \mid D)$$
+            את הנראות $P(R=r \mid D)$ מפרקים באמצעות סכימה על כל ערכי המתווך $X$:
+            $$P(R=r \mid D) = \sum_{x} P(R=r \mid X=x) P(X=x \mid D)$$
+            שימו לב ש-$R$ תלוי ישירות רק ב-$X$ ולכן $P(R \mid X, D) = P(R \mid X)$.<br>
+            המכפלה משקללת את מהימנות הדו"ח עבור כל מצב רנטגן אפשרי יחד עם הסיכוי שהמחלה אכן יצרה ממצא כזה ברנטגן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התעלמות מהעובדה שאם ידוע המצב האמיתי של הרנטגן ($X$ נצפה), הדו"ח $R$ הופך לחסר משמעות לחלוטין לצורך הערכת $D$ (שריון מרקובי: $D \perp R \mid X$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הסקה אבחנתית דרך מתווך מתבצעת על ידי סכימת מסלול ההשפעה ($P(R \mid D) = \sum_x P(R \mid x)P(x \mid D)$) והכפלה בהסתברות הא-פריורית של השורש.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.7: הוכחה כמותית ואלגברית מלאה של תופעת ההסבר החלופי (Explaining Away)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>הראו מתמטית מדוע בהינתן אפקט משותף $E$, הסתברות סיבה $A$ קטנה כאשר נודע שסיבה חלופית $B$ התקיימה: $P(A=1 \mid E=1, B=1) < P(A=1 \mid E=1)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>נניח שדשא רטוב ($E=1$) יכול להיגרם מגשם ($A=1$) או מממטרה ($B=1$). אם ראינו שהדשא רטוב, הסיכוי שירד גשם עולה משמעותית. אך אם גילינו כעת שהממטרה פעלה כל הלילה ($B=1$), הממטרה "הסבירה" את הרטיבות, והצורך להניח שירד גשם פוחת כמעט בחזרה לרמתו הרגילה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח $P(A=1)=p_A$, $P(B=1)=p_B$, כאשר $A, B$ בלתי תלויים שולית ($P(A, B) = p_A p_B$).<br>
+            נגדיר את האפקט כקשר אור דטרמיניסטי: $E = A \lor B$.<br>
+            1. חישוב $P(A=1 \mid E=1)$:<br>
+            $$P(A=1 \mid E=1) = \frac{P(A=1, E=1)}{P(E=1)} = \frac{p_A}{p_A + p_B - p_A p_B}$$
+            מכיוון ש-$p_A + p_B - p_A p_B < 1$ (עבור הסתברויות קטנות מ-1), מתקיים $P(A=1 \mid E=1) > p_A$.<br>
+            2. חישוב $P(A=1 \mid E=1, B=1)$:<br>
+            מכיוון ש-$B=1 \implies E=1$ בוודאות, התנאי $E=1$ מתייתר:
+            $$P(A=1 \mid E=1, B=1) = P(A=1 \mid B=1) = P(A=1) = p_A$$
+            3. השוואה:<br>
+            $$\frac{p_A}{p_A + p_B - p_A p_B} > p_A \iff 1 > p_A + p_B - p_A p_B \iff (1 - p_A)(1 - p_B) > 0$$
+            אי-שוויון זה מתקיים תמיד לכל $p_A, p_B \in (0, 1)$! מכאן שההסתברות של $A$ בהכרח יורדת ברגע ש-$B=1$ נודע.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסבר חלופי אינו אומר ש-$A$ ו-$B$ סותרים זה את זה! הם יכולים לקרות יחד, אך הידיעה על אחד מהם מקטינה את הצורך בהתרחשות השני.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>במבנה V, התניה על הילד יוצרת תלות שלילית מותנית (Negative Covariance) בין שני ההורים הבלתי-תלויים מראש.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.8: כוחן של ראיות שליליות (Negative Evidence) בעדכון אמונות ברשת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע היעדר סימפטום (ראיה שלילית $\neg S$) מספק לעתים קרובות מידע מאבחן חזק יותר מאשר הימצאות סימפטום ($S$)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם מחלה $D$ גורמת כמעט תמיד לחום גבוה ($P(\text{Fever} \mid D) = 0.99$), והחולה מגיע ללא חום כלל ($\neg \text{Fever}$), הסבירות למחלה צונחת כמעט לאפס. זהו המקבילה ההסתברותית של Modus Tollens הלוגי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נחשב את יחס הנראות (Likelihood Ratio) עבור תוצאה שלילית:
+            $$\Lambda(\neg S) = \frac{P(\neg S \mid D)}{P(\neg S \mid \neg D)} = \frac{1 - P(S \mid D)}{1 - P(S \mid \neg D)}$$
+            אם הרגישות גבוהה מאוד ($P(S \mid D) \approx 1$), המונה שואף לאפס, ולכן $\Lambda(\neg S) \to 0$.<br>
+            הסיכויים הא-פוסטריוריים מחושבים כ:
+            $$\text{Odds}(D \mid \neg S) = \text{Odds}(D) \times \Lambda(\neg S) \approx 0$$
+            ראיה שלילית על אפקט בעל רגישות גבוהה מוחקת כמעט לחלוטין את החשד במחלה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בלבול בין היעדר ראיה (לא ביצענו בדיקה, המשתנה נסכם החוצה בדחיקה לשוליים) לבין ראיה שלילית (ביצענו בדיקה והתוצאה היא שלילית $\neg S$). ראיה שלילית מקבעת ערך ומפעילה חוק בייס; היעדר בדיקה דורש דחיקה לשוליים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ראיה שלילית מקבעת את המשתנה על ערך 0 ופועלת בדיוק כראיה חיובית בעדכון ההסתברויות, ומהווה כלי מרכזי לפסילת השערות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.9: מקדם הנרמול אלפא וחישוב מבוסס Odds Ratio לחיסכון חישובי</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מקדם הנרמול $\alpha = 1/P(e)$ מאפשר לחשב התפלגויות א-פוסטריוריות מבלי לחשב אי-פעם את הסתברות הראיה השלמה $P(e)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במקום לחשב את סכום כל הענפים בעולם כדי למצוא את המכנה, מחשבים רק את המשקלים היחסיים הלא-מנורמלים של כל מצב אפשרי של משתנה השאילתה, ואז מחלקים בסכומם. היחס נשמר והסכום הופך ל-1 אוטומטית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור משתנה שאילתה בינארי $Q \in \{q_1, q_0\}$ וראיה $e$:<br>
+            נחשב את הערכים הלא-מנורמלים:
+            $$w_1 = P(Q=q_1, e), \quad w_0 = P(Q=q_0, e)$$
+            מכיוון ש-$P(e) = P(Q=q_1, e) + P(Q=q_0, e) = w_1 + w_0$, מתקיים:
+            $$\alpha = \frac{1}{w_1 + w_0}$$
+            $$P(Q=q_1 \mid e) = \alpha \cdot w_1 = \frac{w_1}{w_1 + w_0}, \quad P(Q=q_0 \mid e) = \frac{w_0}{w_1 + w_0}$$
+            שימוש ביחס הסיכויים (Odds Ratio):
+            $$\text{Odds}(Q \mid e) = \frac{P(q_1 \mid e)}{P(q_0 \mid e)} = \frac{w_1}{w_0}$$
+            מאפשר להכריע החלטות סיווג מבלי לבצע כלל פעולת חילוק או נרמול!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>נרמול כזה תקף אך ורק כאשר מרחב המצבים של משתנה השאילתה ממצה (Exhaustive) וזר (Mutually Exclusive). אם השאילתה מורכבת מכמה משתנים, יש לנרמל על כל הצירופים האפשריים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מקדם הנרמול עוקף את חישוב המכנה היקר של משפט בייס, וחוסך מחצית עד 90% מפעולות הסיכום בהסקה מדויקת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.10: השוואה בין 4 סוגי הסקה: אבחנתית, חיזויית, בין-סיבתית ומשולבת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>אילו 4 דפוסי הסקה קיימים ברשת בייסיאנית, ומה ההבדל בכיוון זרימת המידע בין השאילתה לראיות בכל אחד מהם?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>רשת בייסיאנית היא דו-כיוונית: המידע יכול לזרום עם כיוון החצים (חיזוי), נגד כיוון החצים (אבחון), בין הורים של אותו ילד (בין-סיבתי), או לזרום הלוך ושוב בכל הכיוונים בו-זמנית (משולב).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>הסקה חיזויית (Diagnostic/Causal):</strong> מלמעלה למטה, מסיבות לתוצאות: $P(\text{JohnCalls} \mid \text{Burglary})$.<br>
+            2. <strong>הסקה אבחנתית (Diagnostic):</strong> מלמטה למעלה, מסימפטומים לסיבות: $P(\text{Burglary} \mid \text{JohnCalls})$. מחייבת חוק בייס.<br>
+            3. <strong>הסקה בין-סיבתית (Intercausal / Explaining Away):</strong> בין הורים בעלי ילד משותף: $P(\text{Burglary} \mid \text{Alarm}, \text{Earthquake})$.<br>
+            4. <strong>הסקה מעורבת (Mixed):</strong> שילוב סימולטני של ראיות מלמעלה ומלמטה: $P(\text{Alarm} \mid \text{JohnCalls}, \text{Burglary})$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההנחה המוטעית שקשת מכוונת מאפשרת חישוב רק בכיוון החץ. ברשת בייסיאנית, החץ מציין קשר סיבתי, אך הסקה הסתברותית פועלת באופן חופשי לחלוטין לשני הכיוונים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רשת בייסיאנית אחת משרתת חיזוי, אבחון והסבר חלופי באותו מודל אחיד ללא צורך בהגדרת מודלים נפרדים.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 9.2 (MCQ 2.6 to 2.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.6: מעמד הורים במבנה התכנסות (V-Structure)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">V-Structure</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתונה הרשת $X \to Z \leftarrow Y$. ידוע כי $Z$ לא נצפה וגם אף אחד מצאצאיו לא נצפה. מה ניתן לומר בוודאות על $X$ ו-$Y$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. $X$ ו-$Y$ בלתי תלויים שולית ($X \perp Y$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>2. $X$ ו-$Y$ תלויים זה בזה כי הם משפיעים על אותו צומת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>3. $X$ ו-$Y$ תלויים מותנית בכל מצב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>4. לא ניתן לדעת ללא טבלת CPT של $Z$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוקי d-separation במבנה התכנסות (Collider).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> במבנה התכנסות ללא ראיה על הצומת המשותף או על צאצאיו, המסלול חסום. לכן שני ההורים בלתי תלויים שולית לחלוטין.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.7: כשל שיעור הבסיס (Base Rate Fallacy) באבחון</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">כשל שיעור הבסיס</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        בדיקה רפואית בעלת רגישות 99% וסגוליות 99%. שכיחות המחלה באוכלוסייה היא 1 ל-1,000 ($P(D)=0.001$). אדם קיבל תוצאה חיובית. מה הסיכוי המשוער שהוא אכן חולה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>1. כ-99% (בדיוק כמו רגישות הבדיקה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-2-7')" data-correct="true" class="mcq-option-btn">
+            <span>2. כ-9% בלבד, בגלל שכיחותה הנמוכה מאוד של המחלה ביחס למספר האזעקות השגויות (False Positives).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>3. 50% בדיוק.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>4. 0.1% כי הבדיקה שגויה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוק בייס תחת שכיחות נמוכה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> מתוך 1,000 נבדקים: אדם 1 חולה ויקבל חיובי (True Positive). מתוך 999 הבריאים, 1% יקבל חיובי שגוי (כ-10 אנשים False Positive). סך הכל 11 חיוביים, מתוכם רק 1 באמת חולה: $1/11 \approx 9\%$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.8: תפקיד מקדם הנרמול אלפא</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">נרמול</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מייצג הקבוע $\alpha$ בנוסחת ההסקה $P(Y \mid e) = \alpha P(Y, e)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>1. קצב הלמידה של הרשת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-2-8')" data-correct="true" class="mcq-option-btn">
+            <span>2. ההופכי של הסתברות הראיה: $\alpha = 1 / P(e) = 1 / \sum_y P(y, e)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>3. שגיאת הקירוב של אלגוריתם הדגימה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>4. ההסתברות הפריורית של המשתנה $Y$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוק בייס ונרמול וקטור הסתברויות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> מקדם הנרמול הוא גורם הסילום שמאפשר לחשב את המכפלה במונה בלבד ולחלק בסכום התוצאות כך שסכום ההסתברויות יסתכם ב-1.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.9: כיוון ההסקה האבחנתית (Diagnostic)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">הסקה אבחנתית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מאפיין הסקה אבחנתית (Diagnostic Inference) בהשוואה להסקה סיבתית (Causal Inference)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. הסקה אבחנתית מסיקה מתוצאות/סימפטומים אל הסיבות (בכיוון הפוך לחצים).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>2. הסקה אבחנתית מתבצעת רק עם כיוון החצים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>3. הסקה אבחנתית אינה דורשת את חוק בייס.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>4. הסקה אבחנתית אינה אפשרית ברשתות בייסיאניות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> כיווניות של משימות ההסקה השונות ברשת.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הסקה סיבתית זורמת עם החצים ($P(Effect \mid Cause)$), בעוד הסקה אבחנתית זורמת נגד החצים ($P(Cause \mid Effect)$).</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.10: תצפית על צאצא של צומת התכנסות</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">d-separation</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתון מבנה התכנסות $X \to Z \leftarrow Y$, ולצומת $Z$ יש צאצא $W$ ($Z \to W$). אם $Z$ לא נצפה, אך צאצאו $W$ נצפה, מה קורה למסלול בין $X$ ל-$Y$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>1. המסלול נשאר חסום כי $Z$ עצמו לא נצפה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-2-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. המסלול נפתח, ונוצרת תלות מותנית בין $X$ ל-$Y$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>3. נוצר מעגל מכוון בגרף.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>4. $X$ ו-$Y$ הופכים לבלתי תלויים לחלוטין.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת פתיחת קוליידר לפי d-separation.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> על פי כללי d-separation, קוליידר נפתח אם הוא <em>או כל אחד מצאצאיו</em> שייך לקבוצת הראיות $E$. לכן תצפית על $W$ פותחת את המסלול בדיוק כמו תצפית על $Z$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>

@@ -1,0 +1,345 @@
+<!-- Additional Questions Tab 11.5 (Open 5.6 to 5.10) -->
+<!-- Open Q 5.6 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.6: ניתוח מתמטי מעמיק של פונקציית הזוגיות (Parity / XOR) ומדוע אלגוריתם DTL נכשל בה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>הוכיחו כי עבור פונקציית הזוגיות $f(x_1, \dots, x_n) = x_1 \oplus x_2 \oplus \dots \oplus x_n$ מעל התפלגות קלטים אחידה, רווח המידע של כל משתנה בודד בשורש שווה בדיוק לאפס ($\text{Gain}(x_i) = 0$), והסבירו את ההשלכות על גודל העץ הנלמד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נחשב את אנטרופיית המקור $H(Root)$ עבור התפלגות אחידה של כל $2^n$ הצירופים.<br>
+            2. נבדוק את התפלגות הפלטים בענף שבו $x_i = 0$ ובענף שבו $x_i = 1$.<br>
+            3. נחשב את השארית ואת רווח המידע, ונגזור את גודל העץ המלא שייבנה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>בפונקציית זוגיות, מתוך $2^n$ צירופים אפשריים, בדיוק חצי מהצירופים מכילים מספר אי-זוגי של אחדות (פלט 1) וחצי מכילים מספר זוגי (פלט 0).
+            לכן אנטרופיית השורש היא מקסימלית:
+            $$H(\text{Root}) = B\left(\frac{2^{n-1}}{2^n}\right) = B(0.5) = 1.0 \text{ bit}$$
+            כעת, נבחן פיצול לפי משתנה שרירותי $x_i$:
+            - כאשר $x_i = 0$, ערך הפונקציה נקבע על ידי זוגיות של שאר $n-1$ המשתנים. מתוך $2^{n-1}$ ההשמות הנותרות, בדיוק חצי ($2^{n-2}$) מניבות 1 וחצי מניבות 0!
+            לכן האנטרופיה בענף $x_i = 0$ היא: $B(0.5) = 1.0$ ביט.
+            - באופן זהה לחלוטין, כאשר $x_i = 1$, בדיוק חצי מההשמות מניבות 1 וחצי מניבות 0. האנטרופיה בענף $x_i = 1$ היא: $B(0.5) = 1.0$ ביט.
+            השארית המשוקללת היא:
+            $$\text{Remainder}(x_i) = 0.5 \cdot 1.0 + 0.5 \cdot 1.0 = 1.0 \implies \text{Gain}(x_i) = 1.0 - 1.0 = 0 \text{ bits!}$$
+            <strong>המסקנה הטרגית של אלגוריתם DTL:</strong>
+            עבור האלגוריתם החמדן, כל המשתנים נראים חסרי תועלת לחלוטין בשורש ($\text{Gain} = 0$). הבחירה נעשית באקראי עיוור. התהליך חוזר על עצמו בכל רמה, עד שהאלגוריתם נאלץ לפצל את <strong>כל $n$ המשתנים</strong> לאורך כל המסלולים.
+            התוצאה היא <strong>עץ מלא בעל עומק $n$ ובדיוק $2^n$ עלים</strong> (גודל אקספוננציאלי לחלוטין)!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>הסברה ש-Gain=0 אומר שהתכונה אינה נחוצה. בפונקציית זוגיות, כל המשתנים נחוצים ב-100% כדי לקבוע את התוצאה, אך ההשפעה שלהם היא אינטראקטיבית ולא ליניארית/מבודדת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>פונקציית Parity היא הדוגמה הקלאסית ביותר בספרות המוכיחה את מגבלת הראייה קצרת-הרואי (Myopic Horizon) של אלגוריתמים חמדניים.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 5.7 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.7: גרפי החלטה בינאריים מקוזזים (Ordered Binary Decision Diagrams - OBDD) ושיתוף תתי-עצים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהו גרף החלטה בינארי (BDD), כיצד הופך סדר משתנים קבוע עץ החלטה לגרף מכוון ללא מעגלים (DAG), וכיצד פעולת שיתוף תתי-עצים (Subtree Sharing) מכווצת את הייצוג?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את מבנה העץ המסורתי כגרף שבו כל צומת מופיע בנפרד ללא קשר לצמתים שכנים.<br>
+            2. נזהה תתי-עצים איזומורפיים (בעלי מבנה ותוויות זהים לחלוטין).<br>
+            3. נאחד את כל תתי-העצים הזהים לצומת משותף יחיד וננתח את החיסכון הדרמטי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>בעץ החלטה רגיל, כל מסלול נפרד יוצר ענפים משלו. לדוגמה, עבור פונקציית הזוגיות מעל $n$ משתנים, עץ החלטה דורש $2^n$ עלים ו-$2^n - 1$ צמתים פנימיים.
+            אולם, בכל רמה $k$, כל מה שמשפיע על ההמשך הוא אך ורק האם עד כה נצפה מספר זוגי או אי-זוגי של אחדות (2 מצבים בלבד!).
+            <strong>גרף החלטה בינארי מקוזז (OBDD):</strong>
+            1. קובע סדר קבוע לבדיקת המשתנים לאורך כל המסלולים: $x_1 < x_2 < \dots < x_n$.
+            2. <strong>שיתוף תתי-עצים (Subtree Merging):</strong> כל שני צמתים שמייצגים את אותה פונקציה בוליאנית שיורית מאוחדים לצומת יחיד ברמת הגרף.
+            3. <strong>מחיקת צמתים מיותרים:</strong> צומת ששני ענפיו (0 ו-1) מובילים לאותו יעד בדיוק מוסר, והחץ מועבר ישירות ליעד.
+            בפונקציית זוגיות, עץ בעל $2^n$ עלים מתכווץ ב-OBDD לגרף DAG אלגנטי בעל <strong>$2n$ צמתים בלבד (גודל ליניארי!)</strong> ושני עלי סיום בלבד: עלה 0 ועלה 1.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>סדר המשתנים ב-OBDD קריטי ביותר! עבור פונקציות מסוימות (כמו מכפלת מספרים שלמים), סדר משתנים אחד מייצר DAG ליניארי קטן, בעוד סדר אחר מייצר DAG אקספוננציאלי ענק!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>OBDD הוא ייצוג קנוני (Canonical Representation): בהינתן סדר משתנים קבוע, לכל פונקציה בוליאנית קיים OBDD מצומצם יחיד במינו!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 5.8 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.8: בעיית שכפול תתי-העצים (Subtree Replication Problem) בפונקציות DNF</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>הדגימו את בעיית שכפול תתי-העצים בעצי החלטה עבור הפונקציה הלוגית הפשוטה $f = (A \land B) \lor (C \land D)$, והסבירו מדוע עץ החלטה נאלץ לשכפל בדיקות זהות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נבחר את התכונה הראשונה לפיצול (למשל $A$).<br>
+            2. נפתח את ענף $A = \text{True}$ ונראה מה נדרש כדי לספק את הפונקציה.<br>
+            3. נפתח את ענף $A = \text{False}$ ונראה כיצד תת-העץ של $(C \land D)$ חייב להיבנות מחדש בענפים שונים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>נתבונן בפונקציה $f = (A \land B) \lor (C \land D)$:
+            אם נבחר בשורש לפצל לפי $A$:
+            - בענף $A = \text{True}$: נבדוק את $B$. אם $B = \text{True}$, הפונקציה היא 1 (חיובי). אם $B = \text{False}$, הביטוי הראשון מתאפס, וחייבים לבדוק את הביטוי השני: בדיקת $C$, ואם $C = \text{True}$ בדיקת $D$.
+            - בענף $A = \text{False}$: הביטוי הראשון $(A \land B)$ מתאפס מיד. לכן, כדי לבדוק האם הפונקציה מתקיימת, העץ חייב לבדוק שוב בדיוק את אותו הביטוי השני: בדיקת $C$, ואם $C = \text{True}$ בדיקת $D$!
+            <strong>הבעיה המבנית:</strong>
+            תת-העץ שבודק את $(C \land D)$ משוכפל פעמיים במקומות שונים בעץ!
+            עבור פונקציה עם $k$ איברים: $(A_1 \land B_1) \lor (A_2 \land B_2) \lor \dots \lor (A_k \land B_k)$, מספר השכפולים הולך ותופח בצורה מולטיפליקטיבית, ועץ ההחלטה הופך לעצום וקשה לפירוש, למרות שהחוקיות הלוגית פשוטה ביותר!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>מחשבה שאלגוריתם DTL "מבין" קשרים לוגיים מורכבים. עץ החלטה בודק תכונות בודדות בסדרה, ולכן הוא מתקשה באופן אינהרנטי בייצוג פונקציות DNF שבהן איברים שונים מתקיימים במקביל!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>ב-BDD/DAG, שני הענפים פשוט מחברים חץ לאותו צומת $C$ בדיוק, ובכך פותרים את בעיית השכפול בבת אחת!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 5.9 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.9: השוואה מעמיקה בין עצי החלטה ל-k-השכנים הקרובים (k-Nearest Neighbors)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>השוו בין עצי החלטה לבין אלגוריתם k-NN במונחי למידה להוטה (Eager) מול עצלה (Lazy), מורכבות סיווג בזמן אמת, ועמידות בפני תכונות לא רלוונטיות (Curse of Dimensionality).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר Eager Learning (בניית מודל מפורש באימון) מול Lazy Learning (דחיית החישוב לשלב השאילתה).<br>
+            2. ננתח את זמני האימון והחיזוי של שני המודלים.<br>
+            3. ננתח את השפעת הוספת 100 תכונות רעש מקריות על כל אחד מהם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>1. פרדיגמת למידה:</strong>
+            - <strong>עצי החלטה:</strong> למידה להוטה (Eager Learning). משקיעים זמן אימון בבניית עץ שלם ומזקקים את הנתונים למודל מפורש. זמן החיזוי הוא מהיר ביותר: $O(\text{depth})$.
+            - <strong>k-NN:</strong> למידה עצלה (Lazy Learning). זמן האימון הוא $O(1)$ (רק שמירת הנתונים בזיכרון), אך זמן החיזוי כבד מאוד: $O(m \cdot d)$ (חישוב מרחק לכל הדוגמאות במאגר).
+            <br><strong>2. עמידות בפני תכונות לא-רלוונטיות (Irrelevant Features):</strong>
+            - <strong>עצי החלטה:</strong> <strong>עמידים ביותר!</strong> האלגוריתם בוחר תכונות לפי רווח מידע. תכונות רעש מקבלות $\text{Gain} \approx 0$ ואינן נכנסות כלל לעץ (Feature Selection מובנה).
+            - <strong>k-NN:</strong> <strong>רגיש ביותר וקורס לחלוטין!</strong> חישוב מרחק אוקלידי $\sqrt{\sum (x_i - y_i)^2}$ משקלל את כל הממדים באופן שווה. הוספת תכונות רעש מעוותת את המרחקים וגורמת ל"קללת הממדיות" (Curse of Dimensionality).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>הסברה ש-k-NN אינו דורש מקום זיכרון: k-NN דורש לשמור את <strong>כל מאגר האימון במלואו</strong> בזיכרון RAM בזמן החיזוי, בעוד עץ החלטה שומר רק את העץ הקומפקטי ומוחק את נתוני האימון!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>אם יש אלפי תכונות שרובן רעש (Sparse High-Dimensional Data), עצי החלטה עדיפים עשרות מונים על k-NN הודות לסינון התכונות האוטומטי.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 5.10 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.10: הנדסת תכונות (Feature Engineering) כפתרון לעיוורון החמדן של עצי החלטה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>כיצד הגדרת תכונות מורכבות (כגון שילובים ליניאריים או מכפלות תכונות $x_1 \cdot x_2$) מאפשרת לעץ החלטה להתגבר על מגבלות הפיצול המקביל לצירים ולפתור בעיות מורכבות בעץ בעומק 1?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. ננתח את בעיית ההפרדה האלכסונית $x_1 + x_2 > \theta$.<br>
+            2. נציג עץ אלכסוני (Oblique Decision Tree) מול עץ צירים קלאסי.<br>
+            3. נדגים כיצד הוספת תכונה מהונדסת $x_{\text{new}} = x_1 \oplus x_2$ פותרת את בעיית ה-XOR בפיצול יחיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>במערכת נתונים שבה גבול ההחלטה האמיתי הוא קו אלכסוני (למשל $x_1 + x_2 > 5$), עץ החלטה סטנדרטי הבודק תכונה יחידה בכל פעם ($x_1 \le \theta_1$) נאלץ ליצור קירוב בצורת "מדרגות" הדורש עשרות צמתים ועומק רב.
+            אם המהנדס יוצר תכונה חדשה:
+            $$x_{\text{new}} = x_1 + x_2$$
+            עץ ההחלטה יכול כעת לבצע בדיקה יחידה: $x_{\text{new}} > 5$.
+            העץ מתכווץ לצומת יחיד בעומק 1 (Decision Stump) בעל 100% דיוק ופשטות מושלמת!
+            באופן דומה, בבעיית ה-XOR, הוספת תכונת המכפלה $x_{\text{cross}} = x_1 \cdot x_2$ או $x_{\text{xor}} = x_1 \oplus x_2$ מעלה את רווח המידע בשורש ל-1.0 ביט מלא, ופותרת את כל בעיית העיוורון החמדן.
+            גישה זו מייצגת את כוחה של <strong>הנדסת תכונות (Feature Engineering)</strong>: הזרקת ידע מקדים על מבנה הבעיה מאפשרת לאלגוריתם למידה פשוט להגיע לביצועים של מודלים מורכבים בהרבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>יצירת מספר עצום של תכונות מהונדסות ללא בקרה (פיצוץ קומבינטורי) מחזירה את סכנת ה-Overfitting ומאטה את זמן חישוב הרווח בכל צומת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>בכל שאלה שבה מוצג גבול החלטה אלכסוני או מעגלי ($x_1^2 + x_2^2 \le r^2$), ציינו תמיד שהוספת תכונת המרחק/סכום מאפשרת לעץ החלטה לפתור את הבעיה בפיצול בודד!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 11.5 (MCQ 5.6 to 5.10) -->
+<!-- MCQ 5.6 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 5.6: פונקציית הזוגיות ב-DTL</div>
+    <p class="font-bold text-slate-800 text-sm">מהו רווח המידע $\text{Gain}$ של כל אחת מהתכונות הבודדות בשורש העץ כאשר מאמנים אלגוריתם DTL על פונקציית הזוגיות (Parity) של $n$ משתנים עם התפלגות אחידה?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q5_6')">
+            <span>א. בדיוק 0 ביטים עבור כל תכונה ותכונה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_6')">
+            <span>ב. בדיוק 1.0 ביט.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_6')">
+            <span>ג. $1/n$ ביטים.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_6')">
+            <span>ד. ערך שלילי המעיד על סתירה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 5.6
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> בפונקציית זוגיות, לכל השמה של משתנה בודד (0 או 1), בדיוק חצי משאר ההשמות מניבות פלט 1 וחצי מניבות 0. לכן האנטרופיה בענפים נשארת 1.0 בדיוק, והרווח שווה לאפס מוחלט.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב', ג', ד' אינם תואמים את החישוב המתמטי של אנטרופיה משוקללת.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 5.7 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 5.7: יתרון BDD על פני עץ החלטה</div>
+    <p class="font-bold text-slate-800 text-sm">כיצד מצליח גרף החלטה בינארי מקוזז (OBDD) לייצג את פונקציית הזוגיות של $n$ משתנים במספר ליניארי של צמתים ($O(n)$) בעוד עץ החלטה דורש $O(2^n)$ צמתים?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q5_7')">
+            <span>א. באמצעות שיתוף תתי-עצים זהים (Subtree Sharing), המאחד את כל הצמתים המייצגים את אותו מצב זוגיות לאותו צומת פיזי בגרף.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_7')">
+            <span>ב. על ידי שימוש בפונקציות אקטיבציה רציפות במקום בדיקות דיסקרטיות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_7')">
+            <span>ג. באמצעות מחיקת מחצית מדוגמאות האימון.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_7')">
+            <span>ד. על ידי החלפת בדיקת ה-XOR בבדיקת AND פשוטה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 5.7
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> בכל רמה ישנם רק שני מצבים רלוונטיים (האם סכום האחדות עד כה זוגי או אי-זוגי). OBDD ממזג את כל המסלולים המובילים לאותו מצב לצומת יחיד ב-DAG.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מתאר רשתות נוירונים; ג' ו-ד' מציעים עיוות של הפונקציה הלוגית.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 5.8 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 5.8: השוואת עצי החלטה מול k-NN בנוכחות תכונות רעש</div>
+    <p class="font-bold text-slate-800 text-sm">מה יקרה לביצועי עץ החלטה ולביצועי מודל k-NN אם נוסיף לנתוני האימון 50 תכונות אקראיות חסרות כל קשר לתווית הסיווג?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q5_8')">
+            <span>א. ביצועי k-NN יקרסו עקב עיוות מרחקי הדמיון ("קללת הממדיות"), בעוד עץ ההחלטה יישאר עמיד מאוד כי תכונות הרעש יקבלו רווח מידע אפסי ולא ייבחרו לפיצול.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_8')">
+            <span>ב. שני המודלים יציגו שיפור בדיוק כי כמות הנתונים גדלה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_8')">
+            <span>ג. עץ ההחלטה יקרוס אך k-NN לא יושפע כלל כי הוא מודל עצל.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_8')">
+            <span>ד. זמן החיזוי של עץ ההחלטה יגדל פי 50.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 5.8
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> עצי החלטה מבצעים בחירת תכונות (Feature Selection) טבעית ומתעלמים מתכונות בעלות רווח אפסי. לעומת זאת, k-NN מחשב מרחק במרחב האוקלידי שבו כל ממד משפיע, ולכן 50 ממדי רעש מטביעים לחלוטין את ממדי המידע האמיתיים.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי (נוספו תכונות רעש, לא דוגמאות איכותיות); ג' הפוך למציאות; ד' שגוי כי עומק העץ אינו גדל בהכרח אם התכונות אינן נבחרות.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 5.9 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 5.9: בעיית שכפול תתי-עצים בפונקציות DNF</div>
+    <p class="font-bold text-slate-800 text-sm">מדוע פונקציה לוגית בצורת DNF כגון $(A \land B) \lor (C \land D)$ יוצרת עץ החלטה גדול באופן לא פרופורציונלי?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q5_9')">
+            <span>א. עקב בעיית שכפול תתי-העצים (Subtree Replication), שבה בדיקת הביטוי השני $(C \land D)$ חייבת להשתכפל בכל ענף שבו הביטוי הראשון לא התקיים.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_9')">
+            <span>ב. כי עצי החלטה אינם מסוגלים לייצג קשר לוגי "או" ($\lor$).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_9')">
+            <span>ג. כי האנטרופיה של פונקציית DNF שווה תמיד לאינסוף.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_9')">
+            <span>ד. כי נדרש פיצול רציף בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 5.9
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> מבנה העץ אינו מאפשר איחוד ענפים. כל ענף שבו $A=\text{False}$ או $B=\text{False}$ נאלץ לבנות מחדש באופן עצמאי את תת-העץ הבודק את $C$ ו-$D$.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי (עץ החלטה הוא אוניברסלי ומייצג DNF בקלות כאיחוד של עלים חיוביים); ג' ו-ד' שגויים תיאורטית.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 5.10 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 5.10: פתרון גבולות החלטה אלכסוניים בעזרת Feature Engineering</div>
+    <p class="font-bold text-slate-800 text-sm">כיצד ניתן לסייע לעץ החלטה לסווג נתונים שבהם קו ההפרדה האמיתי הוא $x_1 + x_2 \ge 10$ מבלי ליצור עץ עמוק ומדורג?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q5_10')">
+            <span>א. הגדרת תכונה מהונדסת חדשה $x_3 = x_1 + x_2$, המאפשרת לעץ לבצע פיצול בודד ומדויק $x_3 \ge 10$.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_10')">
+            <span>ב. מחיקת התכונה $x_1$ מהמדגם.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_10')">
+            <span>ג. הפעלת אלגוריתם REP על נתוני האימון בלבד.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q5_10')">
+            <span>ד. המרת כל הערכים לאנטרופיה שלילית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 5.10
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> הנדסת תכונות (Feature Engineering) מוסיפה שילוב ליניארי מבוקש וממירה גבול החלטה אלכסוני לגבול מקביל לציר של התכונה החדשה $x_3$.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' מאבד מידע חיוני; ג' ו-ד' שגויים ואינם פותרים את מגבלת הצירים של עץ ההחלטה.</p>
+        </div>
+    </details>
+</div>

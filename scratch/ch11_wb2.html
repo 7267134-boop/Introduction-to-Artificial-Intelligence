@@ -1,0 +1,40 @@
+<!-- Welcome Box Tab 11.2 -->
+<div class="welcome-box bg-gradient-to-r from-emerald-900/40 via-teal-900/30 to-slate-900/40 border border-emerald-500/30 rounded-2xl p-6 mb-8 backdrop-blur-md shadow-xl relative overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="flex items-start gap-4 relative z-10">
+        <div class="w-12 h-12 rounded-xl bg-emerald-600/20 border border-emerald-400/30 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
+            🌲
+        </div>
+        <div class="space-y-3 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-500/20 pb-2">
+                <h3 class="text-base md:text-lg font-black text-emerald-200">
+                    דברי המורה הפרטי: אלגוריתם DTL – כיצד מחשב בונה עץ החלטה שלב אחר שלב?
+                </h3>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/20">
+                    אינטואיציה בגובה העיניים • יחידה 11.2
+                </span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                עץ החלטה הוא אחד המודלים האהובים והברורים ביותר ב-AI: הוא קל לקריאה על ידי בני אדם ומתאר תהליך שאלות ותשובות (כמו משחק "20 שאלות"). אך איך מחשב יכול לבנות עץ כזה באופן אוטומטי מתוך טבלת נתונים גולמית?
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+                <div class="bg-slate-900/60 border border-emerald-500/20 rounded-xl p-3 space-y-1">
+                    <span class="font-bold text-amber-300 block flex items-center gap-1.5">
+                        💡 אלגוריתם "הפרד ומשול" חמדן (Greedy Divide & Conquer):
+                    </span>
+                    <p class="text-slate-300 leading-relaxed">
+                        בכל צעד, האלגוריתם בוחר את התכונה שמפצלת את הנתונים בצורה הכי "נקייה". לאחר הפיצול, הוא שולח כל קבוצת דוגמאות לענף נפרד וממשיך ברקורסיה, עד שכל הדוגמאות בעלה שייכות לאותו הסיווג.
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 border border-emerald-500/20 rounded-xl p-3 space-y-1">
+                    <span class="font-bold text-teal-300 block flex items-center gap-1.5">
+                        ⚠️ 3 תנאי העצירה הקריטיים במבחן:
+                    </span>
+                    <p class="text-slate-300 leading-relaxed">
+                        שימו לב היטב: 1. כל הדוגמאות באותה מחלקה $\to$ עלה עם התווית; 2. אין יותר תכונות לפיצול $\to$ עלה עם רוב הדוגמאות בצומת; 3. ענף נשאר ריק מדוגמאות $\to$ עלה עם תווית הרוב של צומת האב (Parent Default)!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

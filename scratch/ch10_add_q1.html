@@ -1,0 +1,355 @@
+<!-- Additional Questions Tab 10.1 (Open 1.6 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.6: הוכחה פורמלית של חסם התועלת העליון באופק אינסופי באמצעות טור הנדסי</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע פקטור ההיוון $\gamma < 1$ מבטיח כי התועלת המצטברת לעולם לא תתבדר לאינסוף, ומהו החסם המתמטי המדויק על $V(s)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>גם אם סוכן יקבל את התגמול המקסימלי האפשרי בכל צעד לנצח, הערך של התגמולים בעתיד הרחוק דועך אקספוננציאלית. תגמול בעוד 100 צעדים שווה כמעט אפס, ולכן סכום כל התגמולים האינסופיים חסום במספר סופי קבוע.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נגדיר $R_{\max} = \max_{s,a} |R(s,a)|$. התועלת המצטברת בכל מסלול $s_0, s_1, \dots$ חסומה על ידי:
+            $$V(s) = \sum_{t=0}^\infty \gamma^t R(s_t) \le \sum_{t=0}^\infty \gamma^t R_{\max} = R_{\max} \sum_{t=0}^\infty \gamma^t$$
+            זהו טור הנדסי אינסופי עם מנה $\gamma \in [0, 1)$. לפי נוסחת סכום טור הנדסי מתכנס:
+            $$\sum_{t=0}^\infty \gamma^t = \frac{1}{1 - \gamma}$$
+            לכן מתקיים החסם האוניברסלי:
+            $$|V(s)| \le \frac{R_{\max}}{1 - \gamma}$$
+            בנוסף, אם קיים תגמול מינימלי $R_{\min}$, התועלת חסומה מלמטה על ידי $\frac{R_{\min}}{1-\gamma}$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הצבת $\gamma = 1$ בנוסחה גוררת חלוקה באפס. כאשר $\gamma = 1$, הטור מתבדר לאינסוף אלא אם כן מובטח שהסוכן יגיע למצב סופג (טרמינלי) בעל תגמול 0.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>החסם $\frac{R_{\max}}{1-\gamma}$ מבטיח מרחב פתרונות קומפקטי וחסום המאפשר התכנסות מובטחת של כל אלגוריתמי התכנון הדינמי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: התנאים המאפשרים שימוש בפקטור היוון גמא שווה 1 (Undiscounted MDP)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>באילו תנאים מתמטיים מוגדרים היטב ניתן לפתור MDP עם $\gamma = 1$ באופק אינסופי מבלי שערכי התועלת יתפוצצו לאינסוף?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כאשר למשחק יש סיום ודאי (מצב טרמינלי סופג), המשחק מסתיים תמיד במספר סופי של צעדים. לאחר הסיום הסוכן אינו מקבל תגמולים נוספים, ולכן אין צורך ב"קנס זמן" $\gamma$ כדי למנוע סכומים אינסופיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>תהליך MDP עם $\gamma = 1$ נקרא <strong>Stochastic Shortest Path (SSP)</strong>. תנאי ההתכנסות ההכרחיים והמספיקים הם:<br>
+            1. קיים לפחות מצב טרמינלי סופג אחד $s_{\text{term}}$ שבו $R(s_{\text{term}}) = 0$ ו-$P(s_{\text{term}} \mid s_{\text{term}}, a) = 1$.<br>
+            2. <strong>קיום מדיניות תקינה (Proper Policy):</strong> קיימת מדיניות שבה מכל מצב התחלתי, ההסתברות להגיע למצב טרמינלי בזמן סופי שווה ל-1:
+            $$\lim_{t \to \infty} P(s_t = s_{\text{term}} \mid s_0) = 1$$
+            3. לכל מדיניות לא-תקינה (Improper Policy) שנלכדת בלולאה, התגמול המצטבר שואף ל-$-\infty$ (עלות חיובית בכל צעד), מה שמבטיח שאלגוריתם האופטימיזציה יפסול אותה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם קיים מעגל בעל תגמול חיובי עם $\gamma = 1$, הסוכן יסתובב במעגל לנצח ויצבור תועלת $+\infty$, מה שהופך את משוואת בלמן לחסרת פתרון יחיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>היוון $\gamma = 1$ חוקי ומדויק אך ורק במודלי SSP שבהם הגעה למצב סופג מובטחת בהסתברות 1 ואין מעגלים בעלי תגמול אי-שלילי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: שקילות מתמטית בין שלוש צורות הגדרת פונקציית התגמול ברשת</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בספרות פוגשים לעתים $R(s)$, לעתים $R(s,a)$, ולעתים $R(s,a,s')$. האם מדובר במודלים שונים, וכיצד ממירים ביניהם במדויק?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>תגמול שניתן במעבר ($s \to a \to s'$) תמיד יכול להיתרגם לתגמול ממוצע צפוי לפני המעבר, על ידי שקלול הסתברויות המעבר לכל המצבים הבאים האפשריים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>מעבר מ-$R(s,a,s')$ ל-$R(s,a)$ באמצעות תוחלת:</strong>
+            $$R(s, a) = \sum_{s' \in S} T(s, a, s') R(s, a, s')$$
+            2. <strong>מעבר מ-$R(s,a)$ ל-$R(s)$ תחת מדיניות נתונה $\pi$:</strong>
+            $$R^\pi(s) = \sum_{a \in A} \pi(a \mid s) R(s, a)$$
+            3. <strong>השפעה על משוואת בלמן:</strong><br>
+            משוואת בלמן תחת $R(s,a,s')$:
+            $$V(s) = \max_a \sum_{s'} T(s, a, s') [R(s, a, s') + \gamma V(s')]$$
+            משוואת בלמן תחת $R(s,a)$:
+            $$V(s) = \max_a [R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s')]$$
+            שני הניסוחים זהים אלגברית לחלוטין מכיוון שתוחלת סכום שווה לסכום התוחלות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>חישוב $R(s)$ ללא תלות במדיניות אינו אפשרי אם התגמול תלוי בבחירת הפעולה של הסוכן (למשל עלות דלק שונה לכל פעולה).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>כל צורות התגמול שקולות מתמטית לחלוטין בהסקה, וניתן להמיר ביניהן על ידי חישוב התוחלת לפי $T(s,a,s')$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: אינווריאנטיות של המדיניות האופטימלית תחת טרנספורמציה ליניארית של תגמולים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם הכפלת כל התגמולים בקבוע $c > 0$ או הוספת קבוע $b$ לכל התגמולים משנה את המדיניות האופטימלית $\pi^*$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם נעביר את כל המחירים והמשכורות מדולרים לשקלים (הכפלה ב-3.7), ההחלטה הכלכלית הנבונה ביותר נשארת בדיוק אותה החלטה. אך שימו לב: הוספת קבוע למשחק עם מצבים סופיים עשויה לעודד או להרתיע את הסוכן מסיום מהיר!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>הכפלה בסקלר חיובי $R'(s) = c \cdot R(s)$ ($c > 0$):</strong><br>
+            התועלת של כל מסלול מוכפלת בדיוק ב-$c$: $V'(s) = c \cdot V(s)$. מכיוון ש-$c > 0$, יחס הסדר בין כל שתי פעולות נשמר במדויק:
+            $$\arg\max_a Q'(s, a) = \arg\max_a [c \cdot Q(s, a)] = \arg\max_a Q(s, a)$$
+            המדיניות האופטימלית $\pi^*$ אינה משתנה לעולם!<br>
+            2. <strong>הוספת קבוע $R'(s) = R(s) + b$ באופק אינסופי ללא מצב טרמינלי:</strong><br>
+            התועלת עולה בקבוע אחיד לכל המצבים:
+            $$V'(s) = V(s) + \sum_{t=0}^\infty \gamma^t b = V(s) + \frac{b}{1 - \gamma}$$
+            היות והתוספת אחידה לכל הפעולות, המדיניות האופטימלית נשמרת.<br>
+            3. <strong>חריג קריטי במודל עם מצב טרמינלי:</strong><br>
+            אם קיימים מצבים סופיים, מספר הצעדים עד הסיום משתנה בין מסלולים. הוספת $b > 0$ מעניקה פרס על כל צעד חיים, ולכן תגרום לסוכן לדחות את סיום המשחק!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הוספת קבוע $b > 0$ בעולם עם מצב טרמינלי אינה שומרת מדיניות ועלולה להפוך סוכן שאמור לסיים במהירות לסוכן שמתחמק ממצב הסיום לנצח.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הכפלה חיובית משמרת מדיניות תמיד; הוספת קבוע משמרת מדיניות באופק אינסופי ללא מצב טרמינלי, אך משבשת מדיניות בעולם עם סיום.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: תכונת מרקוב מסדר גבוה ושיטת שרשור תמונות (Frame Stacking)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד סוכן Deep Q-Network (DQN) במשחקי וידאו (כגון פונג או ברייקאאוט) מתגבר על כך שתמונה בודדת אינה מכילה את כיוון ומהירות תנועת הכדור?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אם מראים לכם צילום סטילס בודד של כדור באוויר, אין לכם מושג אם הוא עולה, יורד, נע ימינה או שמאלה. אבל אם מראים לכם 4 תמונות עוקבות זו אחר זו, אתם רואים מיד את מסלול הכדור ומהירותו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>כאשר הסביבה היא מרקובית מסדר $k$:
+            $$P(s_{t+1} \mid s_t, s_{t-1}, \dots, s_0) = P(s_{t+1} \mid s_t, s_{t-1}, \dots, s_{t-k+1})$$
+            אנו מגדירים מצב-על חדש $S_t$ שהוא טנזור של $k$ התצפיות האחרונות:
+            $$S_t = (o_t, o_{t-1}, \dots, o_{t-k+1})$$
+            ברשת DQN של DeepMind נבחר $k=4$ פריימים עוקבים. כעת, התפלגות המעברים מקיימת את תכונת מרקוב מסדר ראשון במרחב המורחב:
+            $$P(S_{t+1} \mid S_t, a_t)$$
+            משום ש-$S_t$ מכיל מידע מספיק על הנגזרות הראשונה (מהירות) והשנייה (תאוצה) של כל האובייקטים בסביבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם ההיסטוריה הנדרשת ארוכה מאוד (למשל מפתח שנאסף לפני 1,000 צעדים), שיטת Frame Stacking קורסת עקב פיצוץ בממדי הקלט, ומחייבת שימוש ברשתות זיכרון חוזרות כגון LSTM/GRU (Recurrent MDP).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שרשור $k$ תצפיות אחרונות (Frame Stacking) ממיר מערכת לא-מרקובית מסדר $k$ ל-MDP מרקובי מלא ותקני.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 10.1 (MCQ 1.6 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.6: חסם התועלת באופק אינסופי</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">חסם עליון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        נתון MDP בעל תגמול מקסימלי $R_{\max} = 10$ לצעד, ופקטור היוון $\gamma = 0.9$. מהו החסם העליון התיאורטי על תועלת המצב $V(s)$ באופק אינסופי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>1. 10</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>2. 90</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-6')" data-correct="true" class="mcq-option-btn">
+            <span>3. 100 (לפי הנוסחה $R_{\max} / (1-\gamma) = 10 / 0.1 = 100$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-6')" class="mcq-option-btn">
+            <span>4. אינסוף $\infty$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> סכום טור הנדסי מתכנס של תגמולים מהוונים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $V(s) \le \sum_{t=0}^\infty \gamma^t R_{\max} = R_{\max}/(1-\gamma) = 10/(1-0.9) = 100$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: תנאי היוון גמא שווה 1</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">פקטור היוון</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מתי מותר להגדיר פקטור היוון $\gamma = 1$ בתהליך MDP באופק אינסופי מבלי לפגוע בהתכנסות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>1. בכל בעיה שבה התגמולים חיוביים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>2. רק כאשר מובטח שהסוכן יגיע בהסתברות 1 למצב סופג (טרמינלי) בעל תגמול 0 בזמן סופי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>3. לעולם אסור לבחור $\gamma = 1$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. רק אם מרחב הפעולות מכיל פעולה אחת בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת בעיות SSP (Stochastic Shortest Path).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> קיום מצב טרמינלי המושג בהסתברות 1 מבטיח שמספר הצעדים בעלי תגמול שאינו אפס הוא סופי, ולכן התועלת חסומה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: שינוי קנה מידה של תגמולים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אינווריאנטיות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        אם נכפיל את כל התגמולים ברשת MDP בקבוע חיובי $c > 0$ ($R'(s,a) = c \cdot R(s,a)$), מה יקרה למדיניות האופטימלית $\pi^*$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. המדיניות האופטימלית תישאר זהה לחלוטין ללא כל שינוי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>2. המדיניות תתהפך לפעולות המינימום.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>3. הסוכן יעדיף פעולות אקראיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. המדיניות תשתנה רק אם $c > 1$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> טרנספורמציה ליניארית מונוטונית עולה של ערכי Q.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כפל בסקלר חיובי אינו משנה את יחס הסדר בין הפעולות: $\arg\max_a [c \cdot Q(s,a)] = \arg\max_a Q(s,a)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: מהות תכונת מרקוב</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תכונת מרקוב</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה הפירוש המתמטי המדויק של תכונת מרקוב במודל MDP?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(s_{t+1} \mid s_t, a_t, s_{t-1}, a_{t-1}, \dots) = P(s_{t+1} \mid s_t, a_t)$ (העתיד מותנה אך ורק במצב ובפעולה הנוכחיים).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. שכל הפעולות מבוצעות בדטרמיניסטיות מוחלטת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. שתגמול הסוכן שווה תמיד להסתברות המעבר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. שאין מצבים טרמינליים בגרף.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוסר זיכרון (Memorylessness) של תהליכים מרקוביים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המצב הנוכחי $s_t$ מכיל את כל המידע הרלוונטי על העבר, ולכן היסטוריית המסלול אינה תורמת שום כוח חיזוי נוסף.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: גודל טבלת פונקציית המעברים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">טבלת מעברים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        במודל MDP בעל $|S|$ מצבים בדידים ו-$|A|$ פעולות בדידות, מהו מספר ערכי ההסתברות הדרושים להגדרת פונקציית המעברים $T(s, a, s')$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. $|S|^2 \cdot |A|$ ערכים (מטריצת מעבר בגודל $|S| \times |S|$ עבור כל פעולה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>2. $|S| \cdot |A|$ ערכים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>3. $2^{|S|} \cdot |A|$ ערכים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. $|S| + |A|$ ערכים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ממדי טבלת $T(s, a, s')$.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לכל צמד $(s, a)$ קיימת התפלגות מעבר מעל כל המצבים הבאים $s'$, ולכן גודל הטבלה הוא $|S| \times |A| \times |S|$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

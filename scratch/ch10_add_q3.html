@@ -1,0 +1,365 @@
+<!-- Additional Questions Tab 10.3 (Open 3.6 to 3.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.6: הוכחה פורמלית מלאה שאופרטור בלמן הוא העתקת כיווץ (Contraction Mapping) בנורמת מקסימום</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>הוכח כי לכל שני וקטורי תועלת $U, V \in \mathbb{R}^{|S|}$, אופרטור בלמן לאופטימליות $T^*$ מקיים $\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>העתקת כיווץ אומרת שבכל פעם שמפעילים את משוואת בלמן על שני ניחושים שונים, המרחק ביניהם מתכווץ לפחות פי $\gamma$. מכיוון ש-$\gamma < 1$, הניחושים הולכים ומתקרבים זה לזה במהירות גיאומטרית עד שהם נפגשים בנקודה אחת יחידה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נבחן מצב שרירותי $s \in S$. נניח בה"כ כי $(T^* U)(s) \ge (T^* V)(s)$.<br>
+            תהי $a^* = \arg\max_a [R(s,a) + \gamma \sum_{s'} T(s,a,s') U(s')]$. אז:
+            $$(T^* U)(s) - (T^* V)(s) = R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') U(s') - \max_a \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s') \right]$$
+            מכיוון שפעולת המקסימום גדולה או שווה לערך עבור הפעולה הספציפית $a^*$:
+            $$\le R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') U(s') - \left[ R(s, a^*) + \gamma \sum_{s'} T(s, a^*, s') V(s') \right]$$
+            איברי התגמול $R(s, a^*)$ מתקזזים:
+            $$= \gamma \sum_{s'} T(s, a^*, s') [U(s') - V(s')]$$
+            נשתמש באי-שוויון המשולש ובנורמת $L_\infty$:
+            $$\le \gamma \sum_{s'} T(s, a^*, s') |U(s') - V(s')| \le \gamma \sum_{s'} T(s, a^*, s') \|U - V\|_\infty$$
+            מכיוון ש-$T(s, a^*, \cdot)$ היא התפלגות הסתברות חוקית, $\sum_{s'} T(s, a^*, s') = 1$:
+            $$= \gamma \|U - V\|_\infty$$
+            באופן סימטרי, אם $(T^* V)(s) \ge (T^* U)(s)$, נקבל $(T^* V)(s) - (T^* U)(s) \le \gamma \|U - V\|_\infty$. לכן לכל מצב $s$:
+            $$|(T^* U)(s) - (T^* V)(s)| \le \gamma \|U - V\|_\infty$$
+            בלקיחת מקסימום על פני כל $s \in S$:
+            $$\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההוכחה נכונה בנורמת $L_\infty$ (נורמת המקסימום). בנורמות אחרות כגון $L_1$ או $L_2$, אופרטור בלמן אינו בהכרח העתקת כיווץ!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אופרטור בלמן הוא $\gamma$-כיווץ בנורמת $L_\infty$, מה שמבטיח התכנסות גיאומטרית בקצב $\gamma$ לפתרון האופטימלי לפי משפט נקודת השבת של בנך.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.7: הוכחת תנאי העצירה של בלמן (Bellman Error Stopping Criterion)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע עצירה כאשר $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1-\gamma}{2\gamma}$ מבטיחה שהמדיניות החמדנית $\pi$ הנגזרת מ-$V_{k+1}$ מקיימת $\|V^\pi - V^*\|_\infty < \epsilon$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הסוכן לא מכיר את $V^*$ האמיתי מראש, ולכן הוא לא יכול למדוד את המרחק אליו. הוא יכול למדוד רק כמה הערכים השתנו בין האיטרציה הנוכחית לקודמתה. תנאי העצירה מתרגם את השינוי הנמדד בין שתי איטרציות לחסם מובטח על המרחק מהפתרון המושלם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>קשר בין מרחק עוקב למרחק מהאופטימום:</strong><br>
+            נפתח לפי אי-שוויון המשולש ותכונת הכיווץ:
+            $$\|V_{k+1} - V^*\|_\infty \le \sum_{j=1}^\infty \|V_{k+j+1} - V_{k+j}\|_\infty \le \sum_{j=1}^\infty \gamma^j \|V_{k+1} - V_k\|_\infty$$
+            $$= \frac{\gamma}{1 - \gamma} \|V_{k+1} - V_k\|_\infty$$
+            2. <strong>הערכת איבוד התועלת של המדיניות הנגזרת $\pi$:</strong><br>
+            ידוע שחסם איבוד התועלת של מדיניות חמדנית ביחס לקירוב $V_{k+1}$ הוא:
+            $$\|V^\pi - V^*\|_\infty \le \frac{2\gamma}{1 - \gamma} \|V_{k+1} - V^*\|_\infty \le \frac{2\gamma}{1 - \gamma} \left( \frac{\gamma}{1 - \gamma} \|V_{k+1} - V_k\|_\infty \right)$$
+            ובניסוח ישיר של בלמן: אם נדרוש $\|V_{k+1} - V^*\|_\infty \le \frac{\epsilon(1-\gamma)}{2\gamma}$, מובטח ש-$V^\pi$ תהיה $\epsilon$-אופטימלית:
+            $$\|V^\pi - V^*\|_\infty \le \epsilon$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>עצירה פשוטה כאשר $\|V_{k+1} - V_k\|_\infty < \epsilon$ ללא תיקון המכנה $(1-\gamma)$! כאשר $\gamma = 0.99$, המרחק ל-$V^*$ גדול פי 100 מהשינוי העוקב, ועצירה כזו תגרום לשגיאה ענקית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>פקטור התיקון $\frac{1-\gamma}{\gamma}$ או $\frac{1-\gamma}{2\gamma}$ חיוני לקביעת תנאי עצירה אמין שמונע עצירה מוקדמת ככל ש-$\gamma$ קרוב ל-1.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.8: איטרציית מדיניות מותאמת (Modified Policy Iteration - MPI) ויתרונה הפרקטי</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד משלב אלגוריתם Modified Policy Iteration (Puterman & Shin 1978) את יתרונותיהם של VI ו-PI תוך הימנעות מהחסרונות של שניהם?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>איטרציית מדיניות רגילה (PI) מבזבזת זמן עצום על היפוך מטריצה כדי לחשב את הערך המדויק של מדיניות גרועה בשלבים הראשונים. MPI אומר: למה לחשב הכל עד הסוף? נבצע רק 5-10 צעדי החלקה מהירים, נשפר את המדיניות, ונמשיך הלאה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>במקום לפתור $V^{\pi_k} = (I - \gamma P^{\pi_k})^{-1} R^{\pi_k}$ בזמן $O(|S|^3)$ בכל סיבוב:<br>
+            1. <strong>שלב שיפור המדיניות (Policy Improvement):</strong>
+            $$\pi_{k+1}(s) = \arg\max_{a \in A} \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V_k(s') \right]$$
+            2. <strong>שלב הערכה חלקי (Truncated Evaluation):</strong><br>
+            מפעילים את אופרטור בלמן הליניארי של המדיניות החדשה $T^{\pi_{k+1}}$ מספר קבוע $m$ פעמים בלבד:
+            $$V_{k+1} = (T^{\pi_{k+1}})^m V_k$$
+            כל צעד כזה לוקח $O(|S|^2)$ בלבד במקום $O(|S|^3)$.<br>
+            - אם $m = 1$: האלגוריתם מתנוון ל-Value Iteration רגיל.<br>
+            - אם $m \to \infty$: האלגוריתם מתנוון ל-Policy Iteration מלא.<br>
+            עבור ערכי ביניים (כגון $m \in [5, 20]$), MPI מציג זמני ריצה מהירים בפקטורים רבים מכל שיטה אחרת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התכנסות MPI מובטחת מתמטית לכל בחירה של $m \ge 1$ בזכות העובדה שאופרטור ההערכה החלקי הוא מונוטוני ומכווץ.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Modified Policy Iteration הוא האלגוריתם הדומיננטי ביישומים תעשייתיים כיוון שהוא מונע היפוכו של מטריצות ענקיות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.9: איטרציות ערך אסינכרוניות וסריקה מתועדפת (Prioritized Sweeping)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע עדכון סינכרוני של כל המצבים ברשת מבזבז משאבי חישוב, וכיצד Prioritized Sweeping מייעל את התהליך פי עשרות מונים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בעולם גדול, תגמול חדש (למשל מציאת אוצר) משפיע מיד רק על המשבצות הסמוכות אליו. אין טעם לעדכן משבצות הנמצאות בקצה השני של המפה שעדיין לא מודעות אליו. סריקה מתועדפת מעדכנת קודם את המצבים שערכם צפוי להשתנות הכי הרבה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>ב-Prioritized Sweeping מנהלים תור עדיפויות (Max-Priority Queue) של מצבים לפי <strong>שגיאת בלמן המקומית (Bellman Residual)</strong>:
+            $$\Delta(s) = \left| V(s) - \max_a \left[ R(s, a) + \gamma \sum_{s'} T(s, a, s') V(s') \right] \right|$$
+            1. בכל שלב, שולפים את המצב $s$ בעל $\Delta(s)$ המקסימלי מראש התור.<br>
+            2. מעדכנים את $V(s)$ לפי משוואת בלמן (השגיאה שלו מתאפסת).<br>
+            3. לכל מצב קודם $p$ שיכול להוביל ל-$s$ ($T(p, a, s) > 0$): מחשבים את תרומת השינוי ב-$V(s)$ לשגיאת בלמן של $p$. אם השינוי עולה על סף $\theta$, מכניסים את $p$ לתור העדיפויות עם העדיפות החדשה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>תקורת הניהול של תור העדיפויות (עץ בינארי / ערימה בגודל $|S|$) דורשת $O(\log |S|)$ לכל שליפה. אם הגרף צפוף מאוד, התקורה עלולה לקזז את החיסכון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Prioritized Sweeping מפיץ גלי מידע מהתגמולים אחורה ומאיץ את ההתכנסות פי סדרי גודל בגרפים דלילים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.10: הוכחת סופיות ההתכנסות של Policy Iteration והיעדר לולאות אינסופיות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוכיחים שאלגוריתם Policy Iteration חייב להתכנס למדיניות אופטימלית במספר סופי של צעדים ולעולם אינו יכול להיכנס ללולאה אינסופית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>יש מספר סופי של תוכניות פעולה אפשריות. בכל צעד, האלגוריתם מוצא תוכנית שהיא strictly טובה יותר מקודמתה. מכיוון שאי אפשר להשתפר בלי סוף ומכיוון שאי אפשר לחזור לתוכנית גרועה שכבר נפסלה, התהליך חייב להסתיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>מרחב מדינויות סופי:</strong><br>
+            עבור מרחב מצבים סופי $S$ ומרחב פעולות סופי $A$, מספר המדינויות הדטרמיניסטיות האפשריות הוא בדיוק $|A|^{|S|}$ (מספר סופי).<br>
+            2. <strong>מונוטוניות קפדנית:</strong><br>
+            לפי משפט שיפור המדיניות, לכל איטרציה $k$:
+            $$V^{\pi_{k+1}}(s) \ge V^{\pi_k}(s) \quad \forall s \in S$$
+            יתרה מכך, כל עוד $\pi_k$ אינה אופטימלית, קיים לפחות מצב אחד $s$ שבו מתקיים אי-שוויון חזק:
+            $$V^{\pi_{k+1}}(s) > V^{\pi_k}(s)$$
+            3. <strong>מניעת מעגלים (No Cycles):</strong><br>
+            מכיוון שהתועלת עולה באופן מונוטוני קפדני (במובן של וקטור התועלות תחת סדר חלקי שבו לפחות רכיב אחד גדל), לא ייתכן שנגיע אי פעם למדיניות שכבר נבדקה קודם ($\pi_m \neq \pi_k$ לכל $m > k$).<br>
+            לכן, האלגוריתם חייב להסתיים במספר צעדים שאינו עולה על $|A|^{|S|}$, והסיום מתרחש כאשר $\pi_{k+1} = \pi_k$, כלומר כאשר המדיניות היא אופטימלית לחלוטין $\pi^*$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>למרות שהחסם הגרוע ביותר הוא $|A|^{|S|}$, במציאות PI מתכנס במספר צעדים פולינומי קטן ביותר (לרוב עשרות בודדות של איטרציות בלבד אפילו עבור אלפי מצבים!).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מונוטוניות קפדנית במרחב מדינויות סופי מבטיחה מתמטית התכנסות מדויקת ללא שגיאת קירוב במספר צעדים סופי.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 10.3 (MCQ 3.6 to 3.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.6: קבוע הכיווץ של אופרטור בלמן</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">כיווץ בלמן</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו קבוע הכיווץ של אופרטור בלמן לאופטימליות $T^*$ בנורמת המקסימום $\| \cdot \|_\infty$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. פקטור ההיוון $\gamma$ (כלומר $\|T^* U - T^* V\|_\infty \le \gamma \|U - V\|_\infty$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>2. $\gamma^2$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>3. $1 / (1 - \gamma)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>4. $R_{\max} \cdot \gamma$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> העתקת כיווץ של אופרטור בלמן.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שסכום ההסתברויות בכל שורה הוא 1, המרחק בין שני וקטורי תועלת מתכווץ בדיוק ביחס של פקטור ההיוון $\gamma$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.7: תנאי העצירה של בלמן באיטרציית ערך</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תנאי עצירה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באלגוריתם איטרציית ערך (Value Iteration), כדי להבטיח ששגיאת התועלת מהאופטימום תהיה לכל היותר $\epsilon$ ($\|V_{k+1} - V^*\|_\infty \le \epsilon$), מתי יש לעצור את האיטרציות?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כאשר השינוי העוקב מקיים $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1 - \gamma}{\gamma}$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>2. כאשר השינוי העוקב מקיים $\|V_{k+1} - V_k\|_\infty < \epsilon$ ללא תלות ב-$\gamma$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>3. כאשר כל התועלות הופכות לחיוביות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>4. לאחר 100 איטרציות בדיוק.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסם השגיאה של בלמן עבור סדרות מתכנסות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> היות והטור ההנדסי מצטבר, השגיאה מהאופטימום חסומה על ידי $\frac{\gamma}{1-\gamma} \|V_{k+1} - V_k\|_\infty$, ולכן דרוש סף של $\epsilon \frac{1-\gamma}{\gamma}$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.8: מהות Modified Policy Iteration</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">MPI</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        במה שונה אלגוריתם Modified Policy Iteration (MPI) מ-Policy Iteration סטנדרטי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. שלב הערכת המדיניות אינו פותר מערכת משוואות מלאה אלא מבצע מספר קבוע $m$ של איטרציות בלמן חלקיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>2. הוא משתמש בערכי פעולות אקראיות בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>3. הוא פועל ללא פקטור היוון כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>4. הוא אינו משפר את המדיניות לעולם.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חיסכון חישובי בשלב ההערכה ב-MPI.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> MPI קוטע את שלב ההערכה לאחר מספר קבוע של החלקות, ובכך חוסך את עלות היפוך המטריצה $O(|S|^3)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.9: עקרון הפעולה של Prioritized Sweeping</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Prioritized Sweeping</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        לפי איזה קריטריון קובע אלגוריתם Prioritized Sweeping את סדר עדכון המצבים?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. לפי גודל שגיאת בלמן המקומית (Bellman Residual) – מצבים שערכם צפוי להשתנות הכי הרבה מעודכנים ראשונים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>2. לפי סדר אלפביתי של שמות המצבים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>3. לפי מספר הפעולות האפשריות בכל מצב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>4. בסדר אקראי לחלוטין.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מיקוד משאבי החישוב במקומות בעלי השינוי הגדול ביותר.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> תור עדיפויות מנוהל לפי שגיאת בלמן כדי להפיץ שינויי תועלת באופן ממוקד אחורה מהמטרות.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.10: סופיות ההתכנסות של Policy Iteration</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">התכנסות סופית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם Policy Iteration מובטח להתכנס למדיניות האופטימלית המדויקת במספר צעדים סופי, בניגוד ל-Value Iteration?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. מכיוון שמספר המדינויות הדטרמיניסטיות הוא סופי ($|A|^{|S|}$) וכל איטרציה מביאה לשיפור מונוטוני קפדני.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>2. מכיוון שפקטור ההיוון $\gamma$ מתאפס בסוף.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>3. כי הוא בודק רק מצב יחיד בכל פעם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>4. כי פונקציית התגמול אינה מוגבלת.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> סופיות מרחב החיפוש ב-PI.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאין מעגלים והמרחב סופי, האלגוריתם חייב להגיע למדיניות שלא ניתן לשפרה עוד, שהיא $\pi^*$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

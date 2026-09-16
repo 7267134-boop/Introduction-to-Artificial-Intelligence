@@ -1,0 +1,265 @@
+<!-- Additional Questions Tab 7.1 (Open 1.7 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: מדוע שלילת משפט שקילויות $(A \Leftrightarrow B)$ מניבה שתי פסוקיות CNF עצמאיות ולא פסוקית יחידה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>שקילות לוגית $A \Leftrightarrow B$ מוגדרת כגרירה דו-כיוונית $(A \Rightarrow B) \land (B \Rightarrow A)$. מה קורה בעת שלילתה והמרתה ל-CNF?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>שקילות פירושה ששני המשתנים מקבלים את אותו ערך אמת (שניהם T או שניהם F). שלילתה פירושה שהם נבדלים בערכם – אחד T והשני F (קשר XOR). ב-CNF קשר XOR מיוצג בדיוק על ידי שתי פסוקיות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. ביטול שקילות: $\neg [(\neg A \lor B) \land (\neg B \lor A)]$.<br>
+            2. דה-מורגן על ה-AND הראשי: $\neg(\neg A \lor B) \lor \neg(\neg B \lor A) \equiv (A \land \neg B) \lor (B \land \neg A)$.<br>
+            3. פילוג ה-OR על פני ה-AND: מייצר $(A \lor B) \land (\neg A \lor \neg B)$.<br>
+            אלו הן שתי פסוקיות קוניונקטיביות טהורות: הפסוקית הראשונה דורשת שלפחות אחד מהם יתקיים, והשנייה דורשת שלפחות אחד מהם ישלל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הטעות הנפוצה היא לשלול שקילות כאילו הייתה גרירה חד-כיוונית, מה שמוביל לאיבוד חצי ממרחב המודלים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שלילת שקילות היא קשר XOR, ומחייבת בדיוק שתי פסוקיות ב-CNF: $(A \lor B) \land (\neg A \lor \neg B)$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: כיצד נמנעת התפוצצות אקספוננציאלית בגודל הנוסחה במהלך המרת CNF (טרנספורמציית Tseitin)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כאשר מיישמים חוקי פילוג ישירים על פסוק כמו $(A_1 \land B_1) \lor (A_2 \land B_2) \lor \dots \lor (A_n \land B_n)$, מספר הפסוקיות גדל ל-$2^n$. כיצד פותרים זאת סולברים תעשייתיים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>טרנספורמציית Tseitin מוסיפה משתנה עזר חדש לכל תת-שער לוגי בעץ הנוסחה, ובכך ממירה את בעיית השקילות הלוגית (Equivalence) לשקילות ספיקות (Equisatisfiability) בגודל ליניארי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור תת-ביטוי $C = A \land B$, מגדירים משתנה חדש $x$ וכופים $x \Leftrightarrow (A \land B)$, השקול ל-3 פסוקיות קצרות: $(\neg x \lor A) \land (\neg x \lor B) \land (x \lor \neg A \lor \neg B)$. בדרך זו גודל הנוסחה ב-CNF נשאר $O(n)$ ביחס לגודל המקורי, במחיר הוספת $O(n)$ משתנים חדשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הנוסחה המתקבלת מ-Tseitin אינה שקולה לוגית לנוסחה המקורית (כי נוספו משתנים חדשים), אך היא ספיקה אם ורק אם הנוסחה המקורית ספיקה (Equisatisfiable), וזה בדיוק מה שרזולוציה וסולברי SAT דורשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>טרנספורמציית צייטין ממירה כל פסוק ל-CNF בגודל ליניארי $O(n)$ ומבטיחה שסולבר ה-SAT לא ייחנק מהתפוצצות פילוגים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: מהו אלגוריתם DPLL וכיצד הוא משלב Unit Propagation ו-Pure Symbol Elimination?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>במקום סריקה עיוורת בעץ החיפוש הבוליאני, כיצד DPLL מנצל את המבנה הפנימי של פסוקיות ה-CNF להאצת מציאת השמה מספקת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>DPLL הוא חיפוש לעומק (DFS) עם שני מנגנוני קיצוץ גאוניים: כפיית הצבה מיידית לפסוקיות עם ליטרל יחיד, והצבה מיידית למשתנים המופיעים בכל בסיס הידע במופע יחיד (רק חיובי או רק שלילי).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Unit Clause Heuristic:</strong> פסוקית המכילה ליטרל בודד שלא הושם (למשל $L$). כדי לספק את הנוסחה חייבים לקבוע $L=True$. זה מוביל לתגובת שרשרת (Unit Propagation / BCP) שמקצרת פסוקיות אחרות.<br>
+            2. <strong>Pure Symbol Heuristic:</strong> משתנה שמופיע עם אותו סימן בכל הפסוקיות שטרם סופקו מוצב מיד בערך המקיים אותו, שכן הצבה זו לעולם אינה יכולה להפוך פסוקית לשקרית.<br>
+            3. אם אין יחידות או טהורים – בוחרים משתנה לפי היוריסטיקה ומפצלים (Branching).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>מציאת Pure Symbols דורשת תחזוקת מונים שיכולה להאט את הלולאה הפנימית. סולברים מודרניים רבים מוותרים על Pure Symbols ומתמקדים ב-Two Watched Literals ו-BCP מהיר במיוחד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>DPLL הוא הבסיס לכל פותרי ה-SAT המודרניים, ו-Unit Propagation מבצעת עד 90% מכלל ההשמות בחיפוש.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: מדוע רזולוציה על זוג פסוקיות המכילות יותר מליטרל מנוגד אחד אינה תקפה כהוכחת סתירה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>נניח שנתונות הפסוקיות $(A \lor B)$ ו-$(\neg A \lor \neg B)$. מדוע ביטול בו-זמני של $A$ ושל $B$ לקבלת הפסוקית הריקה $\square$ מהווה שגיאה לוגית פטאלית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כלל הרזולוציה אומר: "אם באחת הפסוקיות $X$ חייב להתקיים ובשנייה הוא שלול, אזי לפחות אחד מהליטרלים האחרים חייב להתקיים". אם מבטלים שני משתנים בבת אחת, אנו מניחים ששניהם סותרים זה את זה בו-זמנית, בעוד שייתכן שאחד מהם אמיתי והשני שקרי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נסתכל על ההשמה: $A=True, B=False$.<br>
+            • הפסוקית הראשונה: $A \lor B = True \lor False = True$.<br>
+            • הפסוקית השנייה: $\neg A \lor \neg B = False \lor True = True$.<br>
+            שתי הפסוקיות ספיקות לחלוטין יחד! אם נבצע רזולוציה על שניהם בבת אחת ונקבל $\square$, נסיק בטעות שהמערכת סותרת, מה ששובר את תכונת הנאותות (Soundness) של הלוגיקה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>רזולוציה חוקית מבטלת תמיד **ליטרל יחיד בלבד**: רזולוציה על $A$ תיתן $(B \lor \neg B) \equiv True$ (טאוטולוגיה חסרת ערך), ורזולוציה על $B$ תיתן $(A \lor \neg A) \equiv True$. אף אחת מהן אינה מייצרת סתירה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה מתבצעת על ליטרל בודד בכל צעד. ביטול כפול פוגע בנאותות וגוזר סתירה שקרית.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 7.1 (MCQ 1.7 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: שלילת קשר שקילות ב-CNF</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שקילויות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי התוצאה התקינה של המרת הפסוק השלול $\neg(P \Leftrightarrow Q)$ לצורת פסוקיות CNF?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. שתי הפסוקיות: $(P \lor Q) \land (\neg P \lor \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>2. פסוקית יחידה: $(P \land \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>3. ארבע פסוקיות: $(\neg P \lor Q) \land (P \lor \neg Q) \land (P \lor Q) \land (\neg P \lor \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. הפסוקית הריקה $\square$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שלילת שקילות פירושה קשר XOR ($P$ שונה מ-$Q$).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $\neg(P \Leftrightarrow Q) \equiv (P \land \neg Q) \lor (\neg P \land Q)$. פילוג ה-OR על ה-AND מניב בדיוק: $(P \lor Q) \land (\neg P \lor \neg Q)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: יתרון טרנספורמציית Tseitin</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">CNF מתקדם</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע מעדיפים פותרי SAT תעשייתיים להשתמש בטרנספורמציית Tseitin במקום בהמרת CNF קלאסית מבוססת פילוג?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>1. מכיוון שהיא מבטלת את הצורך באלגוריתם DPLL.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>2. מכיוון שהיא מונעת התפוצצות אקספוננציאלית בגודל הנוסחה ומייצרת CNF בגודל ליניארי $O(N)$ באמצעות הוספת משתני עזר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>3. מכיוון שהיא הופכת כל בעיית SAT לבעיה בזמן פולינומי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. מכיוון שהיא מסלקת את כל משתני השלילה מהנוסחה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פילוג של נוסחאות DNF עמוקות מייצר $2^k$ פסוקיות. צייטין ממיר כל צומת בעץ למשתנה חדש ושומר על גודל ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הטרנספורמציה שומרת על Equisatisfiability ומאפשרת בדיקת ספיקות מהירה ללא ניפוח מעריכי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: פעולת Unit Propagation באלגוריתם DPLL</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">DPLL</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מתבצע שלב ה-Unit Propagation כאשר בסיס הידע מכיל את הפסוקית היחידה $(P)$ לצד הפסוקית $(\neg P \lor Q \lor R)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. המשתנה $P$ מוצב מיד כ-True, הליטרל $\neg P$ נמחק מהפסוקית השנייה, והיא מתקצרת ל-$(Q \lor R)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. שתי הפסוקיות נמחקות יחד מיד ללא כל שינוי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. המשתנה $Q$ נבחר כפיצול אקראי בעץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. האלגוריתם מכריז על סתירה מיידית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פסוקית יחידה (Unit Clause) כופה הצבה הכרחית אחת בלבד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$(P)$ חייב להיות True, הליטרל $\neg P$ בפסוקית השנייה הופך ל-False ונמחק מה-OR, מה שמקצר אותה ל-$(Q \lor R)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: תכונת ה-Refutation-Completeness של רזולוציה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שלמות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי המשמעות המדויקת של הטענה כי "אלגוריתם הרזולוציה הוא Refutation-Complete אך אינו Complete לגזירה ישירה"?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>1. רזולוציה יכולה לפעול רק אם הפסוקיות מנוסחות בלוגיקה מסדר ראשון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>2. רזולוציה אינה מסוגלת להוכיח סתירות בבסיסי ידע גדולים מ-10 פסוקיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>3. אם קבוצת פסוקיות אינה ספיקה, רזולוציה תמיד תצליח לגזור את הפסוקית הריקה $\square$; אך מתוך בסיס ידע $KB = \{P\}$, רזולוציה ישירה אינה יכולה לייצר טאוטולוגיות נגררות כמו $(P \lor Q)$ ללא הוספת שלילתן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. רזולוציה היא שלמה רק אם מוותרים על שלב ה-CNF.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שלמות להפרכה לעומת גזירה גנרטיבית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כלל הרזולוציה רק מצמצם ליטרלים מנוגדים. הוא אינו יכול להמציא ליטרלים חדשים שאינם בבסיס הידע (כמו הרחבה ל-$P \lor Q$). לכן יש לשלול את הטענה המבוקשת: $KB \land \neg(P \lor Q) \equiv \{P\} \land \{\neg P\} \land \{\neg Q\}$, ומרזולוציה בין $P$ ל-$\neg P$ מקבלים מיד $\square$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+        </div>
+    </details>
+</div>

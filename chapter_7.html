@@ -413,66 +413,40 @@
             const parent = btn.closest('.mcq-card');
             if (!parent) return;
 
-            // Disable all option buttons in this question
-            const allBtns = parent.querySelectorAll('.mcq-option-btn');
-            allBtns.forEach(b => {
-                b.disabled = true;
-                b.classList.remove('hover:border-blue-300', 'hover:bg-slate-50');
-            });
-
-            // Mark clicked button
             if (isCorrect) {
-                btn.classList.add('correct-opt');
-                const badge = document.createElement('span');
-                badge.className = 'text-emerald-600 font-black text-sm mr-2';
-                badge.textContent = '✓ נכון!';
-                btn.appendChild(badge);
-            } else {
-                btn.classList.add('wrong-opt');
-                const badge = document.createElement('span');
-                badge.className = 'text-rose-600 font-black text-sm mr-2';
-                badge.textContent = '✗ שגוי';
-                btn.appendChild(badge);
-
-                // Highlight correct button
-                allBtns.forEach(b => {
-                    if (b.getAttribute('data-correct') === 'true') {
-                        b.classList.add('correct-opt');
-                        const cBadge = document.createElement('span');
-                        cBadge.className = 'text-emerald-600 font-bold text-xs mr-2';
-                        cBadge.textContent = 'תשובה נכונה ✓';
-                        b.appendChild(cBadge);
-                    }
+                const buttons = parent.querySelectorAll('.mcq-option-btn');
+                buttons.forEach(b => {
+                    b.disabled = true;
+                    b.classList.remove('hover:bg-slate-50', 'hover:border-slate-300', 'hover:border-blue-300');
                 });
-            }
 
-            // Open explanation accordion automatically
-            const explanation = parent.querySelector('.mcq-explanation');
-            if (explanation) {
-                explanation.open = true;
-                // Typeset math in explanation
-                if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
-                    MathJax.typesetPromise([explanation]).catch(e => console.error(e));
+                btn.classList.add('correct-opt');
+                if (!btn.querySelector('.badge-feedback')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'text-emerald-600 font-bold mr-2 badge-feedback';
+                    badge.textContent = 'ג“ ׳×׳©׳•׳‘׳” ׳ ׳›׳•׳ ׳”!';
+                    btn.appendChild(badge);
+                }
+
+                const explanation = parent.querySelector('.mcq-explanation');
+                if (explanation) {
+                    explanation.open = true;
+                    if (window.MathJax && typeof MathJax.typesetPromise === 'function') {
+                        MathJax.typesetPromise([explanation]).catch(err => console.error(err));
+                    }
+                }
+            } else {
+                btn.disabled = true;
+                btn.classList.add('wrong-opt');
+                if (!btn.querySelector('.badge-feedback')) {
+                    const badge = document.createElement('span');
+                    badge.className = 'text-rose-600 font-bold mr-2 badge-feedback';
+                    badge.textContent = 'ג— ׳©׳’׳•׳™ (׳ ׳¡׳• ׳©׳•׳‘)';
+                    btn.appendChild(badge);
                 }
             }
         }
-
-        // Handle keyboard Esc to close modal
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') {
-                closeQuestionsModal();
-            }
-        });
-
-        // Expose functions to window
-        window.showTab = showTab;
-        window.toggleSidebar = toggleSidebar;
-        window.showQuestions = showQuestions;
-        window.closeQuestionsModal = closeQuestionsModal;
-        window.switchModalTab = switchModalTab;
-        window.handleOptionClick = handleOptionClick;
     </script>
-    <script src="theme-manager.js"></script>
 </head>
 
 <body class="text-slate-800 h-screen flex overflow-hidden">
@@ -559,9 +533,14 @@
             <div class="nav-group-title">סיכום ואינדקס מושגים</div>
 
             <!-- Tab 6: Summary & Master Cheat Sheet -->
-            <div class="relative group/nav mb-1">
+                        <div class="relative group/nav mb-1">
                 <button onclick="showTab('tab-6')" id="btn-tab-6" class="nav-btn">
-                    <span>📖 7.6 צ'יט-שיט מאסטר, השוואות וסיכום הקורס</span>
+                    <span>נ“ 7.6 ׳¦'׳™׳˜-׳©׳™׳˜ ׳׳׳¡׳˜׳¨, ׳׳™׳׳•׳ ׳׳•׳ ׳—׳™׳ ׳•׳’׳©׳¨</span>
+                </button>
+                <button onclick="showQuestions('tab-6', '7.6 ׳¦\'׳™׳˜-׳©׳™׳˜ ׳׳׳¡׳˜׳¨, ׳׳™׳׳•׳ ׳׳•׳ ׳—׳™׳ ׳•׳’׳©׳¨', event)"
+                    class="absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-slate-800/90 hover:bg-blue-600 text-slate-400 group-hover/nav:text-slate-200 hover:text-white flex items-center justify-center text-xs font-bold transition-all border border-slate-700/60 shadow-sm cursor-pointer z-10"
+                    title="׳©׳׳׳•׳× ׳•׳×׳¨׳’׳•׳ ׳™׳—׳™׳“׳” 7.6">
+                    ג“
                 </button>
             </div>
         </div>
@@ -665,6 +644,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: לפרק לוגיקה לגורמים ולהבין את הרזולוציה שמאחורי הקלעים</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! ברוכים הבאים לפרק 7. תחשיב הפסוקים נראה במבט ראשון כמו אלגברה בוליאנית פשוטה, אבל בעולם ה-AI הוא משמש כמנוע היסק חיוני לקבלת החלטות פורמלית. המטרה כאן אינה רק למלא טבלת אמת ידנית של 8 או 16 שורות, אלא להבין איך מחשב יכול להוכיח טענות מורכבות ללא צורך בסריקה אקספוננציאלית. נלמד כיצד המרת CNF פועלת בדיוק כמו פירוק לגורמים באלגברה, וכיצד רזולוציית הפרכה (Refutation Resolution) מאפשרת לסוכן להניח את שלילת היעד ולהגיע לסתירה (פסוקית ריקה $\square$) ביעילות מפתיעה.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: אנלוגיית חקירת הבלש בבית המשפט</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            תארו לעצמכם חוקר משטרה המציג שתי עדויות: "או שהחשוד היה בבנק, או שהוא היה ברכבת". העד השני מוכיח מעל לכל ספק: "החשוד לא היה ברכבת". כלל הרזולוציה "מבטל" את האפשרות של הרכבת ומותיר מסקנה ודאית בלתי ניתנת לערעור: <strong>החשוד היה בבנק!</strong> רזולוציית הפרכה פועלת בדיוק כך: מניחים את ההפך ממה שרוצים להוכיח, ואם כל הדרכים מובילות לסתירה מוחלטת – הטענה המקורית נכונה בוודאות מתמטית.
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: The Core Exercise Presentation -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -1014,6 +1016,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: מנועי SAT מודרניים – מתיאוריה שלמות לביצועי שיא</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! בעיית SAT היא בעיית ה-NP-Complete הראשונה שהוכחה בהיסטוריה, אך באופן מדהים, פותרי SAT מודרניים פותרים היום בעיות תעשייתיות עם מיליוני משתנים! איך זה ייתכן? בזכות שלושה עקרונות פשוטים שהופכים את החיפוש העיוור למדויק: סיום מוקדם, ליטרלים טהורים (Pure Symbols) ופסוקיות יחידה (Unit Clauses) באלגוריתם DPLL. בנוסף, נכיר את WalkSAT – גישת חיפוש מקומי מבריקה שמוותרת על ודאות של 100% תמורת מהירות שיא, ואת עולם פסוקיות הורן שבו הכל נפתר בזמן ליניארי מוחלט.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: אנלוגיית מילוי לוח סודוקו</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            פתרון נוסחת CNF בעזרת DPLL דומה להפליא לפתרון סודוקו: כשרואים שורה שבה חסר רק מספר יחיד (פסוקית יחידה), לא מנחשים – משבצים אותו מיד! אם יש מספר שאין לגביו שום הגבלה סותרת (Pure Symbol), מציבים אותו מיד. רק כאשר אין ברירה, מנחשים השמה ובודקים. זו הסיבה ש-DPLL יעיל באלפי מונים מטבלאות אמת.
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: Nuclear Agent Puzzle Setup -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -1296,6 +1321,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: קופצים מדרגה לתחשיב היחסים מסדר ראשון (FOL)</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! תחשיב הפסוקים סובל ממגבלה קריטית: הוא רואה את העולם כאוסף עובדות מנותקות (P, Q, R) ואינו מסוגל לדבר על אובייקטים, יחסים ותכונות משותפות. בתחשיב היחסים (FOL) אנחנו מקבלים כוח ביטוי עצום: קבועים, פונקציות, פרדיקטים וכמתים ($\forall, \exists$). כאן מסתתרות מלכודות המבחן הקלאסיות ביותר של הקורס – למשל מדוע $\forall$ תמיד הולך יד ביד עם גרירה ($\Rightarrow$), ומדוע שימוש ב-$\land$ עם כמת כולל הוא אסון סמנטי שגורם לקריסת הטענה.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: שאילתת SQL במסד נתונים</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            תחשבו על כמת כולל $\forall x [Student(x) \Rightarrow Smart(x)]$ כמו שאילתת סינון: "לכל שורה בטבלה, <em>אם</em> העמודה היא סטודנט, <em>אז</em> הוא חכם". אם נחליף את הגרירה ב-AND, נקבל טענה מגוחכת: "כל דבר ביקום הוא גם סטודנט וגם חכם" (כולל השולחן, החתול והטוסטר!).
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: The Murder Mystery Formulation -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -1600,6 +1648,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: אמנות ההאחדה (Unification) ושרשור כללים</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! כדי לחבר בין כללים מופשטים לעובדות קונקרטיות בעולם, אנו זקוקים למנגנון שמוצא את ה"מכנה המשותף" בין ביטויים עם משתנים. מנגנון זה נקרא האחדה (Unification), ותוצאתו היא ה-MGU (Most General Unifier) – ההצבה המינימלית הכללית ביותר שהופכת שני ביטויים לזהים. נלמד ליישם אותו בשרשור קדימה (Forward Chaining) המונחה על ידי עובדות קיימות, ובשרשור אחורה (Backward Chaining) המונחה על ידי שאלות ויעדים.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: התאמת מפתח למנעול</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            אם יש לכם כלל: "כל מי שאוכל תפוח הוא בריא", ונתון ש"דני אוכל תפוח", ההאחדה היא המנגנון שמזהה שניתן להציב $x = \text{Danny}$. ה-Occur Check מוודא שלא ננסה להציב מפתח בתוך עצמו ($x = f(x)$), מה שהיה גורם ללולאה אינסופית בייצור ביטויים.
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: The Room Gazer Puzzle (Exercise 4) -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -1857,6 +1928,29 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: הפסגה הלוגית – 8 צעדי ההמרה ל-CNF וסקולמיזציה</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! הגענו לנושא הנחשב למאתגר ביותר בפרק 7 – רזולוציה בתחשיב היחסים. כדי להפעיל רזולוציה על משפטי FOL, עלינו לעבור תהליך המרה קפדני בן 8 שלבים: מסילוק גרירות, דרך דחיפת שלילות פנימה, סטנדרטיזציה של שמות משתנים, סקולמיזציה (Skolemization) מדויקת – קבועים מול פונקציות סקולם לפי הכמתים הקודמים להם – השמטת כמתים כוללים, ופילוגים. נתרגל שלב אחר שלב עד להבנה עיוורת של כל שלב.
+                        </p>
+                    </div>
+
+                    <!-- Intuition Box: Eye-Level Analogy -->
+                    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 border border-blue-200/80 mb-8 space-y-3">
+                        <h4 class="text-base font-extrabold text-blue-900 flex items-center gap-2">
+                            <span>💡</span>
+                            <span>אינטואיציה בגובה העיניים: קבוע סקולם מול פונקציית סקולם</span>
+                        </h4>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            אם נאמר: "לכל אדם יש לב" ($\forall x \exists y Heart(y, x)$), האם לכולם יש את אותו לב משותף? ברור שלא! הלב תלוי באדם הספציפי, ולכן מחליפים את $y$ ב<strong>פונקציית סקולם</strong> $f(x)$. לעומת זאת, אם הטענה היא "קיים מישהו שהוא נשיא" ($\exists x President(x)$), ה-$x$ אינו תלוי באף משתנה אחר, ולכן הוא מוחלף ב<strong>קבוע סקולם</strong> $C_1$.
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: Skolemization & Equisatisfiability -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -2141,6 +2235,18 @@
                         </p>
                     </div>
                 </div>
+                    <!-- Welcome Box / Tutor Intro Note -->
+                    <div class="welcome-box p-6 rounded-2xl mb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-2xl">👋</span>
+                            <h3 class="text-lg font-black text-blue-950">דברי המורה הפרטי: צ'יט-שיט מאסטר וסיכום מקיף לקראת המבחן</h3>
+                        </div>
+                        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                            שלום חברים! הגעתם ליחידת הסיכום והנעילה של פרק 7. כאן ריכזנו עבורכם את כל טבלאות ההשוואה המרכזיות: תחשיב הפסוקים מול FOL, אלגוריתמי הסקה וזמני ריצה, חוקי דה-מורגן וכמתים, רשימת מלכודות נפוצות במבחני OpenU, וטיפים מעשיים לפתרון תרגילי רזולוציה במינימום צעדים. השתמשו בטבלאות אלו כחזרה מהירה וממוקדת לפני פתרון מבחנים!
+                        </p>
+                    </div>
+
+
 
                 <!-- Section 1: Master Inference Engine Comparison Matrix -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
@@ -2652,7 +2758,132 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.1 (Open 1.7 to 1.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.7: מדוע שלילת משפט שקילויות $(A \Leftrightarrow B)$ מניבה שתי פסוקיות CNF עצמאיות ולא פסוקית יחידה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>שקילות לוגית $A \Leftrightarrow B$ מוגדרת כגרירה דו-כיוונית $(A \Rightarrow B) \land (B \Rightarrow A)$. מה קורה בעת שלילתה והמרתה ל-CNF?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>שקילות פירושה ששני המשתנים מקבלים את אותו ערך אמת (שניהם T או שניהם F). שלילתה פירושה שהם נבדלים בערכם – אחד T והשני F (קשר XOR). ב-CNF קשר XOR מיוצג בדיוק על ידי שתי פסוקיות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. ביטול שקילות: $\neg [(\neg A \lor B) \land (\neg B \lor A)]$.<br>
+            2. דה-מורגן על ה-AND הראשי: $\neg(\neg A \lor B) \lor \neg(\neg B \lor A) \equiv (A \land \neg B) \lor (B \land \neg A)$.<br>
+            3. פילוג ה-OR על פני ה-AND: מייצר $(A \lor B) \land (\neg A \lor \neg B)$.<br>
+            אלו הן שתי פסוקיות קוניונקטיביות טהורות: הפסוקית הראשונה דורשת שלפחות אחד מהם יתקיים, והשנייה דורשת שלפחות אחד מהם ישלל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הטעות הנפוצה היא לשלול שקילות כאילו הייתה גרירה חד-כיוונית, מה שמוביל לאיבוד חצי ממרחב המודלים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שלילת שקילות היא קשר XOR, ומחייבת בדיוק שתי פסוקיות ב-CNF: $(A \lor B) \land (\neg A \lor \neg B)$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.8: כיצד נמנעת התפוצצות אקספוננציאלית בגודל הנוסחה במהלך המרת CNF (טרנספורמציית Tseitin)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כאשר מיישמים חוקי פילוג ישירים על פסוק כמו $(A_1 \land B_1) \lor (A_2 \land B_2) \lor \dots \lor (A_n \land B_n)$, מספר הפסוקיות גדל ל-$2^n$. כיצד פותרים זאת סולברים תעשייתיים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>טרנספורמציית Tseitin מוסיפה משתנה עזר חדש לכל תת-שער לוגי בעץ הנוסחה, ובכך ממירה את בעיית השקילות הלוגית (Equivalence) לשקילות ספיקות (Equisatisfiability) בגודל ליניארי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור תת-ביטוי $C = A \land B$, מגדירים משתנה חדש $x$ וכופים $x \Leftrightarrow (A \land B)$, השקול ל-3 פסוקיות קצרות: $(\neg x \lor A) \land (\neg x \lor B) \land (x \lor \neg A \lor \neg B)$. בדרך זו גודל הנוסחה ב-CNF נשאר $O(n)$ ביחס לגודל המקורי, במחיר הוספת $O(n)$ משתנים חדשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הנוסחה המתקבלת מ-Tseitin אינה שקולה לוגית לנוסחה המקורית (כי נוספו משתנים חדשים), אך היא ספיקה אם ורק אם הנוסחה המקורית ספיקה (Equisatisfiable), וזה בדיוק מה שרזולוציה וסולברי SAT דורשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>טרנספורמציית צייטין ממירה כל פסוק ל-CNF בגודל ליניארי $O(n)$ ומבטיחה שסולבר ה-SAT לא ייחנק מהתפוצצות פילוגים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.9: מהו אלגוריתם DPLL וכיצד הוא משלב Unit Propagation ו-Pure Symbol Elimination?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>במקום סריקה עיוורת בעץ החיפוש הבוליאני, כיצד DPLL מנצל את המבנה הפנימי של פסוקיות ה-CNF להאצת מציאת השמה מספקת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>DPLL הוא חיפוש לעומק (DFS) עם שני מנגנוני קיצוץ גאוניים: כפיית הצבה מיידית לפסוקיות עם ליטרל יחיד, והצבה מיידית למשתנים המופיעים בכל בסיס הידע במופע יחיד (רק חיובי או רק שלילי).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Unit Clause Heuristic:</strong> פסוקית המכילה ליטרל בודד שלא הושם (למשל $L$). כדי לספק את הנוסחה חייבים לקבוע $L=True$. זה מוביל לתגובת שרשרת (Unit Propagation / BCP) שמקצרת פסוקיות אחרות.<br>
+            2. <strong>Pure Symbol Heuristic:</strong> משתנה שמופיע עם אותו סימן בכל הפסוקיות שטרם סופקו מוצב מיד בערך המקיים אותו, שכן הצבה זו לעולם אינה יכולה להפוך פסוקית לשקרית.<br>
+            3. אם אין יחידות או טהורים – בוחרים משתנה לפי היוריסטיקה ומפצלים (Branching).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>מציאת Pure Symbols דורשת תחזוקת מונים שיכולה להאט את הלולאה הפנימית. סולברים מודרניים רבים מוותרים על Pure Symbols ומתמקדים ב-Two Watched Literals ו-BCP מהיר במיוחד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>DPLL הוא הבסיס לכל פותרי ה-SAT המודרניים, ו-Unit Propagation מבצעת עד 90% מכלל ההשמות בחיפוש.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 1.10: מדוע רזולוציה על זוג פסוקיות המכילות יותר מליטרל מנוגד אחד אינה תקפה כהוכחת סתירה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>נניח שנתונות הפסוקיות $(A \lor B)$ ו-$(\neg A \lor \neg B)$. מדוע ביטול בו-זמני של $A$ ושל $B$ לקבלת הפסוקית הריקה $\square$ מהווה שגיאה לוגית פטאלית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>כלל הרזולוציה אומר: "אם באחת הפסוקיות $X$ חייב להתקיים ובשנייה הוא שלול, אזי לפחות אחד מהליטרלים האחרים חייב להתקיים". אם מבטלים שני משתנים בבת אחת, אנו מניחים ששניהם סותרים זה את זה בו-זמנית, בעוד שייתכן שאחד מהם אמיתי והשני שקרי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נסתכל על ההשמה: $A=True, B=False$.<br>
+            • הפסוקית הראשונה: $A \lor B = True \lor False = True$.<br>
+            • הפסוקית השנייה: $\neg A \lor \neg B = False \lor True = True$.<br>
+            שתי הפסוקיות ספיקות לחלוטין יחד! אם נבצע רזולוציה על שניהם בבת אחת ונקבל $\square$, נסיק בטעות שהמערכת סותרת, מה ששובר את תכונת הנאותות (Soundness) של הלוגיקה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>רזולוציה חוקית מבטלת תמיד **ליטרל יחיד בלבד**: רזולוציה על $A$ תיתן $(B \lor \neg B) \equiv True$ (טאוטולוגיה חסרת ערך), ורזולוציה על $B$ תיתן $(A \lor \neg A) \equiv True$. אף אחת מהן אינה מייצרת סתירה!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה מתבצעת על ליטרל בודד בכל צעד. ביטול כפול פוגע בנאותות וגוזר סתירה שקרית.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.1 MCQS                                        -->
@@ -2873,7 +3104,148 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.1 (MCQ 1.7 to 1.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.7: שלילת קשר שקילות ב-CNF</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שקילויות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי התוצאה התקינה של המרת הפסוק השלול $\neg(P \Leftrightarrow Q)$ לצורת פסוקיות CNF?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. שתי הפסוקיות: $(P \lor Q) \land (\neg P \lor \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>2. פסוקית יחידה: $(P \land \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>3. ארבע פסוקיות: $(\neg P \lor Q) \land (P \lor \neg Q) \land (P \lor Q) \land (\neg P \lor \neg Q)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>4. הפסוקית הריקה $\square$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שלילת שקילות פירושה קשר XOR ($P$ שונה מ-$Q$).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $\neg(P \Leftrightarrow Q) \equiv (P \land \neg Q) \lor (\neg P \land Q)$. פילוג ה-OR על ה-AND מניב בדיוק: $(P \lor Q) \land (\neg P \lor \neg Q)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.8: יתרון טרנספורמציית Tseitin</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">CNF מתקדם</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע מעדיפים פותרי SAT תעשייתיים להשתמש בטרנספורמציית Tseitin במקום בהמרת CNF קלאסית מבוססת פילוג?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>1. מכיוון שהיא מבטלת את הצורך באלגוריתם DPLL.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-8')" data-correct="true" class="mcq-option-btn">
+            <span>2. מכיוון שהיא מונעת התפוצצות אקספוננציאלית בגודל הנוסחה ומייצרת CNF בגודל ליניארי $O(N)$ באמצעות הוספת משתני עזר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>3. מכיוון שהיא הופכת כל בעיית SAT לבעיה בזמן פולינומי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-8')" class="mcq-option-btn">
+            <span>4. מכיוון שהיא מסלקת את כל משתני השלילה מהנוסחה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פילוג של נוסחאות DNF עמוקות מייצר $2^k$ פסוקיות. צייטין ממיר כל צומת בעץ למשתנה חדש ושומר על גודל ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הטרנספורמציה שומרת על Equisatisfiability ומאפשרת בדיקת ספיקות מהירה ללא ניפוח מעריכי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.9: פעולת Unit Propagation באלגוריתם DPLL</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">DPLL</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מתבצע שלב ה-Unit Propagation כאשר בסיס הידע מכיל את הפסוקית היחידה $(P)$ לצד הפסוקית $(\neg P \lor Q \lor R)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-1-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. המשתנה $P$ מוצב מיד כ-True, הליטרל $\neg P$ נמחק מהפסוקית השנייה, והיא מתקצרת ל-$(Q \lor R)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>2. שתי הפסוקיות נמחקות יחד מיד ללא כל שינוי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>3. המשתנה $Q$ נבחר כפיצול אקראי בעץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-9')" class="mcq-option-btn">
+            <span>4. האלגוריתם מכריז על סתירה מיידית.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פסוקית יחידה (Unit Clause) כופה הצבה הכרחית אחת בלבד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$(P)$ חייב להיות True, הליטרל $\neg P$ בפסוקית השנייה הופך ל-False ונמחק מה-OR, מה שמקצר אותה ל-$(Q \lor R)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 1.10: תכונת ה-Refutation-Completeness של רזולוציה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שלמות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי המשמעות המדויקת של הטענה כי "אלגוריתם הרזולוציה הוא Refutation-Complete אך אינו Complete לגזירה ישירה"?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-1-7')" class="mcq-option-btn">
+            <span>1. רזולוציה יכולה לפעול רק אם הפסוקיות מנוסחות בלוגיקה מסדר ראשון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>2. רזולוציה אינה מסוגלת להוכיח סתירות בבסיסי ידע גדולים מ-10 פסוקיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-1-10')" data-correct="true" class="mcq-option-btn">
+            <span>3. אם קבוצת פסוקיות אינה ספיקה, רזולוציה תמיד תצליח לגזור את הפסוקית הריקה $\square$; אך מתוך בסיס ידע $KB = \{P\}$, רזולוציה ישירה אינה יכולה לייצר טאוטולוגיות נגררות כמו $(P \lor Q)$ ללא הוספת שלילתן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-1-10')" class="mcq-option-btn">
+            <span>4. רזולוציה היא שלמה רק אם מוותרים על שלב ה-CNF.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 1.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שלמות להפרכה לעומת גזירה גנרטיבית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כלל הרזולוציה רק מצמצם ליטרלים מנוגדים. הוא אינו יכול להמציא ליטרלים חדשים שאינם בבסיס הידע (כמו הרחבה ל-$P \lor Q$). לכן יש לשלול את הטענה המבוקשת: $KB \land \neg(P \lor Q) \equiv \{P\} \land \{\neg P\} \land \{\neg Q\}$, ומרזולוציה בין $P$ ל-$\neg P$ מקבלים מיד $\square$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.2: מידול עולמות וסוכנים לוגיים                 -->
@@ -3080,7 +3452,132 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.2 (Open 2.7 to 2.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.7: מהי ההבחנה בין שרשור קדימה (Forward Chaining) לשרשור אחורה (Backward Chaining) בפסוקיות הורן?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בסיס ידע מורכב מפסוקיות הורן (Definite Clauses). מתי נבחר להסיק מידע מונחה-נתונים (Data-Driven) לעומת מונחה-יעדים (Goal-Driven)?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>שרשור קדימה מתחיל מהעובדות הידועות בבסיס הידע, ומפעיל כללים כדי להוליד עובדות חדשות עד שמגיעים ליעד. שרשור אחורה מתחיל מהשאילתה המבוקשת (היעד), ושואל: "אילו עובדות חסרות לי כדי להוכיח יעד זה?", ופונה רק לכללים הרלוונטיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Forward Chaining:</strong> שומר מונה של הנחות מקדימות לכל כלל ($count$). בכל פעם שעובדה מוכחת, המונים של הכללים התלויים בה יורדים. כאשר מונה מגיע ל-0, המסקנה מתווספת. זמן הריצה ליניארי בגודל בסיס הידע: $O(\text{Size}(KB))$.<br>
+            2. <strong>Backward Chaining:</strong> פועל ברקורסיה של AND-OR graph. בודק תתי-יעדים (Subgoals). יתרונו הגדול הוא התעלמות מוחלטת מעובדות שאינן רלוונטיות לשאילתה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שרשור אחורה עלול להיכנס ללולאות אינסופיות במקרה של כללים מעגליים ($P \Rightarrow Q$ ו-$Q \Rightarrow P$) אם אין מנגנון זיכרון (Memoization) לבדיקת יעדים שכבר נחקרו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Forward Chaining אידיאלי למערכות ניטור בזמן אמת. Backward Chaining אידיאלי למערכות מומחה המשיבות לשאילתות ספציפיות (כמו מנוע Prolog).</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.8: מהי אסטרטגיית Set of Support בניהול חיפוש רזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בבסיס ידע עצום, גזירת כל זוג פסוקיות אפשרי מובילה לקריסה חישובית. כיצד אסטרטגיית Set of Support מצמצמת את מרחב החיפוש מבלי לאבד שלמות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אנו מניחים שבסיס הידע המקורי $KB$ כשלעצמו עקבי ואינו מכיל סתירה פנימית. לפיכך, הסתירה חייבת לנבוע מהשילוב עם שלילת השאילתה ($\neg \alpha$). אסטרטגיית Set of Support אוסרת לבצע רזולוציה בין שתי פסוקיות השייכות שתיהן ל-$KB$ המקורי!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. מגדירים את ה-Set of Support ($SOS$) כך שיכיל בתחילה רק את פסוקיות השאילתה השלולה: $SOS = \text{CNF}(\neg \alpha)$.<br>
+            2. בכל צעד בוחרים לפחות פסוקית אחת מתוך $SOS$ ומבצעים רזולוציה מול פסוקית מ-$KB$ (או מ-$SOS$).<br>
+            3. הפסוקית הנגזרת החדשה (Resolvent) מתווספת תמיד ל-$SOS$.<br>
+            4. נשמרת Refutation-Completeness מלאה כל עוד $KB$ המקורי אכן ספיק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם בסיס הידע המקורי $KB$ הכיל סתירה מוקדמת בעצמו, ה-Set of Support עלול לא לזהות אותה אם לא יבוצע חיבור ישיר לשאילתה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Set of Support חותכת מעל 80% מהרזולוציות המיותרות ומכוונת את החיפוש ישירות לסתירה הנובעת מהשאילתה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.9: מהו עקרון ה-Unit Preference ומדוע הוא מאיץ גילוי סתירות?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד נתעדף את זוגות הפסוקיות ברשימת ההמתנה של מנוע הרזולוציה כדי להגיע לפסוקית הריקה $\square$ במינימום צעדים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הפסוקית הריקה מכילה 0 ליטרלים. כדי להגיע לפסוקית קצרה, מוטב תמיד לבצע רזולוציה עם פסוקיות שכבר קצרות (ובעיקר פסוקיות יחידה עם ליטרל בודד 1), שכן אורך הפסוקית הנגזרת הוא סכום האורכים פחות 2.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>אם מבצעים רזולוציה בין פסוקית באורך $k$ לבין פסוקית באורך $1$ (Unit Clause), התוצאה היא תמיד פסוקית קצרה יותר באורך $k-1$. סדרת צעדי יחידה מובילה בירידה מונוטונית באורכי הפסוקיות ישירות אל אורך 0 ($\square$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם אין פסוקיות יחידה זמינות בבסיס הידע, היוריסטיקת Unit Preference נעצרת ויש לחזור ליוריסטיקות כלליות (כגון Linear Resolution או בחירת הפסוקית הקצרה ביותר).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Unit Preference מתעדפת צעדי גזירה המקצרים את הפסוקיות ומייצרת סתירות במספר מינימלי של ענפי עץ.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.10: מדוע אלגוריתם WalkSAT מציג גישה מקומית סטוכסטית לפתרון SAT, ומהו מחירו ביחס לרזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם ניתן לוותר על בניית עצי הוכחה פורמליים ולהסתפק בחיפוש מקומי מבוסס הפיכת ערכי משתנים (Flip)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>WalkSAT הוא אלגוריתם חיפוש מקומי אקראי: הוא בוחר פסוקית שאינה מסופקת כרגע, ומשנה את הערך של אחד המשתנים בה (באופן חמדן או אקראי) כדי למקסם את מספר הפסוקיות המסופקות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. מתחילים מהשמה רנדומלית מלאה של כל המשתנים.<br>
+            2. כל עוד יש פסוקיות מופרות: בוחרים פסוקית שאינה מסופקת $C$.<br>
+            3. בהסתברות $p$ הופכים משתנה אקראי ב-$C$ (חקירה אקראית).<br>
+            4. בהסתברות $1-p$ בוחרים את המשתנה שהיפוכו יפר מינימום פסוקיות אחרות (צעד חמדן מינימום קונפליקטים).<br>
+            <strong>המחיר החישובי:</strong> WalkSAT אינו שלם (Incomplete) – אם הנוסחה אינה ספיקה, הוא לעולם אינו יכול להוכיח זאת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>WalkSAT מצוין למציאת פתרונות מספקים בבעיות ענק ספיקות, אך חסר תועלת לחלוטין ככלי להוכחת תקינות או אי-ספיקות (Unsatisfiability), שכן הוא יכול רק להיתקע באיטרציות מקסימליות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה מוכיחה אי-ספיקות (הפרכה); WalkSAT מוצא השמות מספקות במהירות אך אינו מסוגל להוכיח היעדר מודלים.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.2 MCQS                                        -->
@@ -3301,7 +3798,148 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.2 (MCQ 2.7 to 2.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.7: זמן הריצה של שרשור קדימה בפסוקיות הורן</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">הורן</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי הסיבוכיות של אלגוריתם Forward Chaining כאשר כל הפסוקיות בבסיס הידע הן פסוקיות הורן מוגדרות (Definite Clauses)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. סיבוכיות ליניארית בגודל בסיס הידע: $O(\text{Size}(KB))$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>2. סיבוכיות אקספוננציאלית מעריכית: $O(2^N)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>3. סיבוכיות מעוקבת בלתי ניתנת לעצירה: $O(N^3)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>4. האלגוריתם אינו עוצר במקרה של פסוקיות הורן.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פסוקיות הורן מאפשרות הסקה בזמן ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כל עובדה נגזרת לכל היותר פעם אחת, וכל מופע של ליטרל בכלל נסרק פעם אחת בעת הורדת המונה, ולכן הזמן הכולל ליניארי במספר הליטרלים בבסיס הידע.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.8: הגדרת Set of Support</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אסטרטגיות חיפוש</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        על פי אסטרטגיית Set of Support ברזולוציה, אילו צעדי רזולוציה אסורים לחלוטין בביצוע?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. רזולוציה בין שתי פסוקיות ששתיהן שייכות לבסיס הידע המקורי $KB$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>2. רזולוציה המערבת פסוקית משאלת השלילה</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>3. רזולוציה עם פסוקיות יחידה</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>4. רזולוציה הגוזרת את הפסוקית הריקה</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הנחת עקביות בסיס הידע.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$KB$ עקבי בעצמו, סתירה לעולם אינה יכולה להיוולד מתוך $KB$ בלבד ללא התערבות שלילת המטרה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.9: עקרון Unit Preference</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">יוריסטיקות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע רזולוציה עם פסוקית יחידה (Unit Clause) מבטיחה קיצור של הפסוקית הנגזרת?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. כי רזולוציה של פסוקית באורך $k$ עם פסוקית באורך 1 מניבה תמיד פסוקית קצרה יותר באורך $k-1$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>2. כי פסוקית יחידה תמיד הופכת את כל הפסוקיות האחרות לטאוטולוגיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>3. כי היא מאפשרת לבצע רזולוציה ללא המרת CNF מקדימה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>4. כי פסוקית יחידה מותרת לשימוש רק פעם אחת בכל ההוכחה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חיסור ליטרל בודד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> נוסחת אורך התוצאה היא $(k + 1) - 2 = k - 1$, ולכן כל צעד יחידה מקרב אותנו לאורך 0 ($\square$).</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.10: תכונת אי-השלמות של WalkSAT</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">WalkSAT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם WalkSAT מוגדר כ-Incomplete בהשוואה לרזולוציה או ל-DPLL?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>1. מכיוון שהוא אינו יודע להתמודד עם משתנים בוליאניים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-2-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. מכיוון שאם בסיס הידע אינו ספיק (Unsatisfiable), WalkSAT עלול לרוץ עד אינסוף ולעולם אינו יכול להוכיח שאין פתרון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>3. מכיוון ש-WalkSAT פועל אך ורק על עצים בינאריים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>4. מכיוון שאינו תומך בהפעלת היוריסטיקות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוסר יכולת להוכיח היעדר מודל.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> WalkSAT הוא חיפוש מקומי. אם אין מודל מספק, הוא ימשיך לבצע Flips עד שיגיע לסף מקסימום צעדים ויחזיר "לא נמצא פתרון", אך אינו יכול להבטיח שהנוסחה אינה ספיקה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.3: פתרון תעלומות ויוריסטיקות רזולוציה          -->
@@ -3507,7 +4145,131 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.3 (Open 3.7 to 3.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.7: מדוע הצרנת הטענה "יש סטודנט חכם" בעזרת כמת ישי וגרירה $\exists x (Student(x) \Rightarrow Smart(x))$ היא שגיאה לוגית פטאלית?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע כמעט תמיד כמת כולל $\forall$ מוצמד לקשר גרירה $\Rightarrow$, בעוד שכמת ישי $\exists$ חייב להיות מוצמד לקשר וגם $\land$?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>גרירה $A \Rightarrow B$ הופכת לאמיתית באופן טריוויאלי (Vacuously True) בכל מקרה שבו הרישא $A$ שקרית! לכן, אם בעולם קיים אובייקט בודד שאינו סטודנט (למשל תפוח, מכונית או חתול), הפסוק עם הגרירה הופך לאמיתי מיד, גם אם אין אף סטודנט חכם בעולם כולו!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נפרק לפי שקילות גרירה: $\exists x (Student(x) \Rightarrow Smart(x)) \equiv \exists x (\neg Student(x) \lor Smart(x))$.<br>
+            המשפט אומר: "קיים אובייקט $x$ בעולם שהוא או אינו סטודנט, או שהוא חכם". די בכך שקיים שולחן שאינו סטודנט כדי שהפסוק יקבל ערך אמת True!<br>
+            ההצרנה הנכונה והיחידה היא: $\exists x (Student(x) \land Smart(x))$ – קיים אובייקט שהוא **גם סטודנט וגם חכם**.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בכיוון ההפוך, כתיבת $\forall x (Student(x) \land Smart(x))$ פירושה שכל אובייקט בעולם כולו (כולל אבנים ועצים) חייב להיות סטודנט חכם – טענה שגויה בעליל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>חוק ברזל בהצרנה: $\forall$ מתחבר עם $\Rightarrow$; $\exists$ מתחבר עם $\land$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.8: מהו ההבדל הסמנטי בין $\forall x \exists y Loves(x,y)$ לבין $\exists y \forall x Loves(x,y)$?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם החלפת סדר של כמתים שונים משנה את מודל העולם הנבדק?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בהחלט! סדר הכמתים קובע את התלות: כמת ישי שנמצא בתוך טווח של כמת כולל תלוי בבחירת האובייקט הקודם. אם הכמת הישי מופיע ראשון, הוא מדבר על ישות אוניברסלית אחת ויחידה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. $\forall x \exists y Loves(x,y)$: "לכל אדם $x$, קיים מישהו $y$ ש-$x$ אוהב". כל אדם יכול לאהוב מישהו אחר (למשל אדם א' אוהב את אמו, אדם ב' אוהב את חברו).<br>
+            2. $\exists y \forall x Loves(x,y)$: "קיים אדם מסוים $y$, שכל אדם $x$ בעולם אוהב אותו" (קיימת דמות אוניברסלית אהובה על כולם).<br>
+            טענה 2 גוררת לוגית את טענה 1 ($2 \models 1$), אך טענה 1 אינה גוררת את טענה 2.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>כאשר הכמתים זהים ($\forall x \forall y$ או $\exists x \exists y$), החלפת הסדר ביניהם שומרת על שקילות מלאה. השוני מתרחש אך ורק בכמתים מעורבים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>כמת ישי המופיע אחרי כמת כולל תלוי בו (ומחייב פונקציית סקולם בסקולמיזציה); כמת ישי מקדים הוא אבסולוטי (קבוע סקולם).</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.9: כיצד מוגדרת סמנטיקה של שוויון (=) בלוגיקה מסדר ראשון (FOL with Equality)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מוודאים בשפה לוגית ששני שמות עצם שונים (למשל Superman ו-ClarkKent) מייצגים למעשה את אותו אובייקט פיזי בעולם?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בלוגיקה קלאסית אין הנחת שמות ייחודיים (Unique Names Assumption) כברירת מחדל: שני קבועים שונים עשויים להתייחס לאותו אובייקט. פרדיקט השוויון המובנה מסמן זהות אונטולוגית מלאה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>הפסוק $t_1 = t_2$ מקבל ערך אמת True במודל $M$ תחת פרשנות $I$ אם ורק אם האובייקט המסומן ע"י $t_1$ זהה לחלוטין לאובייקט המסומן ע"י $t_2$: $I(t_1) = I(t_2)$.<br>
+            שוויון מאפשר הצרנת מושגים כמותיים, כגון "יש בדיוק מלך אחד":<br>
+            $$\exists x (King(x) \land \forall y (King(y) \Rightarrow y = x))$$</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ללא אקסיומת שוויון או כללי היסק ייעודיים (כמו Paramodulation או Demodulation), מנועי רזולוציה מתקשים מאוד להסיק שוויון באופן אוטומטי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>שוויון ב-FOL מגדיר זהות עצמים ומאפשר הצרנת כמויות ("לפחות אחד", "לכל היותר אחד", "בדיוק אחד").</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.10: מהי סטנדרטיזציה של משתנים (Standardizing Variables Apart) ומדוע היא קריטית?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מה קורה כאשר שתי נוסחאות שונות בבסיס הידע משתמשות במקרה באותו שם משתנה (כגון $x$)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ב-FOL טווח ההגדרה (Scope) של משתנה מוגבל לכמת שלו. המשתנה $x$ במשפט הראשון אינו קשור כלל ל-$x$ במשפט השני. סטנדרטיזציה מחליפה שמות משתנים כך שלכל פסוקית יהיו שמות ייחודיים משלה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח שנתונים הפסוקים: $C_1: \forall x (P(x) \Rightarrow Q(x))$ ו-$C_2: \forall x P(x)$.<br>
+            אם נשמור על אותו שם משתנה, מנוע ההאחדה עלול לכפות הצבה כפולה או לייצר בלבול בהחלפות. סטנדרטיזציה משנה את $C_1$ ל-$(\neg P(x_1) \lor Q(x_1))$ ואת $C_2$ ל-$P(x_2)$. כעת ניתן לבצע האחדה חוקית: $\theta = \{x_1 / x_2\}$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אי-ביצוע סטנדרטיזציה מוביל לקריסה של אלגוריתם ה-Occur Check ומכשיל האחדות חוקיות לחלוטין.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>סטנדרטיזציה של משתנים היא שלב חובה מקדים לכל פעולת האחדה ורזולוציה ב-FOL.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.3 MCQS                                        -->
@@ -3728,7 +4490,148 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.3 (MCQ 3.7 to 3.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.7: צימוד שגוי של כמת ישי עם גרירה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">הצרנה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע הפסוק $\exists x (Bird(x) \Rightarrow CanFly(x))$ אינו מצרין נכונה את המשפט "יש ציפור שיכולה לעוף"?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כי די שקיים בעולם אובייקט יחיד שאינו ציפור כדי שהפסוק יהפוך ל-True באופן טריוויאלי, גם אם אף ציפור בעולם אינה עפה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>2. כי לא ניתן להשתמש בכמתים על בעלי חיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>3. כי גרירה מותרת לשימוש רק עם קשר השקילות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>4. כי כמת ישי דורש תמיד שני משתנים שונים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> $\exists x (\neg Bird(x) \lor CanFly(x))$.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> אם קיים אובייקט $c$ שאינו ציפור (למשל אבן), $\neg Bird(c) = True$, ולכן כל הגרירה מתקיימת והפסוק אמיתי מיידית. ההצרנה התקינה היא $\exists x (Bird(x) \land CanFly(x))$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.8: סדר כמתים מעורבים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">כמתים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי המשמעות המדויקת של המשפט $\exists y \forall x Likes(x, y)$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>1. כל אדם בעולם אוהב מישהו, אך לכל אדם זה עשוי להיות מישהו אחר.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-3-8')" data-correct="true" class="mcq-option-btn">
+            <span>2. קיים אדם מסוים $y$, שכל בני האדם בעולם אוהבים אותו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>3. אין אף אדם שאוהב את כולם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>4. יחס האהבה הוא סימטרי בהכרח.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> כמת ישי מקדים בוחר ישות אוניברסלית יחידה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$\exists y$ מופיע לפני $\forall x$, תחילה בוחרים את $y$ הקבוע, ולאחר מכן דורשים שלכל $x$, מתקיים $Likes(x, y)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.9: הצרנת "בדיוק אחד"</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">שוויון ב-FOL</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזו מהנוסחאות הבאות מצרינה במדויק את הטענה "קיימת בדיוק עיר בירה אחת למדינה $C$"?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. $\exists x (Capital(x, C) \land \forall y (Capital(y, C) \Rightarrow y = x))$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>2. $\exists x Capital(x, C)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>3. $\forall x Capital(x, C)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>4. $\exists x \exists y (Capital(x, C) \land Capital(y, C))$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שילוב של קיום ("לפחות אחד") ויחידות ("לכל היותר אחד").</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $\exists x Capital(x,C)$ מבטיח שלפחות עיר אחת היא בירה. החלק השני $\forall y (Capital(y,C) \Rightarrow y=x)$ קובע שאם יש עוד עיר בירה, היא בהכרח אותה עיר עצמה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.10: תפקיד סטנדרטיזציית משתנים</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">משתנים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי המטרה של ביצוע Standardizing Variables Apart לפני שלבי ההאחדה והרזולוציה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>1. להמיר את כל המשתנים לקבועי סקולם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-3-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. להבטיח שלכל פסוקית יהיו שמות משתנים ייחודיים לחלוטין, כדי למנוע התנגשויות והצבות שגויות במהלך ההאחדה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>3. להסיר כמתים כוללים מראש הפסוק.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>4. לבדוק האם הפסוקית היא טאוטולוגיה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> בידול מרחב השמות בין פסוקיות עצמאיות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שכל פסוקית מכומתת כוללת בפני עצמה ($\forall x$), המשתנה $x$ בפסוקית אחת אינו קשור למשתנה $x$ בפסוקית אחרת. שינוי שמות ל-$x_1, x_2$ מונע כפיית ערכים מיותרת בהאחדה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.4: לוגיקה מסדר ראשון (FOL) וכמתים              -->
@@ -3946,7 +4849,136 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.4 (Open 4.7 to 4.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.7: מהו ההבדל המהותי בין המאחד הכללי ביותר (MGU) לבין מאחד ספציפי (Specific Unifier)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>שני ביטויים עשויים להיות מאוחדים על ידי אינסוף הצבות שונות. מדוע אלגוריתם הרזולוציה דורש למצוא דווקא את ה-MGU?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>MGU (Most General Unifier) הוא ההצבה ה"קמצנית" ביותר: הוא מבצע אך ורק את ההשמות ההכרחיות ביותר כדי להפוך את הביטויים לזהים, מבלי לכפות שום מגבלה או קבוע מיותר. הצבה פרטית יותר מקבעת ערכים מוקדם מדי ועלולה לחסום מציאת סתירה בעתיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בהינתן שני ליטרלים $P(x, y)$ ו-$P(z, z)$:<br>
+            • הצבה ספציפית: $\theta_1 = \{x / John, y / John, z / John\}$ מאחדת אותם ל-$P(John, John)$.<br>
+            • ה-MGU: $\theta = \{x / z, y / z\}$ מאחדת אותם ל-$P(z, z)$.<br>
+            לכל מאחד אחר $\theta'$, קיים $\sigma$ כך ש-$\theta' = \theta \circ \sigma$. ה-MGU שומר על מקסימום דרגות חופש עבור צעדי רזולוציה עתידיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ה-MGU הוא יחיד עד כדי שינוי שמות משתנים (Renaming of variables). אם נבחר הצבה פרטית, אנו עלולים להחמיץ הוכחות שלמות (פגיעה ב-Completeness).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>MGU משאיר מקסימום כלליות בביטוי ומבטיח ששלמות אלגוריתם הרזולוציה תישמר.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.8: כיצד פועל אלגוריתם Occur Check ומדוע שפות תכנות לוגיות כמו Prolog משמיטות אותו לעיתים?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בקרת מופעים מונעת הצבת משתנה בביטוי המכיל אותו עצמו ($x = f(x)$). מדוע פותח פער בין התאוריה הלוגית ליישום המעשי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בדיקה האם משתנה מופיע בתוך ביטוי דורשת סריקה של כל עץ הביטוי. בביטויים מקוננים עמוקים, הדבר מעלה את סיבוכיות ההאחדה מזמן ליניארי $O(N)$ לזמן ריבועי $O(N^2)$. כדי להשיג ביצועי שיא, מערכות Prolog היסטוריות ויתרו על הבדיקה, במחיר סיכון ליצירת עצים אינסופיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>אם מנסים לאחד את $x$ עם $f(x)$ ללא Occur Check, ההצבה מחזירה $\{x / f(x)\}$. בהדפסה או בהערכה, $x$ יוחלף ב-$f(f(f(\dots)))$, מה שיוצר מבנה נתונים מחזורי (Cyclic Term) שתוקע את המערכת בלולאת זיכרון אינסופית או מפיק הוכחות שגויות הפוגעות בנאותות (Soundness).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בלוגיקה פורמלית ובמבחנים אקדמיים: **Occur Check הוא חובה מוחלטת**! כל ניסיון לאחד משתנה עם ביטוי המכיל אותו חייב להיכשל (Fail).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Occur Check שומר על נאותות ההאחדה. השמטתו היא פשרה פרגמטית של מהירות על חשבון נכונות מתמטית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.9: מהו תהליך ההאחדה המלא עבור הזוג $P(x, f(x), g(y))$ ו-$P(h(z), w, g(z))$?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מפעיל אלגוריתם ההאחדה הרקורסיבי את שלבי ההצבה בזה אחר זה על פני ארגומנטים מרובים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>סורקים את הארגומנטים משמאל לימין. כל הצבה חדשה שנמצאת מוחלת מיד על כל שאר חלקי הביטויים לפני שניגשים לארגומנט הבא!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. ארגומנט 1: איחוד $x$ עם $h(z)$ $\implies \theta_1 = \{x / h(z)\}$.<br>
+            החלת $\theta_1$ על המשך הביטויים:<br>
+            • ביטוי ראשון הופך ל-$P(h(z), f(h(z)), g(y))$.<br>
+            • ביטוי שני נשאר $P(h(z), w, g(z))$.<br>
+            2. ארגומנט 2: איחוד $f(h(z))$ עם $w$ (משתנה מול ביטוי, Occur Check תקין כי $w$ אינו בתוכו) $\implies \theta_2 = \{w / f(h(z))\}$.<br>
+            3. ארגומנט 3: איחוד $g(y)$ עם $g(z)$ $\implies y$ מתאחד עם $z \implies \theta_3 = \{y / z\}$.<br>
+            הרכבת ההצבות (Composition):<br>
+            $$\theta = \{x / h(z), w / f(h(z)), y / z\}$$
+            הביטוי המאוחד הסופי: $P(h(z), f(h(z)), g(z))$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שכחה להחיל את ההצבה הראשונה על הארגומנט השני תוביל לתוצאה שגויה של $\{w / f(x)\}$ במקום $f(h(z))$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>האחדה דורשת החלה מצטברת (Substitution Composition) של ההצבות משמאל לימין.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 4.10: מדוע סקולמיזציה של $\exists y \forall x P(x, y)$ דורשת קבוע סקולם, בעוד ש-$\forall x \exists y P(x, y)$ מחייבת פונקציית סקולם?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מה קובע האם המשתנה הישי מומר בקבוע פשוט $A$ או בפונקציה מורכבת $F(x)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הכלל פשוט: פונקציית סקולם מייצגת **תלות**. אם הכמת הישי מושפע מכמת כולל שקדם לו, האובייקט $y$ עשוי להיות שונה עבור כל $x$ שנבחר, ולכן $y = F(x)$. אך אם הכמת הישי מופיע ראשון, קיומו אינו תלוי באף אחד, ולכן הוא קבוע גלובלי יחיד $A$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. $\exists y \forall x P(x, y)$: אין אף כמת כולל לפני $\exists y$. סקולמיזציה מחליפה את $y$ בקבוע $C$, ומתקבל $\forall x P(x, C) \implies P(x, C)$.<br>
+            2. $\forall x \exists y P(x, y)$: הכמת הכולל $\forall x$ שולט על $\exists y$. האובייקט $y$ תלוי ב-$x$ (לכל $x$ יש $y$ משלו). החלפתו בקבוע $C$ תהיה שגיאה קשה (היא תטען שלכולם יש את אותו $y$!). לכן מוחלף בפונקציה $F(x)$, ומתקבל $P(x, F(x))$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם יש שני כמתים כוללים מקדימים $\forall x \forall z \exists y$, פונקציית הסקולם תהיה בעלת שני ארגומנטים: $F(x, z)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ארגומנטי פונקציית הסקולם הם בדיוק כל הכמתים הכוללים ($\forall$) שבטווח שלהם הופיע הכמת הישי ($\exists$).</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.4 MCQS                                        -->
@@ -4167,7 +5199,148 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.4 (MCQ 4.7 to 4.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.7: מהות ה-MGU</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">MGU</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע מנוע רזולוציה מסדר ראשון בוחר תמיד בהצבת ה-MGU (Most General Unifier) ולא בהצבה פרטית יותר?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כדי להשאיר מקסימום דרגות חופש וכלליות במשתנים, ולמנוע כפיית קבועים שעלולה להכשיל צעדי רזולוציה עתידיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>2. מכיוון שה-MGU מכיל תמיד מספר קטן יותר של סימני שלילה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>3. מכיוון שהצבה פרטית אינה נתמכת על ידי MathJax בדפדפן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-7')" class="mcq-option-btn">
+            <span>4. כי MGU אפשרי רק בפסוקיות ללא פרדיקטים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שימור שלמות (Completeness).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> הצבה פחות כללית סוגרת אפשרויות להאחדות עתידיות בשרשרת הרזולוציה ועלולה לגרום לאלגוריתם לפספס סתירה קיימת.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.8: זיהוי כישלון Occur Check</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Occur Check</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזה מזוגות הליטרלים הבאים ייכשל בהאחדה אך ורק בשל מנגנון ה-Occur Check?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(x, f(x))$ ו-$P(y, y)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>2. $P(x, A)$ ו-$P(B, y)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>3. $P(x, y)$ ו-$Q(x, y)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-8')" class="mcq-option-btn">
+            <span>4. $P(A, B)$ ו-$P(A, B)$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> השוואת $y$ בו זמנית עם $x$ ועם $f(x)$.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> איחוד ארגומנט 1 נותן $y / x$. החלה על ארגומנט 2 דורשת לאחד את $x$ עם $f(x)$. כיוון ש-$x$ מופיע בתוך $f(x)$, ה-Occur Check מזהה רקורסיה מעגלית ומכשיל את ההאחדה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.9: תוצאת האחדה מורכבת</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">תרגול MGU</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהו ה-MGU של שני הביטויים $Q(a, g(x), x)$ ו-$Q(y, z, f(b))$ (כאשר $a, b$ הם קבועים)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. $\{y / a, z / g(f(b)), x / f(b)\}$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>2. $\{y / a, z / g(x), x / f(b)\}$ ללא החלת הצבה</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>3. ההאחדה נכשלת כי $a$ ו-$b$ הם קבועים שונים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-9')" class="mcq-option-btn">
+            <span>4. $\{x / a, y / b, z / g(x)\}$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הרכבת הצבות שלמה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $y$ מתאחד עם $a$, $x$ מתאחד עם $f(b)$, ולכן $z$ מתאחד עם $g(x) = g(f(b))$. ההרכבה הסופית מחייבת ש-$z$ יקבל $g(f(b))$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 4.10: ארגומנטים של פונקציית סקולם</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">סקולמיזציה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        עבור הפסוק $\forall u \forall v \exists w \forall x \exists y P(u, v, w, x, y)$, מה יהיו הארגומנטים של פונקציות הסקולם עבור המשתנים $w$ ו-$y$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-4-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. עבור $w$: פונקציה $F(u, v)$; עבור $y$: פונקציה $G(u, v, x)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>2. שניהם יוחלפו בקבועי סקולם ללא ארגומנטים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>3. עבור $w$: פונקציה $F(u)$; עבור $y$: פונקציה $G(x)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-4-10')" class="mcq-option-btn">
+            <span>4. עבור $w$: $F(u, v, x)$; עבור $y$: $G(u, v, w, x)$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 4.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> תלות בכמתים הכוללים המקדימים בלבד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> לפני $\exists w$ הופיעו הכמתים הכוללים $\forall u, \forall v$, ולכן $w = F(u, v)$. לפני $\exists y$ הופיעו הכמתים הכוללים $\forall u, \forall v, \forall x$ (שימו לב ש-$w$ כבר אינו משתנה מכומת אלא פונקציה), ולכן $y = G(u, v, x)$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.5: רזולוציה מתקדמת ב-FOL והדר המאושרת          -->
@@ -4384,7 +5557,132 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.5 (Open 5.7 to 5.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.7: מהו תפקידו של כלל ה-Factoring ברזולוציה מסדר ראשון ומדוע בלעדיו רזולוציה אינה שלמה (Incomplete)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם ניתן להסתפק בכלל הרזולוציה הבינארי הרגיל, או שנדרש כלל נוסף לאיחוד ליטרלים בתוך אותה פסוקית?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בתחשיב הפסוקים, אם פסוקית מכילה פעמיים את אותו ליטרל $(A \lor A)$, אנו פשוט מוחקים כפילויות ומקבלים $A$. אך ב-FOL, שני ליטרלים עשויים להיראות שונים תחבירית (למשל $P(x) \lor P(y)$), אך ניתנים להאחדה! כלל ה-Factoring מאחד שני ליטרלים בעלי אותו סימן באותה פסוקית בעזרת MGU.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נסתכל על הדוגמה המפורסמת של בסיס ידע בלתי-ספיק:<br>
+            $C_1: P(x) \lor P(y)$<br>
+            $C_2: \neg P(u) \lor \neg P(v)$<br>
+            אם נבצע רק רזולוציה בינארית רגילה, נקבל תמיד פסוקיות באורך 2: $P(y) \lor \neg P(v)$ וכן הלאה, ולעולם לא נצליח לגזור את הפסוקית הריקה $\square$!<br>
+            אך בעזרת **Factoring**: על $C_1$ מאחדים את $x$ עם $y$ ומקבלים את הפסוקית הקצרה $P(x)$. על $C_2$ מאחדים את $u$ עם $v$ ומקבלים $\neg P(u)$. כעת רזולוציה בין השתיים נותנת מיד את הפסוקית הריקה $\square$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שכחה של כלל ה-Factoring הופכת את מערכת הרזולוציה לבלתי שלמה (Incomplete). כל מנוע Theorem Prover חייב לכלול Factoring.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Factoring הוא תנאי הכרחי לשלמות הרזולוציה ב-FOL ומאפשר איחוד ליטרלים כפולים בפסוקית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.8: כיצד רזולוציה ליניארית (Linear Resolution) שומרת על שלמות ומבנה עץ צר?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>עץ רזולוציה כללי עשוי להסתעף לכל כיוון. כיצד ניתן לכפות מבנה עץ ליניארי שבו כל צעד מתחבר לפסוקית הקודמת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ברזולוציה ליניארית, בכל צעד גזירה לפחות אחד מההורים הוא הפסוקית שנגזרה בצעד הקודם (ה-Resolvent האחרון), בעוד ההורה השני הוא פסוקית מבסיס הידע המקורי (או אב קדמון בעץ). זה מייצר "עמוד שדרה" יחיד ומונע פיצוץ קומבינטורי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. הפסוקית ההתחלתית היא $C_0$ (לרוב מתוך שלילת המטרה).<br>
+            2. לכל $i \ge 0$, הפסוקית $C_{i+1}$ נגזרת מרזולוציה בין $C_i$ (ההורה המרכזי) לבין פסוקית צדדית $B_i$.<br>
+            3. הפסוקית הצדדית $B_i$ חייבת להיות פסוקית מ-$KB$ המקורי, או אחד מאבותיו הקדמונים $C_j$ ($j < i$).<br>
+            רזולוציה ליניארית היא Refutation-Complete עבור לוגיקה מסדר ראשון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם אוסרים שימוש באבות קדמונים (כלומר דורשים ש-$B_i$ יבוא תמיד מ-$KB$ בלבד - Input Resolution), השיטה מאבדת שלמות עבור פסוקיות כלליות (אם כי נשארת שלמה לפסוקיות הורן!).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה ליניארית מגבילה את מבנה ההוכחה לעמוד שדרה צר, חוסכת זיכרון ושומרת על שלמות מלאה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.9: מהי משמעות משפט השלמות של גדל (Gödel's Completeness Theorem) עבור מנועי רזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע אנו בטוחים שאלגוריתם ממוחשב סימבולי מסוגל להוכיח כל אמת לוגית שנובעת מבסיס הידע?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>קורט גדל הוכיח ב-1929 את אחד המשפטים המפוארים במתמטיקה: אם טענה נובעת סמנטית בכל המודלים האפשריים ($KB \models \alpha$), הרי שקיימת בהכרח הוכחה תחבירית סופית של צעדי היסק ($KB \vdash \alpha$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור מנועי רזולוציה, המשמעות היא שרזולוציה (יחד עם Factoring והאחדה) היא כלי המסוגל לגזור את הפסוקית הריקה $\square$ בכל מקרה שבו שלילת הטענה אינה ספיקה. אין שום אמת לוגית ש"חומקת" מיכולת הגזירה התחבירית של המחשב.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אין לבלבל בין משפט השלמות (Completeness) של גדל לבין משפטי אי-השלמות (Incompleteness) המפורסמים שלו מ-1931! משפטי אי-השלמות עוסקים באריתמטיקה (תורת המספרים הטבעיים), ואילו משפט השלמות עוסק בלוגיקה מסדר ראשון טהורה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>משפט השלמות של גדל מבטיח שמנוע הרזולוציה תמיד ימצא סתירה בזמן סופי אם הטענה אכן נגררת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.10: כיצד טכניקת Subsumption מסלקת פסוקיות מיותרות ממאגר הרזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כאשר אלגוריתם הרזולוציה גוזר מאות אלפי פסוקיות, כיצד שומרים על גודל מאגר מנוהל ללא איבוד מידע קריטי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>פסוקית $C_1$ מכילה או "בולעת" (Subsumes) פסוקית $C_2$ אם המידע ב-$C_1$ כללי או חזק יותר מ-$C_2$. במקרה כזה, הפסוקית $C_2$ הופכת למיותרת לחלוטין וניתן למחוק אותה בבטחה מבסיס הידע.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>פורמלית, פסוקית $C_1$ מכילה את $C_2$ אם קיימת הצבה $\theta$ כך ש-$C_1 \theta \subseteq C_2$.<br>
+            <strong>דוגמה פשוטה:</strong> הפסוקית $P(x)$ מכילה את הפסוקית $P(A) \lor Q(B)$. אם אנו יודעים ש-$P(x)$ נכון לכל $x$, הרי ש-$P(A)$ נכון בהכרח, ולכן הפסוקית הארוכה יותר אינה מוסיפה שום אילוץ חדש וניתן לנקות אותה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בדיקת Subsumption מלאה ב-FOL היא בעיה NP-שלמה בעצמה, ולכן סולברים מיישמים בדיקות מהירות על בסיס מפתחות גיבוב (Indexing).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Subsumption מנקה פסוקיות חלשות ממאגר הזיכרון ומצמצמת את עומס החישוב של צעדי הרזולוציה.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.5 MCQS                                        -->
@@ -4605,7 +5903,148 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.5 (MCQ 5.7 to 5.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.7: נחיצות כלל ה-Factoring</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Factoring</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם רזולוציה בינארי ב-FOL ללא כלל ה-Factoring הוא Incomplete (אינו שלם)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כי קיימות קבוצות פסוקיות בלתי-ספיקות (כמו $\{P(x) \lor P(y), \neg P(u) \lor \neg P(v)\}$) שרזולוציה בינארית לעולם לא תצליח לגזור מהן את הפסוקית הריקה ללא איחוד ליטרלים פנימי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>2. מכיוון ש-Factoring ממיר את הנוסחה לחוקי הורן בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>3. כי Factoring מחליף את שלב הסקולמיזציה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>4. כי ללא Factoring לא ניתן להשתמש ב-MathJax.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> צמצום ליטרלים בעלי אותו סימן באותה פסוקית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> Factoring מאחד שני ליטרלים הניתנים להאחדה בתוך הפסוקית ומקצר אותה, מה שמאפשר להגיע לפסוקית יחידה ולאחר מכן לפסוקית הריקה $\square$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.8: כלל הרזולוציה הליניארית</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Linear Resolution</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מייחד את מבנה ההוכחה באלגוריתם Linear Resolution ביחס לרזולוציה כללית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. כל צעד גזירה מבוצע בין הפסוקית שנגזרה בצעד הקודם לבין פסוקית מבסיס הידע או אב קדמון בעץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>2. ההוכחה מבוצעת על גרף מעגלי ללא צמתי שורש.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>3. מותר להשתמש רק בפסוקיות באורך 1.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>4. כל הפסוקיות נסרקות בסדר אקראי מוחלט.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מבנה עמוד שדרה ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המבנה הליניארי מייעל את ניהול הזיכרון ומונע פיצול של החיפוש לענפים מרובים בלתי-תלויים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.9: משמעות משפט השלמות של גדל</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">תאוריה לוגית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קובע משפט השלמות (Completeness Theorem) של גדל עבור תחשיב היחסים מסדר ראשון?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. כל פסוק שנובע סמנטית בכל המודלים ($KB \models \alpha$) ניתן להוכחה תחבירית פורמלית ($KB \vdash \alpha$) בזמן סופי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>2. שכל תורה אריתמטית היא שלמה ועקבית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>3. שלא ניתן לממש רזולוציה במחשב ספרתי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>4. שבעיית ה-SAT היא ב-P.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שקילות בין נביעה סמנטית להוכחה תחבירית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המשפט מבטיח שאם טענה אמיתית, קיים רצף צעדי היסק סופי המוכיח אותה, וזהו הבסיס לכל מנועי ההוכחה ב-AI.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.10: פעולת ה-Subsumption</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">אופטימיזציה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד תורם מנגנון ה-Subsumption ליעילותו של מנוע Theorem Proving ב-FOL?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. הוא מוחק פסוקיות שהן מקרים פרטיים או חלשות יותר מפסוקיות קיימות (כגון מחיקת $P(A) \lor Q(B)$ בנוכחות $P(x)$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>2. הוא הופך את כל הפונקציות לקבועים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>3. הוא מייצר עותקים כפולים של כל פסוקית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>4. הוא מבטל את הצורך בהאחדה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ניקוי כפילויות ופסוקיות מיותרות מהמאגר.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> פסוקית כללית יותר מטילה אילוץ מחמיר יותר, ולכן הפסוקית הרחבה יותר אינה יכולה לתרום מידע חדש ורק מאטה את החיפוש.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
             <!-- ============================================================== -->
         <!-- REPOSITORY TAB 7.6: צ'יט-שיט מאסטר וסיכום הקורס              -->
@@ -4778,7 +6217,167 @@
                     </div>
                 </div>
             </details>
+        
+<!-- Additional Questions Tab 7.6 (Open 6.6 to 6.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.6: מהו היתרון המכריע של מנועי SMT (Satisfiability Modulo Theories) על פני רזולוציה טהורה מסדר ראשון באימות תוכנה וחומרה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>תוכניות מחשב מעשיות כוללות מערכים, מספרים שלמים, אריתמטיקה של נקודה צפה ומצביעים. מדוע רזולוציה טהורה מסדר ראשון מתקשה במשימות אלו וכיצד פותר זאת SMT?</p>
         </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>רזולוציה טהורה רואה סמלים אריתמטיים (כמו $+$ או $\times$) כפונקציות מופשטות ללא משמעות מובנית, וכדי שהיא תדע ש-$1+1=2$, עלינו להאכיל אותה באלפי אקסיומות פאנו מסורבלות המפוצצות את החיפוש. מנוע SMT (כגון Z3 של מיקרוסופט) משלב מנוע SAT בוליאני מהיר עם "מומחי תוכן" ייעודיים (Theory Solvers) המכירים אריתמטיקה ישירות ברמת האלגוריתם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. ארכיטקטורת DPLL(T): מנוע ה-SAT הבוליאני מפשט את המבנה הלוגי ומקצה ערכים למשתנים מופשטים.<br>
+            2. המערכת האריתמטית מועברת ישירות למנוע סימפלקס ייעודי (Linear Arithmetic Theory Solver).<br>
+            3. מערכים מטופלים באמצעות תאוריית האקסטנסיונליות של מקארתי (Read/Write Theory).<br>
+            4. אם נוצר קונפליקט בתיאוריה, מנוע ה-SAT מייצר פסוקית סתירה (Theory Lemma) וממשיך בחיפוש ללא התבדרות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>SMT אינו פותר את כל בעיות החישוביות: עבור אריתמטיקה לא-ליניארית מעל מספרים שלמים (כפל משתנים $x \cdot y = z$), הבעיה חוזרת להיות בלתי-כריעה (הבעיה העשירית של הילברט).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>SMT Solvers הם עמוד השדרה של אימות מערכות קריטיות כיום, בזכות השילוב של מהירות בוליאנית ואלגוריתמי תיאוריה ייעודיים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.7: כיצד מגשרת תורת ההסתברות (פרק 8) על המגבלות המובנות של לוגיקה דדוקטיבית (פרקים 6–7)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מערכת מומחה מבוססת כללים לוגיים קורסת כאשר מנסים ליישם אותה בעולם הרפואה, הרכב האוטונומי או החיזוי הפיננסי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>לוגיקה דורשת ביטחון מוחלט: כלל הוא True או False. אך בעולם האמיתי ישנם שלושה מחסומים: עצלות מידולית (בלתי אפשרי לכתוב את כל יוצאי הדופן), בורות תיאורטית (המדע אינו מכיר את כל החוקים), ובורות מעשית (חיישנים רועשים וראייה חלקית). תורת ההסתברות מאפשרת לסוכן לכמת את "מידת האמונה" שלו במקום לדרוש ודאות עיוורת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בלוגיקה: טענה $A$ או מתקיימת או לא מתקיימת ($A \in \{0, 1\}$).<br>
+            בהסתברות: הסוכן מחזיק התפלגות $P(A \mid \mathbf{e}) \in [0, 1]$ בהינתן כל הראיות $\mathbf{e}$ שנאספו עד כה.<br>
+            חוק בייס והרשתות הבייסיאניות שיילמדו בפרק 8 מאפשרים עדכון מתמיד של האמונות עם הגעת ראיות חדשות, תוך התמודדות טבעית עם רעש ואי-ודאות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסתברות אינה סותרת לוגיקה – היא מכלילה אותה! כאשר ההסתברות היא 1 או 0, כל חוקי ההסתברות קורסים בדיוק לחוקי הלוגיקה הקלאסית.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>המעבר לפרק 8 הוא המעבר מאפיסטמולוגיה של ודאות דדוקטיבית לקבלת החלטות תבונית תחת אי-ודאות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.8: מהי ההגדרה הפורמלית של בסיס הרברנד (Herbrand Base) ויקום הרברנד (Herbrand Universe)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד ניתן להוכיח טענות על כל המודלים האפשריים של FOL כאשר מרחב המודלים הפיזיקליים עשוי להיות אינסופי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ז'אק הרברנד הראה ב-1930 שאין צורך לבדוק עולמות מציאותיים שונים. ניתן לבנות "עולם תחבירי טהור" שבו האובייקטים היחידים הם שמות המונחים עצמם!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>יקום הרברנד ($H_U$):</strong> קבוצת כל המונחים הסגורים (Ground Terms) שניתן להרכיב מסמלי הקבועים והפונקציות בבסיס הידע (אם אין קבועים, מוסיפים קבוע שרירותי $c_0$).<br>
+            2. <strong>בסיס הרברנד ($H_B$):</strong> קבוצת כל הפסוקים האטומיים הסגורים שניתן לבנות על ידי החלת הפרדיקטים על איברי $H_U$.<br>
+            משפט הרברנד קובע: קבוצת פסוקיות היא ספיקה אם ורק אם קיים לה מודל הרברנד. הדבר מאפשר לצמצם את בעיית הספיקות של FOL לסדרה של בעיות פסוקיות סופיות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם בסיס הידע מכיל לפחות פונקציה אחת, יקום הרברנד הוא אינסופי בן-מנייה ($c, f(c), f(f(c)), \dots$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מודלי הרברנד מהווים את הבסיס התאורטי שהופך את הרזולוציה ב-FOL לשיטה שלמה ואלגוריתמית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.9: מהו מודל Datalog ומדוע הוא מבוקש כל כך במערכות מסדי נתונים לוגיים?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מקבלים את כוח ההבעה של לוגיקה מסדר ראשון מבלי ליפול למלכודת אי-הכריעות (Undecidability)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>Datalog היא תת-שפה נקייה של FOL ו-Prolog: היא מתירה פסוקיות הורן מוגדרות עם משתנים וקבועים, אך **אוסרת לחלוטין סמלי פונקציות מורכבות**!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בהיעדר פונקציות, יקום הרברנד מוגבל אך ורק למספר הקבועים הסופי הקיים במסד הנתונים ($N$). כתוצאה מכך:<br>
+            • מרחב העובדות שניתן להסיק הוא סופי וחסום פולינומית.<br>
+            • שרשור קדימה מובטח לעצור תמיד בזמן פולינומי ($O(N^k)$).<br>
+            • המערכת כריעה לחלוטין (Decidable) ומאפשרת שאילתות רקורסיביות (כמו מציאת מסלולים ברשתות חברתיות) שאינן אפשריות ב-SQL רגיל.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>איסור הפונקציות מונע מ-Datalog למדל מבני נתונים אינסופיים (כמו רשימות מקושרות או עצים מקוננים), ולכן היא אינה שפת תכנות מלאה (Turing Complete) אלא שפת שאילתות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Datalog משיגה שילוב מושלם של עושר לוגי וכריעות פולינומית מובטחת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.10: סכמו את עץ ההחלטה האלגוריתמי: מתי נבחר בטבלת אמת, DPLL, WalkSAT, רזולוציה או SMT?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>איזה אלגוריתם הסקה הוא המתאים ביותר לכל סוג משימה בבינה מלאכותית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אין אלגוריתם יחיד שמנצח בהכל. הבחירה תלויה בשפת הייצוג (פסוקים מול FOL), בדרישה לשלמות (הוכחת אי-ספיקות מול מציאת השמה), ובקיומם של אילוצים מספריים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>טבלת אמת:</strong> רק לבעיות זעירות ($N \le 15$) לשם הוראה והמחשה אינטואיטיבית.<br>
+            2. <strong>DPLL / CDCL:</strong> בעיות SAT בוליאניות תעשייתיות (תכנון, CSP, מעגלים). שלם ומהיר ביותר.<br>
+            3. <strong>WalkSAT:</strong> בעיות SAT ענקיות שבהן ידוע שיש פתרון ומחפשים מודל מספק מהר ללא צורך בהוכחת אי-ספיקות.<br>
+            4. <strong>רזולוציה ב-FOL:</strong> הוכחת משפטים מתמטיים ואימות בבסיסי ידע סימבוליים עם כמתים.<br>
+            5. <strong>SMT:</strong> אימות תוכנה, חומרה ואבטחת סייבר המערבים שילוב של לוגיקה בוליאנית עם אריתמטיקה ומערכים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ניסיון להשתמש ברזולוציה טהורה לאימות תוכנה עם חשבון מספרי יוביל לכישלון מובטח עקב התבדרות אקסיומטית – לשם כך בדיוק נועד SMT.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>התאמת האלגוריתם למבנה הבעיה היא המפתח להצלחה בפתרון בעיות היסק ממוחשבות.</p>
+        </div>
+    </div>
+</details>
+</div>
 
         <div id="repo-mcq-tab-6" class="space-y-6">
             <!-- MCQ 6.1 -->
@@ -4965,7 +6564,183 @@
                     </div>
                 </details>
             </div>
+        
+<!-- Additional MCQs Tab 7.6 (MCQ 6.6 to 6.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.6: יתרון SMT באימות תוכנה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">SMT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד ארכיטקטורת DPLL(T) בפותרי SMT מונעת את התפוצצות החיפוש בטיפול באריתמטיקה?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. היא מפרידה בין המבנה הבוליאני למנוע תיאוריה ייעודי (Theory Solver) הפותר אילוצים מספריים ישירות ללא צורך באקסיומות פאנו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>2. היא ממירה את כל המספרים למחרוזות טקסט.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>3. היא משתמשת רק בטבלאות אמת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-6')" class="mcq-option-btn">
+            <span>4. היא מגבילה את המשתנים לערכים חיוביים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חלוקת עבודה בין מנוע בוליאני למנוע תיאוריה מתמטי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> מנוע ה-SAT מטפל בקשרים הלוגיים ($\land, \lor, \neg$), בעוד שמנוע התיאוריה מוודא עקביות אריתמטית בזמן פולינומי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
         </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.7: יקום הרברנד</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">הרברנד</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מכיל יקום הרברנד ($H_U$) של בסיס הידע הכולל את הקבוע $A$ ואת סמל הפונקציה החד-מקומית $f$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. קבוצה אינסופית בת-מנייה של כל המונחים הסגורים: $\{A, f(A), f(f(A)), f(f(f(A))), \dots\}$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>2. רק את הקבוע $A$ בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>3. את כל המספרים הממשיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-7')" class="mcq-option-btn">
+            <span>4. קבוצה ריקה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> בנייה רקורסיבית של מונחים ללא משתנים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> יקום הרברנד מורכב מכל הביטויים התחביריים שניתן להרכיב מהקבועים ע"י הפעלת פונקציות שוב ושוב.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.8: תכונת הכריעות של Datalog</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">Datalog</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע שאילתות בשפת Datalog הן תמיד כריעות (Decidable) בזמן פולינומי?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. מכיוון ש-Datalog אוסרת שימוש בסמלי פונקציות, ולכן יקום הרברנד נשאר סופי וחסום בגודל בסיס הנתונים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>2. מכיוון שהיא אינה תומכת ברקורסיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>3. כי היא פועלת רק על מעבדים קוונטיים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-8')" class="mcq-option-btn">
+            <span>4. כי Datalog שקולה לטבלת אמת עם 2 משתנים בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסימת יקום הרברנד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> ללא פונקציות, מספר המונחים הקיימים שווה בדיוק למספר הקבועים במסד, מה שמבטיח עצירה בזמן פולינומי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.9: לוגיקה ככיסוי קצה של הסתברות</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">הסתברות ולוגיקה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מוגדר הקשר הפורמלי בין גרירה לוגית ($KB \models \alpha$) לבין אקסיומות ההסתברות של קולמוגורוב?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. גרירה לוגית שקולה למקרה קצה שבו $P(\alpha \mid KB) = 1.0$, כלומר קבוצת המודלים של $KB$ מוכלת לחלוטין בקבוצת המודלים של $\alpha$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>2. גרירה לוגית מתקיימת רק כאשר ההסתברות שווה ל-0.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>3. הסתברות אינה יכולה לייצג עובדות לוגיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-9')" class="mcq-option-btn">
+            <span>4. הקשר מתקיים רק אם מוותרים על משפט בייס.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הכלה סמנטית של מרחבי מודלים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> $M(KB) \subseteq M(\alpha) \iff P(\alpha \land KB) = P(KB) \iff P(\alpha \mid KB) = 1$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 6.10: בחירת אלגוריתם היסק</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">אינטגרציה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        עבור בעיה תעשייתית גדולה עם 50,000 משתנים בוליאניים שבה נדרש להוכיח כי לא קיים אף כשל במערכת (אי-ספיקות), איזה אלגוריתם הוא המתאים ביותר?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-6-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. פותר SAT מודרני מבוסס CDCL (Conflict-Driven Clause Learning) המשלב לימוד פסוקיות וקפיצות אחורה לא-כרונולוגיות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>2. טבלת אמת מלאה של $2^{50000}$ שורות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>3. WalkSAT אקראי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-6-10')" class="mcq-option-btn">
+            <span>4. בדיקת מודלים ידנית בעזרת עט ונייר.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 6.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פותרי SAT מודרניים להוכחת UNSAT.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> CDCL הוא האלגוריתם המוביל בעולם לאימות תעשייתי. WalkSAT אינו מסוגל להוכיח אי-ספיקות, וטבלת אמת אינה ישימה חישובית.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+</div>
 
 </div><!-- /questions-repo -->
 
@@ -4980,7 +6755,7 @@
     <script src="simulations/sim_7_5.js"></script>
 
     <!-- Theme Manager (Dark Mode / Reading Mode Toggle) -->
-    <script src="theme-manager.js"></script>
+    
 
     <!-- Global Initialization -->
     <script>

@@ -1,0 +1,40 @@
+<!-- Welcome Box Tab 11.3 -->
+<div class="welcome-box bg-gradient-to-r from-amber-900/40 via-yellow-900/30 to-slate-900/40 border border-amber-500/30 rounded-2xl p-6 mb-8 backdrop-blur-md shadow-xl relative overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="flex items-start gap-4 relative z-10">
+        <div class="w-12 h-12 rounded-xl bg-amber-600/20 border border-amber-400/30 flex items-center justify-center text-2xl flex-shrink-0 shadow-inner">
+            📊
+        </div>
+        <div class="space-y-3 flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/20 pb-2">
+                <h3 class="text-base md:text-lg font-black text-amber-200">
+                    דברי המורה הפרטי: תורת האינפורמציה – איך מודדים "אי-סדר" ו"רווח מידע"?
+                </h3>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/20">
+                    אינטואיציה בגובה העיניים • יחידה 11.3
+                </span>
+            </div>
+            <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                ביחידה הקודמת למדנו שאלגוריתם DTL בוחר את התכונה "הטובה ביותר". אבל איך מגדירים מתמטית מהי תכונה טובה? כאן נכנסת לתמונה תורת האינפורמציה של קלוד שאנון (Claude Shannon), שמספקת לנו כלי אנליטי גאוני: <strong>אנטרופיה (Entropy)</strong>!
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1 text-xs">
+                <div class="bg-slate-900/60 border border-amber-500/20 rounded-xl p-3 space-y-1">
+                    <span class="font-bold text-yellow-300 block flex items-center gap-1.5">
+                        💡 אינטואיציית מטבע הוגן מול מטבע מזויף:
+                    </span>
+                    <p class="text-slate-300 leading-relaxed">
+                        אם מטיל מטבע ויש 50% עץ ו-50% פלי, אי-הוודאות היא מקסימלית ($H = 1$ ביט). אבל אם המטבע מזויף ותמיד נופל על עץ, אין שום הפתעה ($H = 0$). המטרה של עץ ההחלטה היא <strong>להוריד את האנטרופיה לאפס מהר ככל האפשר</strong>!
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 border border-amber-500/20 rounded-xl p-3 space-y-1">
+                    <span class="font-bold text-amber-300 block flex items-center gap-1.5">
+                        📐 משוואת הזהב של המבחן:
+                    </span>
+                    <p class="text-slate-300 leading-relaxed">
+                        $\text{Gain}(A) = B\left(\frac{p}{p+n}\right) - \text{Remainder}(A)$. רווח המידע מודד בדיוק כמה ביטים של אי-ודאות "הרווחנו" בזכות הבדיקה של תכונה $A$. התכונה בעלת ה-Gain המקסימלי תמיד נבחרת לשורש!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

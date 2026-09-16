@@ -1,0 +1,342 @@
+<!-- Additional Questions Tab 8.2 (Open 2.6 to 2.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.6: מדוע קבוע הנרמול $\alpha$ מייתר את הצורך בחישוב המכנה $P(E)$ בחוק בייס?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בחישוב התפלגות מותנית $\textbf{P}(Y \mid E=e)$, מדוע אין צורך לחשב ישירות את הסתברות העדות $P(E=e)$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>סך כל ההסתברויות של כל הערכים האפשריים של משתנה השאילתה $Y$ בהינתן העדות חייב להסתכם בדיוק ל-1.0! לכן, במקום לחשב את המכנה המסובך $P(E)$, פשוט מחשבים את המונים הלא-מנורמלים ומחלקים בסכומם.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור משתנה בינארי $Y \in \{y, \neg y\}$ ועדות $e$:<br>
+            $P(y \mid e) = \frac{P(e \mid y)P(y)}{P(e)}$, ו-$P(\neg y \mid e) = \frac{P(e \mid \neg y)P(\neg y)}{P(e)}$.<br>
+            המכנה $P(e)$ זהה לחלוטין בשני הביטויים. נסמן $\alpha = \frac{1}{P(e)}$.<br>
+            מכיוון ש-$P(y \mid e) + P(\neg y \mid e) = 1$, נקבל:<br>
+            $\alpha [P(e \mid y)P(y) + P(e \mid \neg y)P(\neg y)] = 1 \implies \alpha = \frac{1}{P(e \mid y)P(y) + P(e \mid \neg y)P(\neg y)}$.<br>
+            אנו מקבלים את וקטור ההסתברות המדויק באמצעות נרמול פשוט ללא חישוב נפרד של $P(e)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>נרמול תקף אך ורק כאשר מחשבים את ההתפלגות המלאה מעל כל ערכי משתנה השאילתה ולא עבור ערך בודד ומבודד ללא המשלים שלו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>נרמול אלפא חוסך חישוב של מרחב המדגם השלם על ידי ניצול העובדה שסכום ההתפלגות המותנית הוא 1.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.7: מהי "שגיאת התובע" (Prosecutor's Fallacy) ומדוע היא נובעת מאי-הבנת חוק בייס?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>תובע בבית משפט טוען: "הסיכוי שדגימת DNA של אדם חף מפשע תתאים לזירה הוא 1 למיליון, לכן הסיכוי שהנאשם חף מפשע הוא 1 למיליון". מהו הכשל הלוגי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>התובע מבלבל בין $P(\text{Match} \mid \text{Innocent})$ לבין $P(\text{Innocent} \mid \text{Match})$. אלו שני דברים שונים לחלוטין! ההסתברות שהנאשם חף מפשע תלויה גם בגודל האוכלוסייה ממנה הגיע (ההסתברות הא-פריורית).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נניח שהפשע אירע בעיר של 10,000,000 תושבים.<br>
+            אם הסיכוי להתאמה שגויה הוא $10^{-6}$, הרי שבעיר יש בממוצע 10 אנשים חפים מפשע שדגימתם תתאים לזירה!<br>
+            לפי חוק בייס, בהנחה שאין ראיות נוספות, הסיכוי שהאדם שנעצר הוא אכן האשם מתוך 11 החשודים המתאימים הוא בערך $\frac{1}{11} \approx 9\%$ בלבד, ולא $99.9999\%$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>התעלמות מההסתברות הא-פריורית (Base Rate Fallacy) היא הגורם להרשעות שווא מפורסמות בהיסטוריה המשפטית (כגון משפט סאלי קלארק).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>התניית עדות בסיבה אינה שווה להתניית סיבה בעדות: $P(E \mid C) \ne P(C \mid E)$.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.8: כיצד הנחת אי-התלות המותנית במודל Naive Bayes מצמצמת את מספר הפרמטרים ממעריכי לליניארי?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בסיווג טקסטים (למשל ספאם) עם אוצר מילים של $n = 10,000$ מילים, כמה פרמטרים נדרשים עם ובלי הנחת Naive Bayes?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במודל מלא ללא הנחות, כל צירוף אפשרי של הופעת מילים דורש שורה בטבלה ($2^{10000}$ שורות - יותר מאטומי היקום!). Naive Bayes מניח שבהינתן המחלקה (ספאם או לא ספאם), הופעת כל מילה בלתי תלויה בהופעת שאר המילים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>ללא הנחות:</strong> $P(w_1, w_2, \dots, w_n \mid C)$ דורש $2^n - 1$ פרמטרים לכל מחלקה.<br>
+            2. <strong>עם הנחת Naive Bayes:</strong><br>
+            $$P(w_1, w_2, \dots, w_n \mid C) = \prod_{i=1}^n P(w_i \mid C)$$<br>
+            עבור כל מילה יש לאמוד פרמטר יחיד $P(w_i = 1 \mid C)$. עבור $n$ מילים ו-2 מחלקות נדרשים $2n$ פרמטרים בלבד!<br>
+            עבור $n = 10,000$ מדובר ב-20,000 מספרים בלבד במקום מספר בלתי נתפס.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ההנחה "נאיבית" מכיוון שבמציאות מילים תלויות זו בזו (כמו "כרטיס" ו"אשראי"), אך למרות זאת המודל עובד מצוין בסיווג מעשי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אי-תלות מותנית מכווצת את סיבוכיות המודל מ-$O(2^n)$ ל-$O(n)$, ומאפשרת למידה יעילה מנתונים מוגבלים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.9: מהם היתרונות והחסרונות של הסקה במנייה (Inference by Enumeration)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע הסקה במנייה היא האלגוריתם הבסיסי ביותר אך אינה ישימה במערכות AI גדולות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הסקה במנייה פועלת על ידי סיכום שורות פשוט בטבלת ההתפלגות המשותפת המלאה. היתרון: היא פשוטה, שלמה ומדויקת ב-100%. החיסרון: טבלת ההתפלגות המשותפת גדלה מעריכית במספר המשתנים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>חישוב שאילתה $\textbf{P}(X \mid e) = \alpha \sum_h \textbf{P}(X, e, h)$ דורש סיכום מעל כל המשתנים הנסתרים $H$.<br>
+            • <strong>סיבוכיות מקום:</strong> $O(d^n)$ – שמירת כל הטבלה בזיכרון.<br>
+            • <strong>סיבוכיות זמן:</strong> $O(d^n)$ – סכימת כל הצירופים האפשריים.<br>
+            כבר עבור $n = 30$ משתנים בינאריים, הטבלה מכילה מעל מיליארד תאים ודורשת גיגה-בייטים של זיכרון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הסקה במנייה משמשת כיום בעיקר להוראה ולאימות נכונות של אלגוריתמים מתקדמים על בעיות קטנות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מנייה היא אלגוריתם מדויק אך בעל סיבוכיות $O(d^n)$ במקום ובזמן, המונעת שימוש מעשי בבעיות רבות-משתנים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.10: הגדירו רגישות (Sensitivity) וסגוליות (Specificity) של בדיקה רפואית בהקשר חוק בייס.</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד מתרגמים מונחים קליניים של בדיקות דיאגנוסטיות לשפת ההסתברות המותנית של חוק בייס?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>רגישות מודדת עד כמה הבדיקה טובה בזיהוי חולים (True Positive Rate), וסגוליות מודדת עד כמה הבדיקה טובה בזיהוי בריאים (True Negative Rate).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>רגישות (Sensitivity / Recall):</strong> $P(\text{Test}=+ \mid \text{Disease}=+)$ – ההסתברות שבדיקה תצא חיובית בהינתן שהנבדק חולה בפועל.<br>
+            2. <strong>סגוליות (Specificity):</strong> $P(\text{Test}=- \mid \text{Disease}=-)$ – ההסתברות שבדיקה תצא שלילית בהינתן שהנבדק בריא בפועל.<br>
+            שיעור אזעקות השווא (False Positive Rate) הוא המשלים של הסגוליות: $1 - \text{Specificity} = P(\text{Test}=+ \mid \text{Disease}=-)$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>רגישות וסגוליות הן תכונות פנימיות של הבדיקה ואינן משתנות עם שכיחות המחלה, בניגוד לערך הניבוי החיובי ($P(\text{Disease} \mid \text{Test}=+)$) שרגיש מאוד לשכיחות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רגישות וסגוליות הן הנראויות (Likelihoods) המשמשות כקלט לחוק בייס לצורך קבלת החלטה אבחונית.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 8.2 (MCQ 2.6 to 2.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.6: נרמול אלפא בחוק בייס</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אלגברה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        בחישוב $\textbf{P}(Cause \mid Effect) = \alpha \textbf{P}(Effect \mid Cause)\textbf{P}(Cause)$, מהו תפקידו של קבוע הנרמול $\alpha$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. לוודא שסכום ההסתברויות המותנות של כל מצבי הסיבה האפשריים יסתכם בדיוק ל-1.0 ללא צורך בחישוב ישיר של $P(Effect)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>2. להכפיל את התוצאה פי 100 לקבלת אחוזים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>3. לתקן שגיאות מדידה של שעון המחשב.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-6')" class="mcq-option-btn">
+            <span>4. להפוך את ההסתברויות השליליות לחיוביות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסכון בחישוב הסתברות העדות במכנה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            מאחר ש-$\alpha = 1 / \sum \text{מונים}$, מחלקים בסכום המונים ומקבלים התפלגות חוקית הנשמרת ביחס ישר.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.7: שגיאת התובע (Prosecutor's Fallacy)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">כשלים לוגיים</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        במה מתבטאת "שגיאת התובע" בבית המשפט?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. בלבול בין ההסתברות שהראיה תופיע אצל אדם חף מפשע לבין ההסתברות שהנאשם חף מפשע בהינתן הראיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>2. שגיאה בהקלדת מספר הזהות של החשוד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>3. אי-הבאת עדי ראייה למשפט.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>4. שגיאת כתיב בכתב האישום.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> כשל היפוך ההתניה (Inversion Fallacy).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            התובע מניח ש-$P(E \mid \neg G) = P(\neg G \mid E)$, תוך התעלמות מוחלטת מההסתברות הא-פריורית לאשמה באוכלוסייה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.8: הנחת Naive Bayes</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Naive Bayes</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי ההנחה המרכזית העומדת בבסיס מסווג בייס נאיבי (Naive Bayes Classifier)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. כל התכונות (Features) בלתי-תלויות הדדית זו בזו בהינתן משתנה המטרה (המחלקה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>2. כל התכונות תלויות באופן מלא זו בזו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>3. שאין צורך באיסוף נתונים כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>4. שכל ההסתברויות שוות תמיד ל-0.5.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פירוק ההתפלגות המשותפת למכפלת הסתברויות מותנות פשוטות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            ההנחה מאפשרת לחשב $P(x_1, \dots, x_n \mid C) = \prod P(x_i \mid C)$, מה שמוריד את מספר הפרמטרים מ-$2^n$ ל-$2n$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.9: סיבוכיות הסקה במנייה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">סיבוכיות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי סיבוכיות הזמן והמקום של הסקה במנייה (Enumeration) מתוך טבלת התפלגות משותפת מלאה של $n$ משתנים בינאריים?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. מעריכית במספר המשתנים: $O(2^n)$ הן בזמן והן במקום.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>2. ליניארית במספר המשתנים: $O(n)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>3. קבועה $O(1)$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>4. פולינומית ממעלה 2 ($O(n^2)$).</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> גודל הטבלה הוא צוואר הבקבוק המרכזי של ההסתברות הקלאסית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            טבלת $n$ משתנים מכילה $2^n$ ערכים, ולכן סריקתה או שמירתה מחייבות משאבים מעריכיים שאינם ניתנים להרחבה מעבר ל-30 משתנים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.10: סגוליות (Specificity) של בדיקה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">רפואה ובייס</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד מוגדרת סגוליות (Specificity) של בדיקה רפואית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(\text{בדיקה שלילית} \mid \text{הנבדק בריא})$ – ההסתברות לזיהוי נכון של אדם בריא.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>2. $P(\text{בדיקה חיובית} \mid \text{הנבדק חולה})$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>3. $P(\text{הנבדק חולה} \mid \text{בדיקה חיובית})$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>4. היחס בין מספר הרופאים למספר החולים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שיעור השליליים האמיתיים (True Negative Rate).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            סגוליות מודדת את יכולת הבדיקה לשלול את המחלה כשהיא איננה קיימת. בדיקה בעלת סגוליות גבוהה כמעט ואינה מייצרת אזעקות שווא (False Positives).</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

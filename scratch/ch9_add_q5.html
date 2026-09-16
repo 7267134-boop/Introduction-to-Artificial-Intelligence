@@ -1,0 +1,358 @@
+<!-- Additional Questions Tab 9.5 (Open 5.6 to 5.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.6: משפט ורמה ופרל (Verma & Pearl) לשקילות מרקובית ומחלוקות שקילות</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מתי שתי רשתות בעלות כיווני חצים שונים מייצגות בדיוק את אותה קבוצת אי-תלויות מותנות (I-Equivalence), ומדוע לא ניתן להבחין ביניהן על סמך נתונים תצפיתיים בלבד?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>קחו שלושה משתנים: שרשרת $A \to B \to C$, שרשרת הפוכה $A \leftarrow B \leftarrow C$, ומזלג $A \leftarrow B \to C$. בשלושתן, $A$ ו-$C$ בלתי תלויים בהינתן $B$. שום מדגם נתונים בעולם לא יכול לגלות לנו מי מהן היא ה"נכונה". לעומת זאת, מבנה $A \to B \leftarrow C$ שונה מהותית כי $A$ ו-$C$ בלתי תלויים שולית אך תלויים בהינתן $B$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p><strong>משפט פרל וורמה (1990):</strong><br>
+            שני גרפי DAG $G_1, G_2$ שקולים מרקובית (מייצגים את אותו אוסף אי-תלויות $I(G_1) = I(G_2)$) אם ורק אם מתקיימים שני התנאים הבאים:<br>
+            1. <strong>אותו שלד (Same Skeleton):</strong> הגרפים הבלתי מכוונים הנוצרים בהשמטת ראשי החצים זהים לחלוטין.<br>
+            2. <strong>אותם מבני V בלתי מוגנים (Same Unshielded Colliders / Immoralities):</strong> כל שלשת צמתים $X \to Y \leftarrow Z$ שאין ביניהם קשת ישירה בין $X$ ל-$Z$ קיימת בשני הגרפים באותו כיוון בדיוק.<br>
+            כל מחלקת שקילות כזו מיוצגת על ידי גרף מעורב חלקי הנקרא Essential Graph או CPDAG (Completed Partially Directed Acyclic Graph).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם יש קשת בין $X$ ל-$Z$ ($X$ מחובר ל-$Z$), זהו מבנה V מוגן (Shielded Collider), והיפוך כיוון החצים סביב $Y$ אינו משנה את אי-התלויות!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>נתונים תצפיתיים יכולים לקבוע רשת עד כדי מחלקת שקילות מרקובית (CPDAG). לקביעת כיוון מדויק בתוך המחלקה נדרשת התערבות ניסויית ($do$).</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.7: אלגוריתם PC (Peter-Clark) לשחזור מבנה רשת מבוסס אילוצים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד משחזר אלגוריתם PC את שלד הרשת ואת כיווני הקשתות מתוך סדרת מבחני מובהקות של אי-תלות מותנית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מתחילים מגרף מלא שבו כל צומת מחובר לכל צומת אחר. בשלב ראשון בודקים אי-תלות שולית ($k=0$); אם מצאנו אי-תלות, מוחקים את הקשת. בשלב הבא בודקים התניה על משתנה יחיד ($k=1$), אחר כך שניים ($k=2$), וכך הלאה. בסיום מכוונים את מבני ה-V ואז משלימים כיוונים נוספים לפי היגיון מניעת מעגלים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>שלב השלד:</strong><br>
+            אתחול $G$ כגרף בלתי מכוון שלם. עבור $k = 0, 1, 2, \dots$:<br>
+            לכל זוג צמתים שכנים $X, Y$, בודקים האם קיימת תת-קבוצה $S \subseteq \text{Adj}(X) \setminus \{Y\}$ בגודל $|S| = k$ כך ש-$X \perp Y \mid S$. אם נמצאה כזו: מסירים את הקשת $(X, Y)$ ושומרים את $S$ כקבוצת החסימה $Sepset(X, Y)$.<br>
+            2. <strong>שלב כיוון מבני V (v-structures):</strong><br>
+            לכל שלשה בלתי מוגנת $X - Y - Z$ (אין קשת בין $X$ ל-$Z$): אם $Y \notin Sepset(X, Z)$, מכוונים $X \to Y \leftarrow Z$.<br>
+            3. <strong>שלב חוקי מיק (Meek's Rules):</strong><br>
+            מכוונים קשתות נוספות כדי למנוע יצירת מעגלים מכוונים או מבני V חדשים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>רגישות לשגיאות סטטיסטיות (Type I / Type II errors): טעות בודדת במבחן היפותזה מוקדם עלולה להסיר קשת קריטית ולגרור שרשרת שגיאות בכיווני החצים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>אלגוריתם PC משחזר ביעילות את שלד הרשת ומבני ה-V בסדר הולך וגדל של קבוצות התניה, עד לקבלת CPDAG מדויק.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.8: ציוני BIC ו-BDeu בלמידת מבנה מבוססת ניקוד (Score-Based Structure Learning)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע מקסום נראות פשוטה (Maximum Likelihood) מוביל לרשת צפופה מדי, וכיצד קריטריון ה-BIC מונע התאמת יתר (Overfitting)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הוספת קשת תמיד מגדילה (או משאירה זהה) את הנראות של המדגם, בדיוק כמו שבפולינום ממעלה 10 תמיד עובר בכל 10 הנקודות אך אינו מכליל היטב. עקרון התער של אוקאם דורש להעניש את המודל על כל פרמטר מיותר שנוסף לו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>ציון ה-BIC (או MDL - Minimum Description Length) מוגדר כ:
+            $$\text{Score}_{\text{BIC}}(G \mid D) = \log P(D \mid G, \hat{\theta}) - \frac{\text{Dim}(G)}{2} \log M$$
+            כאשר:<br>
+            - $M$ הוא מספר הדוגמאות במדגם $D$.<br>
+            - $\hat{\theta}$ הם אומדני הנראות המרבית של פרמטרי ה-CPT.<br>
+            - $\text{Dim}(G)$ הוא מספר הפרמטרים החופשיים ברשת כולה:
+            $$\text{Dim}(G) = \sum_{i=1}^N (|\text{dom}(X_i)| - 1) \prod_{P \in \text{Parents}(X_i)} |\text{dom}(P)|$$
+            האיבר הראשון מודד התאמה לנתונים, והאיבר השני הוא קנס ענישה מעריכי הגדל עם מספר הפרמטרים וגודל המדגם.<br>
+            תכונה מרכזית: ציון BIC הוא <strong>דה-קומפוזיבילי מקומית</strong> (Decomposable):
+            $$\text{Score}(G) = \sum_{i=1}^N \text{FamilyScore}(X_i, \text{Parents}(X_i))$$
+            מה שמאפשר לבצע חיפוש מקומי (Hill Climbing) עם שינויי קשת בודדת ביעילות עצומה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>כאשר גודל המדגם $M$ שואף לאינסוף ($M \to \infty$), הקנס של BIC מבטיח עקביות (Consistency) – בחירת הגרף בעל המבנה האמיתי המינימלי בוודאות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>ציון BIC מאזן במדויק בין טיב ההתאמה לדלילות המודל, ומאפשר אלגוריתמי חיפוש מקומי מהירים בזכות תכונת הפירוק המקומי למשפחות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.9: חוקי אלגוריתם Bayes-Ball המלאים ותנועת הכדור דרך צמתים</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מהם 6 החוקים המגדירים את תנועת הכדור באלגוריתם Bayes-Ball (Shachter 1998) לבדיקת d-separation בזמן ליניארי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>במקום לבדוק את כל המסלולים האפשריים בין שתי קבוצות צמתים (שיכולים להיות מעריכיים במספרם), זורקים "כדור" מצומת המקור ובודקים לאילו צמתים הוא מסוגל להגיע לפי חוקי קפיצה פשוטים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>צומת רגיל שאינו נצפה ($X \notin E$):</strong><br>
+            - כדור המגיע מהורה: עובר דרכו וממשיך לכל הילדים.<br>
+            - כדור המגיע מילד: עובר דרכו וממשיך לכל ההורים ולכל שאר הילדים.<br>
+            2. <strong>צומת רגיל שנצפה ($X \in E$):</strong><br>
+            - כדור המגיע מכל כיוון: נחסם לחלוטין ואינו יכול לעבור דרכו או לקפץ.<br>
+            3. <strong>מבנה התכנסות (Collider / V-structure):</strong><br>
+            - אם הצומת וכל צאצאיו <strong>אינם נצפים</strong>: כדור המגיע מהורה נחסם ונבלע במקום (אינו ממשיך להורים אחרים או לילדים).<br>
+            - אם הצומת <strong>או אחד מצאצאיו נצפה</strong>: כדור המגיע מהורה "מקפץ" (Bounces back) ועובר לכל שאר ההורים של אותו צומת!<br>
+            האלגוריתם מבצע סריקת BFS/DFS סטנדרטית בזמן $O(|V| + |E|)$ בלבד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הכדור מקפץ מהורה להורה רק דרך קוליידר שנצפה (או שצאצאו נצפה). הוא אינו ממשיך לילדים של הקוליידר אם הקוליידר עצמו נצפה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Bayes-Ball ממיר את מבחן ה-d-separation הגלובלי לסריקת גרף מקומית פשוטה בזמן ליניארי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.10: הנדסה לאחור מעשית: פסילת מועמדים על בסיס טבלת אי-תלויות נתונה</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>נתונות 4 רשתות מועמדות עבור המשתנים $A, B, C, D$. במדגם האמפירי נמצא שמתקיים $A \perp C$ וגם $A \not\perp C \mid B$. כיצד פוסלים רשתות שאינן תואמות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הדפוס $A \perp C$ ביחד עם $A \not\perp C \mid B$ הוא טביעת האצבע הבלעדית של מבנה התכנסות (V-structure) שהקודקוד שלו הוא $B$! כל רשת שבה $B$ אינו קוליידר של $A$ ו-$C$ נפסלת מיד.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. נבחן רשת 1: $A \to B \to C$.<br>
+            ברשת זו, ללא התניה $A \not\perp C$ (מסלול פתוח). בסתירה לנתון ש-$A \perp C$. נפסלת!<br>
+            2. נבחן רשת 2: $A \leftarrow B \to C$.<br>
+            מבנה מזלג: ללא התניה $A \not\perp C$. נפסלת מאותה סיבה!<br>
+            3. נבחן רשת 3: $A \to B \leftarrow C$.<br>
+            מבנה התכנסות (Collider):<br>
+            - בהיעדר התניה על $B$, המסלול חסום, ולכן $A \perp C$. (מתאים!).<br>
+            - בהינתן $B$, המסלול נפתח, ולכן $A \not\perp C \mid B$. (מתאים במדויק!).<br>
+            4. נבחן רשת 4: רשת מלאה עם קשת $A \to C$.<br>
+            קשת ישירה אינה ניתנת לחסימה לעולם, ולכן תמיד $A \not\perp C$. נפסלת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בחינת אי-תלויות רק עם התניה והתעלמות מאי-תלויות שוליות ללא התניה, מה שמוביל לבחירת רשתות צפופות מדי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>מבנה התכנסות הוא המבנה היחיד שמייצר אי-תלות שולית ותלות מותנית, ומאפשר זיהוי חד-חד-ערכי של כיווניות החצים.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 9.5 (MCQ 5.6 to 5.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.6: תנאי שקילות מרקובית (Verma-Pearl)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">שקילות מרקובית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        לפי משפט פרל וורמה, מתי שתי רשתות בייסיאניות (DAGs) שונות שקולות מרקובית (מייצגות בדיוק את אותן אי-תלויות מותנות)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>1. אם ורק אם כל החצים בהן מצביעים באותו כיוון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-5-6')" data-correct="true" class="mcq-option-btn">
+            <span>2. אם ורק אם יש להן בדיוק אותו שלד (Skeleton) בלתי מכוון ואותם מבני V בלתי מוגנים (Unshielded Colliders).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>3. אם מספר הצמתים ומספר הקשתות בהן שווה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-6')" class="mcq-option-btn">
+            <span>4. אם לשתיהן יש אותו שורש יחיד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרת שקילות מרקובית (I-Equivalence).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> היפוך חצים בשרשראות ובמזלגות שומר על אי-תלויות, אך שינוי במבנה התכנסות בלתי מוגן משנה את ההתפלגות. לכן דרוש אותו שלד ואותם קוליידרים בלתי מוגנים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.7: אלגוריתם Bayes-Ball בצומת נצפה רגיל</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Bayes-Ball</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באלגוריתם Bayes-Ball, מה קורה כאשר כדור מגיע לצומת שאינו קוליידר (שרשרת או מזלג) והצומת שייך לקבוצת הראיות ($X \in E$)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. הכדור נחסם לחלוטין ואינו יכול לעבור דרכו או לקפץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>2. הכדור מקפץ ועובר לכל שכניו.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>3. הכדור עובר רק לכיוון ההורים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>4. הכדור משכפל את עצמו לכל הצמתים בגרף.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חסימת מסלול בצומת מותנה.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> צומת נצפה שאינו קוליידר מהווה מחסום מוחלט לזרימת מידע, ולכן כדור Bayes-Ball נבלע ונעצר בו.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.8: אלגוריתם Bayes-Ball בקוליידר בלתי נצפה</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Bayes-Ball Collider</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        באלגוריתם Bayes-Ball, מה קורה כאשר כדור מגיע מהורה אל צומת קוליידר $X \to Y \leftarrow Z$ כאשר $Y$ וכל צאצאיו אינם נצפים?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>1. הכדור מקפץ אל ההורה השני $Z$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-5-8')" data-correct="true" class="mcq-option-btn">
+            <span>2. הכדור נבלע ונעצר בצומת $Y$ (אינו יכול לעבור להורה השני או לילדים).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>3. הכדור ממשיך כרגיל לכל הילדים של $Y$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>4. הכדור מוחזר חזרה אל $X$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> קוליידר חסום בהיעדר ראיות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שאין ראיה על הקוליידר או צאצאיו, המסלול חסום. כדור Bayes-Ball אינו מורשה לעבור.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.9: תכונת הדה-קומפוזיציה של ציון BIC</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">BIC Score</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע תכונת הדה-קומפוזיציה המקומית (Decomposability) של ציון BIC כה קריטית ללמידת מבנה רשת?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. היא מאפשרת להעריך את השינוי בציון הרשת בעקבות הוספה, מחיקה או היפוך של קשת בודדת בזמן $O(1)$ מקומי, מבלי לחשב מחדש את ציון כל שאר הרשת.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>2. היא מבטיחה שלא יהיו מעגלים בגרף לעולם.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>3. היא הופכת את כל המשתנים לבלתי תלויים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>4. היא מאפשרת לבצע חישוב רק על צמתי העלים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> יעילות אלגוריתמי חיפוש מבנה מקומיים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון שהציון הוא סכום ציוני משפחות, שינוי קשת $X \to Y$ משנה רק את ציון המשפחה של $Y$. שאר ציוני המשפחות נשארים ללא שינוי.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.10: זיהוי מבנה V בלתי מוגן (Unshielded Collider)</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Unshielded Collider</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        איזה דפוס אי-תלות מעיד בוודאות על קיומו של מבנה V בלתי מוגן $A \to B \leftarrow C$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>1. $A \perp C \mid B$ וגם $A \not\perp C$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-5-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. $A \perp C$ (בלתי תלויים שולית) וגם $A \not\perp C \mid B$ (תלויים מותנית בהינתן המתווך).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>3. $A \perp B$ וגם $B \perp C$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>4. $A \perp C \mid D$ לכל צומת $D$.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> החותמת הייחודית של קוליידר.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> בכל שאר המבנים (שרשרת, מזלג), $A$ ו-$C$ תלויים שולית ובלתי-תלויים בהינתן $B$. רק בקוליידר בלתי מוגן היחס מתהפך: בלתי תלויים שולית ותלויים בהינתן $B$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>

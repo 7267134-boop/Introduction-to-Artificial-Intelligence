@@ -1,0 +1,348 @@
+<!-- Additional Questions Tab 8.3 (Open 3.6 to 3.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.6: כיצד רשת האזעקה של פרל חוסכת מעריכית בפרמטרים (10 ערכים בלבד לעומת 31)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>רשת האזעקה מכילה 5 משתנים בינאריים: $B, E, A, J, M$. כמה פרמטרים נדרשים בטבלה מלאה לעומת הרשת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>טבלת התפלגות משותפת מלאה של 5 משתנים בינאריים מכילה $2^5 = 32$ שורות, ולכן דורשת 31 פרמטרים בלתי-תלויים (השורה האחרונה נקבעת מהעובדה שסכומם 1). ברשת בייסיאנית כל צומת שומר אך ורק טבלה מותנית בהוריו הישירים (CPT).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נספור את הפרמטרים החופשיים בכל צומת:<br>
+            1. $P(B)$: אין הורים $\implies$ ערך 1.<br>
+            2. $P(E)$: אין הורים $\implies$ ערך 1.<br>
+            3. $P(A \mid B, E)$: שני הורים בינאריים $\implies 2^2 = 4$ ערכים.<br>
+            4. $P(J \mid A)$: הורה בינארי יחיד $\implies 2^1 = 2$ ערכים.<br>
+            5. $P(M \mid A)$: הורה בינארי יחיד $\implies 2^1 = 2$ ערכים.<br>
+            סה"כ: $1 + 1 + 4 + 2 + 2 = 10$ פרמטרים בלבד! חיסכון של מעל 67% בזיכרון ובמשאבי הלמידה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>ככל שהרשת גדלה (למשל 50 משתנים עם לכל היותר 3 הורים לצומת), הטבלה המלאה דורשת $2^{50}$ פרמטרים (בלתי אפשרי), בעוד הרשת תדרוש כ-$50 \times 2^3 = 400$ פרמטרים בלבד!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>טבלאות CPT מקומיות הופכות את סיבוכיות הייצוג ממעריכית $O(2^n)$ לליניארית במספר הצמתים $O(n \cdot 2^k)$ כאשר $k$ הוא מספר ההורים המקסימלי.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.7: הוכיחו פורמלית מדוע ההתפלגות המשותפת מתפרקת למכפלת ההתניות המקומיות ב-DAG.</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>על בסיס אילו כללים מתמטיים מוגדרת הנוסחה הבסיסית: $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid Parents(X_i))$?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ההוכחה מבוססת על שילוב של כלל השרשרת הכללי של ההסתברות (שתמיד נכון) יחד עם ההגדרה הטופולוגית של רשת בייסיאנית שבה כל צומת בלתי-תלוי באבותיו בהינתן הוריו הישירים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. נסדר את המשתנים בסדר טופולוגי $X_1, X_2, \dots, X_n$ (הורים תמיד מופיעים לפני ילדיהם).<br>
+            2. לפי כלל השרשרת הכללי של ההסתברות:<br>
+            $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid x_{i-1}, x_{i-2}, \dots, x_1)$.<br>
+            3. לפי ההגדרה המבנית של רשת בייסיאנית, בהינתן הוריו הישירים של צומת $X_i$ (המוכלים בקבוצה $\{X_1, \dots, X_{i-1}\}$), הוא בלתי תלוי בכל שאר הצמתים הקודמים לו בסדר הטופולוגי:<br>
+            $P(x_i \mid x_{i-1}, \dots, x_1) = P(x_i \mid Parents(X_i))$.<br>
+            4. הצבה ישירה מניבה את הנוסחה השלמה: $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid Parents(X_i))$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>הפירוק מותנה בכך שהגרף מכוון וללא מעגלים (DAG), כך שקיים סדר טופולוגי חוקי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>הסמנטיקה של רשת בייסיאנית מייצגת במדויק את כלל השרשרת בצירוף אי-תלויות מותנות טופולוגיות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.8: מה קורה כאשר בונים רשת בייסיאנית בסדר שאינו תואם את כיוון הסיבתיות הטבעי?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>נניח שמוסיפים לרשת תחילה את ג'ון ומרי שמתקשרים ($J, M$), ורק לאחר מכן את האזעקה ($A$), הפריצה ($B$) ורעידת האדמה ($E$). האם הרשת עדיין תהיה נכונה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מבחינה מתמטית, הרשת תמשיך לייצג את אותה התפלגות משותפת מלאה. אולם, הרשת תאבד לחלוטין את הפיזור (Sparsity) שלה: יתווספו קשתות מלאכותיות רבות, מספר הפרמטרים יתפוצץ, וההבנה האינטואיטיבית של קשרי הסיבה והתוצאה תיהרס!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>בסדר סיבתי ($B, E \to A \to J, M$): לכל צומת יש לכל היותר 2 הורים (10 פרמטרים).<br>
+            בסדר הפוך ($M, J, A, B, E$):<br>
+            • $M$ צומת שורש (1 פרמטר).<br>
+            • $J$ תלוי ב-$M$ כי אם מרי התקשרה גדל הסיכוי שג'ון יתקשר (קשת $M \to J$, 2 פרמטרים).<br>
+            • $A$ תלוי בשניהם ($M, J \to A$, 4 פרמטרים).<br>
+            • $B$ תלוי ב-$A, J, M$ (קשתות נוספות).<br>
+            הרשת הופכת לכמעט מלאה (Fully Connected), ומספר הפרמטרים מזנק קרוב ל-31!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>סדר סיבתי (Causes $\to$ Effects) מניב תמיד את הרשת הדלילה והיעילה ביותר.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>בניית רשת בכיוון הסיבתיות ממזערת את מספר הקשתות ומקסימלית את החיסכון בפרמטרים.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.9: כיצד מודל Noisy-OR מפחית את מספר הפרמטרים בצומת מ-$2^k$ ל-$k$ בלבד?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>אם לצומת יש $k = 10$ סיבות אפשריות (הורים בינאריים), טבלת ה-CPT דורשת $2^{10} = 1024$ ערכים. כיצד מודל Noisy-OR מסתפק ב-10 פרמטרים בלבד?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מודל Noisy-OR מניח שכל סיבה יכולה לגרום לתוצאה באופן עצמאי, אך קיים סיכוי ל"מעצור" או כשל שמונע ממנה לפעול (Inhibition Probability $q_i$). התוצאה תיכשל אך ורק אם <strong>כל הסיבות הפעילות נכשלו בעת ובעונה אחת</strong>.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>לכל הורה $X_i$ מגדירים פרמטר כשל $q_i = P(\neg Y \mid X_i = \text{True}, \forall_{j \ne i} X_j = \text{False})$.<br>
+            ההסתברות שהתוצאה $Y$ תהיה שקרית בהינתן קבוצת הורים פעילים $T$ היא מכפלת סיכויי הכשל שלהם:<br>
+            $$P(\neg Y \mid \textbf{X}) = \prod_{i: X_i = \text{True}} q_i$$<br>
+            ולכן ההסתברות שהתוצאה תתרחש היא המשלים:<br>
+            $$P(Y \mid \textbf{X}) = 1 - \prod_{i: X_i = \text{True}} q_i$$<br>
+            נדרש פרמטר יחיד $q_i$ לכל הורה $\implies$ סה"כ $k$ פרמטרים בלבד במקום $2^k$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>מודל Noisy-OR מניח שסיבות אינן מפריעות זו לזו באופן הרסני (אין אינטראקציה מורכבת שבה שתי סיבות מבטלות זו את זו).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Noisy-OR הוא ייצוג קנוני המאפשר קנה מידה ליניארי $O(k)$ עבור צמתים מרובי הורים ברשתות בייסיאניות.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 3.10: מדוע רשת בייסיאנית חייבת להיות גרף מכוון ללא מעגלים (DAG)? מה קורה אם נוצר מעגל?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע אסור שיתקיים מסלול מכוון מצומת $A$ בחזרה אל עצמו ($A \to B \to C \to A$)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>מעגל מכוון יוצר <strong>הגדרה מעגלית של הסתברויות</strong>: $A$ מגדיר את $B$, שמוגדר דרך $C$, שבתורו מגדיר את $A$. במצב זה לא קיים סדר טופולוגי, לא ניתן לפרק את ההתפלגות למכפלה פשוטה, וחישוב ההסתברות הופך למערכת משוואות מעגלית ללא התכנסות מובטחת.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>פירוק ההתפלגות המשותפת $\prod P(X_i \mid Parents(X_i))$ מתבסס ישירות על קיום סדר טופולוגי. אם קיים מעגל, סכום ההסתברויות עלול לא להסתכם ל-1.0 (הפרת אקסיומה 2 של קולמוגורוב), והמודל אינו מהווה התפלגות הסתברות חוקית (Well-Defined Probability Distribution).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>לטיפול במערכות עם משוב לאורך זמן (Feedback Loops), משתמשים ב<strong>רשתות בייסיאניות דינמיות (DBN)</strong>, שבהן המעגל נפרס על פני ציר הזמן ($A_t \to B_t \to A_{t+1}$), ובכך נשמר מבנה ה-DAG בכל רגע נתון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>איסור המעגלים מבטיח קיום סדר טופולוגי והגדרה מתמטית עקבית של התפלגות ההסתברות המשותפת.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 8.3 (MCQ 3.6 to 3.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.6: מספר הפרמטרים ברשת האזעקה של פרל</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">CPT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כמה פרמטרים הסתברותיים בלתי-תלויים בסך הכל מאוחסנים ברשת האזעקה של פרל (5 משתנים בינאריים: $B, E, A, J, M$)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-6')" data-correct="true" class="mcq-option-btn">
+            <span>1. 10 פרמטרים בלבד (לעומת 31 בטבלה מלאה).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>2. 31 פרמטרים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>3. 5 פרמטרים בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-6')" class="mcq-option-btn">
+            <span>4. 16 פרמטרים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.6</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> סכימת ערכי ה-CPT בכל חמשת הצמתים.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            $P(B)=1, P(E)=1, P(A \mid B, E)=4, P(J \mid A)=2, P(M \mid A)=2$. סה"כ: $1+1+4+2+2 = 10$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.7: פירוק התפלגות משותפת ברשת בייסיאנית</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">פירוק טופולוגי</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי הנוסחה הכללית לפירוק ההתפלגות המשותפת המלאה ברשת בייסיאנית המכילה משתנים $X_1, \dots, X_n$?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i \mid Parents(X_i))$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>2. $P(x_1, \dots, x_n) = \sum_{i=1}^n P(x_i \mid Parents(X_i))$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>3. $P(x_1, \dots, x_n) = \prod_{i=1}^n P(x_i)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-7')" class="mcq-option-btn">
+            <span>4. $P(x_1, \dots, x_n) = \max_i P(x_i \mid Parents(X_i))$</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מכפלת ההסתברויות המותנות המקומיות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            נוסחה זו היא הגדרת הליבה של רשת בייסיאנית, ומבטאת את כלל השרשרת בצירוף אי-התלות של כל צומת באבותיו בהינתן הוריו.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.8: יתרון מודל Noisy-OR</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Noisy-OR</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד משפיע שימוש במודל Noisy-OR על צומת בעל $k$ הורים בינאריים?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. מספר הפרמטרים קטן מ-$2^k$ (מעריכי) ל-$k$ בלבד (ליניארי).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>2. מספר הפרמטרים גדל ל-$k!$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>3. המודל אינו דורש פרמטרים כלל.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-8')" class="mcq-option-btn">
+            <span>4. המודל הופך את כל ההסתברויות לאפס.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ייצוג קומפקטי של אינטראקציות סיבתיות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            ההנחה שכל סיבה פועלת באופן בלתי תלוי מאפשרת לאמוד פרמטר כשל $q_i$ יחיד לכל הורה, מה שמבטיח הרחבה מעשית למספר הורים גדול.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.9: סדר הוספת צמתים לרשת</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">מבנה גרפי</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קורה אם מוסיפים צמתים לרשת בייסיאנית בסדר שאינו תואם את כיוון הסיבתיות הטבעי (למשל תוצאות לפני סיבות)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. הרשת תהיה נכונה מתמטית, אך צפופה בהרבה (יותר קשתות ופרמטרים) וקשה לאינטואיציה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>2. הרשת תהיה שגויה מתמטית ולא תוכל לייצג שום הסתברות.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>3. מספר הקשתות תמיד יקטן.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-9')" class="mcq-option-btn">
+            <span>4. הגרף יהפוך אוטומטית לגרף בלתי-מכוון.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הקשר בין סיבתיות לדלילות הגרף (Sparsity).</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            סדר שרירותי מחייב להוסיף קשתות כדי לקודד את התלויות שנוצרות, מה שמגדיל את גודל טבלאות ה-CPT.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 3.10: מדוע אסורים מעגלים מכוונים?</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">תכונות DAG</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע רשת בייסיאנית חייבת להיות DAG (ללא מעגלים מכוונים)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-3-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. מעגל מכוון יוצר תלות הדדית מעגלית שאינה מאפשרת סדר טופולוגי ואינה מגדירה התפלגות הסתברות חוקית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>2. מכיוון שמעגלים אינם נראים יפה על המסך.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>3. כי במעגל תמיד יש בדיוק 3 צמתים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-3-10')" class="mcq-option-btn">
+            <span>4. זוהי מגבלה של שפת פייתון בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 3.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הגדרה מתמטית עקבית של התפלגות הסתברות.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong><br>
+            ללא סדר טופולוגי, פירוק כלל השרשרת אינו מוגדר, ונוצרת מערכת משוואות מעגלית ללא פתרון יחיד תקף.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

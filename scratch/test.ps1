@@ -1,0 +1,1 @@
+﻿Write-Output " BOM works\

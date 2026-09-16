@@ -1,0 +1,265 @@
+<!-- Additional Questions Tab 7.5 (Open 5.7 to 5.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.7: מהו תפקידו של כלל ה-Factoring ברזולוציה מסדר ראשון ומדוע בלעדיו רזולוציה אינה שלמה (Incomplete)?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם ניתן להסתפק בכלל הרזולוציה הבינארי הרגיל, או שנדרש כלל נוסף לאיחוד ליטרלים בתוך אותה פסוקית?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>בתחשיב הפסוקים, אם פסוקית מכילה פעמיים את אותו ליטרל $(A \lor A)$, אנו פשוט מוחקים כפילויות ומקבלים $A$. אך ב-FOL, שני ליטרלים עשויים להיראות שונים תחבירית (למשל $P(x) \lor P(y)$), אך ניתנים להאחדה! כלל ה-Factoring מאחד שני ליטרלים בעלי אותו סימן באותה פסוקית בעזרת MGU.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>נסתכל על הדוגמה המפורסמת של בסיס ידע בלתי-ספיק:<br>
+            $C_1: P(x) \lor P(y)$<br>
+            $C_2: \neg P(u) \lor \neg P(v)$<br>
+            אם נבצע רק רזולוציה בינארית רגילה, נקבל תמיד פסוקיות באורך 2: $P(y) \lor \neg P(v)$ וכן הלאה, ולעולם לא נצליח לגזור את הפסוקית הריקה $\square$!<br>
+            אך בעזרת **Factoring**: על $C_1$ מאחדים את $x$ עם $y$ ומקבלים את הפסוקית הקצרה $P(x)$. על $C_2$ מאחדים את $u$ עם $v$ ומקבלים $\neg P(u)$. כעת רזולוציה בין השתיים נותנת מיד את הפסוקית הריקה $\square$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שכחה של כלל ה-Factoring הופכת את מערכת הרזולוציה לבלתי שלמה (Incomplete). כל מנוע Theorem Prover חייב לכלול Factoring.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Factoring הוא תנאי הכרחי לשלמות הרזולוציה ב-FOL ומאפשר איחוד ליטרלים כפולים בפסוקית.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.8: כיצד רזולוציה ליניארית (Linear Resolution) שומרת על שלמות ומבנה עץ צר?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>עץ רזולוציה כללי עשוי להסתעף לכל כיוון. כיצד ניתן לכפות מבנה עץ ליניארי שבו כל צעד מתחבר לפסוקית הקודמת?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>ברזולוציה ליניארית, בכל צעד גזירה לפחות אחד מההורים הוא הפסוקית שנגזרה בצעד הקודם (ה-Resolvent האחרון), בעוד ההורה השני הוא פסוקית מבסיס הידע המקורי (או אב קדמון בעץ). זה מייצר "עמוד שדרה" יחיד ומונע פיצוץ קומבינטורי.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. הפסוקית ההתחלתית היא $C_0$ (לרוב מתוך שלילת המטרה).<br>
+            2. לכל $i \ge 0$, הפסוקית $C_{i+1}$ נגזרת מרזולוציה בין $C_i$ (ההורה המרכזי) לבין פסוקית צדדית $B_i$.<br>
+            3. הפסוקית הצדדית $B_i$ חייבת להיות פסוקית מ-$KB$ המקורי, או אחד מאבותיו הקדמונים $C_j$ ($j < i$).<br>
+            רזולוציה ליניארית היא Refutation-Complete עבור לוגיקה מסדר ראשון.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם אוסרים שימוש באבות קדמונים (כלומר דורשים ש-$B_i$ יבוא תמיד מ-$KB$ בלבד - Input Resolution), השיטה מאבדת שלמות עבור פסוקיות כלליות (אם כי נשארת שלמה לפסוקיות הורן!).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה ליניארית מגבילה את מבנה ההוכחה לעמוד שדרה צר, חוסכת זיכרון ושומרת על שלמות מלאה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.9: מהי משמעות משפט השלמות של גדל (Gödel's Completeness Theorem) עבור מנועי רזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>מדוע אנו בטוחים שאלגוריתם ממוחשב סימבולי מסוגל להוכיח כל אמת לוגית שנובעת מבסיס הידע?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>קורט גדל הוכיח ב-1929 את אחד המשפטים המפוארים במתמטיקה: אם טענה נובעת סמנטית בכל המודלים האפשריים ($KB \models \alpha$), הרי שקיימת בהכרח הוכחה תחבירית סופית של צעדי היסק ($KB \vdash \alpha$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>עבור מנועי רזולוציה, המשמעות היא שרזולוציה (יחד עם Factoring והאחדה) היא כלי המסוגל לגזור את הפסוקית הריקה $\square$ בכל מקרה שבו שלילת הטענה אינה ספיקה. אין שום אמת לוגית ש"חומקת" מיכולת הגזירה התחבירית של המחשב.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אין לבלבל בין משפט השלמות (Completeness) של גדל לבין משפטי אי-השלמות (Incompleteness) המפורסמים שלו מ-1931! משפטי אי-השלמות עוסקים באריתמטיקה (תורת המספרים הטבעיים), ואילו משפט השלמות עוסק בלוגיקה מסדר ראשון טהורה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>משפט השלמות של גדל מבטיח שמנוע הרזולוציה תמיד ימצא סתירה בזמן סופי אם הטענה אכן נגררת.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 5.10: כיצד טכניקת Subsumption מסלקת פסוקיות מיותרות ממאגר הרזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כאשר אלגוריתם הרזולוציה גוזר מאות אלפי פסוקיות, כיצד שומרים על גודל מאגר מנוהל ללא איבוד מידע קריטי?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>פסוקית $C_1$ מכילה או "בולעת" (Subsumes) פסוקית $C_2$ אם המידע ב-$C_1$ כללי או חזק יותר מ-$C_2$. במקרה כזה, הפסוקית $C_2$ הופכת למיותרת לחלוטין וניתן למחוק אותה בבטחה מבסיס הידע.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>פורמלית, פסוקית $C_1$ מכילה את $C_2$ אם קיימת הצבה $\theta$ כך ש-$C_1 \theta \subseteq C_2$.<br>
+            <strong>דוגמה פשוטה:</strong> הפסוקית $P(x)$ מכילה את הפסוקית $P(A) \lor Q(B)$. אם אנו יודעים ש-$P(x)$ נכון לכל $x$, הרי ש-$P(A)$ נכון בהכרח, ולכן הפסוקית הארוכה יותר אינה מוסיפה שום אילוץ חדש וניתן לנקות אותה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>בדיקת Subsumption מלאה ב-FOL היא בעיה NP-שלמה בעצמה, ולכן סולברים מיישמים בדיקות מהירות על בסיס מפתחות גיבוב (Indexing).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Subsumption מנקה פסוקיות חלשות ממאגר הזיכרון ומצמצמת את עומס החישוב של צעדי הרזולוציה.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 7.5 (MCQ 5.7 to 5.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.7: נחיצות כלל ה-Factoring</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Factoring</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם רזולוציה בינארי ב-FOL ללא כלל ה-Factoring הוא Incomplete (אינו שלם)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. כי קיימות קבוצות פסוקיות בלתי-ספיקות (כמו $\{P(x) \lor P(y), \neg P(u) \lor \neg P(v)\}$) שרזולוציה בינארית לעולם לא תצליח לגזור מהן את הפסוקית הריקה ללא איחוד ליטרלים פנימי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>2. מכיוון ש-Factoring ממיר את הנוסחה לחוקי הורן בלבד.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>3. כי Factoring מחליף את שלב הסקולמיזציה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-7')" class="mcq-option-btn">
+            <span>4. כי ללא Factoring לא ניתן להשתמש ב-MathJax.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> צמצום ליטרלים בעלי אותו סימן באותה פסוקית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> Factoring מאחד שני ליטרלים הניתנים להאחדה בתוך הפסוקית ומקצר אותה, מה שמאפשר להגיע לפסוקית יחידה ולאחר מכן לפסוקית הריקה $\square$.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.8: כלל הרזולוציה הליניארית</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Linear Resolution</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה מייחד את מבנה ההוכחה באלגוריתם Linear Resolution ביחס לרזולוציה כללית?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. כל צעד גזירה מבוצע בין הפסוקית שנגזרה בצעד הקודם לבין פסוקית מבסיס הידע או אב קדמון בעץ.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>2. ההוכחה מבוצעת על גרף מעגלי ללא צמתי שורש.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>3. מותר להשתמש רק בפסוקיות באורך 1.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-8')" class="mcq-option-btn">
+            <span>4. כל הפסוקיות נסרקות בסדר אקראי מוחלט.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> מבנה עמוד שדרה ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המבנה הליניארי מייעל את ניהול הזיכרון ומונע פיצול של החיפוש לענפים מרובים בלתי-תלויים.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.9: משמעות משפט השלמות של גדל</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">תאוריה לוגית</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מה קובע משפט השלמות (Completeness Theorem) של גדל עבור תחשיב היחסים מסדר ראשון?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. כל פסוק שנובע סמנטית בכל המודלים ($KB \models \alpha$) ניתן להוכחה תחבירית פורמלית ($KB \vdash \alpha$) בזמן סופי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>2. שכל תורה אריתמטית היא שלמה ועקבית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>3. שלא ניתן לממש רזולוציה במחשב ספרתי.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-9')" class="mcq-option-btn">
+            <span>4. שבעיית ה-SAT היא ב-P.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> שקילות בין נביעה סמנטית להוכחה תחבירית.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> המשפט מבטיח שאם טענה אמיתית, קיים רצף צעדי היסק סופי המוכיח אותה, וזהו הבסיס לכל מנועי ההוכחה ב-AI.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 5.10: פעולת ה-Subsumption</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">אופטימיזציה</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        כיצד תורם מנגנון ה-Subsumption ליעילותו של מנוע Theorem Proving ב-FOL?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-5-10')" data-correct="true" class="mcq-option-btn">
+            <span>1. הוא מוחק פסוקיות שהן מקרים פרטיים או חלשות יותר מפסוקיות קיימות (כגון מחיקת $P(A) \lor Q(B)$ בנוכחות $P(x)$).</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>2. הוא הופך את כל הפונקציות לקבועים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>3. הוא מייצר עותקים כפולים של כל פסוקית.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-5-10')" class="mcq-option-btn">
+            <span>4. הוא מבטל את הצורך בהאחדה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 5.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> ניקוי כפילויות ופסוקיות מיותרות מהמאגר.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> פסוקית כללית יותר מטילה אילוץ מחמיר יותר, ולכן הפסוקית הרחבה יותר אינה יכולה לתרום מידע חדש ורק מאטה את החיפוש.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>

@@ -1,0 +1,367 @@
+<!-- Additional Questions Tab 11.6 (Open 6.6 to 6.10) -->
+<!-- Open Q 6.6 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.6: תרגיל מבחן מקיף: בניית עץ החלטה שלם מטבלת נתונים שלב אחר שלב</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>במדגם נתונים של 10 עסקאות אשראי (5 אושרו ו-5 נדחו), נבדקות שתי תכונות: $Income$ (High, Low) ו-$Credit$ (Good, Bad). בתכונה $Income$, ב-High יש 4 אישורים ו-1 דחייה; ב-Low יש 1 אישור ו-4 דחיות. בתכונה $Credit$, ב-Good יש 3 אישורים ו-2 דחיות; ב-Bad יש 2 אישורים ו-3 דחיות. מהי התכונה שתיבחר לשורש העץ, ומה יהיה מבנה העץ המלא?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נחשב את אנטרופיית השורש $H(\text{Root}) = B(5/10) = B(0.5) = 1.0$.<br>
+            2. נחשב את השארית עבור $Income$ ועבור $Credit$.<br>
+            3. נשווה בין ערכי ה-Gain ונשרטט את השורש והענפים עד לעצירה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>1. <strong>חישוב $\text{Remainder}(Income)$:</strong>
+            - ענף High (5 דוגמאות: 4 כן, 1 לא): $B(4/5) = -(0.8 \log_2 0.8 + 0.2 \log_2 0.2) \approx 0.722$ ביט.
+            - ענף Low (5 דוגמאות: 1 כן, 4 לא): $B(1/5) = B(0.2) \approx 0.722$ ביט.
+            $$\text{Remainder}(Income) = \frac{5}{10} \cdot 0.722 + \frac{5}{10} \cdot 0.722 = 0.722 \text{ bits}$$
+            $$\text{Gain}(Income) = 1.0 - 0.722 = 0.278 \text{ bits}$$
+            2. <strong>חישוב $\text{Remainder}(Credit)$:</strong>
+            - ענף Good (5 דוגמאות: 3 כן, 2 לא): $B(3/5) = -(0.6 \log_2 0.6 + 0.4 \log_2 0.4) \approx 0.971$ ביט.
+            - ענף Bad (5 דוגמאות: 2 כן, 3 לא): $B(2/5) = B(0.4) \approx 0.971$ ביט.
+            $$\text{Remainder}(Credit) = \frac{5}{10} \cdot 0.971 + \frac{5}{10} \cdot 0.971 = 0.971 \text{ bits}$$
+            $$\text{Gain}(Credit) = 1.0 - 0.971 = 0.029 \text{ bits}$$
+            3. <strong>הכרעה ובניית העץ:</strong>
+            $\text{Gain}(Income) = 0.278 > 0.029 = \text{Gain}(Credit)$. לכן $Income$ נבחר באופן חד-משמעי לשורש העץ!
+            לאחר הפיצול לפי $Income$:
+            - בענף High (4 כן, 1 לא): מפצלים לפי התכונה הנותרת $Credit$. אם הדוגמה השלילית הבודדת מופרדת, מתקבלים עלים טהורים.
+            - בענף Low (1 כן, 4 לא): מפצלים באופן דומה לפי $Credit$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>חישוב ארוך של לוגריתמים במבחן כאשר התפלגויות הענפים סימטריות: שימו לב ש-$B(0.8) = B(0.2)$ בדיוק! אין שום צורך לחשב פעמיים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>זיהוי ויזואלי מהיר: פיצול שמייצר $(4,1)$ ו-$(1,4)$ "נקי" בהרבה מפיצול שמייצר $(3,2)$ ו-$(2,3)$. לכן ה-Gain שלו חייב להיות גבוה יותר משמעותית!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.7 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.7: שיטות אנסמבל מתקדמות מבוססות עצי החלטה: Bagging, Random Forests מול Boosting</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהו ההבדל המהותי בין שיטות מבוססות שקיות (Bagging / Random Forest) המפחיתות שונות (Variance), לבין שיטות מבוססות חיזוק (Boosting / AdaBoost) המפחיתות הטיה (Bias)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נגדיר את אופן דגימת הנתונים בכל שיטה (דגימה במקביל עם החזרה מול דגימה סדרתית עם עדכון משקולות).<br>
+            2. ננתח את תפקיד האקראיות בתכונות (Random Subspace Method) ביער אקראי.<br>
+            3. נציג טבלת השוואה קריטית למבחן.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>1. Bagging ו-Random Forests:</strong>
+            - <strong>עקרון פעולה:</strong> אימון $B$ עצי החלטה <strong>במקביל ובאופן בלתי-תלוי</strong>. כל עץ מאומן על מדגם Bootstrap שונה (דגימת $m$ דוגמאות עם החזרה מתוך $m$).
+            - <strong>הייחוד ב-Random Forest:</strong> בכל צומת, במקום לבדוק את כל $d$ התכונות, דוגמים תת-קבוצה אקראית בגודל $\sqrt{d}$ (בסיווג) או $d/3$ (ברגרסיה). זה מונע מתכונה דומיננטית להשתלט על כל העצים ומבטל את הקורלציה ביניהם (De-correlation).
+            - <strong>השפעה על שגיאה:</strong> <strong>הפחתה דרמטית של ה-Variance</strong> (השונות) ללא שינוי בהטיה.
+            <br><strong>2. Boosting (כגון AdaBoost / Gradient Boosting):</strong>
+            - <strong>עקרון פעולה:</strong> אימון עצי החלטה <strong>בטור (סדרתי)</strong>. כל מודל חדש מתמקד בדוגמאות שהמודלים הקודמים טעו בהן.
+            - ב-AdaBoost, דוגמאות שסווגו שגוי מקבלות משקל גבוה יותר בסבב הבא.
+            - <strong>השפעה על שגיאה:</strong> <strong>הפחתה חדה של ה-Bias</strong> (ההטיה). לוקחים עצים רדודים מאוד (Weak Learners / Decision Stumps) והופכים אותם יחד למסווג חזק ומדויק ביותר.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>הסברה ש-Boosting ניתן לאימון במקביל: Boosting הוא אלגוריתם סדרתי מטבעו, שכן מודל $t+1$ תלוי בשגיאות של מודל $t$!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>במבחן אמריקאי: Random Forest = אימון במקביל + הפחתת Variance. Boosting = אימון בטור + הפחתת Bias.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.8 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.8: טבלת השוואת מאסטר: עצי החלטה מול רגרסיה לוגיסטית, רשתות נוירונים ו-k-NN</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>השוו בין ארבעת המודלים המובילים בלמידה מונחית על פי 5 פרמטרים קריטיים: יכולת הסברה (Interpretability), מהירות אימון, מהירות חיזוי בזמן אמת, רגישות לסקלות נתונים (Feature Scaling), ועמידות בפני תכונות לא רלוונטיות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. ננתח את המודלים: עצי החלטה, רגרסיה לוגיסטית, רשתות נוירונים (MLP), ו-k-NN.<br>
+            2. נבחן את הדרישה לנרמול נתונים (Normalization / Standardization).<br>
+            3. נציג טבלה מסכמת מרוכזת לבחינה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p>טבלת השוואת העל של פרק 11:
+            <br>1. <strong>יכולת הסברה (Interpretability / White-Box):</strong>
+            - עצי החלטה: <strong>מצוינת</strong> (קריא כעץ או ככללי אם-אז לרופאים ושופטים).
+            - רגרסיה לוגיסטית: טובה (משקולות $w_i$).
+            - k-NN: בינונית (ניתן להציג את הדוגמאות השכנות).
+            - רשתות נוירונים: <strong>גרועה (Black Box)</strong>.
+            <br>2. <strong>רגישות לסקלות ונרמול נתונים (Feature Scaling):</strong>
+            - עצי החלטה: <strong>חסינים ב-100%!</strong> שינוי מונוטוני של תכונה (למשל כפל במיליון או המרה ממטרים למילימטרים) אינו משנה את סדר המיון ולא את ערך רווח המידע!
+            - k-NN, רגרסיה ורשתות: <strong>רגישים ביותר וחובה לנרמל מראש</strong> (תכונה עם ערכים גדולים תשלוט במרחק או בגרדיאנט).
+            <br>3. <strong>עמידות בפני תכונות לא רלוונטיות:</strong>
+            - עצי החלטה: מצוינת (סינון מובנה ע"י Gain).
+            - k-NN: גרועה ביותר ("קללת הממדיות").
+            <br>4. <strong>מהירות חיזוי (Inference Time):</strong>
+            - עצי החלטה: $O(\text{depth})$ – מהיר ביותר, פקודות if פשוטות.
+            - k-NN: $O(m \cdot d)$ – איטי ביותר.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>נרמול נתונים (StandardScaler) עבור עצי החלטה: טעות נפוצה היא לבזבז זמן על נרמול עמודות בנתונים טבלאיים המיועדים לעץ החלטה – עצי החלטה אינם זקוקים לשום נרמול!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>אם מבקשים מודל שחייב להיות מוסבר לרגולטור ואינו דורש נרמול של עמודות – הבחירה המיידית היא עצי החלטה!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.9 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.9: אימות צולב (K-Fold Cross-Validation) מול Leave-One-Out (LOOCV)</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהו פרוטוקול $K$-Fold Cross-Validation, כיצד מוגדר מקרה הקצה Leave-One-Out (LOOCV), ומהם שיקולי הטרייד-אוף החישוביים והסטטיסטיים בין $K=5$ או $K=10$ לבין LOOCV?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נחלק את מאגר הנתונים ל-$K$ מחיצות שוות גודל (Folds).<br>
+            2. נריץ $K$ סבבי אימון ובחינה, כאשר בכל סבב מחיצה אחרת משמשת לבחינה ו-$K-1$ המחיצות האחרות לאימון.<br>
+            3. נחשב את ממוצע השגיאות ונשווה את ה-Variance של אומדן השגיאה בין $K=10$ ל-LOOCV.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>פרוטוקול $K$-Fold:</strong>
+            מחלקים את המאגר באקראי ל-$K$ חלקים שווים. בכל איטרציה $i \in \{1, \dots, K\}$, מאמנים את המודל על $K-1$ החלקים ומודדים שגיאה $E_i$ על החלק ה-$i$.
+            אומדן שגיאת ההכללה הוא הממוצע:
+            $$E_{\text{CV}} = \frac{1}{K} \sum_{i=1}^K E_i$$
+            <strong>מקרה הקצה: Leave-One-Out Cross-Validation (LOOCV):</strong>
+            כאשר בוחרים $K = m$ (כמספר הדוגמאות במאגר). בכל איטרציה מאמנים על $m-1$ דוגמאות ובוחנים על הדוגמה הבודדת שהושארה בחוץ.
+            <br><strong>ניתוח השוואתי ופשרות:</strong>
+            1. <strong>עלות חישובית:</strong> ב-LOOCV חובה לאמן את המודל $m$ פעמים! עבור מדגם גדול מודל זה יקר מדי חישובית, בעוד $K=10$ דורש 10 אימונים בלבד.
+            2. <strong>הטיה (Bias) של האומדן:</strong> ב-LOOCV כל מודל מאומן כמעט על כל המאגר ($m-1$), ולכן אומדן השגיאה הוא כמעט בלתי-מוטה (Unbiased).
+            3. <strong>שונות (Variance) של האומדן:</strong> ב-LOOCV כל $m$ המודלים שאומנו כמעט זהים לחלוטין (הם חולקים $m-2$ דוגמאות משותפות). קורלציה גבוהה זו בין המודלים גורמת לשונות גבוהה של האומדן הממוצע!
+            לכן, בספרות המקצועית ובמבחנים מומלץ כמעט תמיד להשתמש ב-$K = 5$ או $K = 10$.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>הסברה ש-LOOCV תמיד עדיף כי הוא משתמש ביותר נתונים. ה-High Variance של LOOCV והעלות החישובית הכבדה הופכים אותו לבלתי מומלץ במדגמים בינוניים וגדולים!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>ב-Stratified K-Fold מוודאים שהיחס בין המחלקות החיוביות והשליליות נשמר בדיוק בכל אחד מ-$K$ החלקים – חובה במדגמים לא מאוזנים!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Open Q 6.10 -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 6.10: צ'ק-ליסט בדיקה של 10 שניות ומילון מושגי מפתח לבחינה בפרק 11</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 מהות השאלה:</span>
+            <p>מהם 5 מושגי היסוד שחובה לשלוט בהם לקראת פתרון שאלות עצי החלטה במבחן, ומהו צ'ק-ליסט האימות המהיר לפני הגשת שאלה?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">🔍 פירוק אנליטי ושלבי עבודה:</span>
+            <p>1. נרכז את מילון המושגים התמציתי: Entropy, Information Gain, Gain Ratio, Overfitting, Pruning.<br>
+            2. נגדיר את צ'ק-ליסט האימות שלבי התרגיל.<br>
+            3. נציג את נוסחאות הקיצור המהירות לחישוב בחינה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">💡 פתרון מלא ומנומק מתמטית:</span>
+            <p><strong>מילון מונחי הזהב:</strong>
+            - <strong>אנטרופיה ($H$):</strong> מדד אי-הוודאות של התפלגות. $B(p/(p+n))$. מקסימום ב-0.5, מינימום 0 בקצוות.
+            - <strong>שארית ($\text{Remainder}$):</strong> תוחלת האנטרופיה שנותרת לאחר ידיעת ערך התכונה, משוקללת לפי גדלי הענפים.
+            - <strong>רווח מידע ($\text{Gain}$):</strong> הירידה באנטרופיה: $H(\text{Before}) - \text{Remainder}$. תמיד אי-שלילי!
+            - <strong>יחס רווח ($\text{Gain Ratio}$):</strong> $\text{Gain} / \text{SplitInfo}$, מתקן את ההטיה לתכונות מרובות ערכים.
+            - <strong>גיזום (Pruning):</strong> כריתת ענפים מיותרים להקטנת שונות ומניעת התאמת-יתר.
+            <br><strong>צ'ק-ליסט 10 השניות לבדיקת פתרון במבחן:</strong>
+            1. האם סכום הדוגמאות בכל הענפים שווה בדיוק למספר הדוגמאות בצומת האב? (מניעת איבוד דוגמאות בדרך).
+            2. האם בדקתם שכל ערכי ה-Gain שחישבתם הם חיוביים או אפס? (אם יצא Gain שלילי – נפלה טעות חישוב מיידית!).
+            3. האם סימנתם עלים כריקים עם תווית הרוב של צומת האב?
+            4. האם וידאתם שתכונה בדידה שנבדקה אינה מופיעה שוב במורד אותו ענף?
+            5. האם בעץ הסופי כל העלים הם טהורים או שנגמרו התכונות/בוצע גיזום?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מוקש בחינה קלאסי:</span>
+            <p>שכחה לכתוב את היחידות "ביטים" ליד ערכי האנטרופיה והרווח, או אי-רישום של תנאי העצירה המפורש שהוביל ליצירת עלה מסוים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎓 טיפ זהב למבחן:</span>
+            <p>הקפידו לשרטט את עץ ההחלטה בצורה ברורה ומרווחת: בכל צומת פנימי רשמו את שם התכונה, על כל קשת רשמו את הערך, ובכל עלה רשמו את תווית הסיווג הסופית בתוך ריבוע בולט!</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 11.6 (MCQ 6.6 to 6.10) -->
+<!-- MCQ 6.6 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.6: תכונת אי-תלות בסקאלה (Scale Invariance)</div>
+    <p class="font-bold text-slate-800 text-sm">מה יקרה למבנה של עץ החלטה אם נכפיל את כל הערכים של תכונה מספרית רציפה בקבוע חיובי $1,000$ (למשל המרת מטרים למילימטרים)?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_6')">
+            <span>א. מבנה העץ וסדר הפיצולים יישארו זהים לחלוטין (הסף פשוט יוכפל ב-1,000), שכן עצי החלטה חסינים לטרנספורמציות מונוטוניות.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ב. התכונה תיבחר מיידית לשורש העץ כי ערכיה המספריים גדולים פי 1,000.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ג. רווח המידע של התכונה יוכפל פי 1,000.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_6')">
+            <span>ד. העץ ייכנס למצב של Underfitting עקב חריגה מטווח הנורמליזציה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.6
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> עצי החלטה מבוססים על יחסי סדר (מיון) ולא על מרחקים גיאומטריים. הכפלה בקבוע חיובי משמרת בדיוק את סדר הדוגמאות, ולכן ספי הפיצול ורווחי המידע נשמרים במלואם.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' ו-ג' מייחסים לעץ רגישות לגודל אבסולוטי (כמו ברשתות או רגרסיה); ד' מומצא.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.7 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.7: הבדל בין Random Forest ל-AdaBoost</div>
+    <p class="font-bold text-slate-800 text-sm">מהו ההבדל המרכזי באופן שבו Random Forest ו-AdaBoost מפיקים מסווג משולב מרובה עצים?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_7')">
+            <span>א. Random Forest מאמן עצים עמוקים במקביל על מדגמים אקראיים כדי להפחית שונות, בעוד AdaBoost מאמן עצים רדודים בטור עם משקולות מתעדכנות כדי להפחית הטיה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ב. Random Forest משתמש ברגרסיה ו-AdaBoost בסיווג בלבד.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ג. AdaBoost אינו משתמש בעצי החלטה אלא ברשתות נוירונים.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_7')">
+            <span>ד. Random Forest דורש נרמול נתונים מוקדם ו-AdaBoost לא.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.7
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> זהו הבדל היסוד: Bagging/RF פועל במקביל להפחתת Variance (עצים עמוקים עצמאיים), בעוד Boosting פועל בטור להפחתת Bias (שרשור מסווגים חלשים).</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב', ג', ד' טענות שגויות עובדתית.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.8 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.8: יתרון מובהק של עצי החלטה בתחומים רפואיים ומשפטיים</div>
+    <p class="font-bold text-slate-800 text-sm">מדוע במערכות תומכות החלטה ברפואה ובמשפט מעדיפים לעיתים קרובות עץ החלטה יחיד על פני רשת נוירונים עמוקה בעלת דיוק מעט גבוה יותר?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_8')">
+            <span>א. עקב יכולת ההסברה (Interpretability) הגבוהה: ניתן להסביר לרופא או לשופט את שרשרת ההיגיון המדויקת שהובילה להחלטה בכל מקרה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ב. כי עץ החלטה לעולם אינו טועה באף דוגמה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ג. כי חוקי המדינה אוסרים על שימוש בלמידת מכונה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_8')">
+            <span>ד. כי עצי החלטה פועלים רק על נתונים לא-דיגיטליים.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.8
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> עצי החלטה הם מודלים "קופסה לבנה" (White Box). כל החלטה ניתנת לפריטה למסלול של כללי if-then ברורים, דבר קריטי לאמון ולאחריות מקצועית.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי כי מודלים סטטיסטיים תמיד טועים לפעמים; ג' ו-ד' מופרכים.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.9 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.9: מאפיין אימות צולב K-Fold מול LOOCV</div>
+    <p class="font-bold text-slate-800 text-sm">מהו החסרון העיקרי של שיטת Leave-One-Out Cross-Validation (LOOCV) בהשוואה ל-10-Fold Cross-Validation?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_9')">
+            <span>א. עלות חישוב גבוהה מאוד (דורש $m$ אימונים) ושונות גבוהה של האומדן עקב קורלציה גבוהה בין המודלים שאומנו.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ב. הטיה גבוהה מאוד של אומדן השגיאה.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ג. חוסר יכולת לבצע ולידציה על נתונים בינאריים.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_9')">
+            <span>ד. LOOCV מייצר תמיד עצים בעומק 1 בלבד.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.9
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> LOOCV דורש לאמן את המודל $m$ פעמים. מעבר לכך, מאחר שכל המודלים חולקים כמעט את כל הנתונים, התוצאות מתואמות מאוד, מה שמביא לשונות (Variance) גבוהה באומדן השגיאה הכולל.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב' שגוי כי ההטיה ב-LOOCV היא הנמוכה ביותר; ג' ו-ד' שגויים תיאורטית.</p>
+        </div>
+    </details>
+</div>
+
+<!-- MCQ 6.10 -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.10: תנאי עצירה שגוי ב-DTL</div>
+    <p class="font-bold text-slate-800 text-sm">איזה מהמצבים הבאים אינו מהווה תנאי עצירה תקני באלגוריתם DTL הבסיסי?</p>
+    <div class="space-y-2">
+        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_10')">
+            <span>א. רווח המידע של כל התכונות הזמינות ירד מתחת ל-50%.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ב. כל הדוגמאות בצומת הנוכחי שייכות בדיוק לאותו סיווג (קבוצה טהורה).</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ג. קבוצת הדוגמאות שהגיעה לענף ריקה לחלוטין.</span>
+        </button>
+        <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_10')">
+            <span>ד. רשימת התכונות הפנויות לפיצול התרוקנה לחלוטין.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
+        <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
+            💡 הסבר מפורט לשאלה 6.10
+        </summary>
+        <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
+            <p><strong>תשובה נכונה:</strong> א.</p>
+            <p><strong>נימוק מלא:</strong> אלגוריתם DTL הבסיסי אינו עוצר כאשר ה-Gain קטן מסף שרירותי (זהו מאפיין של גיזום מקדים אופציונלי). שלושת תנאי העצירה הבסיסיים הם אך ורק: טוהר מוחלט, דוגמאות ריקות, וסיום התכונות.</p>
+            <p><strong>למה מסיחים שגויים:</strong> ב', ג', ד' הם שלושת תנאי העצירה הרשמיים של DTL.</p>
+        </div>
+    </details>
+</div>

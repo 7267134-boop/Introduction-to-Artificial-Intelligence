@@ -1,0 +1,265 @@
+<!-- Additional Questions Tab 7.2 (Open 2.7 to 2.10) -->
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.7: מהי ההבחנה בין שרשור קדימה (Forward Chaining) לשרשור אחורה (Backward Chaining) בפסוקיות הורן?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בסיס ידע מורכב מפסוקיות הורן (Definite Clauses). מתי נבחר להסיק מידע מונחה-נתונים (Data-Driven) לעומת מונחה-יעדים (Goal-Driven)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>שרשור קדימה מתחיל מהעובדות הידועות בבסיס הידע, ומפעיל כללים כדי להוליד עובדות חדשות עד שמגיעים ליעד. שרשור אחורה מתחיל מהשאילתה המבוקשת (היעד), ושואל: "אילו עובדות חסרות לי כדי להוכיח יעד זה?", ופונה רק לכללים הרלוונטיים.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. <strong>Forward Chaining:</strong> שומר מונה של הנחות מקדימות לכל כלל ($count$). בכל פעם שעובדה מוכחת, המונים של הכללים התלויים בה יורדים. כאשר מונה מגיע ל-0, המסקנה מתווספת. זמן הריצה ליניארי בגודל בסיס הידע: $O(\text{Size}(KB))$.<br>
+            2. <strong>Backward Chaining:</strong> פועל ברקורסיה של AND-OR graph. בודק תתי-יעדים (Subgoals). יתרונו הגדול הוא התעלמות מוחלטת מעובדות שאינן רלוונטיות לשאילתה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>שרשור אחורה עלול להיכנס ללולאות אינסופיות במקרה של כללים מעגליים ($P \Rightarrow Q$ ו-$Q \Rightarrow P$) אם אין מנגנון זיכרון (Memoization) לבדיקת יעדים שכבר נחקרו.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Forward Chaining אידיאלי למערכות ניטור בזמן אמת. Backward Chaining אידיאלי למערכות מומחה המשיבות לשאילתות ספציפיות (כמו מנוע Prolog).</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.8: מהי אסטרטגיית Set of Support בניהול חיפוש רזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>בבסיס ידע עצום, גזירת כל זוג פסוקיות אפשרי מובילה לקריסה חישובית. כיצד אסטרטגיית Set of Support מצמצמת את מרחב החיפוש מבלי לאבד שלמות?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>אנו מניחים שבסיס הידע המקורי $KB$ כשלעצמו עקבי ואינו מכיל סתירה פנימית. לפיכך, הסתירה חייבת לנבוע מהשילוב עם שלילת השאילתה ($\neg \alpha$). אסטרטגיית Set of Support אוסרת לבצע רזולוציה בין שתי פסוקיות השייכות שתיהן ל-$KB$ המקורי!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. מגדירים את ה-Set of Support ($SOS$) כך שיכיל בתחילה רק את פסוקיות השאילתה השלולה: $SOS = \text{CNF}(\neg \alpha)$.<br>
+            2. בכל צעד בוחרים לפחות פסוקית אחת מתוך $SOS$ ומבצעים רזולוציה מול פסוקית מ-$KB$ (או מ-$SOS$).<br>
+            3. הפסוקית הנגזרת החדשה (Resolvent) מתווספת תמיד ל-$SOS$.<br>
+            4. נשמרת Refutation-Completeness מלאה כל עוד $KB$ המקורי אכן ספיק.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם בסיס הידע המקורי $KB$ הכיל סתירה מוקדמת בעצמו, ה-Set of Support עלול לא לזהות אותה אם לא יבוצע חיבור ישיר לשאילתה.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Set of Support חותכת מעל 80% מהרזולוציות המיותרות ומכוונת את החיפוש ישירות לסתירה הנובעת מהשאילתה.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.9: מהו עקרון ה-Unit Preference ומדוע הוא מאיץ גילוי סתירות?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>כיצד נתעדף את זוגות הפסוקיות ברשימת ההמתנה של מנוע הרזולוציה כדי להגיע לפסוקית הריקה $\square$ במינימום צעדים?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>הפסוקית הריקה מכילה 0 ליטרלים. כדי להגיע לפסוקית קצרה, מוטב תמיד לבצע רזולוציה עם פסוקיות שכבר קצרות (ובעיקר פסוקיות יחידה עם ליטרל בודד 1), שכן אורך הפסוקית הנגזרת הוא סכום האורכים פחות 2.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>אם מבצעים רזולוציה בין פסוקית באורך $k$ לבין פסוקית באורך $1$ (Unit Clause), התוצאה היא תמיד פסוקית קצרה יותר באורך $k-1$. סדרת צעדי יחידה מובילה בירידה מונוטונית באורכי הפסוקיות ישירות אל אורך 0 ($\square$).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>אם אין פסוקיות יחידה זמינות בבסיס הידע, היוריסטיקת Unit Preference נעצרת ויש לחזור ליוריסטיקות כלליות (כגון Linear Resolution או בחירת הפסוקית הקצרה ביותר).</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>Unit Preference מתעדפת צעדי גזירה המקצרים את הפסוקיות ומייצרת סתירות במספר מינימלי של ענפי עץ.</p>
+        </div>
+    </div>
+</details>
+
+<details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+    <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+        <span class="text-sm md:text-base">שאלה 2.10: מדוע אלגוריתם WalkSAT מציג גישה מקומית סטוכסטית לפתרון SAT, ומהו מחירו ביחס לרזולוציה?</span>
+        <span class="accordion-chevron font-mono text-slate-400">▼</span>
+    </summary>
+    <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+        <div class="space-y-1">
+            <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+            <p>האם ניתן לוותר על בניית עצי הוכחה פורמליים ולהסתפק בחיפוש מקומי מבוסס הפיכת ערכי משתנים (Flip)?</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+            <p>WalkSAT הוא אלגוריתם חיפוש מקומי אקראי: הוא בוחר פסוקית שאינה מסופקת כרגע, ומשנה את הערך של אחד המשתנים בה (באופן חמדן או אקראי) כדי למקסם את מספר הפסוקיות המסופקות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+            <p>1. מתחילים מהשמה רנדומלית מלאה של כל המשתנים.<br>
+            2. כל עוד יש פסוקיות מופרות: בוחרים פסוקית שאינה מסופקת $C$.<br>
+            3. בהסתברות $p$ הופכים משתנה אקראי ב-$C$ (חקירה אקראית).<br>
+            4. בהסתברות $1-p$ בוחרים את המשתנה שהיפוכו יפר מינימום פסוקיות אחרות (צעד חמדן מינימום קונפליקטים).<br>
+            <strong>המחיר החישובי:</strong> WalkSAT אינו שלם (Incomplete) – אם הנוסחה אינה ספיקה, הוא לעולם אינו יכול להוכיח זאת!</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+            <p>WalkSAT מצוין למציאת פתרונות מספקים בבעיות ענק ספיקות, אך חסר תועלת לחלוטין ככלי להוכחת תקינות או אי-ספיקות (Unsatisfiability), שכן הוא יכול רק להיתקע באיטרציות מקסימליות.</p>
+        </div>
+        <div class="space-y-1">
+            <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+            <p>רזולוציה מוכיחה אי-ספיקות (הפרכה); WalkSAT מוצא השמות מספקות במהירות אך אינו מסוגל להוכיח היעדר מודלים.</p>
+        </div>
+    </div>
+</details>
+
+<!-- Additional MCQs Tab 7.2 (MCQ 2.7 to 2.10) -->
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.7: זמן הריצה של שרשור קדימה בפסוקיות הורן</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">הורן</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מהי הסיבוכיות של אלגוריתם Forward Chaining כאשר כל הפסוקיות בבסיס הידע הן פסוקיות הורן מוגדרות (Definite Clauses)?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-7')" data-correct="true" class="mcq-option-btn">
+            <span>1. סיבוכיות ליניארית בגודל בסיס הידע: $O(\text{Size}(KB))$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>2. סיבוכיות אקספוננציאלית מעריכית: $O(2^N)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>3. סיבוכיות מעוקבת בלתי ניתנת לעצירה: $O(N^3)$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-7')" class="mcq-option-btn">
+            <span>4. האלגוריתם אינו עוצר במקרה של פסוקיות הורן.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.7</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> פסוקיות הורן מאפשרות הסקה בזמן ליניארי.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כל עובדה נגזרת לכל היותר פעם אחת, וכל מופע של ליטרל בכלל נסרק פעם אחת בעת הורדת המונה, ולכן הזמן הכולל ליניארי במספר הליטרלים בבסיס הידע.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.8: הגדרת Set of Support</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">אסטרטגיות חיפוש</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        על פי אסטרטגיית Set of Support ברזולוציה, אילו צעדי רזולוציה אסורים לחלוטין בביצוע?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-8')" data-correct="true" class="mcq-option-btn">
+            <span>1. רזולוציה בין שתי פסוקיות ששתיהן שייכות לבסיס הידע המקורי $KB$</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>2. רזולוציה המערבת פסוקית משאלת השלילה</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>3. רזולוציה עם פסוקיות יחידה</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-8')" class="mcq-option-btn">
+            <span>4. רזולוציה הגוזרת את הפסוקית הריקה</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.8</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> הנחת עקביות בסיס הידע.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> כיוון ש-$KB$ עקבי בעצמו, סתירה לעולם אינה יכולה להיוולד מתוך $KB$ בלבד ללא התערבות שלילת המטרה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.9: עקרון Unit Preference</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">יוריסטיקות</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע רזולוציה עם פסוקית יחידה (Unit Clause) מבטיחה קיצור של הפסוקית הנגזרת?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, true, 'mcq-2-9')" data-correct="true" class="mcq-option-btn">
+            <span>1. כי רזולוציה של פסוקית באורך $k$ עם פסוקית באורך 1 מניבה תמיד פסוקית קצרה יותר באורך $k-1$.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>2. כי פסוקית יחידה תמיד הופכת את כל הפסוקיות האחרות לטאוטולוגיה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>3. כי היא מאפשרת לבצע רזולוציה ללא המרת CNF מקדימה.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-9')" class="mcq-option-btn">
+            <span>4. כי פסוקית יחידה מותרת לשימוש רק פעם אחת בכל ההוכחה.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.9</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חיסור ליטרל בודד.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> נוסחת אורך התוצאה היא $(k + 1) - 2 = k - 1$, ולכן כל צעד יחידה מקרב אותנו לאורך 0 ($\square$).</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+        </div>
+    </details>
+</div>
+
+<div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+    <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+        <span class="font-black text-sm text-slate-800">שאלה 2.10: תכונת אי-השלמות של WalkSAT</span>
+        <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">WalkSAT</span>
+    </div>
+    <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+        מדוע אלגוריתם WalkSAT מוגדר כ-Incomplete בהשוואה לרזולוציה או ל-DPLL?
+    </p>
+    <div class="space-y-2">
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>1. מכיוון שהוא אינו יודע להתמודד עם משתנים בוליאניים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, true, 'mcq-2-10')" data-correct="true" class="mcq-option-btn">
+            <span>2. מכיוון שאם בסיס הידע אינו ספיק (Unsatisfiable), WalkSAT עלול לרוץ עד אינסוף ולעולם אינו יכול להוכיח שאין פתרון.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>3. מכיוון ש-WalkSAT פועל אך ורק על עצים בינאריים.</span>
+        </button>
+        <button onclick="handleOptionClick(this, false, 'mcq-2-10')" class="mcq-option-btn">
+            <span>4. מכיוון שאינו תומך בהפעלת היוריסטיקות.</span>
+        </button>
+    </div>
+    <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+        <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+            <span>📖 הרחבה והסבר מעמיק לשאלה 2.10</span>
+            <span class="accordion-chevron font-mono">▼</span>
+        </summary>
+        <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+            <p><strong>💡 הרעיון המנחה:</strong> חוסר יכולת להוכיח היעדר מודל.</p>
+            <p><strong>🔬 ניתוח מעמיק:</strong> WalkSAT הוא חיפוש מקומי. אם אין מודל מספק, הוא ימשיך לבצע Flips עד שיגיע לסף מקסימום צעדים ויחזיר "לא נמצא פתרון", אך אינו יכול להבטיח שהנוסחה אינה ספיקה.</p>
+            <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+        </div>
+    </details>
+</div>
