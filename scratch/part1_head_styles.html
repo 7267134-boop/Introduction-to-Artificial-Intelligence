@@ -88,6 +88,8 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        /* BG_BASE64_PLACEHOLDER */
+
         /* Ambient Dot Pattern */
         .grid-dots {
             background-image: radial-gradient(circle at 1px 1px, rgba(15, 23, 42, 0.05) 1px, transparent 0);
@@ -96,10 +98,10 @@
 
         /* Glassmorphism Classes */
         .glass-card {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.88);
             box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 10px -2px rgba(0, 0, 0, 0.02);
         }
 
@@ -175,7 +177,20 @@
             animation: dash 35s linear infinite;
         }
 
-        /* Bulletproof Stacking Context for Road Station Rows and Cards */
+        /* Bulletproof Stacking Context for Road Section vs Side Wings */
+        .roadmap-section {
+            position: relative;
+            z-index: 40;
+        }
+        .roadmap-section:has(.station-wrapper:hover),
+        .roadmap-section:hover {
+            z-index: 9999 !important;
+        }
+        .summary-exam-section {
+            position: relative;
+            z-index: 10;
+        }
+
         .station-row {
             position: relative;
             z-index: 10;
@@ -187,6 +202,7 @@
         .station-wrapper {
             position: relative;
             z-index: 10;
+            transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
         }
         .station-wrapper:hover,
         .station-wrapper:focus-within {
@@ -194,6 +210,28 @@
         }
         .station-popover {
             z-index: 100000 !important;
+            background-color: #ffffff !important;
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        /* 5% Background Blur on sibling stations when hovering any station */
+        .roadmap-board:has(.station-wrapper:hover) .station-wrapper:not(:hover) {
+            opacity: 0.85;
+            filter: blur(1.5px);
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+
+        /* Hovered station card highlight */
+        .station-card {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .station-wrapper:hover .station-card {
+            transform: scale(1.035);
+            box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.14), 0 6px 14px -3px rgba(0, 0, 0, 0.06);
+            backdrop-filter: blur(24px);
         }
 
         /* Smooth scrollbar */
