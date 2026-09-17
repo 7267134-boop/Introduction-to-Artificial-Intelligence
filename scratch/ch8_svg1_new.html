@@ -1,0 +1,52 @@
+                    <!-- INLINE SVG DIAGRAM 1: Probability Space, Atomic Worlds and Overlap -->
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span class="font-bold text-amber-950">תרשים המחשה וקטורי 8.1: מרחב המדגם וחוק החיבור (Inclusion-Exclusion)</span>
+                            <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector SVG</span>
+                        </div>
+                        <div class="flex justify-center overflow-x-auto">
+                            <svg viewBox="0 0 700 320" class="w-full max-w-2xl h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gradSample" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fffdf8" />
+                                        <stop offset="100%" stop-color="#fefaf0" />
+                                    </linearGradient>
+                                    <linearGradient id="gradCircleA" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
+                                        <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.25" />
+                                    </linearGradient>
+                                    <linearGradient id="gradCircleB" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.4" />
+                                        <stop offset="100%" stop-color="#047857" stop-opacity="0.25" />
+                                    </linearGradient>
+                                </defs>
+                                <!-- Sample Space Box -->
+                                <rect x="20" y="20" width="660" height="280" rx="16" fill="url(#gradSample)" stroke="#d97706" stroke-width="2" />
+                                <text x="40" y="55" fill="#78350f" font-size="15" font-weight="900" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
+
+                                <!-- Circle A -->
+                                <circle cx="270" cy="165" r="95" fill="url(#gradCircleA)" stroke="#2563eb" stroke-width="2.5" />
+                                <text x="215" y="155" fill="#1e3a8a" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
+                                <text x="190" y="180" fill="#1e40af" font-size="12" font-weight="bold" font-family="sans-serif">רק מאורע A</text>
+
+                                <!-- Circle B -->
+                                <circle cx="430" cy="165" r="95" fill="url(#gradCircleB)" stroke="#059669" stroke-width="2.5" />
+                                <text x="465" y="155" fill="#064e3b" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
+                                <text x="445" y="180" fill="#065f46" font-size="12" font-weight="bold" font-family="sans-serif">רק מאורע B</text>
+
+                                <!-- Intersection A and B -->
+                                <text x="335" y="155" fill="#78350f" font-size="16" font-weight="900" font-family="sans-serif">A ∩ B</text>
+                                <text x="315" y="180" fill="#92400e" font-size="11" font-weight="bold" font-family="sans-serif">החיתוך המשותף</text>
+
+                                <!-- Outside Complement -->
+                                <text x="45" y="275" fill="#475569" font-size="13" font-weight="bold" font-family="sans-serif">העולם המשלים: ¬(A ∨ B) = (¬A ∧ ¬B)</text>
+
+                                <!-- Annotation Formula Box -->
+                                <rect x="360" y="32" width="300" height="38" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                                <text x="375" y="56" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="JetBrains Mono, monospace">P(A ∨ B) = P(A) + P(B) - P(A ∧ B)</text>
+                            </svg>
+                        </div>
+                        <p class="text-center text-xs text-slate-600 font-medium">
+                            מבנה מרחב המדגם: כדי לא לספור פעמיים את אזור החיתוך $A \cap B$, מחסירים אותו פעם אחת בחוק החיבור הכללי.
+                        </p>
+                    </div>

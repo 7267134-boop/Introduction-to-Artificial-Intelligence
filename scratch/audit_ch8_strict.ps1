@@ -1,51 +1,50 @@
-$c8 = [System.IO.File]::ReadAllText('chapter_8.html', [System.Text.Encoding]::UTF8)
+$ErrorActionPreference = 'Stop'
 
-Write-Host "=== AUDIT CHAPTER 8 STRICT ==="
-Write-Host "File size: $([math]::Round($c8.Length / 1KB, 1)) KB"
-Write-Host "theme-manager.js count: $([regex]::Matches($c8, 'theme-manager\.js').Count)"
+$ch8 = [System.IO.File]::ReadAllText('chapter_8.html', [System.Text.Encoding]::UTF8)
 
-# Check Layout
-$asideFixed = $c8.Contains('fixed top-0 right-0')
-$mainMr = $c8.Contains('mr-80')
-Write-Host "Layout Check: asideFixed=$asideFixed (expected False), mainMr=$mainMr (expected False)"
+Write-Host "=== AUDIT CHAPTER 8 ==="
 
-# Check sidebar questions buttons
-$qTriggers = [regex]::Matches($c8, 'showQuestions\(''tab-\d+''').Count
-Write-Host "Sidebar Question buttons: $qTriggers (Expected 6)"
-
-# Check in-tab navigation
-for ($i = 1; $i -le 6; $i++) {
-    $secMatch = [regex]::Match($c8, '(?s)<section id="tab-' + $i + '".*?</section>')
-    if ($secMatch.Success) {
-        $navs = [regex]::Matches($secMatch.Value, 'showTab\(''tab-\d+''\)').Count
-        Write-Host "Tab $i navigation buttons count: $navs"
+# 1. Check open and closing tags of major elements
+$elements = @('main', 'aside', 'svg', 'section')
+foreach ($el in $elements) {
+    $openCount = ([regex]::Matches($ch8, "(?i)<$el(\s|>)")).Count
+    $closeCount = ([regex]::Matches($ch8, "(?i)</$el>")).Count
+    Write-Host "Tag <$el>: Open = $openCount, Close = $closeCount"
+    if ($openCount -ne $closeCount) {
+        Write-Warning "Mismatch in <$el>! ($openCount vs $closeCount)"
     }
 }
 
-# Check Questions per tab in repos
-$totalOpen = 0
-$totalMcq = 0
-for ($i = 1; $i -le 6; $i++) {
-    $openPattern = '(?s)<div id="repo-open-tab-' + $i + '"[^>]*>.*?(</div>\s*<!--\s*===|\Z)'
-    $mOpen = [regex]::Match($c8, $openPattern)
-    $openCnt = 0
-    if ($mOpen.Success) {
-        $openCnt = [regex]::Matches($mOpen.Value, '<details\s+class="bg-slate-50').Count
-        if ($openCnt -eq 0) {
-            $openCnt = [regex]::Matches($mOpen.Value, '<details').Count
-        }
-    }
-
-    $mcqPattern = '(?s)<div id="repo-mcq-tab-' + $i + '"[^>]*>.*?(</div>\s*<!--\s*===|</div>\s*</div><!-- /questions-repo -->|\Z)'
-    $mMcq = [regex]::Match($c8, $mcqPattern)
-    $mcqCnt = 0
-    if ($mMcq.Success) {
-        $mcqCnt = [regex]::Matches($mMcq.Value, 'class="mcq-card').Count
-    }
-
-    Write-Host "Tab $i Questions: Open = $openCnt, MCQ = $mcqCnt"
-    $totalOpen += $openCnt
-    $totalMcq += $mcqCnt
+# 2. Check tab sections and buttons
+for ($i = 1; $i -le 7; $i++) {
+    $tabExists = $ch8.Contains("id=""tab-$i""")
+    $btnExists = $ch8.Contains("id=""btn-tab-$i""")
+    $repoOpenExists = $ch8.Contains("id=""repo-open-tab-$i""")
+    $repoMcqExists = $ch8.Contains("id=""repo-mcq-tab-$i""")
+    
+    Write-Host "Tab $($i) - Section=$tabExists, Button=$btnExists, RepoOpen=$repoOpenExists, RepoMcq=$repoMcqExists"
 }
 
-Write-Host "TOTAL QUESTIONS: Open = $totalOpen, MCQ = $totalMcq (Expected: 60 Open, 60 MCQ)"
+# 3. Check for mr-80
+if ($ch8.Contains('mr-80')) {
+    Write-Warning "mr-80 is still present in chapter_8.html!"
+} else {
+    Write-Host "Clean Layout: mr-80 completely removed!"
+}
+
+# 4. Check for old checklist
+if ($ch8.Contains('צ''ק-ליסט מהיר לקורס')) {
+    Write-Warning "Old checklist is still present in sidebar!"
+} else {
+    Write-Host "Sidebar: Quick checklist removed, replaced by Tab 8.7!"
+}
+
+# 5. Check simulations
+$simFiles = @('sim_8_1.js', 'sim_8_2.js', 'sim_8_3.js', 'sim_8_4.js', 'sim_8_5.js')
+foreach ($sf in $simFiles) {
+    $content = [System.IO.File]::ReadAllText("simulations/$sf", [System.Text.Encoding]::UTF8)
+    $stoneCount = ([regex]::Matches($content, 'text-stone-')).Count
+    Write-Host "$($sf) - Remaining text-stone- occurrences = $stoneCount"
+}
+
+Write-Host "=== AUDIT COMPLETE ==="

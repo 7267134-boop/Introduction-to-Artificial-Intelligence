@@ -666,22 +666,22 @@
                 </button>
             </div>
 
-            <!-- Quick Cheat-Sheet Card -->
-            <div class="pt-3">
-                <div class="p-3 rounded-xl bg-white/60 border border-amber-200/80 text-xs space-y-1.5 text-stone-700 shadow-xs backdrop-blur-xs">
-                    <div class="font-black text-amber-800 flex items-center gap-1.5">
-                        <span>⚡</span> צ'ק-ליסט מהיר לקורס
-                    </div>
-                    <ul class="text-stone-600 space-y-1 list-disc list-inside text-[11px] leading-relaxed font-medium">
-                        <li>קולמוגורוב: $P(A \lor B) = P(A)+P(B)-P(A \land B)$</li>
-                        <li>חוק בייס: $P(A|B) = \frac{P(B|A)P(A)}{P(B)}$</li>
-                        <li>שריון מרקוב: הורים + ילדים + הורי הילדים</li>
-                        <li>קוליידר ($X \to Y \leftarrow Z$): פעיל רק כמותנה!</li>
-                    </ul>
-                </div>
+                        <hr class="border-amber-200/60 my-2.5 opacity-80">
+
+            <div class="nav-group-title">סיכום ואינדקס מושגים</div>
+
+            <!-- tab-7 -->
+            <div class="relative group/nav mb-1">
+                <button onclick="showTab('tab-7')" id="btn-tab-7" class="nav-btn">
+                    <span>📖 8.7 צ'יט-שיט מאסטר, מילון מונחים וגשר</span>
+                </button>
+                <button onclick="showQuestions('tab-7', '8.7 צ\'יט-שיט מאסטר, מילון מונחים וגשר לפרק 9', event)"
+                    class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                    title="שאלות ותרגול יחידה 8.7">
+                    ❓
+                </button>
             </div>
 
-        </div>
 
         <div class="relative z-10 p-2.5 border-t border-amber-200/70 bg-white/50 backdrop-blur-md space-y-1.5 mt-auto">
             <!-- Row 1: Previous (Soft Rose) & Next (Soft Sage/Emerald) Buttons with Subtle Shimmer -->
@@ -706,7 +706,7 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main id="main-content" class="flex-1 overflow-y-auto mr-80 transition-all duration-300 h-full p-4 md:p-8 lg:p-12">
+    <main id="main-content" class="flex-1 overflow-y-auto scroll-smooth bg-slate-50 relative h-full p-4 md:p-8 lg:p-12">
         <div class="max-w-5xl mx-auto space-y-12">
 
             <!-- ============================================================== -->
@@ -728,6 +728,34 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- Intro & Depth Box: Tab 8.1 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: מדוע סוכן בינה מלאכותית חייב לכמת אי-ודאות?</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        שלום לומדים! עד כה, סוכני ה-AI שלנו בעולמות הלוגיים (פרקים 6 ו-7) פעלו מתוך הנחה שהעולם הוא בינארי ודטרמיניסטי: כל טענה היא אמת מוחלטת או שקר מוחלט. אך בעולם האמיתי – מרובוטים הפועלים בסביבות דינמיות ועד מערכות אבחון רפואי – המידע שמגיע מהחיישנים הוא תמיד חלקי, רועש ובלתי מושלם. איננו יכולים לדעת בוודאות אם למטופל יש שפעת רק על סמך חום גוף, ואנו מחויבים לחשב "מידת אמונה" (Degree of Belief). תורת ההסתברות של קולמוגורוב אינה סתם מניפולציה אלגברית של שברים ואחוזים, אלא המערכת האקסיומטית היחידה שמבטיחה שסוכן יקבל החלטות באופן רציונלי ועקבי, מבלי להפסיד בכל הימור שהוא לוקח (משפט הדלת ההולנדית - Dutch Book Theorem). ביחידה זו נפרק את מרחב המדגם, המאורעות האטומיים ואקסיומות היסוד לגורמים כדי להבין כיצד סוכן מכמת אי-ודאות בדיוק מתמטי מופתי.
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: עוגת ההסתברויות, משפט הדלת ההולנדית והימורים עקביים</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        תארו לעצמכם עוגת יום הולדת שלמה המייצגת 100% מכל התוצאות האפשריות של היקום ($\Omega$). כל חתיכה מהעוגה מייצגת עולם אפשרי אחד (Atomic Event). אקסיומות קולמוגורוב אינן אלא כללים הוגנים לחלוקת העוגה: 
+                        (1) שום חתיכה לא יכולה להיות בעלת גודל שלילי ($P(e) \ge 0$), 
+                        (2) סך כל העוגה הוא בדיוק 1 ($P(\Omega) = 1$), ו-
+                        (3) אם תיקחו שתי פרוסות שאינן חופפות (מאורעות זרים), שטחן המשותף הוא בדיוק סכום שטחיהן ($P(A \lor B) = P(A) + P(B)$). 
+                        מדוע זה קריטי? פילוסופים ומתמטיקאים הוכיחו שאם סוכן AI יקבע הסתברויות הסותרות אקסיומות אלו (למשל, יאמין שההסתברות שיירד גשם היא 0.7 ושההסתברות שלא יירד גשם היא 0.5), סוכן יריב יוכל להציע לו סדרת הימורים (Dutch Book) שבה הסוכן יפסיד כסף בוודאות מלאה בכל מזג אוויר אפשרי! תורת ההסתברות היא חומת המגן של הרציונליות.
+                    </p>
+                </div>
+
+
 
                 <!-- 1. Why Logic Fails & The Nature of Uncertainty -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
@@ -837,58 +865,61 @@
                         </div>
                     </div>
 
-                    <!-- INLINE SVG DIAGRAM 1: Probability Space, Atomic Worlds and Overlap -->
+                                        <!-- INLINE SVG DIAGRAM 1: Probability Space, Atomic Worlds and Overlap -->
                     <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-                            <span>תרשים המחשה וקטורי 8.1: מרחב המדגם וחוק החיבור</span>
-                            <span class="text-amber-900 font-bold">Vector SVG</span>
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span class="font-bold text-amber-950">תרשים המחשה וקטורי 8.1: מרחב המדגם וחוק החיבור (Inclusion-Exclusion)</span>
+                            <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector SVG</span>
                         </div>
-                        <div class="flex justify-center">
-                            <svg viewBox="0 0 680 300" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <div class="flex justify-center overflow-x-auto">
+                            <svg viewBox="0 0 700 320" class="w-full max-w-2xl h-auto select-none" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="gradSample" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#fffdf8" />
                                         <stop offset="100%" stop-color="#fefaf0" />
                                     </linearGradient>
                                     <linearGradient id="gradCircleA" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35" />
+                                        <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
                                         <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.25" />
                                     </linearGradient>
                                     <linearGradient id="gradCircleB" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.35" />
+                                        <stop offset="0%" stop-color="#10b981" stop-opacity="0.4" />
                                         <stop offset="100%" stop-color="#047857" stop-opacity="0.25" />
                                     </linearGradient>
                                 </defs>
                                 <!-- Sample Space Box -->
-                                <rect x="20" y="20" width="640" height="260" rx="16" fill="url(#gradSample)" stroke="#d97706" stroke-width="2" />
-                                <text x="45" y="55" fill="#78350f" font-size="16" font-weight="bold" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
+                                <rect x="20" y="20" width="660" height="280" rx="16" fill="url(#gradSample)" stroke="#d97706" stroke-width="2" />
+                                <text x="40" y="55" fill="#78350f" font-size="15" font-weight="900" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
 
                                 <!-- Circle A -->
-                                <circle cx="260" cy="155" r="95" fill="url(#gradCircleA)" stroke="#60a5fa" stroke-width="2.5" />
-                                <text x="205" y="145" fill="#1e40af" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
-                                <text x="180" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע A</text>
+                                <circle cx="270" cy="165" r="95" fill="url(#gradCircleA)" stroke="#2563eb" stroke-width="2.5" />
+                                <text x="215" y="155" fill="#1e3a8a" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
+                                <text x="190" y="180" fill="#1e40af" font-size="12" font-weight="bold" font-family="sans-serif">רק מאורע A</text>
 
                                 <!-- Circle B -->
-                                <circle cx="410" cy="155" r="95" fill="url(#gradCircleB)" stroke="#34d399" stroke-width="2.5" />
-                                <text x="445" y="145" fill="#065f46" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
-                                <text x="430" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע B</text>
+                                <circle cx="430" cy="165" r="95" fill="url(#gradCircleB)" stroke="#059669" stroke-width="2.5" />
+                                <text x="465" y="155" fill="#064e3b" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
+                                <text x="445" y="180" fill="#065f46" font-size="12" font-weight="bold" font-family="sans-serif">רק מאורע B</text>
 
                                 <!-- Intersection A and B -->
-                                <text x="315" y="145" fill="#78350f" font-size="16" font-weight="bold" font-family="sans-serif">A ∩ B</text>
-                                <text x="298" y="170" fill="#92400e" font-size="11" font-family="sans-serif">החיתוך המשותף</text>
+                                <text x="335" y="155" fill="#78350f" font-size="16" font-weight="900" font-family="sans-serif">A ∩ B</text>
+                                <text x="315" y="180" fill="#92400e" font-size="11" font-weight="bold" font-family="sans-serif">החיתוך המשותף</text>
 
                                 <!-- Outside Complement -->
-                                <text x="50" y="250" fill="#64748b" font-size="13" font-family="sans-serif">העולם המשלים: ¬(A ∨ B) = (¬A ∧ ¬B)</text>
+                                <text x="45" y="275" fill="#475569" font-size="13" font-weight="bold" font-family="sans-serif">העולם המשלים: ¬(A ∨ B) = (¬A ∧ ¬B)</text>
 
-                                <!-- Annotation Formula -->
-                                <rect x="360" y="35" width="280" height="40" rx="8" fill="#1e293b" stroke="#475569" />
-                                <text x="375" y="60" fill="#38bdf8" font-size="13" font-weight="bold" font-family="monospace">P(A ∨ B) = P(A) + P(B) - P(A ∧ B)</text>
+                                <!-- Annotation Formula Box -->
+                                <rect x="360" y="32" width="300" height="38" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5" />
+                                <text x="375" y="56" fill="#38bdf8" font-size="12.5" font-weight="bold" font-family="JetBrains Mono, monospace">P(A ∨ B) = P(A) + P(B) - P(A ∧ B)</text>
                             </svg>
                         </div>
-                        <p class="text-center text-xs text-slate-400">
+                        <p class="text-center text-xs text-slate-600 font-medium">
                             מבנה מרחב המדגם: כדי לא לספור פעמיים את אזור החיתוך $A \cap B$, מחסירים אותו פעם אחת בחוק החיבור הכללי.
                         </p>
                     </div>
+
+
+                    
 
                     <!-- Rigorous Proofs Section -->
                     <div class="math-box p-6 rounded-2xl space-y-4">
@@ -1034,6 +1065,30 @@
                     </div>
                 </div>
 
+                <!-- Intro & Depth Box: Tab 8.2 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: מעבר מטבלאות ענק אקספוננציאליות לעדכון אמונות חכם</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        ברוכים הבאים לעולם רופא השיניים המפורסם של ראסל ונורוויג. כשיש לנו 3 משתנים בוליאניים בלבד (חור בשן, כאב שיניים, ותפיסה במכשיר הבדיקה של הרופא), אנו זקוקים ל-8 תאים בטבלת ההתפלגות המשותפת. אך מה קורה כשיש לנו מערכת מעשית עם 100 משתנים רפואיים? הטבלה המלאה תדרוש $2^{100} \approx 10^{30}$ תאים – יותר ממספר גרגירי החול על פני כדור הארץ! אי אפשר לאחסן זאת באף מחשב, ולא ניתן להעריך ערכים אלו מנתונים. הפתרון המהפכני של תורת ההסתברות טמון בשלושה מנגנונים: חיתוך פרוסת הראיה (Evidence Slice), נרמול מהיר באמצעות קבוע $\alpha$ (שחוסך חישוב של המכנה), ושימוש בחוק בייס כדי להמיר הסתברויות סיבתיות ישירות להסתברויות דיאגנוסטיות.
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: פרדוקס הבדיקה הרפואית הנדירה (Base-Rate Fallacy)</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        נניח שקיימת מחלה נדירה הפוגעת ב-1 מכל 1,000 אנשים באוכלוסייה ($P(\text{Disease}) = 0.001$). חברת תרופות פיתחה בדיקת מעבדה בדיוק מדהים של 99%: אם אדם חולה, הבדיקה תמיד חיובית ב-99%; ואם אדם בריא, הבדיקה שלילית ב-99% (רק 1% חיובי כוזב). עשיתם בדיקה שגרתית והתוצאה חזרה חיובית! אינטואיטיבית, כמעט כל אדם נתקף חרדה ומשוכנע שהוא חולה בהסתברות של 99%. אך חוק בייס מגלה תוצאה מדהימה: מתוך 100,000 אנשים, רק 100 חולים (וכ-99 מהם יקבלו תוצאה חיובית). לעומת זאת, מתוך 99,900 הבריאים, 1% יקבלו חיובי כוזב – כלומר 999 אנשים בריאים יקבלו תוצאה חיובית! סך הכל קיבלנו כ-1,098 תוצאות חיוביות, אך רק 99 מתוכן הן של חולים אמיתיים. ההסתברות האמיתית שאתם חולים היא $99 / 1098 \approx 9\%$ בלבד! חוק בייס מחייב אותנו להתחשב בשכיחות הרקע (Base Rate) ומונע טעויות קריטיות בקבלת החלטות.
+                    </p>
+                </div>
+
+
+
                 <!-- 1. The Full Joint Distribution -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
@@ -1127,41 +1182,49 @@
                         </div>
                     </div>
 
-                    <!-- INLINE SVG DIAGRAM 2: Dentist Slice & Normalization -->
+                                        <!-- INLINE SVG DIAGRAM 2: Dentist Slice & Normalization -->
                     <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-                        <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-                            <span>תרשים המחשה וקטורי 8.2: חיתוך פרוסת הראיה (Evidence Slice) ונרמול</span>
-                            <span class="text-amber-900 font-bold">Vector SVG</span>
+                        <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+                            <span class="font-bold text-amber-950">תרשים המחשה וקטורי 8.2: חיתוך פרוסת הראיה (Evidence Slice) ונרמול באמצעות α</span>
+                            <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector SVG</span>
                         </div>
-                        <div class="flex justify-center">
-                            <svg viewBox="0 0 680 240" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+                        <div class="flex justify-center overflow-x-auto">
+                            <svg viewBox="0 0 700 240" class="w-full max-w-2xl h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                                        <path d="M0,0 L0,6 L7,3 z" fill="#d97706" />
+                                    </marker>
+                                </defs>
                                 <!-- Full Table Background -->
-                                <rect x="30" y="30" width="280" height="180" rx="12" fill="#fffdfa" stroke="#cbd5e1" stroke-width="2" />
-                                <text x="50" y="55" fill="#1c1917" font-size="13" font-weight="bold" font-family="sans-serif">כל 8 תאי הטבלה המשותפת</text>
+                                <rect x="30" y="30" width="280" height="180" rx="12" fill="#fffdfa" stroke="#94a3b8" stroke-width="2" />
+                                <text x="50" y="55" fill="#1e293b" font-size="13" font-weight="900" font-family="sans-serif">כל 8 תאי הטבלה המשותפת</text>
 
                                 <!-- Toothache Row Highlighted -->
-                                <rect x="40" y="70" width="260" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
-                                <text x="55" y="95" fill="#1e40af" font-size="12" font-weight="bold" font-family="sans-serif">פרוסת הראיה: toothache = true (סכום = 0.20)</text>
-                                <text x="55" y="115" fill="#1e293b" font-weight="bold" font-size="11" font-family="monospace">cavity: 0.120 | ¬cavity: 0.080</text>
+                                <rect x="40" y="70" width="260" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+                                <text x="55" y="95" fill="#1e40af" font-size="12" font-weight="900" font-family="sans-serif">פרוסת הראיה: toothache = true (סכום = 0.20)</text>
+                                <text x="55" y="115" fill="#0f172a" font-weight="bold" font-size="11.5" font-family="JetBrains Mono, monospace">cavity: 0.120 | ¬cavity: 0.080</text>
 
                                 <!-- Ignored Row -->
                                 <rect x="40" y="140" width="260" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 4" />
-                                <text x="55" y="175" fill="#64748b" font-size="12" font-family="sans-serif">נמחק בהתניה: ¬toothache (סכום = 0.80)</text>
+                                <text x="55" y="175" fill="#475569" font-size="12" font-weight="bold" font-family="sans-serif">נמחק בהתניה: ¬toothache (סכום = 0.80)</text>
 
                                 <!-- Arrow & Alpha Normalization -->
-                                <path d="M 330 100 L 410 100" stroke="#f59e0b" stroke-width="3" fill="none" marker-end="url(#arrowAmber)" />
-                                <text x="345" y="85" fill="#fbbf24" font-size="14" font-weight="bold" font-family="monospace">× α (5.0)</text>
+                                <path d="M 330 110 L 420 110" stroke="#d97706" stroke-width="3.5" fill="none" marker-end="url(#arrowAmber)" />
+                                <rect x="340" y="72" width="70" height="26" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                                <text x="375" y="89" fill="#92400e" font-size="12" font-weight="900" text-anchor="middle" font-family="JetBrains Mono, monospace">× α (5.0)</text>
 
                                 <!-- Normalized Result Box -->
-                                <rect x="430" y="45" width="220" height="150" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
-                                <text x="450" y="75" fill="#065f46" font-size="14" font-weight="bold" font-family="sans-serif">התפלגות מנורמלת סופית:</text>
-                                <text x="450" y="110" fill="#065f46" font-size="16" font-weight="bold" font-family="monospace">P(cavity | e) = 0.60</text>
-                                <text x="450" y="140" fill="#1e293b" font-size="16" font-weight="bold" font-family="monospace">P(¬cavity | e) = 0.40</text>
-                                <text x="450" y="175" fill="#065f46" font-weight="bold" font-size="12" font-family="sans-serif">סה"כ הסתברות = 1.000 ✓</text>
+                                <rect x="440" y="45" width="230" height="150" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+                                <text x="455" y="75" fill="#065f46" font-size="13.5" font-weight="900" font-family="sans-serif">התפלגות מנורמלת סופית:</text>
+                                <text x="455" y="110" fill="#047857" font-size="15" font-weight="900" font-family="JetBrains Mono, monospace">P(cavity | e) = 0.60</text>
+                                <text x="455" y="140" fill="#0f172a" font-size="15" font-weight="900" font-family="JetBrains Mono, monospace">P(¬cavity | e) = 0.40</text>
+                                <text x="455" y="175" fill="#065f46" font-weight="900" font-size="12" font-family="sans-serif">סה"כ הסתברות = 1.000 ✓</text>
                             </svg>
                         </div>
                     </div>
-                </div>
+
+
+                
 
                 <!-- 2. Conditional Independence & The Magic of Bayes' Rule -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
@@ -1303,6 +1366,30 @@
                     </div>
                 </div>
 
+                <!-- Intro & Depth Box: Tab 8.3 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: איך גרף סיבתי פשוט מנצח את ההתפוצצות הקומבינטורית?</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        רשתות בייסיאניות (Bayesian Networks), שפותחו בידי חתן פרס טיורינג יהודה פרל, מהוות את עמוד השדרה של חשיבה הסתברותית מודרנית בבינה מלאכותית. הרעיון האלגנטי הוא להשתמש בגרף מכוון ללא מעגלים (DAG) כדי לתרגם את מבנה התלות והסיבתיות בעולם. במקום לשמור טבלה משותפת ענקית, כל צומת ברשת דורש רק טבלת הסתברות מותנית מקומית (CPT) התלויה בהוריו הישירים בלבד! ברשת האזעקה המפורסמת של פרל, טבלה משותפת של 5 משתנים בוליאניים דורשת $2^5 - 1 = 31$ ערכים עצמאיים. הרשת הבייסיאנית דורשת 10 פרמטרים בלבד! כלל הפירוק למכפלה (Chain Rule Factorization) מאפשר לשחזר את ההסתברות של כל קונפיגורציה עולמית במהירות עצומה.
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: רשת האזעקה הביתית – פריצה, רעידת אדמה ושכנים מתקשרים</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        דמיינו שהתקנתם אזעקה נגד פריצה בביתכם בפרברי קליפורניה. האזעקה מעולה בזיהוי פריצות, אך לעיתים רעידת אדמה קלה עלולה להפעיל אותה. יש לכם שני שכנים: ג'ון ומרי. אם האזעקה מצפצפת, הם מתקשרים להודיע לכם לעבודה, אך לכל שכן הרגלים משלו: ג'ון לעיתים מאזין למוזיקה רועשת ומפספס, ומרי לעיתים מתבלבלת עם צופר אמבולנס. הקשרים ברשת מייצגים סיבתיות ישירה: פריצה ורעידת אדמה גורמות לאזעקה ($B \to A, E \to A$), והאזעקה גורמת לשיחות השכנים ($A \to J, A \to M$). כעת חשבו על תופעת ההסברה שמבטלת חשד (Explaining Away): אם ג'ון מתקשר ואתם חוששים מפריצה, אך ברדיו מודיעים שהייתה רעידת אדמה בדיוק ברגע הצלצול – ההסתברות לפריצה צונחת מיד! רעידת האדמה "מסבירה" את האזעקה ומבטלת את הצורך להניח פריצה.
+                    </p>
+                </div>
+
+
+
                 <!-- 1. Formal Definition & The Curse of Dimensionality Defeated -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
@@ -1399,7 +1486,7 @@
                                 <!-- Markov Blanket Outer Glowing Area around Alarm -->
                                 <rect x="90" y="20" width="500" height="290" rx="30" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="6 6" stroke-width="2" />
                                 <text x="110" y="50" fill="#78350f" font-size="12" font-weight="bold" font-family="sans-serif">שריון מרקוב (Markov Blanket) סביב צומת האזעקה A:</text>
-                                <text x="110" y="70" fill="#94a3b8" font-size="10" font-family="sans-serif">הורים (B, E) + ילדים (J, M) - צומת A מבודד לחלוטין מכל שאר הגרף!</text>
+                                <text x="110" y="70" fill="#78350f" font-weight="bold" font-size="10" font-family="sans-serif">הורים (B, E) + ילדים (J, M) - צומת A מבודד לחלוטין מכל שאר הגרף!</text>
 
                                 <!-- Burglary Node -->
                                 <circle cx="200" cy="110" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
@@ -1519,6 +1606,32 @@
                         </p>
                     </div>
                 </div>
+
+                <!-- Intro & Depth Box: Tab 8.4 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: קריאת אי-תלויות ישירות מטופולוגיית הגרף</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        האם עדות חדשה על משתנה $X$ משנה את מידת האמונה שלנו לגבי משתנה $Y$, כאשר כבר ידוע לנו משתנה $Z$? באופן מסורתי, כדי לענות על כך היינו צריכים לבצע חישובים ארוכים על טבלאות ההסתברות. אלגוריתם ה-d-separation (הפרדה כיוונית / Directional Separation) מאפשר לענות על שאלות אלו במבט ויזואלי מהיר על מבנה הגרף, ללא צורך בחישוב אף מספר! נלמד לזהות את שלושת המבנים היסודיים של זרימת מידע בגרף: שרשרת סיבתית (Chain), סיבה משותפת (Fork), והמבנה הייחודי והמרתק מכולם – קוליידר (Collider או V-structure), שבו חוקי זרימת המידע מתהפכים ב-180 מעלות.
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: שסתומי מים בצנרת והשסתום ההפוך של הקוליידר</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        דמיינו נתיב בגרף כצינור מים שדרכו "זורם" מידע בין שני משתנים:
+                        (1) בשרשרת סיבתית ($X \to Z \to Y$) או בסיבה משותפת ($X \leftarrow Z \to Y$), הצינור פתוח לרווחה – ידיעה על $X$ משפיעה על $Y$. אך אם משתנה האמצע $Z$ ידוע ומותנה, הדבר שקול לסגירת ברז באמצע הצינור: הזרימה נחסמת לחלוטין ו-$X, Y$ הופכים לבלתי-תלויים מותנית!
+                        (2) בקוליידר ($X \to Z \leftarrow Y$, שני חצים הנפגשים באותו צומת $Z$): כאן קיים שסתום חד-כיווני הפוך – כברירת מחדל הברז סגור והמידע אינו זורם (ההורים בלתי-תלויים). אך ברגע שאנו צופים ב-$Z$ או באחד מצאצאיו (מתנים עליו), השסתום "נפתח" באורח פלא, והמידע בין שתי הסיבות מתחיל לזרום!
+                    </p>
+                </div>
+
+
 
                 <!-- 1. The 3 Canonical Triplets -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
@@ -1762,6 +1875,31 @@
                     </div>
                 </div>
 
+                <!-- Intro & Depth Box: Tab 8.5 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: בין דיוק מתמטי מושלם להדמיות מונטה-קרלו מהירות</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        לאחר שבנינו רשת בייסיאנית, אנו רוצים להציג לה שאילתות הסקה מעשיות: מה ההסתברות למחלה מסוימת בהינתן בדיקות דם חיוביות? חישוב מדויק על ידי סכימה ישירה על פני כל המשתנים החבויים הוא בלתי מעשי (בעיה שהוכחה כ-NP-hard). אלגוריתם העלמת משתנים (Variable Elimination) מייעל את החישוב דרך ניהול פקטורים חכם. אולם ברשתות צפופות עם מאות או אלפי צמתים, אפילו VE אינו מסוגל לעמוד בעומס. כאן נכנסות לתמונה שיטות ההסקה המקורבת: דגימה ישירה, Rejection Sampling, Likelihood Weighting, ודגימת גיבס (MCMC). נלמד כיצד מחשב מגיע לקירוב פנטסטי באמצעות "הטלת קוביות" סטוכסטית מבוקרת.
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: הוצאת גורם משותף מול סקר טלפוני והטלת מטבעות</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        כדי לחשב את הביטוי האלגברי $a \cdot b + a \cdot c$, אפשר לבצע שני כפלים וחיבור אחד, או להוציא גורם משותף: $a \cdot (b + c)$ – חיבור אחד וכפל אחד בלבד! אלגוריתם העלמת משתנים (VE) עושה בדיוק את זה: הוא "דוחף" את סימני הסכימה פנימה לתוך המכפלה, ומסכם משתנים מקומיים לפני שהם מתנפחים בטבלה הגלובלית.
+                        ומנגד, שיטות דגימה (מונטה-קרלו) דומות לסקר בחירות ארצי: במקום לשאול את כל 9 מיליון האזרחים כדי לדעת מי ינצח (חישוב שלם ויקר), דוגמים 1,000 איש באקראי. בשיטת דגימת משקל נראות (Likelihood Weighting), אנו "מאלצים" את המשתנים שנצפו בעדות לקבל את ערכם, ומעניקים לכל דגימה "משקל" לפי מידת ההתאמה שלה. התוצאה המנורמלת מתכנסת להסתברות האמיתית בדיוק מרשים ובמהירות שיא.
+                    </p>
+                </div>
+
+
+
                 <!-- 1. Exact Inference: Variable Elimination -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
@@ -1816,10 +1954,10 @@
                                 <text x="175" y="45" fill="#93c5fd" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">הסקה מדויקת: העלמת משתנים (VE)</text>
 
                                 <rect x="40" y="65" width="120" height="35" rx="6" fill="#0f172a" stroke="#475569" />
-                                <text x="100" y="87" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">f1(A, B)</text>
+                                <text x="100" y="87" fill="#f8fafc" font-weight="bold" font-size="11" text-anchor="middle" font-family="monospace">f1(A, B)</text>
 
                                 <rect x="180" y="65" width="130" height="35" rx="6" fill="#0f172a" stroke="#475569" />
-                                <text x="245" y="87" fill="#cbd5e1" font-size="11" text-anchor="middle" font-family="monospace">f2(B, C)</text>
+                                <text x="245" y="87" fill="#f8fafc" font-weight="bold" font-size="11" text-anchor="middle" font-family="monospace">f2(B, C)</text>
 
                                 <text x="175" y="125" fill="#f59e0b" font-size="12" font-weight="bold" text-anchor="middle">מכפלה נקודתית ⊗</text>
 
@@ -1948,6 +2086,30 @@
                     </div>
                 </div>
 
+                <!-- Intro & Depth Box: Tab 8.6 -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+                    <div class="flex items-center gap-3 mb-1">
+                        <span class="text-2xl">👋</span>
+                        <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: זמן, סיבתיות וסולם היכולות של בינה מלאכותית אמיתית</h3>
+                    </div>
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        העולם שבו סוכן פועל אינו תמונה סטטית; הוא משתנה ברציפות על פני ציר הזמן. רשתות בייסיאניות דינמיות (DBNs) מניחות את הנחת מרקוב מדרגה ראשונה ($X_t$ תלוי רק ב-$X_{t-1}$) כדי לאפשר סינון (Filtering), חיזוי (Prediction) והחלקה לאחור (Smoothing). אך ההבנה המרגשת ביותר של תחום ה-AI בעשור האחרון מגיעה מתורת הסיבתיות של יהודה פרל. מודלי למידת מכונה רגילים תקועים כולם בשלב 1 בסולם (קורלציות סטטיסטיות). סוכן אינטליגנטי אמיתי חייב לדעת לבצע התערבות פעילה ($do(X)$) ואף לדמיין עולמות מקבילים (Counterfactuals).
+                    </p>
+                </div>
+
+                <!-- Intuition Box: Eye-Level Analogy -->
+                <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+                    <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                        <span>💡</span>
+                        <span>אינטואיציה בגובה העיניים: תרנגול שקורא בזריחה מול תרופה שמצילה חיים</span>
+                    </h4>
+                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                        תרנגול קורא בכל בוקר, ורגע לאחר מכן השמש זורחת. מבחינה סטטיסטית טהורה (שלב 1 בסולם פרל: Association), הקורלציה בין קריאת התרנגול לזריחה היא 1.0! מודל AI רגיל יסווג את קריאת התרנגול כ"אינדיקטור מושלם". אך כיצד נבדיל בין קורלציה לסיבתיות אמיתית? נבצע התערבות יזומה (שלב 2 בסולם פרל: Intervention / אופרטור $do$): נחזיק את מקור התרנגול סגור בבוקר ($do(\text{No Crow})$). מה יקרה? השמש עדיין תזרח בדיוק בזמן! מכאן שקריאת התרנגול אינה הסיבה לזריחה. היכולת להבדיל בין התבוננות סבילה לבין פעולה בעולם ולהבין "מה היה קורה אילו" (שלב 3: Counterfactuals) היא ההבדל בין חיזוי נתונים עיוור לתבונה אמיתית.
+                    </p>
+                </div>
+
+
+
                 <!-- 1. Dynamic Bayesian Networks (DBNs) -->
                 <div class="bg-white rounded-2xl border border-slate-200/80 p-6 md:p-8 shadow-sm space-y-6">
                     <h3 class="text-2xl font-black text-slate-900 flex items-center gap-3">
@@ -2002,12 +2164,12 @@
                                 <!-- Rung 1 -->
                                 <rect x="30" y="170" width="620" height="70" rx="10" fill="#1e293b" stroke="#475569" />
                                 <text x="50" y="200" fill="#38bdf8" font-size="14" font-weight="900" font-family="sans-serif">שלב 1: אסוציאציה ותצפית (Association / Seeing)</text>
-                                <text x="50" y="222" fill="#cbd5e1" font-size="12" font-family="sans-serif">שאלה: "מה אנו רואים?" | ביטוי מתמטי: P(Y | X) | קורלציה, רשתות נוירונים, ביג דאטה קלאסי.</text>
+                                <text x="50" y="222" fill="#f1f5f9" font-weight="500" font-size="12" font-family="sans-serif">שאלה: "מה אנו רואים?" | ביטוי מתמטי: P(Y | X) | קורלציה, רשתות נוירונים, ביג דאטה קלאסי.</text>
 
                                 <!-- Rung 2 -->
                                 <rect x="30" y="95" width="620" height="70" rx="10" fill="#1e1b4b" stroke="#6366f1" />
                                 <text x="50" y="125" fill="#a7f3d0" font-size="14" font-weight="900" font-family="sans-serif">שלב 2: התערבות ופעולה (Intervention / Doing)</text>
-                                <text x="50" y="147" fill="#cbd5e1" font-size="12" font-family="sans-serif">שאלה: "מה יקרה אם נכפה פעולה?" | ביטוי מתמטי: P(Y | do(X)) | ניתוח גרף (Graph Mutilation).</text>
+                                <text x="50" y="147" fill="#f1f5f9" font-weight="500" font-size="12" font-family="sans-serif">שאלה: "מה יקרה אם נכפה פעולה?" | ביטוי מתמטי: P(Y | do(X)) | ניתוח גרף (Graph Mutilation).</text>
 
                                 <!-- Rung 3 -->
                                 <rect x="30" y="20" width="620" height="70" rx="10" fill="#311042" stroke="#ec4899" />
@@ -2074,6 +2236,311 @@
                     </a>
                 </div>
             </section>
+
+            <!-- ============================================================== -->
+            <!-- TAB 8.7: צ'יט-שיט מאסטר, מילון מונחים וגשר לפרק 9              -->
+            <!-- ============================================================== -->
+            <section id="tab-7" class="tab-content space-y-8">
+
+                <!-- Unit Hero Banner -->
+                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-8 md:p-10 border border-indigo-800/40 shadow-2xl">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="relative z-10 space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 text-xs font-bold">
+                            <span>📖 פרק 8.7</span>
+                            <span>•</span>
+                            <span>סיכום מאסטר וגשר לפרק 9</span>
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-black tracking-tight leading-tight">
+                            צ'יט-שיט מאסטר בהסתברות, 10 מלכודות בחינה וגשר ללמידת מכונה
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            מטריצת השוואה מקיפה בין מנועי הסקה הסתברותית, עשר המלכודות הנפוצות ביותר בבחינות ברשתות בייסיאניות ו-d-separation, מילון מונחים מקצועי עברי-אנגלי, והכנה פדגוגית לקראת פרק 9: למידת מכונה וקבלת החלטות.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Section 1: Master Inference Algorithms Comparison Matrix -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-indigo-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            1. מטריצת השוואה כוללת בין מנועי הסקה בהסתברות (Inference Engines Matrix)
+                        </h3>
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right text-xs border-collapse border border-slate-200 rounded-2xl overflow-hidden font-sans">
+                            <thead class="bg-slate-900 text-white font-bold">
+                                <tr>
+                                    <th class="p-3.5 border-b border-slate-800">אלגוריתם / גישה</th>
+                                    <th class="p-3.5 border-b border-slate-800">סוג הסקה</th>
+                                    <th class="p-3.5 border-b border-slate-800">סיבוכיות זמן ומקום</th>
+                                    <th class="p-3.5 border-b border-slate-800">יתרונות מרכזיים</th>
+                                    <th class="p-3.5 border-b border-slate-800">מגבלות ומתי להשתמש במבחן</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-slate-900">מנייה ישירה (Enumeration)</td>
+                                    <td class="p-3.5 font-bold text-blue-700">מדויקת</td>
+                                    <td class="p-3.5 font-mono text-rose-600 font-bold">$O(d^n)$ זמן, $O(n)$ מקום</td>
+                                    <td class="p-3.5 text-slate-700">פשוט ואינטואיטיבי, מחשב סכום ישיר של מכפלות על פי כלל השרשרת.</td>
+                                    <td class="p-3.5 text-slate-600">סובל מחישובים חוזרים ונשנים. לא מעשי לרשתות מעל 20 משתנים. מופיע במבחן כבסיס השוואה.</td>
+                                </tr>
+                                <tr class="bg-slate-50/50 hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-indigo-700">העלמת משתנים (Variable Elimination)</td>
+                                    <td class="p-3.5 font-bold text-blue-700">מדויקת</td>
+                                    <td class="p-3.5 font-mono text-amber-600 font-bold">$O(n \cdot d^k)$ זמן ומקום ($k$ = רוחב העץ)</td>
+                                    <td class="p-3.5 text-slate-700">דוחף סכימות פנימה, ממחזר פקטורים חלקיים ומונע כפילות חישובים לחלוטין.</td>
+                                    <td class="p-3.5 text-slate-600">NP-hard במקרה הגרוע (רשתות צפופות). ביצועיו תלויים קריטית בסדר העלמת המשתנים. האלגוריתם המרכזי במבחן!</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-emerald-700">דגימת דחייה (Rejection Sampling)</td>
+                                    <td class="p-3.5 font-bold text-emerald-700">מקורבת</td>
+                                    <td class="p-3.5 font-mono text-slate-700 font-bold">$O(N \cdot n)$ זמן, $O(n)$ זיכרון זעיר</td>
+                                    <td class="p-3.5 text-slate-700">דוגמת עולמות מלאים לפי סדר טופולוגי, אינה דורשת מניפולציות אלגבריות על פקטורים.</td>
+                                    <td class="p-3.5 text-slate-600">דוחה וזורקת לפח את כל הדגימות שאינן תואמות את הראיה $e$. קורסת כש-$P(e)$ קטן מאוד.</td>
+                                </tr>
+                                <tr class="bg-slate-50/50 hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-amber-700">משקל נראות (Likelihood Weighting)</td>
+                                    <td class="p-3.5 font-bold text-emerald-700">מקורבת</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 font-bold">$O(N \cdot n)$ – אף דגימה לא נזרקת!</td>
+                                    <td class="p-3.5 text-slate-700">מקבעת משתני ראיה ומשקללת כל דגימה במכפלת ההסתברויות $w = \prod P(e_i | parents)$.</td>
+                                    <td class="p-3.5 text-slate-600">המשקלים עלולים לדעוך לאפס אם הראיות מרובות ונמצאות במורד הגרף (Leaves). יעילה במיוחד כשהראיות קרובות לשורש.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-purple-700">דגימת גיבס (Gibbs Sampling / MCMC)</td>
+                                    <td class="p-3.5 font-bold text-emerald-700">מקורבת (MCMC)</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 font-bold">$O(N \cdot k)$ זמן, $O(n)$ מקום מינימלי</td>
+                                    <td class="p-3.5 text-slate-700">דוגמת משתנה אחד בכל צעד בהינתן שריון מרקוב שלו (הורים, ילדים והורי הילדים).</td>
+                                    <td class="p-3.5 text-slate-600">דגימות עוקבות הן מתואמות (לא בלתי-תלויות). דורשת תקופת "שריפה" (Burn-in) עד להגעה להתפלגות סטציונרית.</td>
+                                </tr>
+                                <tr class="bg-slate-50/50 hover:bg-slate-50">
+                                    <td class="p-3.5 font-bold text-cyan-700">העברת הודעות (Belief Propagation)</td>
+                                    <td class="p-3.5 font-bold text-blue-700">מדויקת לפוליתר</td>
+                                    <td class="p-3.5 font-mono text-emerald-600 font-bold">$O(n \cdot d^2)$ ליניארי לעצים!</td>
+                                    <td class="p-3.5 text-slate-700">אלגוריתם מקומי מבוזר של פרל: הודעות $\pi$ (מלמעלה למטה) והודעות $\lambda$ (מלמטה למעלה).</td>
+                                    <td class="p-3.5 text-slate-600">מדויק אך ורק בגרפים ללא מעגלים לא-מכוונים (Polytrees). ברשתות כלליות מצריך עץ צמתים (Junction Tree).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section 2: Top 10 Exam Pitfalls -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-rose-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            2. עשר מלכודות הבחינה הנפוצות ביותר בפרק 8 (רשתות בייסיאניות והסתברות)
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs leading-relaxed">
+                        <!-- Pitfall 1 -->
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-rose-950 text-sm">
+                                <span>⚠️</span> 1. הבלבול בין אי-תלות רגילה לאי-תלות מותנית
+                            </div>
+                            <p class="text-slate-700">
+                                $P(A, B) = P(A)P(B)$ <strong>אינו</strong> גורר $P(A, B | C) = P(A | C)P(B | C)$, ולהפך! הדוגמה הקלאסית היא קוליידר: שתי קוביות נפרדות הן בלתי-תלויות, אך בהינתן סכומן ($C = A + B$), הן תלויות לחלוטין!
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 2 -->
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-rose-950 text-sm">
+                                <span>⚠️</span> 2. שסתום הקוליידר ב-d-separation: מלכודת הצאצא
+                            </div>
+                            <p class="text-slate-700">
+                                בקוליידר ($X \to Z \leftarrow Y$), הנתיב נפתח לא רק אם מתנים על $Z$ עצמו, אלא גם אם מתנים על <strong>כל צאצא</strong> של $Z$! אם $Z \to W$ ומתנים על $W$, הנתיב בין $X$ ל-$Y$ נפתח לזרימת מידע.
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 3 -->
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-amber-950 text-sm">
+                                <span>⚠️</span> 3. שריון מרקוב (Markov Blanket) – שכחת הורי הילדים!
+                            </div>
+                            <p class="text-slate-700">
+                                סטודנטים רבים זוכרים ששריון מרקוב כולל הורים וילדים, אך שוכחים את <strong>הורי הילדים האחרים (Spouses)</strong>. מדוע הם נחוצים? כי הילד המשותף מהווה קוליידר ביניהם, ולכן התניה על הילד פותחת תלות מולם!
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 4 -->
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-amber-950 text-sm">
+                                <span>⚠️</span> 4. שכחת קבוע הנרמול $\alpha$
+                            </div>
+                            <p class="text-slate-700">
+                                בעת חישוב התפלגות מותנית $P(Q | e)$, התוצאות היחסיות שמקבלים אינן מסתכמות ל-1! חובה תמיד לחשב את קבוע הנרמול $\alpha = \frac{1}{\sum \text{values}}$ ולכפול בו כדי לקבל הסתברויות תקניות.
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 5 -->
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-blue-950 text-sm">
+                                <span>⚠️</span> 5. חישוב פרמטרים עצמאיים ברשת בייסיאנית
+                            </div>
+                            <p class="text-slate-700">
+                                עבור צומת בוליאני עם $k$ הורים בוליאניים, הטבלה מכילה $2^k$ שורות, ובכל שורה נדרש רק <strong>פרמטר חופשי אחד</strong> (כי $P(\neg X) = 1 - P(X)$). סך הפרמטרים ברשת: $\sum_{i} 2^{|Parents(X_i)|}$.
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 6 -->
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-blue-950 text-sm">
+                                <span>⚠️</span> 6. התעלמות משכיחות הרקע (Base Rate Fallacy)
+                            </div>
+                            <p class="text-slate-700">
+                                במבחנים נפוצה השאלה על בדיקה עם דיוק של 99%. כשהמחלה נדירה ($P(D) = 0.001$), ההסתברות להיות חולה בהינתן תוצאה חיובית נמוכה מ-10%! אסור לבלבל בין $P(\text{Pos} | \text{Disease})$ לבין $P(\text{Disease} | \text{Pos})$.
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 7 -->
+                        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-purple-950 text-sm">
+                                <span>⚠️</span> 7. סדר העלמת משתנים ב-VE משנה דרמטית את הסיבוכיות
+                            </div>
+                            <p class="text-slate-700">
+                                כל סדר העלמה תקף ומחזיר את אותה התוצאה המדויקת, אך סדר גרוע יכול ליצור פקטור ענק בגודל $O(d^n)$, בעוד שסדר חכם ישמור על פקטורים קטנים בגודל $O(d^3)$. מציאת הסדר האופטימלי היא עצמה NP-hard!
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 8 -->
+                        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-purple-950 text-sm">
+                                <span>⚠️</span> 8. משקל נראות (Likelihood Weighting): מתי המשקל מתעדכן?
+                            </div>
+                            <p class="text-slate-700">
+                                בדגימת LW, המשקל $w$ מוכפל בהסתברות <strong>אך ורק</strong> כאשר מגיעים לצומת שנצפה בעדות ($X \in E$). צמתים שאינם בעדות נדגמים רגיל לפי ה-CPT שלהם ואינם משפיעים ישירות על $w$!
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 9 -->
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-emerald-950 text-sm">
+                                <span>⚠️</span> 9. הנחת מרקוב מדרגה ראשונה ברשתות DBN
+                            </div>
+                            <p class="text-slate-700">
+                                רשת DBN מניחה ש-$P(X_t | X_{0:t-1}) = P(X_t | X_{t-1})$. אם העולם תלוי בשני צעדי זמן אחורה, חובה להרחיב את וקטור המצב כך שיכיל $(X_t, X_{t-1})$ כדי לשמר את תכונת מרקוב.
+                            </p>
+                        </div>
+
+                        <!-- Pitfall 10 -->
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80 space-y-2">
+                            <div class="flex items-center gap-2 font-black text-emerald-950 text-sm">
+                                <span>⚠️</span> 10. קורלציה אינה סיבתיות: האופרטור $do(X)$
+                            </div>
+                            <p class="text-slate-700">
+                                $P(Y | X)$ הוא הסתברות מותנית בהתבוננות סבילה. $P(Y | do(X))$ הוא הסתברות בעת התערבות פעילה שמנתקת (חותכת) את כל החצים הנכנסים ל-$X$ בגרף! אסור לבלבל ביניהם בניתוח סיבתי.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Professional Hebrew-English Glossary -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="w-2.5 h-8 bg-amber-600 rounded-full inline-block"></span>
+                        <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                            3. מילון מונחים מקצועי עברי-אנגלי מקיף (Glossary)
+                        </h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">מרחב המדגם (Sample Space, $\Omega$)</span>
+                            <span class="text-slate-600">קבוצת כל העולמות או התוצאות האפשריות הממצות של הניסוי. סכום הסתברויותיו תמיד 1.0.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">מאורע אטומי (Atomic Event)</span>
+                            <span class="text-slate-600">קביעת ערכים מלאה ומפורשת לכל המשתנים במרחב המדגם בו-זמנית.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">התפלגות משותפת (Joint Distribution)</span>
+                            <span class="text-slate-600">טבלה המפרטת את ההסתברות של כל מאורע אטומי. גודלה עבור $n$ משתנים בוליאניים הוא $2^n$.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">שוליות (Marginalization / Summing Out)</span>
+                            <span class="text-slate-600">חישוב התפלגות של תת-קבוצת משתנים על ידי סכימה על פני כל הערכים של המשתנים המיותרים.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">התניה ונרמול (Conditioning & Normalization)</span>
+                            <span class="text-slate-600">בחירת שורות התואמות לעדות $e$, ומכפלתן בקבוע $\alpha$ כך שהסכום יחזור להיות 1.0 בדיוק.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">אי-תלות מותנית (Conditional Independence)</span>
+                            <span class="text-slate-600">$X$ ו-$Y$ בלתי-תלויים בהינתן $Z$: $P(X, Y | Z) = P(X | Z)P(Y | Z)$. הבסיס ליעילות רשתות בייסיאניות.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">רשת בייסיאנית (Bayesian Network / DAG)</span>
+                            <span class="text-slate-600">גרף מכוון ללא מעגלים המייצג תלויות הסתברותיות מקומיות בעזרת טבלאות CPT.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">טבלת CPT (Conditional Probability Table)</span>
+                            <span class="text-slate-600">טבלת הסתברויות מותנות של צומת בהינתן כל שילוב ערכים אפשרי של הוריו הישירים בגרף.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">הפרדה כיוונית (d-separation)</span>
+                            <span class="text-slate-600">אלגוריתם גרפי הקובע האם קבוצת משתנים $X$ בלתי-תלויה מותנית ב-$Y$ בהינתן עדות $Z$.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">שריון מרקוב (Markov Blanket)</span>
+                            <span class="text-slate-600">הקבוצה המינימלית שהתניה עליה הופכת את הצומת לבלתי-תלוי בכל שאר הגרף: הורים, ילדים והורי הילדים.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">העלמת משתנים (Variable Elimination)</span>
+                            <span class="text-slate-600">אלגוריתם הסקה מדויקת דינמי המשתמש בפקטורים ודוחף סכימות פנימה.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">דגימת משקל נראות (Likelihood Weighting)</span>
+                            <span class="text-slate-600">שיטת מונטה-קרלו המקבעת ערכי עדות ומשקללת דגימות על פי ההסתברות המשותפת שלהן.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">דגימת גיבס ו-MCMC (Markov Chain Monte Carlo)</span>
+                            <span class="text-slate-600">שיטת דגימה מקורבת המתקדמת בשרשרת מרקוב ודוגמת צמתים מקומית על פי שריון מרקוב.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">רשת בייסיאנית דינמית (DBN / 2-TBN)</span>
+                            <span class="text-slate-600">מודל רשת בייסיאנית המשתרע על פני הזמן ומקודד מעברי מצבים $P(X_t | X_{t-1})$ ותצפיות $P(E_t | X_t)$.</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">סולם הסיבתיות (Pearl's Causal Ladder)</span>
+                            <span class="text-slate-600">ההיררכיה המשולשת: 1. מתאם (Association), 2. התערבות (Intervention), 3. קאונטרפקטואליות (Counterfactuals).</span>
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-900 block text-sm">אופרטור $do(X)$ (do-calculus)</span>
+                            <span class="text-slate-600">סימון פורמלי של התערבות כירורגית חיצונית הקובעת את $X$, המנתקת את כל קשרי הסיבתיות שהשפיעו על $X$.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Pedagogical Bridge to Chapter 9 -->
+                <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-blue-950 text-white p-8 rounded-3xl border border-indigo-500/30 shadow-xl space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🌉</span>
+                        <h3 class="text-xl md:text-2xl font-black text-indigo-200">
+                            4. הגשר הפדגוגי: מאיפה מגיעות ההסתברויות? זינוק לפרק 9 (למידת מכונה)
+                        </h3>
+                    </div>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        בפרק 8 פיתחנו ארגז כלים שלם להסקה הסתברותית: למדנו כיצד לחשב הסתברויות של מחלות בהינתן תסמינים, כיצד לעדכן אמונות בעזרת חוק בייס, וכיצד רשתות בייסיאניות מייצגות קשרי תלות מורכבים בצורה חסכונית.
+                    </p>
+                    <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                        אולם בכל הדוגמאות הללו הנחנו הנחה סמויה מכרעת: <strong>שטבלאות ההסתברות (CPT) וצורת הגרף כבר ניתנו לנו מראש בידי מומחה אנושי!</strong><br>
+                        מה קורה בעולם האמיתי, כשאין בנמצא רופא או מהנדס שיגדיר לנו כל מספר ומספר? כאן בדיוק נולדת <strong>למידת המכונה (Machine Learning)</strong>, נושא הלימוד המרכזי של פרק 9! בפרק הבא נגלה כיצד סוכן תבוני יכול ללמוד את טבלאות ההסתברות ישירות מתוך מאגרי נתונים גולמיים (ספירת שכיחויות, Maximum Likelihood Estimation, אלגוריתם EM לנתונים חלקיים), וכיצד מודלים הסתברותיים מובילים לקבלת החלטות תחת תועלת (Utility Theory ומודלי MDP).
+                    </p>
+                    <div class="pt-2 flex justify-end">
+                        <button onclick="showTab('tab-1')" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md transition-all">
+                            חזרה לראש פרק 8 ⬆️
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
         </div><!-- /max-w-5xl -->
     </main>
 
@@ -4340,6 +4807,342 @@
                         רשתות עמוקות קלאסיות סובלות מביטחון יתר שגוי (Overconfidence). BNN מטפלת במשקלים כמשתנים מקריים, ומפיקה מרווחי ביטחון אמיתיים המאפשרים למערכות קריטיות להתריע ולהעביר שליטה לאדם במצבי אי-ודאות גבוהה.</p>
                         <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
                     </div>
+                </details>
+            </div>
+        </div>
+
+            <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 8.7: צ'יט-שיט מאסטר, מילון מונחים וגשר לפרק 9  -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-7" class="space-y-4">
+            <!-- Open Q 7.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.1: השוואה מעמיקה בין הסקה מדויקת (VE) להסקה מקורבת (Likelihood Weighting) ברשתות צפופות</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>ניתוח שיקולי בחירת אלגוריתם הסקה: מתי יש להשתמש בהעלמת משתנים (VE) ומתי מוכרחים לעבור לדגימת משקל נראות (Likelihood Weighting)?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הסקה מדויקת ברשתות כלליות היא בעיה השייכת למחלקת NP-hard. סיבוכיות הזמן והמקום של אלגוריתם העלמת משתנים חסומה על ידי $O(n \cdot d^{w+1})$, כאשר $w$ הוא רוחב העץ המושרה (Induced Treewidth) של סדר ההעלמה שנבחר. ברשתות צפופות עם מעגלים בלתי-מכוונים רבים, $w$ גדל ליניארית עם גודל הרשת, ולכן הסיבוכיות מתפוצצת אקספוננציאלית. לעומת זאת, דגימת משקל נראות פועלת בזמן ליניארי למספר הדגימות ומספר הקשתות: $O(N \cdot |E|)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>מבנה הרשת ורוחב העץ:</strong> ברשתות פוליתר (Polytrees, ללא מעגלים לא-מכוונים), רוחב העץ קטן ($w \le 2$), ולכן VE יעיל להפליא ויש להעדיף אותו תמיד לקבלת תוצאה מדויקת לחלוטין.<br>
+                        2. <strong>התפוצצות פקטורים ברשתות צפופות:</strong> כשהרשת צפופה ומכילה צמתים מרובי הורים וקשרים רוחביים, VE ייאלץ לייצר פקטורים משותפים ענקיים שימלאו את כל זיכרון ה-RAM.<br>
+                        3. <strong>מעבר לדגימת משקל נראות:</strong> במצב זה נעבור ל-Likelihood Weighting. שיטה זו מקבעת את משתני העדות $E=e$, דוגמת את שאר המשתנים לפי סדר טופולוגי, ומשקללת כל עולם במשקל $w = \prod_{i} P(e_i \mid parents(E_i))$.<br>
+                        4. <strong>אזהרה קריטית ב-LW:</strong> אם הראיות $e$ הן נדירות מאוד ונמצאות בעלים התחתונים של הרשת, מרבית הדגימות יקבלו משקלים זעירים כמעט אפסיים, ויידרש מספר דגימות אסטרונומי $N \to \infty$ כדי להגיע לדיוק סביר. במצב כזה יש להעדיף אלגוריתם MCMC (Gibbs Sampling).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות נפוצה היא לחשוב שדגימת דחייה (Rejection Sampling) זהה ל-Likelihood Weighting. בדגימת דחייה, כל דגימה שאינה מתאימה לעדות נזרקת לפח. ב-LW אף דגימה אינה נזרקת – ערכי העדות מקובעים וההתאמה מתבטאת במשקל מספרי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>אלגוריתם VE עדיף כשהגרף דליל וניתן למצוא סדר העלמה בעל רוחב עץ נמוך. אלגוריתמי דגימה עדיפים כשהגרף צפוף או כשנדרשת תשובה מהירה בכל רגע נתון (Anytime Algorithm).</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.2: ניתוח אלגוריתם d-separation מלא ברשת בעלת קוליידרים ושרשראות</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר מפורט של כללי פתיחה וחסימה של נתיבים באלגוריתם הפרדה כיוונית (d-separation) עבור שלוש התצורות הקנוניות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>נתיב בין צומת $X$ לצומת $Y$ נחשב <strong>חסום</strong> (Blocked) בהינתן קבוצת עדות $Z$ אם ורק אם קיים לפחות צומת אחד $V$ על הנתיב המקיים אחד משני התנאים הבאים:<br>
+                        1. $V$ אינו קוליידר (כלומר שרשרת $\to V \to$ או פיצול $\leftarrow V \to$), ו-$V \in Z$ (כלומר התננו על $V$).<br>
+                        2. $V$ הוא קוליידר ($\to V \leftarrow$), וגם $V \notin Z$ וגם אף אחד מצאצאיו אינו שייך ל-$Z$ ($Descendants(V) \cap Z = \emptyset$).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>זיהוי כל הנתיבים:</strong> יש לרשום תחילה את כל הנתיבים האפשריים בין המשתנים, תוך התעלמות מכיוון החצים בשלב איתור הנתיב.<br>
+                        2. <strong>בדיקת כל נתיב בנפרד:</strong> עבור כל נתיב, בודקים האם הוא חסום. מספיק צומת חוסם אחד כדי לפסול את הנתיב כולו.<br>
+                        3. <strong>מסקנת אי-תלות:</strong> שני המשתנים $X, Y$ מופרדים כיוונית בהינתן $Z$ ($X \perp Y \mid Z$) אם ורק אם <strong>כל הנתיבים</strong> המחברים ביניהם חסומים בו-זמנית.<br>
+                        4. <strong>משמעות הסתברותית:</strong> אם $X$ ו-$Y$ מופרדים כיוונית, מובטח מתמטית שהם בלתי-תלויים מותנית בכל התפלגות חוקית שתואמת לגרף הרשת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>המכשול הנפוץ ביותר במבחנים הוא קוליידר שצאצא שלו מותנה: אם יש נתיב $A \to C \leftarrow B$, והצומת $C \to D$, והותנה על $D$, הנתיב בין $A$ ל-$B$ נפתח לזרימת מידע! התניה על צאצא שקולה להתניה על הקוליידר עצמו.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>d-separation הוא מבחן טופולוגי שלם ונאות לקריאת אי-תלויות מותנות מתוך רשת בייסיאנית בזמן פולינומי.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.3: חישוב גודל זיכרון ומספר פרמטרים חופשיים ברשת בייסיאנית מול טבלה מלאה</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>חישוב מתמטי מדויק של החיסכון בפרמטרים שמציעה רשת בייסיאנית עבור מערכת של $n$ משתנים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>טבלת התפלגות משותפת מלאה של $n$ משתנים בוליאניים מכילה $2^n$ תאים. מאחר שסכום כל התאים הוא 1.0, קיימים $2^n - 1$ פרמטרים עצמאיים. לעומת זאת, ברשת בייסיאנית שבה לכל צומת $X_i$ יש לכל היותר $k$ הורים, טבלת ה-CPT שלו מכילה $2^{|Parents(X_i)|}$ שורות. בכל שורה יש ערך עצמאי יחיד (ההסתברות ל-$\text{True}$), ולכן סך הפרמטרים ברשת כולה הוא $\sum_{i=1}^n 2^{|Parents(X_i)|} \le n \cdot 2^k$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נניח מערכת עם $n=30$ משתנים רפואיים בוליאניים.<br>
+                        2. <strong>בטבלה מלאה:</strong> נדרשים $2^{30} - 1 = 1,073,741,823$ פרמטרים (מעל מיליארד ערכים!).<br>
+                        3. <strong>ברשת בייסיאנית דלילה:</strong> נניח שלכל מחלה או תסמין יש לכל היותר $k=3$ הורים ישירים. כל צומת דורש לכל היותר $2^3 = 8$ פרמטרים חופשיים.<br>
+                        4. <strong>סך הפרמטרים ברשת:</strong> $30 \times 8 = 240$ פרמטרים בלבד!<br>
+                        5. <strong>מסקנה:</strong> הרשת הבייסיאנית צמצמה את דרישת הזיכרון מיותר מ-4 גיגה-בייט לכמה מאות בתים בודדים – חיסכון של פי 4.5 מיליון, המאפשר אימון מודל אפילו על מחשב כיס פשוט.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>שימו לב להבחנה בין מספר הערכים בטבלה לבין מספר הפרמטרים <strong>העצמאיים (החופשיים)</strong>. בטבלה המשותפת מחסירים 1 מסך כל התאים ($2^n - 1$). ב-CPT מחסירים 1 מכל שורה בנפרד, כלומר צומת בוליאני עם $k$ הורים דורש $2^k \times (2 - 1) = 2^k$ פרמטרים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>הרשת הבייסיאנית ממירה צמיחה אקספוננציאלית במשתנים לצמיחה ליניארית במספר המשתנים ($O(n \cdot 2^k)$), כל עוד דרגת ההורים $k$ חסומה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.4: סולם הסיבתיות של יהודה פרל – ההבדל המהותי בין $P(Y \mid X)$ ל-$P(Y \mid do(X))$</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל בין התניה פסיבית על מאורע שנצפה לבין התערבות אקטיבית בעולם (Intervention) באמצעות אופרטור ה-$do$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>ההסתברות המותנית הקלאסית $P(Y \mid X=x)$ עונה על השאלה: "מה ההסתברות ש-$Y$ יקרה, בהינתן שצפינו ב-$X=x$?". לעומת זאת, $P(Y \mid do(X=x))$ עונה על השאלה: "מה יקרה ל-$Y$ אם נבצע התערבות ונכפה על המערכת ש-$X=x$?".<br>
+                        מבחינה גרפית, הפעולה $do(X=x)$ מיישמת <strong>השחתת גרף (Graph Mutilation)</strong>: היא מוחקת וגוזרת את כל החצים הנכנסים ל-$X$ מתוך הגרף, מכיוון שהתערבות חיצונית מנתקת את $X$ מכל הסיבות הטבעיות שלו.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נדגים בעזרת משתנה ערפל ($Z$): נניח שחבישת כובע צמר ($X$) ודלקת ריאות ($Y$) שתיהן מושפעות ישירות ממזג אוויר מקפיא ($Z$): $X \leftarrow Z \to Y$.<br>
+                        2. <strong>התניה רגילה (שלב 1 בסולם):</strong> $P(\text{Pneumonia} \mid \text{Winter Hat})$ תהיה גבוהה מאוד, כי אדם שחובש כובע מעיד בסבירות גבוהה שמזג האוויר קר, ולכן הסיכוי שלו לחלות גבוה.<br>
+                        3. <strong>התערבות באופרטור $do$ (שלב 2 בסולם):</strong> אם נכפה על אדם לחבוש כובע בקיץ ($do(X=\text{Hat})$), נחתוך את החץ $Z \to X$. חבישת הכובע כשלעצמה אינה גורמת לדלקת ריאות, ולכן $P(Y \mid do(X)) = P(Y) \ne P(Y \mid X)$!<br>
+                        4. <strong>מסקנה:</strong> מודלים של למידת מכונה רגילה (עצי החלטה, רשתות נוירונים) חוזים רק $P(Y \mid X)$. כדי לקבל החלטות מדיניות, פיתוח תרופות ותכנון רובוטי אנו זקוקים ל-$P(Y \mid do(X))$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות רווחת היא לחשוב שמתאם גבוה גורר סיבתיות. אופרטור ה-$do$ מוכיח שגם מתאם מושלם (1.0) יכול להתאפס לחלוטין ברגע שמבצעים התערבות, אם קיים משתנה מתערב (Confounder) משותף ברקע.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>סולם הסיבתיות של פרל מדגים ששאלות של פעולה והתערבות נמצאות ברובד לוגי גבוה יותר מזה שניתן להסיק מנתונים תצפיתיים גרידא, ללא מודל סיבתי מוצהר.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- MCQs REPOSITORY TAB 8.7 -->
+        <div id="repo-mcq-tab-7" class="space-y-6">
+            <!-- MCQ 7.1 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.1: שסתום הקוליידר באלגוריתם d-separation</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">d-separation</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    נתונה רשת בייסיאנית עם הנתיב $X \to Z \leftarrow Y$ (מבנה קוליידר), וכמו כן קיים קשר מכוון $Z \to W$. עבור איזו מקבוצות העדות $E$ הבאות, המשתנים $X$ ו-$Y$ הם <strong>תלויים מותנית</strong> (הנתיב ביניהם פתוח לזרימת מידע)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>א. $E = \emptyset$ (קבוצת העדות ריקה – שום משתנה אינו מותנה).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>ב. $E = \{V\}$ כאשר $V$ הוא צומת שאינו קשור ל-$Z$ או ל-$W$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-1')" class="mcq-option-btn" data-correct="true">
+                        <span>ג. $E = \{W\}$ (התננו על הצומת $W$, שהוא צאצא ישיר של הקוליידר $Z$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>ד. קוליידר תמיד חוסם נתיב, ולכן $X$ ו-$Y$ יישארו בלתי-תלויים תחת כל קבוצת עדות אפשרית.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ג'.</strong><br>
+                        על פי הגדרת אלגוריתם d-separation, קוליידר ($\to Z \leftarrow$) חוסם את הנתיב כברירת מחדל (כאשר אינו מותנה). אולם ברגע שמתנים על הקוליידר $Z$ <strong>או על אחד מצאצאיו</strong> (במקרה זה $W$, שכן $Z \to W$), שסתום הקוליידר נפתח והנתיב הופך לפעיל (Active), מה שיוצר תלות מותנית בין $X$ ל-$Y$ (תופעת Explaining Away).
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.2 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.2: מספר פרמטרים חופשיים בטבלת CPT של רשת בייסיאנית</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">CPT Complexity</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    נתון צומת בוליאני $X$ ברשת בייסיאנית שיש לו 4 הורים בוליאניים ישירים ($P_1, P_2, P_3, P_4$). כמה פרמטרים הסתברותיים <strong>חופשיים (עצמאיים)</strong> נדרש להגדיר בטבלת ה-CPT שלו?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>א. 32 פרמטרים (2 ערכים אפשריים ל-$X$ כפול $2^4$ שורות).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-2')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. 16 פרמטרים (יש $2^4 = 16$ שורות, ובכל שורה רק ערך חופשי אחד כי המשלים נקבע מ-$1-p$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>ג. 15 פרמטרים (כי כל ערכי הטבלה יחד חייבים להסתכם ל-1).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>ד. 8 פרמטרים (2 ערכים לכל אחד מ-4 ההורים).</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        עבור 4 הורים בוליאניים ישנם $2^4 = 16$ צירופי ערכים אפשריים (16 שורות ב-CPT). בכל שורה נתונה התניה מלאה על ההורים, וההסתברות $P(X = \text{False} \mid parents) = 1 - P(X = \text{True} \mid parents)$. לכן בכל שורה יש בדיוק דרגת חופש אחת, ובסך הכל נדרשים $16 \times 1 = 16$ פרמטרים חופשיים בלבד.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.3 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.3: הרכב שריון מרקוב (Markov Blanket)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Markov Blanket</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מהי ההגדרה המדויקת של שריון מרקוב (Markov Blanket) של צומת $X$ ברשת בייסיאנית, שהתניה עליו הופכת את $X$ לבלתי-תלוי בכל שאר צומתי הרשת?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>א. הוריו הישירים של $X$ וילדיו הישירים של $X$ בלבד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-3')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. הוריו הישירים, ילדיו הישירים, וכל שאר ההורים של ילדיו (Spouses).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>ג. כל הצמתים הנמצאים במרחק דרגה 1 או דרגה 2 מ-$X$ בגרף הלא-מכוון.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>ד. שורשי הרשת וכל אבותיו של $X$ עד לצומת ההתחלה.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        שריון מרקוב של $X$ מורכב מ-$Parents(X) \cup Children(X) \cup Parents(Children(X)) \setminus \{X\}$. הורי הילדים האחרים מוכרחים להיכלל מכיוון שהילדים המשותפים משמשים כקוליידרים ביניהם לבין $X$. ברגע שהתננו על הילדים, נפתח נתיב תלות מול ההורים הנוספים שלהם, ולכן חובה להתנות גם עליהם כדי לבודד את $X$ מכל שאר הרשת.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.4 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.4: כשל דגימת דחייה (Rejection Sampling) תחת עדות נדירה</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Sampling</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מדוע אלגוריתם דגימת דחייה (Rejection Sampling) אינו מתאים לחישוב ההסתברות $P(Q \mid e)$ כאשר הראיה $e$ מייצגת מאורע נדיר מאוד ($P(e) = 10^{-6}$)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>א. מכיוון שהאלגוריתם מחזיר אומדן מוטה שאינו מתכנס להסתברות האמיתית.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-4')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. מכיוון שכ-999,999 מכל מיליון דגימות יידחו וייזרקו לפח, ויידרש זמן חישוב אסטרונומי להשגת דגימות תקפות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>ג. מכיוון שדגימת דחייה דורשת זיכרון אקספוננציאלי בגודל הרשת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>ד. מכיוון שהאלגוריתם אינו מסוגל לדגום משתנים בוליאניים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        בדגימת דחייה, דוגמים עולם שלם מתוך ההתפלגות ללא התניה. אם העולם שנדגם אינו מקיים את $E=e$, הוא נפסל מיידית. אם $P(e) = 10^{-6}$, בממוצע נצטרך לייצר מיליון דגימות כדי לקבל דגימה תקפה אחת בלבד! זהו בזבוז חישובי קולוסאלי, ולכן במקרים כאלה משתמשים ב-Likelihood Weighting או ב-MCMC.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.5 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.5: הנחת הסטציונריות ברשתות בייסיאניות דינמיות (DBNs)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">DBNs</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מהי המשמעות המדויקת של "הנחת התהליך הסטציונרי" (Stationary Process Assumption) במודל מרקוב או ברשת בייסיאנית דינמית (DBN)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>א. שהמשתנים במערכת אינם משנים את ערכם לאורך כל ציר הזמן.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-5')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. שחוקי המעבר וההסתברויות המותנות $P(X_t \mid X_{t-1})$ אינם משתנים בין צעד זמן לצעד זמן (קבועים בזמן).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>ג. שההסתברות הא-פריורית של המצב ההתחלתי שווה להסתברות בכל צעד עתידי.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>ד. שהסוכן אינו מקבל שום תצפיות חדשות מהסביבה לאחר צעד הזמן הראשון.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        תהליך סטציונרי (או Time-Invariant) פירושו שחוקי הפיזיקה או כללי המעבר של העולם נשארים קבועים בזמן: מודל המעבר $P(X_t \mid X_{t-1})$ ומודל החיישן $P(E_t \mid X_t)$ זהים לחלוטין עבור כל $t \ge 1$. הדבר מאפשר לתאר את הרשת כולה בעזרת תבנית דו-שלבית קבועה (2-TBN) ללא צורך בהגדרת טבלאות נפרדות לכל רגע בזמן.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.6 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.6: חישוב משקל בדגימת נראות (Likelihood Weighting)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Likelihood Weighting</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    במהלך הרצת אלגוריתם Likelihood Weighting, מתי בדיוק מתעדכן ומוכפל משקל הדגימה $w$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>א. בכל צומת וצומת שנדגם ברשת, לפי ערך ההסתברות שנדגמה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-6')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. אך ורק בצמתים השייכים לקבוצת העדות ($X \in E$), על ידי הכפלה ב-$P(X = e \mid parents(X))$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>ג. רק בסוף הריצה, על ידי חלוקה במספר הדגימות הכולל $N$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>ד. רק כאשר צומת מקבל את הערך $\text{True}$.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        באלגוריתם Likelihood Weighting, כל דגימה מתחילה עם משקל ראשוני $w = 1.0$. צמתים שאינם בעדות נדגמים רגיל על פי ה-CPT שלהם ואינם משנים את $w$. רק כאשר מגיעים לצומת שנצפה בעדות ($X \in E$), ערכו נקבע בכפייה לעדות, ומשקלו של האירוע מוכפל ב-$P(X = e \mid parents(X))$.
+                    </p>
                 </details>
             </div>
         </div>

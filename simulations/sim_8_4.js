@@ -119,25 +119,25 @@ window.initSim8_4 = function (containerId) {
         const curPreset = presets[selectedPreset];
 
         container.innerHTML = `
-            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl p-5 md:p-7 border-2 border-amber-200/90 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header & Navigation Tabs -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-5">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
                             <span class="p-1.5 rounded-lg bg-emerald-600/20 text-emerald-950 font-bold font-mono text-xs font-black">SIM 8.4</span>
-                            <h3 class="text-base md:text-lg font-black text-stone-900">מעבדת d-separation ומסלולי Bayes-Ball</h3>
+                            <h3 class="text-base md:text-lg font-black text-slate-900">מעבדת d-separation ומסלולי Bayes-Ball</h3>
                         </div>
-                        <p class="text-xs text-stone-600">פתרון שיטתי של אלגוריתם ההפרדה הכיוונית ואימות כל 7 שאלות התרגול של הקורס</p>
+                        <p class="text-xs text-slate-700">פתרון שיטתי של אלגוריתם ההפרדה הכיוונית ואימות כל 7 שאלות התרגול של הקורס</p>
                     </div>
 
                     <div class="flex p-1 bg-stone-200/70 rounded-2xl border border-stone-300 self-start md:self-auto text-xs font-bold">
-                        <button onclick="window.sim84_setTab('d_sep_engine')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'd_sep_engine' ? 'bg-emerald-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim84_setTab('d_sep_engine')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'd_sep_engine' ? 'bg-emerald-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             🔍 5 שלבי d-separation
                         </button>
-                        <button onclick="window.sim84_setTab('bayes_ball')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'bayes_ball' ? 'bg-blue-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim84_setTab('bayes_ball')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'bayes_ball' ? 'bg-blue-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             ⚽ חוקי כדור Bayes-Ball
                         </button>
-                        <button onclick="window.sim84_setTab('network_builder')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'network_builder' ? 'bg-purple-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim84_setTab('network_builder')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'network_builder' ? 'bg-purple-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             🏗️ בניית רשת ב-3 משתנים
                         </button>
                     </div>
@@ -177,11 +177,11 @@ window.initSim8_4 = function (containerId) {
             <div class="space-y-6">
                 <!-- Preset Question Selector -->
                 <div class="space-y-2">
-                    <span class="text-xs font-bold text-stone-600 block">בחר שאלה לבדיקה מתוך 7 תרגילי הקורס:</span>
+                    <span class="text-xs font-bold text-slate-700 block">בחר שאלה לבדיקה מתוך 7 תרגילי הקורס:</span>
                     <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-2">
                         ${Object.entries(presets).map(([k, p]) => `
                             <button onclick="window.sim84_selectPreset('${k}')" class="p-2 rounded-xl border text-xs font-mono font-bold transition-all ${
-                                selectedPreset === k ? 'bg-emerald-600 border-emerald-400 text-stone-900 shadow-md' : 'bg-amber-50/80 border-amber-200/80 text-stone-600 hover:bg-stone-100 hover:text-stone-900'
+                                selectedPreset === k ? 'bg-emerald-600 border-emerald-400 text-slate-900 shadow-md' : 'bg-amber-50/80 border-amber-200/80 text-slate-700 hover:bg-stone-100 hover:text-slate-900'
                             }">
                                 ${k.toUpperCase()}: ${p.vars.join(' ⊥ ')} | ${p.givens.length > 0 ? p.givens.join(',') : '∅'}
                             </button>
@@ -193,19 +193,19 @@ window.initSim8_4 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div class="space-y-0.5">
                         <span class="text-xs font-bold text-emerald-950 font-bold">${curPreset.title}</span>
-                        <div class="text-[11px] text-stone-600 font-mono">
+                        <div class="text-[11px] text-slate-700 font-mono">
                             נבדקים: <strong>[${curPreset.vars.join(', ')}]</strong> | נתונים (Givens): <strong>[${curPreset.givens.length > 0 ? curPreset.givens.join(', ') : 'קבוצה ריקה ∅'}]</strong>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="window.sim84_stepPrev()" ${currentStep === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-slate-700 text-stone-700 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
+                        <button onclick="window.sim84_stepPrev()" ${currentStep === 0 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-slate-700 text-slate-800 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
                             → שלב קודם
                         </button>
-                        <span class="px-2.5 py-1 rounded bg-white/90 border border-amber-200/80 text-xs font-mono text-stone-900">
+                        <span class="px-2.5 py-1 rounded bg-white/90 border border-amber-200/80 text-xs font-mono text-slate-900">
                             שלב ${currentStep + 1} / 5
                         </span>
-                        <button onclick="window.sim84_stepNext()" ${currentStep === 4 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-stone-900 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold shadow">
+                        <button onclick="window.sim84_stepNext()" ${currentStep === 4 ? 'disabled' : ''} class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-slate-900 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold shadow">
                             צעד הבא ←
                         </button>
                     </div>
@@ -214,7 +214,7 @@ window.initSim8_4 = function (containerId) {
                 <!-- Interactive Step Visualizer -->
                 <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-4">
                     <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
-                        <span class="font-bold text-sm text-stone-900">${stepLabels[currentStep]}</span>
+                        <span class="font-bold text-sm text-slate-900">${stepLabels[currentStep]}</span>
                         <span class="text-xs font-mono px-2 py-0.5 rounded ${
                             curPreset.isIndependent ? 'bg-emerald-950 text-emerald-300 border border-emerald-800' : 'bg-rose-950 text-rose-300 border border-rose-800'
                         }">
@@ -228,7 +228,7 @@ window.initSim8_4 = function (containerId) {
                     </div>
 
                     <!-- Step Explanation Box -->
-                    <div class="p-3.5 rounded-xl bg-white/90 border border-amber-200/80 text-xs text-stone-700 leading-relaxed font-mono">
+                    <div class="p-3.5 rounded-xl bg-white/90 border border-amber-200/80 text-xs text-slate-800 leading-relaxed font-mono">
                         ${getStepExplanation(curPreset, currentStep)}
                     </div>
                 </div>
@@ -299,15 +299,15 @@ window.initSim8_4 = function (containerId) {
 
         // Target tested variables
         if (preset.vars.includes(nodeName)) {
-            return 'bg-blue-600 border-blue-400 text-stone-900 font-black shadow-lg shadow-blue-900/50';
+            return 'bg-blue-600 border-blue-400 text-slate-900 font-black shadow-lg shadow-blue-900/50';
         }
 
         // Givens
         if (preset.givens.includes(nodeName)) {
-            return 'bg-amber-600 border-amber-400 text-stone-900 font-black';
+            return 'bg-amber-600 border-amber-400 text-slate-900 font-black';
         }
 
-        return 'bg-stone-100 border-amber-200/80 text-stone-700';
+        return 'bg-stone-100 border-amber-200/80 text-slate-800';
     }
 
     function getStepExplanation(preset, step) {
@@ -332,7 +332,7 @@ window.initSim8_4 = function (containerId) {
             <div class="space-y-6">
                 <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-blue-300 block text-sm">⚽ אלגוריתם כדור בייס (Bayes-Ball Algorithm):</span>
-                    <p class="text-stone-700">
+                    <p class="text-slate-800">
                         שילוח כדור אנרגיה מצומת $X$ אל עבר $Y$. הכדור עובר או נחסם/קופץ חזרה בהתאם למבנה הצומת ולמצב העדות:
                     </p>
                 </div>
@@ -341,7 +341,7 @@ window.initSim8_4 = function (containerId) {
                     <!-- Chain -->
                     <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
                         <span class="text-sky-950 font-bold font-bold block text-sm">1. שרשרת (Chain: X → Z → Y)</span>
-                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-stone-700">
+                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-slate-800">
                             • אם Z לא נצפה: <strong>הכדור עובר חופשי ✓</strong><br>
                             • אם Z נצפה כעדות: <strong>הכדור נחסם ✗</strong>
                         </div>
@@ -350,7 +350,7 @@ window.initSim8_4 = function (containerId) {
                     <!-- Fork -->
                     <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
                         <span class="text-indigo-400 font-bold block text-sm">2. גורם משותף (Fork: X ← Z → Y)</span>
-                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-stone-700">
+                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-slate-800">
                             • אם Z לא נצפה: <strong>הכדור עובר חופשי ✓</strong><br>
                             • אם Z נצפה כעדות: <strong>הכדור נחסם ✗</strong>
                         </div>
@@ -359,7 +359,7 @@ window.initSim8_4 = function (containerId) {
                     <!-- Collider -->
                     <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-2">
                         <span class="text-amber-950 font-bold font-bold block text-sm">3. חוסם (Collider: X → Z ← Y)</span>
-                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-stone-700">
+                        <div class="p-2.5 rounded-lg bg-white/90 border border-amber-200/80 text-slate-800">
                             • אם Z לא נצפה: <strong>הכדור נחסם וקופץ חזרה ✗</strong><br>
                             • אם Z או צאצאיו נצפו: <strong>הכדור עובר ✓</strong> (הסבר חלופי!)
                         </div>
@@ -374,7 +374,7 @@ window.initSim8_4 = function (containerId) {
             <div class="space-y-6">
                 <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-purple-300 block text-sm">🏗️ בניית רשת ב-3 משתנים לפי דרישות תלות:</span>
-                    <p class="text-stone-700">
+                    <p class="text-slate-800">
                         שני מבני היסוד המרכזיים המגדירים תלות ואי-תלות מותנית בין $A$ ו-$B$ באמצעות משתנה מתווך $C$:
                     </p>
                 </div>
@@ -382,20 +382,20 @@ window.initSim8_4 = function (containerId) {
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
                     <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-3">
                         <span class="text-sm font-bold text-sky-950 font-bold block">דרישה א': תלויים שולית, אך בלתי תלויים בהינתן C</span>
-                        <div class="text-base text-stone-900 text-center py-4 bg-white/90 rounded-xl border border-amber-200/80 font-bold">
+                        <div class="text-base text-slate-900 text-center py-4 bg-white/90 rounded-xl border border-amber-200/80 font-bold">
                             A ← C → B (זנב-אל-זנב / Tail-to-Tail)
                         </div>
-                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                        <p class="text-slate-700 text-[11px] leading-relaxed">
                             C הוא מקור משותף. ללא ידיעת C, מידע זורם בין A ל-B. ברגע ש-C נתון, הוא חוסם את המסלול.
                         </p>
                     </div>
 
                     <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-3">
                         <span class="text-sm font-bold text-amber-950 font-bold block">דרישה ב': בלתי תלויים שולית, אך תלויים בהינתן C</span>
-                        <div class="text-base text-stone-900 text-center py-4 bg-white/90 rounded-xl border border-amber-200/80 font-bold">
+                        <div class="text-base text-slate-900 text-center py-4 bg-white/90 rounded-xl border border-amber-200/80 font-bold">
                             A → C ← B (ראש-אל-ראש / Collider)
                         </div>
-                        <p class="text-stone-600 text-[11px] leading-relaxed">
+                        <p class="text-slate-700 text-[11px] leading-relaxed">
                             A ו-B הם סיבות שונות ל-C. ללא C הם מנותקים. ברגע ש-C ידוע, מתרחש Explaining Away והם הופכים לתלויים!
                         </p>
                     </div>

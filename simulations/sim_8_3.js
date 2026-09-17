@@ -90,25 +90,25 @@ window.initSim8_3 = function (containerId) {
 
     function render() {
         container.innerHTML = `
-            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl p-5 md:p-7 border-2 border-amber-200/90 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header & Tabs -->
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-5">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
                             <span class="p-1.5 rounded-lg bg-amber-600/20 text-amber-950 font-bold font-mono text-xs font-black">SIM 8.3</span>
-                            <h3 class="text-base md:text-lg font-black text-stone-900">רשת האזעקה של פרל – מאזניים של "הסבר חלופי" (Burglary Net)</h3>
+                            <h3 class="text-base md:text-lg font-black text-slate-900">רשת האזעקה של פרל – מאזניים של "הסבר חלופי" (Burglary Net)</h3>
                         </div>
-                        <p class="text-xs text-stone-600">חקר התנהגות רשתות בייסיאניות, תחרות בין סיבות ואי-תלות מותנית דרך שמיכת מרקוב</p>
+                        <p class="text-xs text-slate-700">חקר התנהגות רשתות בייסיאניות, תחרות בין סיבות ואי-תלות מותנית דרך שמיכת מרקוב</p>
                     </div>
 
                     <div class="flex p-1 bg-stone-200/70 rounded-2xl border border-stone-300 self-start md:self-auto text-xs font-bold">
-                        <button onclick="window.sim83_setTab('explaining_away')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'explaining_away' ? 'bg-amber-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim83_setTab('explaining_away')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'explaining_away' ? 'bg-amber-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             ⚖️ הסבר חלופי (Explaining Away)
                         </button>
-                        <button onclick="window.sim83_setTab('joint_calc')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'joint_calc' ? 'bg-blue-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim83_setTab('joint_calc')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'joint_calc' ? 'bg-blue-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             🧮 סמנטיקה גלובלית
                         </button>
-                        <button onclick="window.sim83_setTab('markov_blanket')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'markov_blanket' ? 'bg-emerald-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
+                        <button onclick="window.sim83_setTab('markov_blanket')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'markov_blanket' ? 'bg-emerald-600 text-white font-black shadow-md' : 'text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200'}">
                             🛡️ שמיכת מרקוב (Markov Blanket)
                         </button>
                     </div>
@@ -119,7 +119,7 @@ window.initSim8_3 = function (containerId) {
                 ${activeTab === 'markov_blanket' ? renderMarkovBlanket() : ''}
 
                 <!-- Pedagogical Note -->
-                <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/40 flex items-start gap-3 text-xs leading-relaxed text-amber-200">
+                <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-800/40 flex items-start gap-3 text-xs leading-relaxed text-amber-950 font-bold">
                     <span class="text-xl shrink-0 mt-0.5">🔔</span>
                     <div>
                         <strong class="font-bold text-amber-300 block mb-0.5">מדוע פריצה ורעידת אדמה הופכות לתלויות כשיש אזעקה?</strong>
@@ -144,22 +144,22 @@ window.initSim8_3 = function (containerId) {
                 <!-- Action Controls -->
                 <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80">
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-stone-700">תצפיות פעילות:</span>
+                        <span class="text-xs font-bold text-slate-800">תצפיות פעילות:</span>
                         <button onclick="window.sim83_toggleAlarm()" class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                            stateAlarm ? 'bg-rose-600 text-stone-900 shadow-lg shadow-rose-950/50' : 'bg-stone-100 text-stone-600 hover:bg-slate-700'
+                            stateAlarm ? 'bg-rose-600 text-white font-black shadow-lg shadow-rose-950/50' : 'bg-stone-100 text-slate-700 hover:bg-slate-700'
                         }">
                             <span>🚨</span>
                             <span>${stateAlarm ? 'תצפית: האזעקה פעלה (A = true)' : 'הפעל אזעקה (A = true)'}</span>
                         </button>
                         <button onclick="window.sim83_toggleEarthquake()" ${!stateAlarm ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 ${
-                            stateEarthquake ? 'bg-amber-600 text-stone-900 shadow-lg shadow-amber-950/50' : 'bg-stone-100 text-stone-600 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none'
+                            stateEarthquake ? 'bg-amber-600 text-white font-black shadow-lg shadow-amber-950/50' : 'bg-stone-100 text-slate-700 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none'
                         }">
                             <span>📻</span>
                             <span>${stateEarthquake ? 'דיווח ברדיו: רעידת אדמה! (E = true)' : 'הוסף דיווח רדיו על רעידת אדמה (E = true)'}</span>
                         </button>
                     </div>
 
-                    <button onclick="window.sim83_resetExplaining()" class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-slate-700 text-stone-600 hover:text-stone-900 font-bold transition-all">
+                    <button onclick="window.sim83_resetExplaining()" class="px-3 py-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-slate-700 text-slate-700 hover:text-slate-900 font-bold bg-white/80 border border-slate-200 transition-all">
                         ↺ איפוס תצפיות
                     </button>
                 </div>
@@ -169,11 +169,11 @@ window.initSim8_3 = function (containerId) {
                     <!-- Burglary Tube Card -->
                     <div class="p-5 rounded-2xl bg-white/90 border ${stateAlarm && !stateEarthquake ? 'border-rose-500 shadow-xl shadow-rose-950/40' : 'border-amber-200/80'} space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                                 <span>🥷</span>
                                 <span>הסתברות לפריצה P(Burglary)</span>
                             </span>
-                            <span class="text-xl font-black font-mono ${stateAlarm && !stateEarthquake ? 'text-rose-400 animate-pulse' : 'text-stone-600'}">
+                            <span class="text-xl font-black font-mono ${stateAlarm && !stateEarthquake ? 'text-rose-400 animate-pulse' : 'text-slate-700'}">
                                 ${burgPercent}%
                             </span>
                         </div>
@@ -182,7 +182,7 @@ window.initSim8_3 = function (containerId) {
                                 stateAlarm && !stateEarthquake ? 'bg-gradient-to-r from-rose-600 to-rose-400' : 'bg-slate-700'
                             }" style="width: ${Math.max(2, burgPercent)}%;"></div>
                         </div>
-                        <div class="text-[11px] text-stone-600 flex justify-between">
+                        <div class="text-[11px] text-slate-700 flex justify-between">
                             <span>פריור טבעי: 0.1%</span>
                             <span>ערך מחושב: ${(res.probBurglary).toFixed(4)}</span>
                         </div>
@@ -191,11 +191,11 @@ window.initSim8_3 = function (containerId) {
                     <!-- Earthquake Tube Card -->
                     <div class="p-5 rounded-2xl bg-white/90 border ${stateEarthquake ? 'border-amber-500 shadow-xl shadow-amber-950/40' : 'border-amber-200/80'} space-y-3">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-stone-700 flex items-center gap-1.5">
+                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                                 <span>🌍</span>
                                 <span>הסתברות לרעידת אדמה P(Earthquake)</span>
                             </span>
-                            <span class="text-xl font-black font-mono ${stateEarthquake ? 'text-amber-950 font-bold' : 'text-stone-600'}">
+                            <span class="text-xl font-black font-mono ${stateEarthquake ? 'text-amber-950 font-bold' : 'text-slate-700'}">
                                 ${eqPercent}%
                             </span>
                         </div>
@@ -204,7 +204,7 @@ window.initSim8_3 = function (containerId) {
                                 stateEarthquake ? 'bg-gradient-to-r from-amber-600 to-amber-400' : 'bg-slate-700'
                             }" style="width: ${Math.max(2, eqPercent)}%;"></div>
                         </div>
-                        <div class="text-[11px] text-stone-600 flex justify-between">
+                        <div class="text-[11px] text-slate-700 flex justify-between">
                             <span>פריור טבעי: 0.2%</span>
                             <span>ערך מחושב: ${(res.probEarthquake).toFixed(4)}</span>
                         </div>
@@ -212,7 +212,7 @@ window.initSim8_3 = function (containerId) {
                 </div>
 
                 <!-- Status Banner -->
-                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs font-mono text-stone-800">
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs font-mono text-slate-900">
                     ${res.statusText}
                 </div>
             </div>
@@ -243,7 +243,7 @@ window.initSim8_3 = function (containerId) {
             <div class="space-y-6">
                 <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-blue-300 block text-sm">🧮 סמנטיקה גלובלית (Global Semantics):</span>
-                    <p class="text-stone-700">
+                    <p class="text-slate-800">
                         ההתפלגות המשותפת המלאה היא מכפלת כל ההסתברויות המותניות של הצמתים בהינתן הוריהם בלבד:
                         $$P(B, E, A, J, M) = P(B) \\cdot P(E) \\cdot P(A \\mid B, E) \\cdot P(J \\mid A) \\cdot P(M \\mid A)$$
                     </p>
@@ -259,9 +259,9 @@ window.initSim8_3 = function (containerId) {
                         { key: 'm', label: 'MaryCalls', trueLabel: 'm (מרי התקשרה)', falseLabel: '¬m (לא התקשרה)' }
                     ].map(item => `
                         <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-2 text-center">
-                            <span class="font-bold text-stone-700 block text-[11px]">${item.label}</span>
+                            <span class="font-bold text-slate-800 block text-[11px]">${item.label}</span>
                             <button onclick="window.sim83_toggleJoint('${item.key}')" class="w-full py-1.5 px-2 rounded-lg text-xs font-mono font-bold transition-all ${
-                                jointState[item.key] ? 'bg-blue-600 text-stone-900' : 'bg-stone-100 text-stone-600'
+                                jointState[item.key] ? 'bg-blue-600 text-white font-black' : 'bg-stone-100 text-slate-700'
                             }">
                                 ${jointState[item.key] ? item.trueLabel : item.falseLabel}
                             </button>
@@ -272,7 +272,7 @@ window.initSim8_3 = function (containerId) {
                 <!-- Live Mathematical Product Breakdown -->
                 <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-3 font-mono text-xs">
                     <span class="text-xs font-bold text-sky-950 font-bold block">פירוק המכפלה המספרית:</span>
-                    <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 leading-relaxed text-stone-700">
+                    <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 leading-relaxed text-slate-800">
                         $$P = P(${jointState.b ? 'b' : '\\neg b'}) \\times P(${jointState.e ? 'e' : '\\neg e'}) \\times P(${jointState.a ? 'a' : '\\neg a'} \\mid ${jointState.b ? 'b' : '\\neg b'}, ${jointState.e ? 'e' : '\\neg e'}) \\times P(${jointState.j ? 'j' : '\\neg j'} \\mid ${jointState.a ? 'a' : '\\neg a'}) \\times P(${jointState.m ? 'm' : '\\neg m'} \\mid ${jointState.a ? 'a' : '\\neg a'})$$
                         $$P = ${pB} \\times ${pE} \\times ${pA} \\times ${pJ} \\times ${pM}$$
                         <div class="text-emerald-950 font-bold font-bold text-sm pt-2">
@@ -306,7 +306,7 @@ window.initSim8_3 = function (containerId) {
             <div class="space-y-6">
                 <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-emerald-300 block text-sm">🛡️ שמיכת מרקוב (Markov Blanket) – חומת הבידוד ההסתברותית:</span>
-                    <p class="text-stone-700">
+                    <p class="text-slate-800">
                         צומת $X$ הוא <strong>בלתי תלוי מותנית בכל שאר הרשת</strong>, בהינתן שמיכת המרקוב שלו המורכבת מ:
                         (1) הוריו הישירים, (2) ילדיו הישירים, ו-(3) <strong>ההורים האחרים של ילדיו (Spouses)</strong>!
                     </p>
@@ -314,14 +314,14 @@ window.initSim8_3 = function (containerId) {
 
                 <!-- Focus Node Selector -->
                 <div class="flex items-center gap-3 text-xs font-bold">
-                    <span class="text-stone-600">בחר צומת מוקד:</span>
+                    <span class="text-slate-700">בחר צומת מוקד:</span>
                     <button onclick="window.sim83_setFocus('Alarm')" class="px-3 py-1.5 rounded-xl border transition-all ${
-                        focusedNode === 'Alarm' ? 'bg-emerald-600 text-stone-900 border-emerald-500' : 'bg-amber-50/80 text-stone-600 border-amber-200/80'
+                        focusedNode === 'Alarm' ? 'bg-emerald-600 text-white font-black border-emerald-500' : 'bg-amber-50/80 text-slate-700 border-amber-200/80'
                     }">
                         צומת האזעקה (Alarm)
                     </button>
                     <button onclick="window.sim83_setFocus('Burglary')" class="px-3 py-1.5 rounded-xl border transition-all ${
-                        focusedNode === 'Burglary' ? 'bg-emerald-600 text-stone-900 border-emerald-500' : 'bg-amber-50/80 text-stone-600 border-amber-200/80'
+                        focusedNode === 'Burglary' ? 'bg-emerald-600 text-white font-black border-emerald-500' : 'bg-amber-50/80 text-slate-700 border-amber-200/80'
                     }">
                         צומת הפריצה (Burglary)
                     </button>
@@ -332,15 +332,15 @@ window.initSim8_3 = function (containerId) {
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                         <div class="p-3 rounded-xl bg-white/90 border border-indigo-900/50 space-y-1">
                             <span class="text-indigo-400 font-bold block">1. הורים ישירים (Parents):</span>
-                            <span class="text-stone-900 font-mono">${currentBlanket.parents.length > 0 ? currentBlanket.parents.join(', ') : 'אין הורים (צומת שורש)'}</span>
+                            <span class="text-slate-900 font-mono">${currentBlanket.parents.length > 0 ? currentBlanket.parents.join(', ') : 'אין הורים (צומת שורש)'}</span>
                         </div>
                         <div class="p-3 rounded-xl bg-white/90 border border-blue-900/50 space-y-1">
                             <span class="text-sky-950 font-bold font-bold block">2. ילדים ישירים (Children):</span>
-                            <span class="text-stone-900 font-mono">${currentBlanket.children.join(', ')}</span>
+                            <span class="text-slate-900 font-mono">${currentBlanket.children.join(', ')}</span>
                         </div>
                         <div class="p-3 rounded-xl bg-white/90 border border-amber-900/50 space-y-1">
                             <span class="text-amber-950 font-bold font-bold block">3. הורים שותפים לילדים (Spouses):</span>
-                            <span class="text-stone-900 font-mono">${currentBlanket.spouses.length > 0 ? currentBlanket.spouses.join(', ') : 'אין הורים שותפים'}</span>
+                            <span class="text-slate-900 font-mono">${currentBlanket.spouses.length > 0 ? currentBlanket.spouses.join(', ') : 'אין הורים שותפים'}</span>
                         </div>
                     </div>
 

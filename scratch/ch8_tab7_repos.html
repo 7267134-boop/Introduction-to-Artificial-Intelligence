@@ -1,0 +1,335 @@
+        <!-- ============================================================== -->
+        <!-- REPOSITORY TAB 8.7: צ'יט-שיט מאסטר, מילון מונחים וגשר לפרק 9  -->
+        <!-- ============================================================== -->
+        <div id="repo-open-tab-7" class="space-y-4">
+            <!-- Open Q 7.1 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.1: השוואה מעמיקה בין הסקה מדויקת (VE) להסקה מקורבת (Likelihood Weighting) ברשתות צפופות</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>ניתוח שיקולי בחירת אלגוריתם הסקה: מתי יש להשתמש בהעלמת משתנים (VE) ומתי מוכרחים לעבור לדגימת משקל נראות (Likelihood Weighting)?</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>הסקה מדויקת ברשתות כלליות היא בעיה השייכת למחלקת NP-hard. סיבוכיות הזמן והמקום של אלגוריתם העלמת משתנים חסומה על ידי $O(n \cdot d^{w+1})$, כאשר $w$ הוא רוחב העץ המושרה (Induced Treewidth) של סדר ההעלמה שנבחר. ברשתות צפופות עם מעגלים בלתי-מכוונים רבים, $w$ גדל ליניארית עם גודל הרשת, ולכן הסיבוכיות מתפוצצת אקספוננציאלית. לעומת זאת, דגימת משקל נראות פועלת בזמן ליניארי למספר הדגימות ומספר הקשתות: $O(N \cdot |E|)$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>מבנה הרשת ורוחב העץ:</strong> ברשתות פוליתר (Polytrees, ללא מעגלים לא-מכוונים), רוחב העץ קטן ($w \le 2$), ולכן VE יעיל להפליא ויש להעדיף אותו תמיד לקבלת תוצאה מדויקת לחלוטין.<br>
+                        2. <strong>התפוצצות פקטורים ברשתות צפופות:</strong> כשהרשת צפופה ומכילה צמתים מרובי הורים וקשרים רוחביים, VE ייאלץ לייצר פקטורים משותפים ענקיים שימלאו את כל זיכרון ה-RAM.<br>
+                        3. <strong>מעבר לדגימת משקל נראות:</strong> במצב זה נעבור ל-Likelihood Weighting. שיטה זו מקבעת את משתני העדות $E=e$, דוגמת את שאר המשתנים לפי סדר טופולוגי, ומשקללת כל עולם במשקל $w = \prod_{i} P(e_i \mid parents(E_i))$.<br>
+                        4. <strong>אזהרה קריטית ב-LW:</strong> אם הראיות $e$ הן נדירות מאוד ונמצאות בעלים התחתונים של הרשת, מרבית הדגימות יקבלו משקלים זעירים כמעט אפסיים, ויידרש מספר דגימות אסטרונומי $N \to \infty$ כדי להגיע לדיוק סביר. במצב כזה יש להעדיף אלגוריתם MCMC (Gibbs Sampling).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות נפוצה היא לחשוב שדגימת דחייה (Rejection Sampling) זהה ל-Likelihood Weighting. בדגימת דחייה, כל דגימה שאינה מתאימה לעדות נזרקת לפח. ב-LW אף דגימה אינה נזרקת – ערכי העדות מקובעים וההתאמה מתבטאת במשקל מספרי.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>אלגוריתם VE עדיף כשהגרף דליל וניתן למצוא סדר העלמה בעל רוחב עץ נמוך. אלגוריתמי דגימה עדיפים כשהגרף צפוף או כשנדרשת תשובה מהירה בכל רגע נתון (Anytime Algorithm).</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.2 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.2: ניתוח אלגוריתם d-separation מלא ברשת בעלת קוליידרים ושרשראות</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר מפורט של כללי פתיחה וחסימה של נתיבים באלגוריתם הפרדה כיוונית (d-separation) עבור שלוש התצורות הקנוניות.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>נתיב בין צומת $X$ לצומת $Y$ נחשב <strong>חסום</strong> (Blocked) בהינתן קבוצת עדות $Z$ אם ורק אם קיים לפחות צומת אחד $V$ על הנתיב המקיים אחד משני התנאים הבאים:<br>
+                        1. $V$ אינו קוליידר (כלומר שרשרת $\to V \to$ או פיצול $\leftarrow V \to$), ו-$V \in Z$ (כלומר התננו על $V$).<br>
+                        2. $V$ הוא קוליידר ($\to V \leftarrow$), וגם $V \notin Z$ וגם אף אחד מצאצאיו אינו שייך ל-$Z$ ($Descendants(V) \cap Z = \emptyset$).</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. <strong>זיהוי כל הנתיבים:</strong> יש לרשום תחילה את כל הנתיבים האפשריים בין המשתנים, תוך התעלמות מכיוון החצים בשלב איתור הנתיב.<br>
+                        2. <strong>בדיקת כל נתיב בנפרד:</strong> עבור כל נתיב, בודקים האם הוא חסום. מספיק צומת חוסם אחד כדי לפסול את הנתיב כולו.<br>
+                        3. <strong>מסקנת אי-תלות:</strong> שני המשתנים $X, Y$ מופרדים כיוונית בהינתן $Z$ ($X \perp Y \mid Z$) אם ורק אם <strong>כל הנתיבים</strong> המחברים ביניהם חסומים בו-זמנית.<br>
+                        4. <strong>משמעות הסתברותית:</strong> אם $X$ ו-$Y$ מופרדים כיוונית, מובטח מתמטית שהם בלתי-תלויים מותנית בכל התפלגות חוקית שתואמת לגרף הרשת.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>המכשול הנפוץ ביותר במבחנים הוא קוליידר שצאצא שלו מותנה: אם יש נתיב $A \to C \leftarrow B$, והצומת $C \to D$, והותנה על $D$, הנתיב בין $A$ ל-$B$ נפתח לזרימת מידע! התניה על צאצא שקולה להתניה על הקוליידר עצמו.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>d-separation הוא מבחן טופולוגי שלם ונאות לקריאת אי-תלויות מותנות מתוך רשת בייסיאנית בזמן פולינומי.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.3 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.3: חישוב גודל זיכרון ומספר פרמטרים חופשיים ברשת בייסיאנית מול טבלה מלאה</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>חישוב מתמטי מדויק של החיסכון בפרמטרים שמציעה רשת בייסיאנית עבור מערכת של $n$ משתנים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>טבלת התפלגות משותפת מלאה של $n$ משתנים בוליאניים מכילה $2^n$ תאים. מאחר שסכום כל התאים הוא 1.0, קיימים $2^n - 1$ פרמטרים עצמאיים. לעומת זאת, ברשת בייסיאנית שבה לכל צומת $X_i$ יש לכל היותר $k$ הורים, טבלת ה-CPT שלו מכילה $2^{|Parents(X_i)|}$ שורות. בכל שורה יש ערך עצמאי יחיד (ההסתברות ל-$\text{True}$), ולכן סך הפרמטרים ברשת כולה הוא $\sum_{i=1}^n 2^{|Parents(X_i)|} \le n \cdot 2^k$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נניח מערכת עם $n=30$ משתנים רפואיים בוליאניים.<br>
+                        2. <strong>בטבלה מלאה:</strong> נדרשים $2^{30} - 1 = 1,073,741,823$ פרמטרים (מעל מיליארד ערכים!).<br>
+                        3. <strong>ברשת בייסיאנית דלילה:</strong> נניח שלכל מחלה או תסמין יש לכל היותר $k=3$ הורים ישירים. כל צומת דורש לכל היותר $2^3 = 8$ פרמטרים חופשיים.<br>
+                        4. <strong>סך הפרמטרים ברשת:</strong> $30 \times 8 = 240$ פרמטרים בלבד!<br>
+                        5. <strong>מסקנה:</strong> הרשת הבייסיאנית צמצמה את דרישת הזיכרון מיותר מ-4 גיגה-בייט לכמה מאות בתים בודדים – חיסכון של פי 4.5 מיליון, המאפשר אימון מודל אפילו על מחשב כיס פשוט.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>שימו לב להבחנה בין מספר הערכים בטבלה לבין מספר הפרמטרים <strong>העצמאיים (החופשיים)</strong>. בטבלה המשותפת מחסירים 1 מסך כל התאים ($2^n - 1$). ב-CPT מחסירים 1 מכל שורה בנפרד, כלומר צומת בוליאני עם $k$ הורים דורש $2^k \times (2 - 1) = 2^k$ פרמטרים.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>הרשת הבייסיאנית ממירה צמיחה אקספוננציאלית במשתנים לצמיחה ליניארית במספר המשתנים ($O(n \cdot 2^k)$), כל עוד דרגת ההורים $k$ חסומה.</p>
+                    </div>
+                </div>
+            </details>
+
+            <!-- Open Q 7.4 -->
+            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+                    <span class="text-sm md:text-base">שאלה 7.4: סולם הסיבתיות של יהודה פרל – ההבדל המהותי בין $P(Y \mid X)$ ל-$P(Y \mid do(X))$</span>
+                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
+                </summary>
+                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+                    <div class="space-y-1">
+                        <span class="font-black text-blue-700 block">🎯 מהות השאלה ומוקד הדיון:</span>
+                        <p>הסבר ההבדל בין התניה פסיבית על מאורע שנצפה לבין התערבות אקטיבית בעולם (Intervention) באמצעות אופרטור ה-$do$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-indigo-700 block">🧠 הרקע התיאורטי והמתמטי:</span>
+                        <p>ההסתברות המותנית הקלאסית $P(Y \mid X=x)$ עונה על השאלה: "מה ההסתברות ש-$Y$ יקרה, בהינתן שצפינו ב-$X=x$?". לעומת זאת, $P(Y \mid do(X=x))$ עונה על השאלה: "מה יקרה ל-$Y$ אם נבצע התערבות ונכפה על המערכת ש-$X=x$?".<br>
+                        מבחינה גרפית, הפעולה $do(X=x)$ מיישמת <strong>השחתת גרף (Graph Mutilation)</strong>: היא מוחקת וגוזרת את כל החצים הנכנסים ל-$X$ מתוך הגרף, מכיוון שהתערבות חיצונית מנתקת את $X$ מכל הסיבות הטבעיות שלו.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-emerald-700 block">📝 תשובה מפורטת צעד-אחר-צעד:</span>
+                        <p>1. נדגים בעזרת משתנה ערפל ($Z$): נניח שחבישת כובע צמר ($X$) ודלקת ריאות ($Y$) שתיהן מושפעות ישירות ממזג אוויר מקפיא ($Z$): $X \leftarrow Z \to Y$.<br>
+                        2. <strong>התניה רגילה (שלב 1 בסולם):</strong> $P(\text{Pneumonia} \mid \text{Winter Hat})$ תהיה גבוהה מאוד, כי אדם שחובש כובע מעיד בסבירות גבוהה שמזג האוויר קר, ולכן הסיכוי שלו לחלות גבוה.<br>
+                        3. <strong>התערבות באופרטור $do$ (שלב 2 בסולם):</strong> אם נכפה על אדם לחבוש כובע בקיץ ($do(X=\text{Hat})$), נחתוך את החץ $Z \to X$. חבישת הכובע כשלעצמה אינה גורמת לדלקת ריאות, ולכן $P(Y \mid do(X)) = P(Y) \ne P(Y \mid X)$!<br>
+                        4. <strong>מסקנה:</strong> מודלים של למידת מכונה רגילה (עצי החלטה, רשתות נוירונים) חוזים רק $P(Y \mid X)$. כדי לקבל החלטות מדיניות, פיתוח תרופות ותכנון רובוטי אנו זקוקים ל-$P(Y \mid do(X))$.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-rose-700 block">⚠️ מוקשי הבנה ומלכודות נפוצות:</span>
+                        <p>טעות רווחת היא לחשוב שמתאם גבוה גורר סיבתיות. אופרטור ה-$do$ מוכיח שגם מתאם מושלם (1.0) יכול להתאפס לחלוטין ברגע שמבצעים התערבות, אם קיים משתנה מתערב (Confounder) משותף ברקע.</p>
+                    </div>
+                    <div class="space-y-1">
+                        <span class="font-black text-slate-900 block">💡 תובנה אקדמית מסכמת:</span>
+                        <p>סולם הסיבתיות של פרל מדגים ששאלות של פעולה והתערבות נמצאות ברובד לוגי גבוה יותר מזה שניתן להסיק מנתונים תצפיתיים גרידא, ללא מודל סיבתי מוצהר.</p>
+                    </div>
+                </div>
+            </details>
+        </div>
+
+        <!-- MCQs REPOSITORY TAB 8.7 -->
+        <div id="repo-mcq-tab-7" class="space-y-6">
+            <!-- MCQ 7.1 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.1: שסתום הקוליידר באלגוריתם d-separation</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">d-separation</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    נתונה רשת בייסיאנית עם הנתיב $X \to Z \leftarrow Y$ (מבנה קוליידר), וכמו כן קיים קשר מכוון $Z \to W$. עבור איזו מקבוצות העדות $E$ הבאות, המשתנים $X$ ו-$Y$ הם <strong>תלויים מותנית</strong> (הנתיב ביניהם פתוח לזרימת מידע)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>א. $E = \emptyset$ (קבוצת העדות ריקה – שום משתנה אינו מותנה).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>ב. $E = \{V\}$ כאשר $V$ הוא צומת שאינו קשור ל-$Z$ או ל-$W$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-1')" class="mcq-option-btn" data-correct="true">
+                        <span>ג. $E = \{W\}$ (התננו על הצומת $W$, שהוא צאצא ישיר של הקוליידר $Z$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-1')" class="mcq-option-btn">
+                        <span>ד. קוליידר תמיד חוסם נתיב, ולכן $X$ ו-$Y$ יישארו בלתי-תלויים תחת כל קבוצת עדות אפשרית.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ג'.</strong><br>
+                        על פי הגדרת אלגוריתם d-separation, קוליידר ($\to Z \leftarrow$) חוסם את הנתיב כברירת מחדל (כאשר אינו מותנה). אולם ברגע שמתנים על הקוליידר $Z$ <strong>או על אחד מצאצאיו</strong> (במקרה זה $W$, שכן $Z \to W$), שסתום הקוליידר נפתח והנתיב הופך לפעיל (Active), מה שיוצר תלות מותנית בין $X$ ל-$Y$ (תופעת Explaining Away).
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.2 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.2: מספר פרמטרים חופשיים בטבלת CPT של רשת בייסיאנית</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200">CPT Complexity</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    נתון צומת בוליאני $X$ ברשת בייסיאנית שיש לו 4 הורים בוליאניים ישירים ($P_1, P_2, P_3, P_4$). כמה פרמטרים הסתברותיים <strong>חופשיים (עצמאיים)</strong> נדרש להגדיר בטבלת ה-CPT שלו?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>א. 32 פרמטרים (2 ערכים אפשריים ל-$X$ כפול $2^4$ שורות).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-2')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. 16 פרמטרים (יש $2^4 = 16$ שורות, ובכל שורה רק ערך חופשי אחד כי המשלים נקבע מ-$1-p$).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>ג. 15 פרמטרים (כי כל ערכי הטבלה יחד חייבים להסתכם ל-1).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-2')" class="mcq-option-btn">
+                        <span>ד. 8 פרמטרים (2 ערכים לכל אחד מ-4 ההורים).</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        עבור 4 הורים בוליאניים ישנם $2^4 = 16$ צירופי ערכים אפשריים (16 שורות ב-CPT). בכל שורה נתונה התניה מלאה על ההורים, וההסתברות $P(X = \text{False} \mid parents) = 1 - P(X = \text{True} \mid parents)$. לכן בכל שורה יש בדיוק דרגת חופש אחת, ובסך הכל נדרשים $16 \times 1 = 16$ פרמטרים חופשיים בלבד.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.3 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.3: הרכב שריון מרקוב (Markov Blanket)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">Markov Blanket</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מהי ההגדרה המדויקת של שריון מרקוב (Markov Blanket) של צומת $X$ ברשת בייסיאנית, שהתניה עליו הופכת את $X$ לבלתי-תלוי בכל שאר צומתי הרשת?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>א. הוריו הישירים של $X$ וילדיו הישירים של $X$ בלבד.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-3')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. הוריו הישירים, ילדיו הישירים, וכל שאר ההורים של ילדיו (Spouses).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>ג. כל הצמתים הנמצאים במרחק דרגה 1 או דרגה 2 מ-$X$ בגרף הלא-מכוון.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-3')" class="mcq-option-btn">
+                        <span>ד. שורשי הרשת וכל אבותיו של $X$ עד לצומת ההתחלה.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        שריון מרקוב של $X$ מורכב מ-$Parents(X) \cup Children(X) \cup Parents(Children(X)) \setminus \{X\}$. הורי הילדים האחרים מוכרחים להיכלל מכיוון שהילדים המשותפים משמשים כקוליידרים ביניהם לבין $X$. ברגע שהתננו על הילדים, נפתח נתיב תלות מול ההורים הנוספים שלהם, ולכן חובה להתנות גם עליהם כדי לבודד את $X$ מכל שאר הרשת.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.4 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.4: כשל דגימת דחייה (Rejection Sampling) תחת עדות נדירה</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">Sampling</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מדוע אלגוריתם דגימת דחייה (Rejection Sampling) אינו מתאים לחישוב ההסתברות $P(Q \mid e)$ כאשר הראיה $e$ מייצגת מאורע נדיר מאוד ($P(e) = 10^{-6}$)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>א. מכיוון שהאלגוריתם מחזיר אומדן מוטה שאינו מתכנס להסתברות האמיתית.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-4')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. מכיוון שכ-999,999 מכל מיליון דגימות יידחו וייזרקו לפח, ויידרש זמן חישוב אסטרונומי להשגת דגימות תקפות.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>ג. מכיוון שדגימת דחייה דורשת זיכרון אקספוננציאלי בגודל הרשת.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-4')" class="mcq-option-btn">
+                        <span>ד. מכיוון שהאלגוריתם אינו מסוגל לדגום משתנים בוליאניים.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        בדגימת דחייה, דוגמים עולם שלם מתוך ההתפלגות ללא התניה. אם העולם שנדגם אינו מקיים את $E=e$, הוא נפסל מיידית. אם $P(e) = 10^{-6}$, בממוצע נצטרך לייצר מיליון דגימות כדי לקבל דגימה תקפה אחת בלבד! זהו בזבוז חישובי קולוסאלי, ולכן במקרים כאלה משתמשים ב-Likelihood Weighting או ב-MCMC.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.5 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.5: הנחת הסטציונריות ברשתות בייסיאניות דינמיות (DBNs)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">DBNs</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    מהי המשמעות המדויקת של "הנחת התהליך הסטציונרי" (Stationary Process Assumption) במודל מרקוב או ברשת בייסיאנית דינמית (DBN)?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>א. שהמשתנים במערכת אינם משנים את ערכם לאורך כל ציר הזמן.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-5')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. שחוקי המעבר וההסתברויות המותנות $P(X_t \mid X_{t-1})$ אינם משתנים בין צעד זמן לצעד זמן (קבועים בזמן).</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>ג. שההסתברות הא-פריורית של המצב ההתחלתי שווה להסתברות בכל צעד עתידי.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-5')" class="mcq-option-btn">
+                        <span>ד. שהסוכן אינו מקבל שום תצפיות חדשות מהסביבה לאחר צעד הזמן הראשון.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        תהליך סטציונרי (או Time-Invariant) פירושו שחוקי הפיזיקה או כללי המעבר של העולם נשארים קבועים בזמן: מודל המעבר $P(X_t \mid X_{t-1})$ ומודל החיישן $P(E_t \mid X_t)$ זהים לחלוטין עבור כל $t \ge 1$. הדבר מאפשר לתאר את הרשת כולה בעזרת תבנית דו-שלבית קבועה (2-TBN) ללא צורך בהגדרת טבלאות נפרדות לכל רגע בזמן.
+                    </p>
+                </details>
+            </div>
+
+            <!-- MCQ 7.6 -->
+            <div class="mcq-card bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="font-black text-slate-900 text-sm md:text-base">שאלה אמריקאית 7.6: חישוב משקל בדגימת נראות (Likelihood Weighting)</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Likelihood Weighting</span>
+                </div>
+                <p class="text-xs md:text-sm text-slate-700 leading-relaxed font-medium">
+                    במהלך הרצת אלגוריתם Likelihood Weighting, מתי בדיוק מתעדכן ומוכפל משקל הדגימה $w$?
+                </p>
+                <div class="space-y-2">
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>א. בכל צומת וצומת שנדגם ברשת, לפי ערך ההסתברות שנדגמה.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, true, 'mcq-7-6')" class="mcq-option-btn" data-correct="true">
+                        <span>ב. אך ורק בצמתים השייכים לקבוצת העדות ($X \in E$), על ידי הכפלה ב-$P(X = e \mid parents(X))$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>ג. רק בסוף הריצה, על ידי חלוקה במספר הדגימות הכולל $N$.</span>
+                    </button>
+                    <button onclick="handleOptionClick(this, false, 'mcq-7-6')" class="mcq-option-btn">
+                        <span>ד. רק כאשר צומת מקבל את הערך $\text{True}$.</span>
+                    </button>
+                </div>
+                <details class="mcq-explanation bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs text-slate-700 space-y-2">
+                    <summary class="font-bold text-slate-800 cursor-pointer hover:text-blue-600">הסבר מפורט וניתוח התשובה הנכונה</summary>
+                    <p class="leading-relaxed">
+                        <strong>התשובה הנכונה היא ב'.</strong><br>
+                        באלגוריתם Likelihood Weighting, כל דגימה מתחילה עם משקל ראשוני $w = 1.0$. צמתים שאינם בעדות נדגמים רגיל על פי ה-CPT שלהם ואינם משנים את $w$. רק כאשר מגיעים לצומת שנצפה בעדות ($X \in E$), ערכו נקבע בכפייה לעדות, ומשקלו של האירוע מוכפל ב-$P(X = e \mid parents(X))$.
+                    </p>
+                </details>
+            </div>
+        </div>
