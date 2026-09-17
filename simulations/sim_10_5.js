@@ -38,14 +38,14 @@ class ShapingPlayground {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl p-6 border-2 border-slate-600/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Status Bar -->
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-400 border border-rose-500/30 text-lg">🎮</span>
                         <div>
-                            <h4 class="text-base font-black text-stone-900">מגרש המשחקים של השייפינג (Reward Shaping & POMDP)</h4>
-                            <p class="text-xs text-stone-600">המחשת Sparse Reward, כשל Reward Hacking, פוטנציאל Ng-Russell, ומרחב אמונה</p>
+                            <h4 class="text-base font-black text-slate-950">מגרש המשחקים של השייפינג (Reward Shaping & POMDP)</h4>
+                            <p class="text-xs text-slate-700">המחשת Sparse Reward, כשל Reward Hacking, פוטנציאל Ng-Russell, ומרחב אמונה</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -65,7 +65,7 @@ class ShapingPlayground {
                         <canvas id="sim10-5-canvas" width="460" height="320" class="max-w-full block"></canvas>
 
                         <!-- Live Insight Bar -->
-                        <div id="sim10-5-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-stone-700 shadow-lg">
+                        <div id="sim10-5-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-slate-800 shadow-lg">
                             בחר מצב הפעלה כדי לצפות בהתנהגות הלמידה של הסוכן.
                         </div>
                     </div>
@@ -74,18 +74,18 @@ class ShapingPlayground {
                     <div class="lg:col-span-4 space-y-4 text-xs">
                         <!-- Mode Selector -->
                         <div class="bg-white/90 shadow-xs p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
-                            <div class="font-bold text-stone-800">בחר מנגנון תגמול / תצפית:</div>
+                            <div class="font-bold text-slate-900">בחר מנגנון תגמול / תצפית:</div>
                             <div class="space-y-1.5">
                                 <button id="sim10-5-btn-sparse" class="w-full text-right p-2 rounded-xl border border-blue-600 bg-blue-600/20 text-blue-200 font-bold cursor-pointer">
                                     1. תגמול דליל (Sparse Rewards)
                                 </button>
-                                <button id="sim10-5-btn-hack" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-stone-100 text-stone-700 hover:text-stone-900 font-bold cursor-pointer">
+                                <button id="sim10-5-btn-hack" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-slate-100 text-slate-800 hover:text-slate-950 font-bold cursor-pointer">
                                     2. עיצוב שגוי (Reward Hacking)
                                 </button>
-                                <button id="sim10-5-btn-potential" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-stone-100 text-stone-700 hover:text-stone-900 font-bold cursor-pointer">
+                                <button id="sim10-5-btn-potential" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-slate-100 text-slate-800 hover:text-slate-950 font-bold cursor-pointer">
                                     3. מבוסס פוטנציאל F=γΦ'-Φ
                                 </button>
-                                <button id="sim10-5-btn-pomdp" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-stone-100 text-stone-700 hover:text-stone-900 font-bold cursor-pointer">
+                                <button id="sim10-5-btn-pomdp" class="w-full text-right p-2 rounded-xl border border-amber-200/80 bg-slate-100 text-slate-800 hover:text-slate-950 font-bold cursor-pointer">
                                     4. מצב אמונה בערפל (POMDP)
                                 </button>
                             </div>
@@ -93,10 +93,10 @@ class ShapingPlayground {
 
                         <!-- Action Buttons -->
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="sim10-5-btn-run" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-900 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <button id="sim10-5-btn-run" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-slate-950 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <span>▶ הפעל סוכן</span>
                             </button>
-                            <button id="sim10-5-btn-reset" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 text-stone-800 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <button id="sim10-5-btn-reset" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-slate-950 text-slate-900 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <span>🔄 איפוס מסלול</span>
                             </button>
                         </div>
@@ -133,7 +133,7 @@ class ShapingPlayground {
         modes.forEach(m => {
             const btn = document.getElementById(`sim10-5-btn-${m}`);
             if (btn) {
-                btn.className = 'w-full text-right p-2 rounded-xl border border-amber-200/80 bg-stone-100 text-stone-700 hover:text-stone-900 font-bold cursor-pointer';
+                btn.className = 'w-full text-right p-2 rounded-xl border border-amber-200/80 bg-slate-100 text-slate-800 hover:text-slate-950 font-bold cursor-pointer';
             }
         });
 

@@ -28,28 +28,28 @@ class CaseStudyArena {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl p-6 border-2 border-slate-600/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Sub-Nav Tabs -->
                 <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-lg">🧪</span>
                         <div>
-                            <h4 class="text-base font-black text-stone-900">זירת מקרי הבוחן: מעבדת תרגילי מפתח</h4>
-                            <p class="text-xs text-stone-600">ניתוח אינטראקטיבי של 4 בעיות הדגל הפורמליות</p>
+                            <h4 class="text-base font-black text-slate-950">זירת מקרי הבוחן: מעבדת תרגילי מפתח</h4>
+                            <p class="text-xs text-slate-700">ניתוח אינטראקטיבי של 4 בעיות הדגל הפורמליות</p>
                         </div>
                     </div>
                     <!-- Tab Pills -->
                     <div class="flex flex-wrap gap-1 bg-white/90 p-1 rounded-2xl border border-amber-200/80">
-                        <button id="sim10-4-tab-101" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-stone-900 transition-all cursor-pointer">
+                        <button id="sim10-4-tab-101" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-slate-950 transition-all cursor-pointer">
                             עולם ה-101
                         </button>
-                        <button id="sim10-4-tab-pacman" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
+                        <button id="sim10-4-tab-pacman" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-950 transition-all cursor-pointer">
                             פקמן קרח
                         </button>
-                        <button id="sim10-4-tab-4state" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
+                        <button id="sim10-4-tab-4state" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-950 transition-all cursor-pointer">
                             4 המצבים
                         </button>
-                        <button id="sim10-4-tab-bits" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
+                        <button id="sim10-4-tab-bits" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-950 transition-all cursor-pointer">
                             סוכן הביטים
                         </button>
                     </div>
@@ -62,7 +62,7 @@ class CaseStudyArena {
                         <canvas id="sim10-4-canvas" width="460" height="340" class="max-w-full block"></canvas>
                         
                         <!-- Floating Live Insight -->
-                        <div id="sim10-4-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-stone-700 shadow-lg">
+                        <div id="sim10-4-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-slate-800 shadow-lg">
                             גרר את סליידר מקדם ההיוון gamma וחפש את נקודת השוויון 0.9844!
                         </div>
                     </div>
@@ -99,7 +99,7 @@ class CaseStudyArena {
         tabs.forEach(t => {
             const btn = document.getElementById(`sim10-4-tab-${t}`);
             if (btn) {
-                btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer';
+                btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-950 transition-all cursor-pointer';
             }
         });
 
@@ -110,7 +110,7 @@ class CaseStudyArena {
 
         const activeBtn = document.getElementById(activeBtnId);
         if (activeBtn) {
-            activeBtn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-stone-900 transition-all cursor-pointer';
+            activeBtn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-slate-950 transition-all cursor-pointer';
         }
 
         this.renderControls();
@@ -125,13 +125,13 @@ class CaseStudyArena {
         if (this.currentTab === 'world101') {
             ctrl.innerHTML = `
                 <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
-                    <div class="font-bold text-stone-800 flex justify-between">
+                    <div class="font-bold text-slate-900 flex justify-between">
                         <span>מקדם היוון ($\\gamma$):</span>
                         <span id="sim10-4-g101-label" class="font-mono text-blue-400 font-bold">${this.gamma101.toFixed(4)}</span>
                     </div>
                     <input type="range" id="sim10-4-g101-slider" min="0.90" max="0.999" step="0.001" value="${this.gamma101}"
-                        class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-blue-500">
-                    <div class="flex justify-between text-[10px] text-stone-600 font-mono">
+                        class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                    <div class="flex justify-between text-[10px] text-slate-700 font-mono">
                         <span>0.90 (הווה שולט)</span>
                         <span>0.9844 (שוויון)</span>
                         <span>0.999 (עתיד שולט)</span>
@@ -167,13 +167,13 @@ class CaseStudyArena {
         } else if (this.currentTab === 'pacman') {
             ctrl.innerHTML = `
                 <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
-                    <div class="font-bold text-stone-800 flex justify-between">
+                    <div class="font-bold text-slate-900 flex justify-between">
                         <span>הסתברות החלקה לאלכסונים:</span>
                         <span id="sim10-4-slip-label" class="font-mono text-amber-400 font-bold">${Math.round(this.pacmanSlip * 100)}%</span>
                     </div>
                     <input type="range" id="sim10-4-slip-slider" min="0.0" max="0.25" step="0.01" value="${this.pacmanSlip}"
-                        class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                    <div class="flex justify-between text-[10px] text-stone-600 font-mono">
+                        class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    <div class="flex justify-between text-[10px] text-slate-700 font-mono">
                         <span>0% (דטרמיניסטי)</span>
                         <span>10% (שיעור)</span>
                         <span>25% (סערה)</span>
@@ -204,11 +204,11 @@ class CaseStudyArena {
         } else if (this.currentTab === 'fourstates') {
             ctrl.innerHTML = `
                 <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
-                    <div class="font-bold text-stone-800">איטרציות Value Iteration:</div>
+                    <div class="font-bold text-slate-900">איטרציות Value Iteration:</div>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <button id="sim10-4-btn-4s-1" class="py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer">איטרציה 1</button>
-                        <button id="sim10-4-btn-4s-2" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer">איטרציה 2</button>
-                        <button id="sim10-4-btn-4s-inf" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer">גבול U*</button>
+                        <button id="sim10-4-btn-4s-1" class="py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-slate-950 cursor-pointer">איטרציה 1</button>
+                        <button id="sim10-4-btn-4s-2" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-800 cursor-pointer">איטרציה 2</button>
+                        <button id="sim10-4-btn-4s-inf" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-800 cursor-pointer">גבול U*</button>
                     </div>
 
                     <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 font-mono text-[11px] space-y-1">
@@ -233,12 +233,12 @@ class CaseStudyArena {
         } else if (this.currentTab === 'bitflipper') {
             ctrl.innerHTML = `
                 <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
-                    <div class="font-bold text-stone-800">בחירת מצב ביטים נוכחי:</div>
+                    <div class="font-bold text-slate-900">בחירת מצב ביטים נוכחי:</div>
                     <div class="grid grid-cols-4 gap-1">
-                        <button id="sim10-4-b00" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">00</button>
-                        <button id="sim10-4-b01" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">01</button>
-                        <button id="sim10-4-b10" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">10</button>
-                        <button id="sim10-4-b11" class="py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-stone-900">11</button>
+                        <button id="sim10-4-b00" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-900">00</button>
+                        <button id="sim10-4-b01" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-900">01</button>
+                        <button id="sim10-4-b10" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-900">10</button>
+                        <button id="sim10-4-b11" class="py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-slate-950">11</button>
                     </div>
 
                     <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 font-mono text-[11px] space-y-1">
@@ -261,8 +261,8 @@ class CaseStudyArena {
                     ['00', '01', '10', '11'].forEach(other => {
                         const btn = document.getElementById(`sim10-4-b${other}`);
                         if (btn) btn.className = (other === b)
-                            ? 'py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-stone-900'
-                            : 'py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800';
+                            ? 'py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-slate-950'
+                            : 'py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-900';
                     });
                     this.render();
                 });
@@ -275,9 +275,9 @@ class CaseStudyArena {
         const b2 = document.getElementById('sim10-4-btn-4s-2');
         const binf = document.getElementById('sim10-4-btn-4s-inf');
 
-        if (b1) b1.className = (this.fourStateStep === 1) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
-        if (b2) b2.className = (this.fourStateStep === 2) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
-        if (binf) binf.className = (this.fourStateStep === 99) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
+        if (b1) b1.className = (this.fourStateStep === 1) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-slate-950 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-800 cursor-pointer';
+        if (b2) b2.className = (this.fourStateStep === 2) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-slate-950 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-800 cursor-pointer';
+        if (binf) binf.className = (this.fourStateStep === 99) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-slate-950 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-800 cursor-pointer';
     }
 
     updateInsight(text) {

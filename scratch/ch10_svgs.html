@@ -1,0 +1,605 @@
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.1: Anatomy of the MDP Cycle                     -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-1" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600">📊</span>
+                <span>תרשים 10.1: האנטומיה המבנית של מעגל קבלת החלטות מרקובי (MDP Cycle)</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">זרימת המידע, מודל המעברים הסטוכסטי $T(s,a,s')$, פונקציית התגמול $R$ ומנגנון ההיוון $\gamma$</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/60">מודל פורמלי</span>
+    </div>
+
+    <svg viewBox="0 0 900 320" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="agentGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+            <linearGradient id="envGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="transGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <linearGradient id="rewardGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#d1fae5"/>
+            </linearGradient>
+            <filter id="shadow101" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+            </filter>
+            <marker id="arrow101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+            <marker id="arrowAmber101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+            <marker id="arrowGreen101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+            </marker>
+        </defs>
+
+        <!-- Agent Box (Top Left) -->
+        <rect x="50" y="40" width="260" height="110" rx="16" fill="url(#agentGrad101)" stroke="#3b82f6" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="180" y="70" text-anchor="middle" font-weight="900" font-size="16" fill="#1e3a8a">הסוכן התבוני (Agent)</text>
+        <text x="180" y="95" text-anchor="middle" font-size="12" fill="#1d4ed8">מחזיק מדיניות: a = π(s)</text>
+        <text x="180" y="118" text-anchor="middle" font-size="11" fill="#475569">מטרה: מקסום תוחלת תגמול מהוון</text>
+
+        <!-- Action Arrow: Agent -> Stochastic Transitions -->
+        <path d="M 310 95 L 430 95" fill="none" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow101)"/>
+        <rect x="330" y="70" width="80" height="24" rx="6" fill="#2563eb"/>
+        <text x="370" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">פעולה a ∈ A</text>
+
+        <!-- Stochastic Transition Distribution Box (Center) -->
+        <rect x="440" y="30" width="220" height="130" rx="16" fill="url(#transGrad101)" stroke="#d97706" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="550" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#92400e">מודל מעברים סטוכסטי T</text>
+        <text x="550" y="80" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="#b45309">P(s' | s, a) = T(s, a, s')</text>
+        <line x1="460" y1="92" x2="640" y2="92" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="550" y="110" text-anchor="middle" font-size="11" fill="#78350f">תכונת מרקוב המקומית:</text>
+        <text x="550" y="128" text-anchor="middle" font-size="10" fill="#92400e">P(s_{t+1}|s_t, a_t, s_{t-1}...) = P(s_{t+1}|s_t, a_t)</text>
+        <text x="550" y="146" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">חובת סכימה: ∑_{s'} T(s,a,s') = 1</text>
+
+        <!-- Environment / Next State Box (Right) -->
+        <rect x="710" y="40" width="150" height="110" rx="16" fill="url(#envGrad101)" stroke="#64748b" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="785" y="70" text-anchor="middle" font-weight="900" font-size="15" fill="#0f172a">הסביבה (Env)</text>
+        <text x="785" y="95" text-anchor="middle" font-size="12" fill="#334155">מצב חדש נדגם:</text>
+        <text x="785" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">s' ∈ S</text>
+
+        <!-- Transition -> Environment Arrow -->
+        <path d="M 660 95 L 700 95" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#arrowAmber101)"/>
+
+        <!-- Feedback Loops (Bottom Half) -->
+        <!-- Reward Feedback Arrow (Green): Env -> Reward Box -> Agent -->
+        <rect x="440" y="200" width="220" height="85" rx="14" fill="url(#rewardGrad101)" stroke="#059669" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="550" y="225" text-anchor="middle" font-weight="900" font-size="13" fill="#065f46">פונקציית תגמול והיוון</text>
+        <text x="550" y="248" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="#047857">R(s, a, s') + פקטור γ ∈ [0, 1)</text>
+        <text x="550" y="268" text-anchor="middle" font-size="10" fill="#064e3b">U = ∑_{t=0}^∞ γ^t R_t ≤ R_{max} / (1-γ)</text>
+
+        <!-- Curve: Env to Reward -->
+        <path d="M 785 150 L 785 242 L 670 242" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen101)"/>
+
+        <!-- Curve: Reward & State Feedback to Agent -->
+        <path d="M 440 242 L 180 242 L 180 160" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow101)"/>
+        <rect x="230" y="225" width="140" height="34" rx="8" fill="#1e293b"/>
+        <text x="300" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#93c5fd">משוב לסוכן בזמן t+1:</text>
+        <text x="300" y="254" text-anchor="middle" font-size="9" fill="#e2e8f0">מצב s' ותגמול מיידי r</text>
+    </svg>
+</div>
+
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.2: Bellman Backup Tree & Expectimax             -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-2" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-indigo-600">📊</span>
+                <span>תרשים 10.2: עץ הגיבוי של בלמן (Bellman Backup Tree) – פירוק ערכי V ו-Q</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">הקשר הרקורסיבי בין בחירת המקסימום של הסוכן לבין שקלול התוחלת הסטוכסטית של הטבע</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200/60">עץ בלמן</span>
+    </div>
+
+    <svg viewBox="0 0 900 360" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="stateGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="qGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="nextGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <filter id="shadow102" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+            </filter>
+        </defs>
+
+        <!-- Root Node: State s (Circle) -->
+        <circle cx="450" cy="45" r="32" fill="url(#stateGrad102)" filter="url(#shadow102)"/>
+        <text x="450" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">s</text>
+        <text x="450" y="58" text-anchor="middle" font-size="10" fill="#bfdbfe">V*(s)</text>
+
+        <!-- Annotation Left of Root: Max Operator -->
+        <rect x="180" y="25" width="210" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="285" y="43" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">בחירת מקסימום ע"י הסוכן:</text>
+        <text x="285" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">V*(s) = max_a Q*(s, a)</text>
+
+        <!-- Edges to Q-States -->
+        <line x1="428" y1="70" x2="260" y2="140" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="450" y1="77" x2="450" y2="140" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="472" y1="70" x2="640" y2="140" stroke="#64748b" stroke-width="2.5"/>
+
+        <!-- Action Labels on Edges -->
+        <rect x="310" y="90" width="55" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="337" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = צפון</text>
+
+        <rect x="425" y="95" width="50" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="450" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = מזרח</text>
+
+        <rect x="535" y="90" width="55" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="562" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = דרום</text>
+
+        <!-- Q-Nodes (Squares/Rectangles) -->
+        <!-- Q-Node 1 (Left) -->
+        <rect x="215" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="260" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, צפון)</text>
+        <text x="260" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Q-Node 2 (Center) -->
+        <rect x="405" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="450" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, מזרח)</text>
+        <text x="450" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Q-Node 3 (Right) -->
+        <rect x="595" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="640" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, דרום)</text>
+        <text x="640" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Explaining Q-State Formula (Right Annotation) -->
+        <rect x="710" y="130" width="175" height="55" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="797" y="148" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">שקלול תוחלת הטבע:</text>
+        <text x="797" y="165" text-anchor="middle" font-size="9" font-family="monospace" fill="#b45309">Q*(s,a) = R + γ ∑ T V*</text>
+        <text x="797" y="178" text-anchor="middle" font-size="8" fill="#78350f">הגרלת מצב לפי T(s,a,s')</text>
+
+        <!-- Edges from Q-Node 1 to Stochastic Next States -->
+        <line x1="230" y1="182" x2="130" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
+        <line x1="260" y1="182" x2="260" y2="250" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="290" y1="182" x2="390" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
+
+        <!-- Probabilities on Next State Branches -->
+        <text x="175" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#d97706">T=0.1 (שמאלה)</text>
+        <text x="280" y="218" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">T=0.8 (ישר)</text>
+        <text x="360" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#d97706">T=0.1 (ימינה)</text>
+
+        <!-- Next State Circles (s') -->
+        <!-- s'_1 (Slip Left) -->
+        <circle cx="130" cy="275" r="25" fill="url(#nextGrad102)" filter="url(#shadow102)"/>
+        <text x="130" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">s'_1</text>
+        <text x="130" y="287" text-anchor="middle" font-size="8" fill="#d1fae5">V*(s'_1)</text>
+
+        <!-- s'_2 (Success Straight) -->
+        <circle cx="260" cy="275" r="28" fill="url(#nextGrad102)" stroke="#10b981" stroke-width="3" filter="url(#shadow102)"/>
+        <text x="260" y="272" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">s'_2</text>
+        <text x="260" y="288" text-anchor="middle" font-size="9" font-weight="bold" fill="#d1fae5">V*(s'_2)</text>
+
+        <!-- s'_3 (Slip Right) -->
+        <circle cx="390" cy="275" r="25" fill="url(#nextGrad102)" filter="url(#shadow102)"/>
+        <text x="390" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">s'_3</text>
+        <text x="390" y="287" text-anchor="middle" font-size="8" fill="#d1fae5">V*(s'_3)</text>
+
+        <!-- Bottom Legend Card -->
+        <rect x="470" y="235" width="415" height="75" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="677" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">משוואת בלמן המלאה לאופטימליות (Bellman Optimality Equation):</text>
+        <text x="677" y="275" text-anchor="middle" font-size="13" font-weight="black" font-family="monospace" fill="#1e3a8a">V*(s) = max_{a} [ R(s,a) + γ ∑_{s'} T(s,a,s') · V*(s') ]</text>
+        <text x="677" y="295" text-anchor="middle" font-size="10" fill="#475569">שילוב צומת הסוכן (Max) עם צומת הטבע (Expectation) מייצר רקורסיה מושלמת</text>
+    </svg>
+</div>
+
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.3: VI vs PI Flow Comparison                     -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-3" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-emerald-600">📊</span>
+                <span>תרשים 10.3: השוואת זרימת העבודה – איטרציית ערך (VI) מול איטרציית מדיניות (PI)</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">התכנסות רציפה במרחב הערכים מול מחזור הערכה ושיפור במרחב המדיניות הדיסקרטי</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60">השוואת אלגוריתמים</span>
+    </div>
+
+    <svg viewBox="0 0 900 350" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="viGrad103" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="piGrad103" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5f3ff"/>
+                <stop offset="100%" stop-color="#ddd6fe"/>
+            </linearGradient>
+            <marker id="arrow103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+            <marker id="arrowPurple103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6"/>
+            </marker>
+        </defs>
+
+        <!-- Column 1: Value Iteration (Left Half) -->
+        <rect x="30" y="20" width="400" height="310" rx="16" fill="url(#viGrad103)" stroke="#3b82f6" stroke-width="2"/>
+        <rect x="50" y="35" width="360" height="34" rx="8" fill="#1e40af"/>
+        <text x="230" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#ffffff">Value Iteration (VI) – תנועה במרחב הערכים</text>
+
+        <!-- Step 1: Init V_0 -->
+        <rect x="60" y="85" width="340" height="40" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="230" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. אתחול ערכים התחלתי: V_0(s) = 0 לכל s</text>
+        <text x="230" y="117" text-anchor="middle" font-size="9" fill="#64748b">מרחב אינסופי רציף: ℝ^{|S|}</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 125 L 230 145" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 2: Bellman Update -->
+        <rect x="60" y="145" width="340" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="230" y="165" text-anchor="middle" font-size="11" font-weight="black" fill="#1d4ed8">2. עדכון בלמן: V_{k+1}(s) = max_a [ R + γ ∑ T V_k ]</text>
+        <text x="230" y="182" text-anchor="middle" font-size="10" fill="#475569">עלות איטרציה זולה: O(|S|² · |A|) | כיווץ: ||B(V)-B(U)||_∞ ≤ γ ||V-U||_∞</text>
+        <text x="230" y="195" text-anchor="middle" font-size="9" fill="#2563eb">הוכחת התכנסות בטוחה לפי משפט נקודת השבת של בנך</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 200 L 230 220" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 3: Stopping Condition -->
+        <rect x="60" y="220" width="340" height="45" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="230" y="238" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">3. תנאי עצירה: ||V_{k+1} - V_k||_∞ < ε · (1-γ)/γ</text>
+        <text x="230" y="254" text-anchor="middle" font-size="9" fill="#059669">מבטיח שגיאת מקסימום סופית: ||V_{k+1} - V*||_∞ < ε</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 265 L 230 280" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 4: Extract Policy -->
+        <rect x="60" y="280" width="340" height="35" rx="8" fill="#1e293b"/>
+        <text x="230" y="297" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">4. גזירת מדיניות: π*(s) = argmax_a [ R + γ ∑ T V* ]</text>
+        <text x="230" y="309" text-anchor="middle" font-size="8" fill="#94a3b8">מתבצע פעם אחת בלבד בסוף התהליך</text>
+
+        <!-- Column 2: Policy Iteration (Right Half) -->
+        <rect x="470" y="20" width="400" height="310" rx="16" fill="url(#piGrad103)" stroke="#8b5cf6" stroke-width="2"/>
+        <rect x="490" y="35" width="360" height="34" rx="8" fill="#6d28d9"/>
+        <text x="670" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#ffffff">Policy Iteration (PI) – תנועה במרחב המדיניות</text>
+
+        <!-- Step 1: Init Policy -->
+        <rect x="500" y="85" width="340" height="40" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="670" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">1. אתחול מדיניות שרירותית: π_0(s) לכל s</text>
+        <text x="670" y="117" text-anchor="middle" font-size="9" fill="#64748b">מרחב דיסקרטי וסופי: בדיוק |A|^{|S|} מדיניות אפשריות!</text>
+
+        <!-- Cycle Box (Steps 2 & 3) -->
+        <rect x="490" y="138" width="360" height="120" rx="12" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
+        <text x="670" y="156" text-anchor="middle" font-size="11" font-weight="black" fill="#7e22ce">מחזור האיטרציה (3 עד 5 סיבובים בלבד):</text>
+
+        <!-- Step 2a: Evaluation -->
+        <rect x="505" y="165" width="155" height="48" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.5"/>
+        <text x="582" y="183" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">א. Policy Evaluation</text>
+        <text x="582" y="196" text-anchor="middle" font-size="8" fill="#334155">פתרון |S| משוואות ליניאריות</text>
+        <text x="582" y="206" text-anchor="middle" font-size="8" font-family="monospace" fill="#7e22ce">V^π = (I - γT^π)⁻¹ R^π [O(|S|³)]</text>
+
+        <!-- Step 2b: Improvement -->
+        <rect x="680" y="165" width="155" height="48" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.5"/>
+        <text x="757" y="183" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">ב. Policy Improvement</text>
+        <text x="757" y="196" text-anchor="middle" font-size="8" fill="#334155">עדכון חמדני לכל מצב:</text>
+        <text x="757" y="206" text-anchor="middle" font-size="8" font-family="monospace" fill="#7e22ce">π_{k+1}(s) = argmax_a Q^{π_k}</text>
+
+        <!-- Cycle Arrows -->
+        <path d="M 660 185 L 678 185" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple103)"/>
+        <path d="M 757 213 L 757 235 L 582 235 L 582 215" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple103)"/>
+        <text x="670" y="247" text-anchor="middle" font-size="8" font-weight="bold" fill="#9333ea">חוזר חלילה כל עוד π_{k+1} ≠ π_k (מונוטוניות מובטחת!)</text>
+
+        <!-- Down Arrow from Cycle -->
+        <path d="M 670 258 L 670 275" fill="none" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrowPurple103)"/>
+
+        <!-- Final State -->
+        <rect x="500" y="275" width="340" height="42" rx="8" fill="#1e293b"/>
+        <text x="670" y="293" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">3. תנאי עצירה: π_{k+1} = π_k (המדיניות יציבה!)</text>
+        <text x="670" y="308" text-anchor="middle" font-size="9" fill="#a7f3d0">מבטיח הגעה למדיניות האופטימלית המוחלטת π* ללא שגיאה!</text>
+    </svg>
+</div>
+
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.4: Gridworld 3x3 Stochastic Decision Map        -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-4" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-amber-600">📊</span>
+                <span>תרשים 10.4: עולם הרשת 3x3 – הסתברויות מעבר, קירות, תגמולים ומדיניות אופטימלית</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">הדגמת מודל הרעש הסטוכסטי (80% ישר, 10% לכל צד), התנגשות בקיר, ומדיניות הפקמן</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/60">תרגול Gridworld</span>
+    </div>
+
+    <svg viewBox="0 0 900 360" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="goalGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dcfce7"/>
+                <stop offset="100%" stop-color="#86efac"/>
+            </linearGradient>
+            <linearGradient id="pitGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fee2e2"/>
+                <stop offset="100%" stop-color="#fca5a5"/>
+            </linearGradient>
+            <linearGradient id="wallGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <filter id="shadow104" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+            </filter>
+        </defs>
+
+        <!-- Grid 3x3 Background (Left Area: 300x300 at x=50, y=30) -->
+        <!-- Row 3 (Top): (1,3), (2,3), (3,3)=Goal +1 -->
+        <rect x="50" y="30" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="60" y="48" font-size="10" font-weight="bold" fill="#64748b">(1,3)</text>
+        <text x="95" y="80" text-anchor="middle" font-size="20" fill="#2563eb">→</text>
+        <text x="95" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.812</text>
+
+        <rect x="140" y="30" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="150" y="48" font-size="10" font-weight="bold" fill="#64748b">(2,3)</text>
+        <text x="185" y="80" text-anchor="middle" font-size="20" fill="#2563eb">→</text>
+        <text x="185" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.868</text>
+
+        <!-- Target Goal (+1) -->
+        <rect x="230" y="30" width="90" height="90" fill="url(#goalGrad104)" stroke="#16a34a" stroke-width="3"/>
+        <text x="240" y="48" font-size="10" font-weight="bold" fill="#166534">(3,3) Goal</text>
+        <text x="275" y="82" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">+1.0</text>
+        <text x="275" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">טרמינלי (סיום)</text>
+
+        <!-- Row 2 (Middle): (1,2), (2,2)=Wall, (3,2)=Pit -1 -->
+        <rect x="50" y="120" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="60" y="138" font-size="10" font-weight="bold" fill="#64748b">(1,2)</text>
+        <text x="95" y="170" text-anchor="middle" font-size="20" fill="#2563eb">↑</text>
+        <text x="95" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.762</text>
+
+        <!-- Obstacle Wall (2,2) -->
+        <rect x="140" y="120" width="90" height="90" fill="url(#wallGrad104)" stroke="#0f172a" stroke-width="2"/>
+        <text x="185" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">קיר / חסום</text>
+        <text x="185" y="185" text-anchor="middle" font-size="10" fill="#94a3b8">(2,2)</text>
+
+        <!-- Pit (-1) -->
+        <rect x="230" y="120" width="90" height="90" fill="url(#pitGrad104)" stroke="#dc2626" stroke-width="3"/>
+        <text x="240" y="138" font-size="10" font-weight="bold" fill="#991b1b">(3,2) Pit</text>
+        <text x="275" y="172" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">-1.0</text>
+        <text x="275" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">מלכודת מוות</text>
+
+        <!-- Row 1 (Bottom): (1,1)=Start, (2,1), (3,1) -->
+        <rect x="50" y="210" width="90" height="90" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+        <text x="60" y="228" font-size="10" font-weight="bold" fill="#1d4ed8">(1,1) התחלה</text>
+        <text x="95" y="260" text-anchor="middle" font-size="20" fill="#2563eb">↑</text>
+        <text x="95" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.705</text>
+
+        <rect x="140" y="210" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="150" y="228" font-size="10" font-weight="bold" fill="#64748b">(2,1)</text>
+        <text x="185" y="260" text-anchor="middle" font-size="20" fill="#2563eb">←</text>
+        <text x="185" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.655</text>
+
+        <rect x="230" y="210" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="240" y="228" font-size="10" font-weight="bold" fill="#64748b">(3,1)</text>
+        <text x="275" y="260" text-anchor="middle" font-size="20" fill="#2563eb">←</text>
+        <text x="275" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.388</text>
+
+        <!-- Right Explanation Cards (x=380 to 860) -->
+        <!-- Card 1: Noise Distribution -->
+        <rect x="370" y="30" width="490" height="135" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="1.5" filter="url(#shadow104)"/>
+        <text x="390" y="55" font-size="13" font-weight="900" fill="#854d0e">🎯 מודל המעבר הסטוכסטי בעת פקודת "צפון" (North):</text>
+        <text x="390" y="78" font-size="12" fill="#713f12">• <strong>הסתברות 80% (0.8):</strong> הסוכן מצליח ונע קדימה צפונה לתא היעד.</text>
+        <text x="390" y="98" font-size="12" fill="#713f12">• <strong>הסתברות 10% (0.1):</strong> הסוכן מחליק 90° שמאלה (מערב).</text>
+        <text x="390" y="118" font-size="12" fill="#713f12">• <strong>הסתברות 10% (0.1):</strong> הסוכן מחליק 90° ימינה (מזרח).</text>
+        <text x="390" y="145" font-size="11" font-weight="bold" fill="#b45309">⚠️ כלל התנגשות בקיר: אם תא היעד הוא קיר או מחוץ ללוח, הסוכן נשאר במקומו!</text>
+
+        <!-- Card 2: Step Cost Impact -->
+        <rect x="370" y="180" width="490" height="140" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow104)"/>
+        <text x="390" y="205" font-size="13" font-weight="900" fill="#0f172a">⚙️ השפעת קנס הצעד R(s) על אופי המדיניות (Policy Persona):</text>
+        <text x="390" y="228" font-size="11" fill="#334155">1. <strong>R(s) = -0.04 (קנס מתון):</strong> סוכן זהיר — עוקף את הבור בבטחה מסביב ומגיע ל-+1.</text>
+        <text x="390" y="248" font-size="11" fill="#334155">2. <strong>R(s) = -0.40 (קנס בינוני):</strong> סוכן נועז — לוקח סיכון של החלקה לבור כדי לקצר דרך.</text>
+        <text x="390" y="268" font-size="11" fill="#334155">3. <strong>R(s) = -2.00 (קנס חריף):</strong> סוכן אובדני — קופץ מיד לבור -1 כדי לסיים את סבל הקנסות!</text>
+        <text x="390" y="288" font-size="11" fill="#334155">4. <strong>R(s) > 0 (בונוס על כל צעד):</strong> סוכן עצלן — מסתובב לנצח במעגלים ולעולם לא יסיים.</text>
+        <text x="390" y="308" font-size="10" font-weight="bold" fill="#2563eb">מסקנה: פונקציית התגמול אינה רק ציון, אלא המצפן המכוון את אסטרטגיית הסוכן.</text>
+    </svg>
+</div>
+
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.5: LP, POMDP and Reward Shaping                 -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-5" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-cyan-600">📊</span>
+                <span>תרשים 10.5: הרחבות מתקדמות – תכנות ליניארי (LP), מרחב אמונות (POMDP) ו-Reward Shaping</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">מידול אילוצים קשיחים, תצפית חלקית ומשפט שימור המדיניות האופטימלית עם פונקציית פוטנציאל Φ</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold border border-cyan-200/60">הרחבות MDP</span>
+    </div>
+
+    <svg viewBox="0 0 900 340" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="lpGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0fdfa"/>
+                <stop offset="100%" stop-color="#ccfbf1"/>
+            </linearGradient>
+            <linearGradient id="pomdpGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+            <linearGradient id="shapingGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <filter id="shadow105" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+            </filter>
+        </defs>
+
+        <!-- Column 1: Linear Programming (LP) Formulation -->
+        <rect x="30" y="25" width="265" height="290" rx="16" fill="url(#lpGrad105)" stroke="#0d9488" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="45" y="40" width="235" height="30" rx="6" fill="#0f766e"/>
+        <text x="162" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">תכנות ליניארי (LP Formulation)</text>
+        <text x="162" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#134e4a">מציאת ערכים כבעיית אופטימיזציה:</text>
+        <rect x="45" y="105" width="235" height="70" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+        <text x="162" y="125" text-anchor="middle" font-size="11" font-family="monospace" font-weight="bold" fill="#0f766e">min_{V} ∑_{s} V(s)</text>
+        <text x="162" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">s.t. לכל s ∈ S ולכל a ∈ A:</text>
+        <text x="162" y="163" text-anchor="middle" font-size="10" font-family="monospace" fill="#0f766e">V(s) ≥ R(s,a) + γ ∑_{s'} T·V(s')</text>
+        <text x="162" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#134e4a">יתרונות מרכזיים:</text>
+        <text x="50" y="218" font-size="10" fill="#334155">• פתרון מדויק בזמן פולינומי.</text>
+        <text x="50" y="238" font-size="10" fill="#334155">• <strong>Constrained MDP:</strong> הוספת אילוצי תקציב, סוללה ובטיחות שאינם נתמכים ב-VI/PI.</text>
+        <text x="50" y="268" font-size="10" fill="#334155">• שוויון יחיד במצב האופטימלי: V*(s).</text>
+        <rect x="45" y="280" width="235" height="24" rx="6" fill="#134e4a"/>
+        <text x="162" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#ccfbf1">סיבוכיות פולינומית ב-|S| ו-|A|</text>
+
+        <!-- Column 2: POMDP & Belief States -->
+        <rect x="315" y="25" width="265" height="290" rx="16" fill="url(#pomdpGrad105)" stroke="#2563eb" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="330" y="40" width="235" height="30" rx="6" fill="#1e40af"/>
+        <text x="447" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">תצפית חלקית (POMDP)</text>
+        <text x="447" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">המעבר מ-s למצב אמונה b(s):</text>
+        <rect x="330" y="105" width="235" height="70" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text x="447" y="125" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">התפלגות אמונות על פני המצבים:</text>
+        <text x="447" y="143" text-anchor="middle" font-size="11" font-family="monospace" fill="#1e40af">b(s) = P(s_t = s | היסטוריה)</text>
+        <text x="447" y="163" text-anchor="middle" font-size="9" font-family="monospace" fill="#2563eb">b'(s') ∝ O(o|s',a) ∑_s T·b(s)</text>
+        <text x="447" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">אתגרי חישוב:</text>
+        <text x="335" y="218" font-size="10" fill="#334155">• הסביבה המקורית דיסקרטית, אך מרחב האמונות <strong>רציף לחלוטין</strong> (Simplex).</text>
+        <text x="335" y="248" font-size="10" fill="#334155">• פתרון אופטימלי שייך ל-<strong>PSPACE-hard</strong>.</text>
+        <text x="335" y="268" font-size="10" fill="#334155">• פונקציית הערך היא קמורה למקוטעין (PWLC).</text>
+        <rect x="330" y="280" width="235" height="24" rx="6" fill="#1e3a8a"/>
+        <text x="447" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#dbeafe">חישוב מדויק הוא PSPACE-hard</text>
+
+        <!-- Column 3: Reward Shaping (Ng et al. 1999) -->
+        <rect x="600" y="25" width="270" height="290" rx="16" fill="url(#shapingGrad105)" stroke="#d97706" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="615" y="40" width="240" height="30" rx="6" fill="#b45309"/>
+        <text x="735" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">עיצוב תגמולים (Reward Shaping)</text>
+        <text x="735" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">משפט שימור המדיניות האופטימלית:</text>
+        <rect x="615" y="105" width="240" height="70" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="735" y="125" text-anchor="middle" font-size="11" font-family="monospace" font-weight="black" fill="#b45309">F(s, a, s') = γ Φ(s') - Φ(s)</text>
+        <text x="735" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">פונקציית פוטנציאל Φ(s) לכל מצב</text>
+        <text x="735" y="163" text-anchor="middle" font-size="9" font-family="monospace" fill="#78350f">R'(s,a,s') = R(s,a,s') + F</text>
+        <text x="735" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">עקרון הביטול הטלסקופי:</text>
+        <text x="620" y="218" font-size="10" fill="#334155">• הסכום לאורך מסלול מתבטל ברובו:</text>
+        <text x="735" y="235" text-anchor="middle" font-size="9" font-family="monospace" fill="#92400e">∑ γ^t F = -Φ(s_0) + γ^T Φ(s_T)</text>
+        <text x="620" y="255" font-size="10" fill="#334155">• <strong>מובטח מתמטית:</strong> המדיניות האופטימלית תחת R' זהה ב-100% ל-π* המקורית!</text>
+        <rect x="615" y="280" width="240" height="24" rx="6" fill="#92400e"/>
+        <text x="735" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#fef3c7">π* נשמרת ללא שינוי (Invariance)</text>
+    </svg>
+</div>
+
+<!-- ============================================================== -->
+<!-- SVG DIAGRAM 10.6: Global Ecosystem Map                         -->
+<!-- ============================================================== -->
+<div id="svg-diagram-tab-6" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600">📊</span>
+                <span>תרשים 10.6: מפת האקוסיסטם הכוללת – מקבלת החלטות תחת מודל (MDP) ללמידת חיזוק (RL)</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">הקשר האבולוציוני בין חיפוש קלאסי, רשתות בייסיאניות, תכנון דינמי ולמידת Q-Learning מודרנית</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/60">אקוסיסטם הבינה המלאכותית</span>
+    </div>
+
+    <svg viewBox="0 0 900 330" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="block1Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="block2Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+            <linearGradient id="block3Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="100%" stop-color="#f3e8ff"/>
+            </linearGradient>
+            <linearGradient id="block4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#d1fae5"/>
+            </linearGradient>
+            <marker id="arrowEco" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+        </defs>
+
+        <!-- Block 1: Classical Search (Chapters 2-4) -->
+        <rect x="20" y="40" width="190" height="240" rx="14" fill="url(#block1Grad)" stroke="#94a3b8" stroke-width="1.5"/>
+        <rect x="35" y="55" width="160" height="28" rx="6" fill="#475569"/>
+        <text x="115" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">חיפוש קלאסי (פרקים 2–4)</text>
+        <text x="115" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">עולם דטרמיניסטי מלא</text>
+        <text x="30" y="130" font-size="10" fill="#334155">• פעולה a תמיד מצליחה ב-100%.</text>
+        <text x="30" y="150" font-size="10" fill="#334155">• פתרון: <strong>רצף פעולות קשיח</strong> (a₁, a₂, ...).</text>
+        <text x="30" y="170" font-size="10" fill="#334155">• אלגוריתמים: BFS, DFS, *A.</text>
+        <text x="30" y="190" font-size="10" fill="#334155">• מגבלה: חוסר יכולת להתמודד עם רעש, החלקה או שינוי בלתי צפוי.</text>
+        <rect x="35" y="240" width="160" height="24" rx="6" fill="#e2e8f0"/>
+        <text x="115" y="256" text-anchor="middle" font-size="9" font-weight="bold" fill="#475569">Planning (Deterministic)</text>
+
+        <!-- Arrow 1 -> 2 -->
+        <path d="M 210 160 L 235 160" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+
+        <!-- Block 2: Probabilistic Inference (Chapters 8-9) -->
+        <rect x="245" y="40" width="190" height="240" rx="14" fill="url(#block2Grad)" stroke="#3b82f6" stroke-width="1.5"/>
+        <rect x="260" y="55" width="160" height="28" rx="6" fill="#1d4ed8"/>
+        <text x="340" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">רשתות בייסיאניות (8–9)</text>
+        <text x="340" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">כימות אי-ודאות פסיבי</text>
+        <text x="255" y="130" font-size="10" fill="#334155">• מידול תלויות מותנות ב-DAG.</text>
+        <text x="255" y="150" font-size="10" fill="#334155">• הסקה: חישוב P(Q | e).</text>
+        <text x="255" y="170" font-size="10" fill="#334155">• אלגוריתמים: VE, Junction Tree.</text>
+        <text x="255" y="190" font-size="10" fill="#334155">• הסוכן הוא <strong>צופה בלבד</strong>: הוא אינו מקבל החלטות ואינו פועל בעולם.</text>
+        <rect x="260" y="240" width="160" height="24" rx="6" fill="#bfdbfe"/>
+        <text x="340" y="256" text-anchor="middle" font-size="9" font-weight="bold" fill="#1e40af">Passive Belief Updating</text>
+
+        <!-- Arrow 2 -> 3 -->
+        <path d="M 435 160 L 460 160" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+
+        <!-- Block 3: MDP (Chapter 10) -->
+        <rect x="470" y="25" width="200" height="270" rx="16" fill="url(#block3Grad)" stroke="#9333ea" stroke-width="2.5"/>
+        <rect x="485" y="40" width="170" height="30" rx="6" fill="#7e22ce"/>
+        <text x="570" y="60" text-anchor="middle" font-size="12" font-weight="black" fill="#ffffff">פרק 10: תהליכי MDP</text>
+        <text x="570" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#581c87">קבלת החלטות תחת מודל</text>
+        <text x="480" y="115" font-size="10" fill="#334155">• <strong>העולם סטוכסטי:</strong> T(s,a,s') ו-R(s,a).</text>
+        <text x="480" y="135" font-size="10" fill="#334155">• <strong>פתרון:</strong> מדיניות כוללת π*(s).</text>
+        <text x="480" y="155" font-size="10" fill="#334155">• משוואות בלמן, VI, PI, LP.</text>
+        <text x="480" y="175" font-size="10" fill="#334155">• הנחת היסוד: <strong>המודל ידוע מראש!</strong></text>
+        <text x="480" y="195" font-size="10" fill="#334155">(הסוכן מכיר את כל טבלאות T ו-R).</text>
+        <rect x="485" y="250" width="170" height="26" rx="6" fill="#7e22ce"/>
+        <text x="570" y="267" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">Model-Based Planning</text>
+
+        <!-- Arrow 3 -> 4 -->
+        <path d="M 670 160 L 695 160" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowEco)"/>
+
+        <!-- Block 4: Reinforcement Learning (Chapter 11) -->
+        <rect x="705" y="40" width="180" height="240" rx="14" fill="url(#block4Grad)" stroke="#059669" stroke-width="2"/>
+        <rect x="720" y="55" width="150" height="28" rx="6" fill="#047857"/>
+        <text x="795" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">למידת חיזוק (פרק 11)</text>
+        <text x="795" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#065f46">למידה ללא מודל (RL)</text>
+        <text x="715" y="130" font-size="10" fill="#334155">• המודל <strong>בלתי ידוע!</strong></text>
+        <text x="715" y="150" font-size="10" fill="#334155">• T ו-R אינם נתונים מראש.</text>
+        <text x="715" y="170" font-size="10" fill="#334155">• למידה מניסיון וטעייה (Trial & Error).</text>
+        <text x="715" y="190" font-size="10" fill="#334155">• אלגוריתמים: Q-Learning, SARSA.</text>
+        <text x="715" y="210" font-size="10" fill="#334155">• פונקציות קירוב ורשתות עמוקות (DQN).</text>
+        <rect x="720" y="240" width="150" height="24" rx="6" fill="#059669"/>
+        <text x="795" y="256" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff">Model-Free Learning</text>
+    </svg>
+</div>

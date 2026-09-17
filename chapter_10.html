@@ -563,7 +563,7 @@
     </script>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased flex min-h-screen">
+<body class="text-slate-800 bg-slate-50 flex h-screen overflow-hidden antialiased">
 
     <!-- Sidebar Toggle Flap Button -->
     <button id="sidebar-toggle-btn" onclick="toggleSidebar()" title="הסתר/הצג תפריט ניווט">
@@ -573,7 +573,7 @@
     </button>
 
     <!-- Sidebar Drawer Navigation -->
-    <aside class="sidebar-animated-mesh w-80 text-stone-700 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-amber-200/80 relative overflow-hidden">
+    <aside id="sidebar" class="sidebar-animated-mesh w-80 text-stone-700 flex flex-col h-full shadow-2xl z-20 flex-shrink-0 border-l border-amber-200/80 relative overflow-hidden transition-all duration-300">
         <!-- Ambient Silver Waves Shimmer Layer (Inspired by 'Other Courses' button) -->
         <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-30 z-0"></div>
         <div class="relative z-10 p-4 border-b border-amber-200/70 bg-white/45 backdrop-blur-md">
@@ -638,7 +638,11 @@
                     title="שאלות ותרגול יחידה tab-5">
                     ❓
                 </button>
-            </div>            <!-- tab-6 -->
+            </div>
+
+            <div class="nav-group-title">סיכום ואינדקס מושגים</div>
+
+            <!-- tab-6 -->
             <div class="relative group/nav mb-1">
                 <button onclick="showTab('tab-6')" id="btn-tab-6" class="nav-btn">
                     <span>🏆 10.6 סיכום מאסטר וצ'יט-שיט לבחינה</span>
@@ -674,7 +678,7 @@
     </aside>
 
     <!-- Main Content Area -->
-    <main class="flex-1 overflow-y-auto p-4 md:p-10 min-h-screen">
+    <main id="main-content" class="flex-1 overflow-y-auto scroll-smooth bg-slate-50 relative h-full p-4 md:p-8 lg:p-12">
         <div class="max-w-5xl mx-auto space-y-12">
 
             <!-- ============================================================== -->
@@ -698,6 +702,126 @@
                         </p>
                     </div>
                 </div>
+
+<div id="pedagogy-box-tab-1">
+    <!-- Intro & Depth Box: Tab 10.1 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-8 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: המעבר מחיפוש עיוור לקבלת החלטות תחת אי-ודאות סטוכסטית</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            ברוכים הבאים לפרק 10! עד כה בקורס פגשנו שתי משפחות של בעיות: בעולם החיפוש הקלאסי (פרקים 2–4), הסביבה הייתה <strong>דטרמיניסטית לחלוטין</strong> — פקודת "סע ישר" הבטיחה הגעה מדויקת ליעד, והפתרון היה רצף פעולות קשיח. בפרקים 8–9 למדנו לכמת אי-ודאות באמצעות רשתות בייסיאניות, אך הסוכן שם היה <em>צופה פסיבי</em> שרק עדכן את אמונותיו. <strong>בפרק 10 מתרחשת המהפכה האמיתית:</strong> אנו מחברים בין יכולת הפעולה לבין אי-הוודאות הסטוכסטית! הסוכן פועל בעולם שבו פעולותיו עלולות להיכשל (החלקה, רוח, תקלות), ולכן פתרון הבעיה איננו מסלול פעולות חד-פעמי, אלא <strong>מדיניות כוללת ($\pi$)</strong> — ספר חוקים שלם המגדיר לסוכן מה לעשות בכל מצב ומצב בעולם, גם אם הוא נזרק למקום בלתי צפוי.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: נהיגה בכביש מכוסה קרח תחת רוח סערה</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            דמיינו שאתם נוהגים ברכב על כביש חלקלק ומכוסה קרח. אם תתכננו מראש בבית: "אסע 100 מטר ישר, אפנה 90 מעלות ימינה ואז אאיץ", תמצאו את עצמכם בתעלה כבר בפנייה הראשונה! מדוע? כי הגלגלים יחליקו והרוח תסחוף אתכם. במקום תוכנית עיוורת, נהג מיומן מחזיק בראש <strong>מדיניות (Policy)</strong>: "אם אני מרגיש שהרכב סוטה ימינה — אפנה את ההגה שמאלה; אם הגלגלים ננעלים — אשחרר את הבלם". תהליך החלטה מרקובי (MDP) פועל בדיוק כך: הוא בונה לסוכן מפת תגובות אופטימלית לכל משבצת בעולם, תוך שקלול הסיכויים להחלקה והתגמולים לאורך הדרך.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 10.2 PEDAGOGICAL BOXES                                     -->
+<!-- ============================================================== -->
+
+<div id="svg-diagram-tab-1" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600">📊</span>
+                <span>תרשים 10.1: האנטומיה המבנית של מעגל קבלת החלטות מרקובי (MDP Cycle)</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">זרימת המידע, מודל המעברים הסטוכסטי $T(s,a,s')$, פונקציית התגמול $R$ ומנגנון ההיוון $\gamma$</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/60">מודל פורמלי</span>
+    </div>
+
+    <svg viewBox="0 0 900 320" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="agentGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+            <linearGradient id="envGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <linearGradient id="transGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <linearGradient id="rewardGrad101" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#d1fae5"/>
+            </linearGradient>
+            <filter id="shadow101" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.1"/>
+            </filter>
+            <marker id="arrow101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+            <marker id="arrowAmber101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+            <marker id="arrowGreen101" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+            </marker>
+        </defs>
+
+        <!-- Agent Box (Top Left) -->
+        <rect x="50" y="40" width="260" height="110" rx="16" fill="url(#agentGrad101)" stroke="#3b82f6" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="180" y="70" text-anchor="middle" font-weight="900" font-size="16" fill="#1e3a8a">הסוכן התבוני (Agent)</text>
+        <text x="180" y="95" text-anchor="middle" font-size="12" fill="#1d4ed8">מחזיק מדיניות: a = π(s)</text>
+        <text x="180" y="118" text-anchor="middle" font-size="11" fill="#475569">מטרה: מקסום תוחלת תגמול מהוון</text>
+
+        <!-- Action Arrow: Agent -> Stochastic Transitions -->
+        <path d="M 310 95 L 430 95" fill="none" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrow101)"/>
+        <rect x="330" y="70" width="80" height="24" rx="6" fill="#2563eb"/>
+        <text x="370" y="86" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">פעולה a ∈ A</text>
+
+        <!-- Stochastic Transition Distribution Box (Center) -->
+        <rect x="440" y="30" width="220" height="130" rx="16" fill="url(#transGrad101)" stroke="#d97706" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="550" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#92400e">מודל מעברים סטוכסטי T</text>
+        <text x="550" y="80" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="#b45309">P(s' | s, a) = T(s, a, s')</text>
+        <line x1="460" y1="92" x2="640" y2="92" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="550" y="110" text-anchor="middle" font-size="11" fill="#78350f">תכונת מרקוב המקומית:</text>
+        <text x="550" y="128" text-anchor="middle" font-size="10" fill="#92400e">P(s_{t+1}|s_t, a_t, s_{t-1}...) = P(s_{t+1}|s_t, a_t)</text>
+        <text x="550" y="146" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">חובת סכימה: ∑_{s'} T(s,a,s') = 1</text>
+
+        <!-- Environment / Next State Box (Right) -->
+        <rect x="710" y="40" width="150" height="110" rx="16" fill="url(#envGrad101)" stroke="#64748b" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="785" y="70" text-anchor="middle" font-weight="900" font-size="15" fill="#0f172a">הסביבה (Env)</text>
+        <text x="785" y="95" text-anchor="middle" font-size="12" fill="#334155">מצב חדש נדגם:</text>
+        <text x="785" y="120" text-anchor="middle" font-size="14" font-weight="bold" fill="#2563eb">s' ∈ S</text>
+
+        <!-- Transition -> Environment Arrow -->
+        <path d="M 660 95 L 700 95" fill="none" stroke="#d97706" stroke-width="3" marker-end="url(#arrowAmber101)"/>
+
+        <!-- Feedback Loops (Bottom Half) -->
+        <!-- Reward Feedback Arrow (Green): Env -> Reward Box -> Agent -->
+        <rect x="440" y="200" width="220" height="85" rx="14" fill="url(#rewardGrad101)" stroke="#059669" stroke-width="2" filter="url(#shadow101)"/>
+        <text x="550" y="225" text-anchor="middle" font-weight="900" font-size="13" fill="#065f46">פונקציית תגמול והיוון</text>
+        <text x="550" y="248" text-anchor="middle" font-size="12" font-family="monospace" font-weight="bold" fill="#047857">R(s, a, s') + פקטור γ ∈ [0, 1)</text>
+        <text x="550" y="268" text-anchor="middle" font-size="10" fill="#064e3b">U = ∑_{t=0}^∞ γ^t R_t ≤ R_{max} / (1-γ)</text>
+
+        <!-- Curve: Env to Reward -->
+        <path d="M 785 150 L 785 242 L 670 242" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowGreen101)"/>
+
+        <!-- Curve: Reward & State Feedback to Agent -->
+        <path d="M 440 242 L 180 242 L 180 160" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow101)"/>
+        <rect x="230" y="225" width="140" height="34" rx="8" fill="#1e293b"/>
+        <text x="300" y="242" text-anchor="middle" font-size="10" font-weight="bold" fill="#93c5fd">משוב לסוכן בזמן t+1:</text>
+        <text x="300" y="254" text-anchor="middle" font-size="9" fill="#e2e8f0">מצב s' ותגמול מיידי r</text>
+    </svg>
+</div>
+
 
                 <!-- 1. Motivation & Context Card -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -957,6 +1081,147 @@
                     </div>
                 </div>
 
+<div id="pedagogy-box-tab-2">
+    <!-- Intro & Depth Box: Tab 10.2 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-indigo-50/95 via-purple-50/80 to-slate-50 border border-indigo-200/90 shadow-xs mb-8 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-indigo-950">להבין את האינטואיציה שמאחורי הקלעים: הקסם הרקורסיבי של משוואות בלמן</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            ריצ'רד בלמן, מגדולי המתמטיקאים של המאה ה-20, טבע את <strong>עקרון האופטימליות</strong>: מדיניות אופטימלית מתאפיינת בכך שללא קשר למצב ההתחלתי ולפעולה הראשונה, הפעולות הנותרות חייבות להוות מדיניות אופטימלית ביחס למצב שנוצר! משוואות בלמן אינן "סתם נוסחאות" — הן תנאי שיווי משקל מתמטי אלגנטי הקושר בין ההווה לעתיד: <em>הערך של מצב נוכחי שווה לתגמול המיידי שמקבלים בו, ועוד תוחלת הערך המהוון של המצבים שאליהם נגיע בעתיד</em>. ביחידה זו נלמד להבחין בין ערך מצב $V(s)$ לבין ערך צמד מצב-פעולה $Q(s, a)$, ונראה כיצד משוואת בלמן הופכת מבוך אינסופי למערכת משוואות פתירה.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: שמאי הנדל"ן וערך הבתים בשכונה</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            כיצד שמאי קובע מה שווה דירה בבניין? שווי הדירה ($V(s)$) אינו תלוי רק בנוחות המיידית שהיא מעניקה היום ($R(s)$), אלא בערך העתידי של השכונה סביבה! אם ליד הבניין בונים תחנת רכבת קלה או מרכז קניות, שווי הדירה נוסק כי העתיד הצפוי ממנה מזהיר. לעומת זאת, ערך פעולה $Q(s, a)$ הוא כמו לשאול: "מה יקרה אם אשפץ את המטבח ($a_1$) מול מה יקרה אם אוסיף מרפסת ($a_2$)?" השמאי מחשב את שווי הדירה כתוחלת השווי של כל האפשרויות, והסוכן החכם בוחר תמיד את השיפוץ שממקסם את הערך הכולל ($V^*(s) = \max_a Q^*(s, a)$).
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 10.3 PEDAGOGICAL BOXES                                     -->
+<!-- ============================================================== -->
+
+<div id="svg-diagram-tab-2" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-indigo-600">📊</span>
+                <span>תרשים 10.2: עץ הגיבוי של בלמן (Bellman Backup Tree) – פירוק ערכי V ו-Q</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">הקשר הרקורסיבי בין בחירת המקסימום של הסוכן לבין שקלול התוחלת הסטוכסטית של הטבע</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold border border-indigo-200/60">עץ בלמן</span>
+    </div>
+
+    <svg viewBox="0 0 900 360" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="stateGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+            </linearGradient>
+            <linearGradient id="qGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+            </linearGradient>
+            <linearGradient id="nextGrad102" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#047857"/>
+            </linearGradient>
+            <filter id="shadow102" x="-10%" y="-10%" width="120%" height="120%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.15"/>
+            </filter>
+        </defs>
+
+        <!-- Root Node: State s (Circle) -->
+        <circle cx="450" cy="45" r="32" fill="url(#stateGrad102)" filter="url(#shadow102)"/>
+        <text x="450" y="42" text-anchor="middle" font-size="16" font-weight="900" fill="#ffffff">s</text>
+        <text x="450" y="58" text-anchor="middle" font-size="10" fill="#bfdbfe">V*(s)</text>
+
+        <!-- Annotation Left of Root: Max Operator -->
+        <rect x="180" y="25" width="210" height="42" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="285" y="43" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">בחירת מקסימום ע"י הסוכן:</text>
+        <text x="285" y="58" text-anchor="middle" font-size="11" font-family="monospace" fill="#1d4ed8">V*(s) = max_a Q*(s, a)</text>
+
+        <!-- Edges to Q-States -->
+        <line x1="428" y1="70" x2="260" y2="140" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="450" y1="77" x2="450" y2="140" stroke="#64748b" stroke-width="2.5"/>
+        <line x1="472" y1="70" x2="640" y2="140" stroke="#64748b" stroke-width="2.5"/>
+
+        <!-- Action Labels on Edges -->
+        <rect x="310" y="90" width="55" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="337" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = צפון</text>
+
+        <rect x="425" y="95" width="50" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="450" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = מזרח</text>
+
+        <rect x="535" y="90" width="55" height="22" rx="5" fill="#e2e8f0"/>
+        <text x="562" y="105" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">a = דרום</text>
+
+        <!-- Q-Nodes (Squares/Rectangles) -->
+        <!-- Q-Node 1 (Left) -->
+        <rect x="215" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="260" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, צפון)</text>
+        <text x="260" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Q-Node 2 (Center) -->
+        <rect x="405" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="450" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, מזרח)</text>
+        <text x="450" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Q-Node 3 (Right) -->
+        <rect x="595" y="140" width="90" height="42" rx="8" fill="url(#qGrad102)" filter="url(#shadow102)"/>
+        <text x="640" y="158" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">Q*(s, דרום)</text>
+        <text x="640" y="173" text-anchor="middle" font-size="9" fill="#fef3c7">(Q-state)</text>
+
+        <!-- Explaining Q-State Formula (Right Annotation) -->
+        <rect x="710" y="130" width="175" height="55" rx="8" fill="#fffbeb" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="797" y="148" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">שקלול תוחלת הטבע:</text>
+        <text x="797" y="165" text-anchor="middle" font-size="9" font-family="monospace" fill="#b45309">Q*(s,a) = R + γ ∑ T V*</text>
+        <text x="797" y="178" text-anchor="middle" font-size="8" fill="#78350f">הגרלת מצב לפי T(s,a,s')</text>
+
+        <!-- Edges from Q-Node 1 to Stochastic Next States -->
+        <line x1="230" y1="182" x2="130" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
+        <line x1="260" y1="182" x2="260" y2="250" stroke="#94a3b8" stroke-width="2"/>
+        <line x1="290" y1="182" x2="390" y2="250" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3"/>
+
+        <!-- Probabilities on Next State Branches -->
+        <text x="175" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#d97706">T=0.1 (שמאלה)</text>
+        <text x="280" y="218" text-anchor="middle" font-size="10" font-weight="bold" fill="#15803d">T=0.8 (ישר)</text>
+        <text x="360" y="210" text-anchor="middle" font-size="10" font-weight="bold" fill="#d97706">T=0.1 (ימינה)</text>
+
+        <!-- Next State Circles (s') -->
+        <!-- s'_1 (Slip Left) -->
+        <circle cx="130" cy="275" r="25" fill="url(#nextGrad102)" filter="url(#shadow102)"/>
+        <text x="130" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">s'_1</text>
+        <text x="130" y="287" text-anchor="middle" font-size="8" fill="#d1fae5">V*(s'_1)</text>
+
+        <!-- s'_2 (Success Straight) -->
+        <circle cx="260" cy="275" r="28" fill="url(#nextGrad102)" stroke="#10b981" stroke-width="3" filter="url(#shadow102)"/>
+        <text x="260" y="272" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">s'_2</text>
+        <text x="260" y="288" text-anchor="middle" font-size="9" font-weight="bold" fill="#d1fae5">V*(s'_2)</text>
+
+        <!-- s'_3 (Slip Right) -->
+        <circle cx="390" cy="275" r="25" fill="url(#nextGrad102)" filter="url(#shadow102)"/>
+        <text x="390" y="273" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">s'_3</text>
+        <text x="390" y="287" text-anchor="middle" font-size="8" fill="#d1fae5">V*(s'_3)</text>
+
+        <!-- Bottom Legend Card -->
+        <rect x="470" y="235" width="415" height="75" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <text x="677" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f172a">משוואת בלמן המלאה לאופטימליות (Bellman Optimality Equation):</text>
+        <text x="677" y="275" text-anchor="middle" font-size="13" font-weight="black" font-family="monospace" fill="#1e3a8a">V*(s) = max_{a} [ R(s,a) + γ ∑_{s'} T(s,a,s') · V*(s') ]</text>
+        <text x="677" y="295" text-anchor="middle" font-size="10" fill="#475569">שילוב צומת הסוכן (Max) עם צומת הטבע (Expectation) מייצר רקורסיה מושלמת</text>
+    </svg>
+</div>
+
+
                 <!-- 1. Policy Concept -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -1193,6 +1458,141 @@
                         </p>
                     </div>
                 </div>
+
+<div id="pedagogy-box-tab-3">
+    <!-- Intro & Depth Box: Tab 10.3 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-emerald-50/95 via-teal-50/80 to-slate-50 border border-emerald-200/90 shadow-xs mb-8 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-emerald-950">להבין את האינטואיציה שמאחורי הקלעים: הקרב הקלאסי בין איטרציית ערך (VI) לאיטרציית מדיניות (PI)</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            לאחר שניסחנו את משוואות בלמן, אנו נתקלים בבעיה חישובית: בנוכחות אופרטור ה-$\max$, משוואות בלמן האופטימליות אינן ליניאריות, ולכן לא ניתן לפתור אותן באמצעות אלגברה ליניארית פשוטה. כאן נכנסים שני האלגוריתמים המרכזיים של תכנון דינמי: <strong>איטרציית ערך (Value Iteration)</strong> הפועלת על המספרים ומעדכנת את הערכים צעד אחר צעד עד שהם מתכנסים מתמטית בזכות עקרון ההעתקה המכווצת (Contraction Mapping); ו<strong>איטרציית מדיניות (Policy Iteration)</strong> הפועלת ישירות במרחב המדיניות, מעריכה מדיניות קבועה בעזרת מערכת משוואות ליניאריות, ומשפרת אותה בצעדי ענק. ביחידה זו ננתח את ההוכחות הפורמליות, תנאי העצירה והפשרות ההנדסיות ביניהם.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: גילוף פסל עץ מול החלפת הרכב ואסטרטגיה שלמה</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            דמיינו שני אמנים: הראשון (Value Iteration) מגלף פסל עץ בעדינות אין-קץ. בכל סיבוב הוא משייף מילימטר מכל צד. הוא מתקרב לפסל המושלם באופן רציף ואיטי, ולעולם אינו קופץ בבת אחת. האמן השני (Policy Iteration) הוא מאמן כדורגל: במקום להתלבט על כל מסירה, הוא מגבש מערך טקטי שלם (מדיניות). הוא בוחן את ביצועי המערך (Evaluation), מזהה את השחקן החלש, ומחליף מערך שלם (Improvement). מכיוון שיש רק מספר סופי של מערכים אפשריים ($|A|^{|S|}$) וכל מערך חדש טוב מקודמו, המאמן מגיע לאסטרטגיה המנצחת תוך 3 עד 5 משחקים בלבד!
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 10.4 PEDAGOGICAL BOXES                                     -->
+<!-- ============================================================== -->
+
+<div id="svg-diagram-tab-3" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-emerald-600">📊</span>
+                <span>תרשים 10.3: השוואת זרימת העבודה – איטרציית ערך (VI) מול איטרציית מדיניות (PI)</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">התכנסות רציפה במרחב הערכים מול מחזור הערכה ושיפור במרחב המדיניות הדיסקרטי</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60">השוואת אלגוריתמים</span>
+    </div>
+
+    <svg viewBox="0 0 900 350" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="viGrad103" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="piGrad103" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5f3ff"/>
+                <stop offset="100%" stop-color="#ddd6fe"/>
+            </linearGradient>
+            <marker id="arrow103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6"/>
+            </marker>
+            <marker id="arrowPurple103" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b5cf6"/>
+            </marker>
+        </defs>
+
+        <!-- Column 1: Value Iteration (Left Half) -->
+        <rect x="30" y="20" width="400" height="310" rx="16" fill="url(#viGrad103)" stroke="#3b82f6" stroke-width="2"/>
+        <rect x="50" y="35" width="360" height="34" rx="8" fill="#1e40af"/>
+        <text x="230" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#ffffff">Value Iteration (VI) – תנועה במרחב הערכים</text>
+
+        <!-- Step 1: Init V_0 -->
+        <rect x="60" y="85" width="340" height="40" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="230" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">1. אתחול ערכים התחלתי: V_0(s) = 0 לכל s</text>
+        <text x="230" y="117" text-anchor="middle" font-size="9" fill="#64748b">מרחב אינסופי רציף: ℝ^{|S|}</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 125 L 230 145" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 2: Bellman Update -->
+        <rect x="60" y="145" width="340" height="55" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+        <text x="230" y="165" text-anchor="middle" font-size="11" font-weight="black" fill="#1d4ed8">2. עדכון בלמן: V_{k+1}(s) = max_a [ R + γ ∑ T V_k ]</text>
+        <text x="230" y="182" text-anchor="middle" font-size="10" fill="#475569">עלות איטרציה זולה: O(|S|² · |A|) | כיווץ: ||B(V)-B(U)||_∞ ≤ γ ||V-U||_∞</text>
+        <text x="230" y="195" text-anchor="middle" font-size="9" fill="#2563eb">הוכחת התכנסות בטוחה לפי משפט נקודת השבת של בנך</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 200 L 230 220" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 3: Stopping Condition -->
+        <rect x="60" y="220" width="340" height="45" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="230" y="238" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">3. תנאי עצירה: ||V_{k+1} - V_k||_∞ < ε · (1-γ)/γ</text>
+        <text x="230" y="254" text-anchor="middle" font-size="9" fill="#059669">מבטיח שגיאת מקסימום סופית: ||V_{k+1} - V*||_∞ < ε</text>
+
+        <!-- Down Arrow -->
+        <path d="M 230 265 L 230 280" fill="none" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow103)"/>
+
+        <!-- Step 4: Extract Policy -->
+        <rect x="60" y="280" width="340" height="35" rx="8" fill="#1e293b"/>
+        <text x="230" y="297" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">4. גזירת מדיניות: π*(s) = argmax_a [ R + γ ∑ T V* ]</text>
+        <text x="230" y="309" text-anchor="middle" font-size="8" fill="#94a3b8">מתבצע פעם אחת בלבד בסוף התהליך</text>
+
+        <!-- Column 2: Policy Iteration (Right Half) -->
+        <rect x="470" y="20" width="400" height="310" rx="16" fill="url(#piGrad103)" stroke="#8b5cf6" stroke-width="2"/>
+        <rect x="490" y="35" width="360" height="34" rx="8" fill="#6d28d9"/>
+        <text x="670" y="58" text-anchor="middle" font-weight="900" font-size="14" fill="#ffffff">Policy Iteration (PI) – תנועה במרחב המדיניות</text>
+
+        <!-- Step 1: Init Policy -->
+        <rect x="500" y="85" width="340" height="40" rx="8" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+        <text x="670" y="103" text-anchor="middle" font-size="12" font-weight="bold" fill="#4c1d95">1. אתחול מדיניות שרירותית: π_0(s) לכל s</text>
+        <text x="670" y="117" text-anchor="middle" font-size="9" fill="#64748b">מרחב דיסקרטי וסופי: בדיוק |A|^{|S|} מדיניות אפשריות!</text>
+
+        <!-- Cycle Box (Steps 2 & 3) -->
+        <rect x="490" y="138" width="360" height="120" rx="12" fill="#fdf4ff" stroke="#a855f7" stroke-width="2"/>
+        <text x="670" y="156" text-anchor="middle" font-size="11" font-weight="black" fill="#7e22ce">מחזור האיטרציה (3 עד 5 סיבובים בלבד):</text>
+
+        <!-- Step 2a: Evaluation -->
+        <rect x="505" y="165" width="155" height="48" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.5"/>
+        <text x="582" y="183" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">א. Policy Evaluation</text>
+        <text x="582" y="196" text-anchor="middle" font-size="8" fill="#334155">פתרון |S| משוואות ליניאריות</text>
+        <text x="582" y="206" text-anchor="middle" font-size="8" font-family="monospace" fill="#7e22ce">V^π = (I - γT^π)⁻¹ R^π [O(|S|³)]</text>
+
+        <!-- Step 2b: Improvement -->
+        <rect x="680" y="165" width="155" height="48" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.5"/>
+        <text x="757" y="183" text-anchor="middle" font-size="10" font-weight="bold" fill="#6b21a8">ב. Policy Improvement</text>
+        <text x="757" y="196" text-anchor="middle" font-size="8" fill="#334155">עדכון חמדני לכל מצב:</text>
+        <text x="757" y="206" text-anchor="middle" font-size="8" font-family="monospace" fill="#7e22ce">π_{k+1}(s) = argmax_a Q^{π_k}</text>
+
+        <!-- Cycle Arrows -->
+        <path d="M 660 185 L 678 185" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple103)"/>
+        <path d="M 757 213 L 757 235 L 582 235 L 582 215" fill="none" stroke="#a855f7" stroke-width="2" marker-end="url(#arrowPurple103)"/>
+        <text x="670" y="247" text-anchor="middle" font-size="8" font-weight="bold" fill="#9333ea">חוזר חלילה כל עוד π_{k+1} ≠ π_k (מונוטוניות מובטחת!)</text>
+
+        <!-- Down Arrow from Cycle -->
+        <path d="M 670 258 L 670 275" fill="none" stroke="#8b5cf6" stroke-width="2.5" marker-end="url(#arrowPurple103)"/>
+
+        <!-- Final State -->
+        <rect x="500" y="275" width="340" height="42" rx="8" fill="#1e293b"/>
+        <text x="670" y="293" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff">3. תנאי עצירה: π_{k+1} = π_k (המדיניות יציבה!)</text>
+        <text x="670" y="308" text-anchor="middle" font-size="9" fill="#a7f3d0">מבטיח הגעה למדיניות האופטימלית המוחלטת π* ללא שגיאה!</text>
+    </svg>
+</div>
+
 
                 <!-- 1. Value Iteration Deep Dive -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1433,6 +1833,137 @@
                         </p>
                     </div>
                 </div>
+
+<div id="pedagogy-box-tab-4">
+    <!-- Intro & Depth Box: Tab 10.4 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/95 via-orange-50/80 to-slate-50 border border-amber-200/90 shadow-xs mb-8 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-amber-950">להבין את האינטואיציה שמאחורי הקלעים: מהלכה למעשה – עולם הרשת, מלכודות חישוב ושאלות מבחן</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            תיאוריה ללא תרגול מעשי היא עיוורת! במבחנים האקדמיים בנושא MDP, שאלות החישוב מתמקדות כמעט תמיד בתרחישים קונקרטיים: עולם הרשת (Gridworld) המפורסם של Russell & Norvig, מערכות מצבים דיסקרטיות עם פעולות מתחלפות (כמו סוכן הביטים Flip/Swap), ובחינת נקודות שוויון תחת פקטורי היוון משתנים ($\gamma$). ביחידה זו נפרק שלב-אחר-שלב 5 תרגילי מבחן מרכזיים, נחשב איטרציות ידניות במדויק, ונפתח את החוש ההנדסי לזיהוי מהיר של מלכודות חישוביות נפוצות (כגון התנגשות בקירות, בלבול בין ערך טרמינלי לערך מתמשך, והתנהגות תחת קנס צעד).
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: פקמן בסמטה צרה מעל בור אש – קנס צעד כ"מס נשימה"</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            תארו לעצמכם את פקמן הולך בסמטה: מימינו מונח יהלום ענק ($+1$), משמאלו בור לבה רותחת ($-1$), ובכל צעד יש רוח שעלולה להעיף אותו לבור בסיכוי $20\%$. אם כל צעד עולה לו קנס קטנטן של $-0.01$ ("מס נשימה"), פקמן יעדיף ללכת לאט ובזהירות, לעקוף את הבור מרחוק ולא להסתכן. אבל מה יקרה אם נעלה את קנס הצעד ל-$-2.0$? עכשיו כל שנייה של המתנה שורפת לו את כל התקציב! פקמן ירוץ בריצת אמוק ישר קדימה ליד הבור, ואפילו יקפוץ לתהום רק כדי לסיים את המשחק ולעצור את הדימום של הקנסות. פונקציית התגמול היא השפה שבה אנו מכתיבים לסוכן את אופיו!
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 10.5 PEDAGOGICAL BOXES                                     -->
+<!-- ============================================================== -->
+
+<div id="svg-diagram-tab-4" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-amber-600">📊</span>
+                <span>תרשים 10.4: עולם הרשת 3x3 – הסתברויות מעבר, קירות, תגמולים ומדיניות אופטימלית</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">הדגמת מודל הרעש הסטוכסטי (80% ישר, 10% לכל צד), התנגשות בקיר, ומדיניות הפקמן</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold border border-amber-200/60">תרגול Gridworld</span>
+    </div>
+
+    <svg viewBox="0 0 900 360" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="goalGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#dcfce7"/>
+                <stop offset="100%" stop-color="#86efac"/>
+            </linearGradient>
+            <linearGradient id="pitGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fee2e2"/>
+                <stop offset="100%" stop-color="#fca5a5"/>
+            </linearGradient>
+            <linearGradient id="wallGrad104" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#475569"/>
+                <stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <filter id="shadow104" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+            </filter>
+        </defs>
+
+        <!-- Grid 3x3 Background (Left Area: 300x300 at x=50, y=30) -->
+        <!-- Row 3 (Top): (1,3), (2,3), (3,3)=Goal +1 -->
+        <rect x="50" y="30" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="60" y="48" font-size="10" font-weight="bold" fill="#64748b">(1,3)</text>
+        <text x="95" y="80" text-anchor="middle" font-size="20" fill="#2563eb">→</text>
+        <text x="95" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.812</text>
+
+        <rect x="140" y="30" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="150" y="48" font-size="10" font-weight="bold" fill="#64748b">(2,3)</text>
+        <text x="185" y="80" text-anchor="middle" font-size="20" fill="#2563eb">→</text>
+        <text x="185" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.868</text>
+
+        <!-- Target Goal (+1) -->
+        <rect x="230" y="30" width="90" height="90" fill="url(#goalGrad104)" stroke="#16a34a" stroke-width="3"/>
+        <text x="240" y="48" font-size="10" font-weight="bold" fill="#166534">(3,3) Goal</text>
+        <text x="275" y="82" text-anchor="middle" font-size="24" font-weight="900" fill="#15803d">+1.0</text>
+        <text x="275" y="105" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534">טרמינלי (סיום)</text>
+
+        <!-- Row 2 (Middle): (1,2), (2,2)=Wall, (3,2)=Pit -1 -->
+        <rect x="50" y="120" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="60" y="138" font-size="10" font-weight="bold" fill="#64748b">(1,2)</text>
+        <text x="95" y="170" text-anchor="middle" font-size="20" fill="#2563eb">↑</text>
+        <text x="95" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.762</text>
+
+        <!-- Obstacle Wall (2,2) -->
+        <rect x="140" y="120" width="90" height="90" fill="url(#wallGrad104)" stroke="#0f172a" stroke-width="2"/>
+        <text x="185" y="165" text-anchor="middle" font-size="14" font-weight="bold" fill="#ffffff">קיר / חסום</text>
+        <text x="185" y="185" text-anchor="middle" font-size="10" fill="#94a3b8">(2,2)</text>
+
+        <!-- Pit (-1) -->
+        <rect x="230" y="120" width="90" height="90" fill="url(#pitGrad104)" stroke="#dc2626" stroke-width="3"/>
+        <text x="240" y="138" font-size="10" font-weight="bold" fill="#991b1b">(3,2) Pit</text>
+        <text x="275" y="172" text-anchor="middle" font-size="24" font-weight="900" fill="#b91c1c">-1.0</text>
+        <text x="275" y="195" text-anchor="middle" font-size="10" font-weight="bold" fill="#991b1b">מלכודת מוות</text>
+
+        <!-- Row 1 (Bottom): (1,1)=Start, (2,1), (3,1) -->
+        <rect x="50" y="210" width="90" height="90" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+        <text x="60" y="228" font-size="10" font-weight="bold" fill="#1d4ed8">(1,1) התחלה</text>
+        <text x="95" y="260" text-anchor="middle" font-size="20" fill="#2563eb">↑</text>
+        <text x="95" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.705</text>
+
+        <rect x="140" y="210" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="150" y="228" font-size="10" font-weight="bold" fill="#64748b">(2,1)</text>
+        <text x="185" y="260" text-anchor="middle" font-size="20" fill="#2563eb">←</text>
+        <text x="185" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.655</text>
+
+        <rect x="230" y="210" width="90" height="90" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+        <text x="240" y="228" font-size="10" font-weight="bold" fill="#64748b">(3,1)</text>
+        <text x="275" y="260" text-anchor="middle" font-size="20" fill="#2563eb">←</text>
+        <text x="275" y="285" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">U* = 0.388</text>
+
+        <!-- Right Explanation Cards (x=380 to 860) -->
+        <!-- Card 1: Noise Distribution -->
+        <rect x="370" y="30" width="490" height="135" rx="14" fill="#fefce8" stroke="#fde047" stroke-width="1.5" filter="url(#shadow104)"/>
+        <text x="390" y="55" font-size="13" font-weight="900" fill="#854d0e">🎯 מודל המעבר הסטוכסטי בעת פקודת "צפון" (North):</text>
+        <text x="390" y="78" font-size="12" fill="#713f12">• <strong>הסתברות 80% (0.8):</strong> הסוכן מצליח ונע קדימה צפונה לתא היעד.</text>
+        <text x="390" y="98" font-size="12" fill="#713f12">• <strong>הסתברות 10% (0.1):</strong> הסוכן מחליק 90° שמאלה (מערב).</text>
+        <text x="390" y="118" font-size="12" fill="#713f12">• <strong>הסתברות 10% (0.1):</strong> הסוכן מחליק 90° ימינה (מזרח).</text>
+        <text x="390" y="145" font-size="11" font-weight="bold" fill="#b45309">⚠️ כלל התנגשות בקיר: אם תא היעד הוא קיר או מחוץ ללוח, הסוכן נשאר במקומו!</text>
+
+        <!-- Card 2: Step Cost Impact -->
+        <rect x="370" y="180" width="490" height="140" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" filter="url(#shadow104)"/>
+        <text x="390" y="205" font-size="13" font-weight="900" fill="#0f172a">⚙️ השפעת קנס הצעד R(s) על אופי המדיניות (Policy Persona):</text>
+        <text x="390" y="228" font-size="11" fill="#334155">1. <strong>R(s) = -0.04 (קנס מתון):</strong> סוכן זהיר — עוקף את הבור בבטחה מסביב ומגיע ל-+1.</text>
+        <text x="390" y="248" font-size="11" fill="#334155">2. <strong>R(s) = -0.40 (קנס בינוני):</strong> סוכן נועז — לוקח סיכון של החלקה לבור כדי לקצר דרך.</text>
+        <text x="390" y="268" font-size="11" fill="#334155">3. <strong>R(s) = -2.00 (קנס חריף):</strong> סוכן אובדני — קופץ מיד לבור -1 כדי לסיים את סבל הקנסות!</text>
+        <text x="390" y="288" font-size="11" fill="#334155">4. <strong>R(s) > 0 (בונוס על כל צעד):</strong> סוכן עצלן — מסתובב לנצח במעגלים ולעולם לא יסיים.</text>
+        <text x="390" y="308" font-size="10" font-weight="bold" fill="#2563eb">מסקנה: פונקציית התגמול אינה רק ציון, אלא המצפן המכוון את אסטרטגיית הסוכן.</text>
+    </svg>
+</div>
+
 
                 <!-- Case Study 1: Pacman 3x3 Grid World -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
@@ -1784,6 +2315,116 @@
                     </div>
                 </div>
 
+<div id="pedagogy-box-tab-5">
+    <!-- Intro & Depth Box: Tab 10.5 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-cyan-50/95 via-blue-50/80 to-slate-50 border border-cyan-200/90 shadow-xs mb-8 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-cyan-950">להבין את האינטואיציה שמאחורי הקלעים: חזית המחקר – תכנות ליניארי, תצפית חלקית (POMDP) ועיצוב תגמולים</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            בעולם האמיתי, הנחות היסוד של ה-MDP הקלאסי עומדות בפני אתגרים כבדים: לעיתים הסוכן כפוף ל<strong>אילוצי בטיחות קשיחים</strong> (כגון הגבלת פליטת מזהמים או צריכת סוללה) שלא ניתן למדל בתגמול סקלרי בודד — וכאן נרתם ה<strong>תכנות הליניארי (Linear Programming)</strong> לפתרון מדויק בזמן פולינומי. בנוסף, לעיתים קרובות החיישנים מוגבלים והסוכן <strong>אינו יודע בוודאות באיזה מצב הוא נמצא</strong> — זוהי סביבת <strong>POMDP (Partially Observable MDP)</strong> שבה הסוכן מנהל התפלגות אמונות (Belief State). לבסוף, נחקור את עקרון ה-<strong>Reward Shaping</strong> של Ng et al., המוכיח כיצד ניתן לעזור לסוכן ללמוד מהר באמצעות תגמולי ביניים פוטנציאליים מבלי לעוות לעולם את המדיניות האופטימלית הסופית!
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: ניווט צוללת בערפל ומאלף הכלבים המעניק חטיפי ביניים</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            POMDP הוא כמו צוללת במעמקי האוקיינוס ללא חלונות: הקברניט אינו רואה את קרקעית הים ישירות, אלא מקבל מדי פעם צפצוף סונאר עמום (תצפית $o$). הוא מחזיק במחשב מפת הסתברויות ("יש $70\%$ סיכוי שאנו מעל שונית ו-$30\%$ שאנו במי מנוחות"). ומהו Reward Shaping? דמיינו שאתם מאלפים כלב להביא עיתון מהשער. אם תתנו לו חטיף רק כשהוא נכנס הביתה עם העיתון, הוא לעולם לא יבין מה אתם רוצים וייקח לו חודשים ללמוד. אך אם תתנו לו חטיף קטן בכל פעם שהוא מתקרב לשער, הוא ילמד במהירות שיא. חוק הפוטנציאל של בלמן מבטיח שהחטיפים לא יגרמו לכלב לרוץ הלוך-ושוב ליד השער בלי להביא את העיתון!
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 10.6 PEDAGOGICAL BOXES                                     -->
+<!-- ============================================================== -->
+
+<div id="svg-diagram-tab-5" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-slate-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-cyan-600">📊</span>
+                <span>תרשים 10.5: הרחבות מתקדמות – תכנות ליניארי (LP), מרחב אמונות (POMDP) ו-Reward Shaping</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">מידול אילוצים קשיחים, תצפית חלקית ומשפט שימור המדיניות האופטימלית עם פונקציית פוטנציאל Φ</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 text-xs font-bold border border-cyan-200/60">הרחבות MDP</span>
+    </div>
+
+    <svg viewBox="0 0 900 340" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="lpGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f0fdfa"/>
+                <stop offset="100%" stop-color="#ccfbf1"/>
+            </linearGradient>
+            <linearGradient id="pomdpGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#dbeafe"/>
+            </linearGradient>
+            <linearGradient id="shapingGrad105" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <filter id="shadow105" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity="0.1"/>
+            </filter>
+        </defs>
+
+        <!-- Column 1: Linear Programming (LP) Formulation -->
+        <rect x="30" y="25" width="265" height="290" rx="16" fill="url(#lpGrad105)" stroke="#0d9488" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="45" y="40" width="235" height="30" rx="6" fill="#0f766e"/>
+        <text x="162" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">תכנות ליניארי (LP Formulation)</text>
+        <text x="162" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#134e4a">מציאת ערכים כבעיית אופטימיזציה:</text>
+        <rect x="45" y="105" width="235" height="70" rx="8" fill="#ffffff" stroke="#99f6e4" stroke-width="1.5"/>
+        <text x="162" y="125" text-anchor="middle" font-size="11" font-family="monospace" font-weight="bold" fill="#0f766e">min_{V} ∑_{s} V(s)</text>
+        <text x="162" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">s.t. לכל s ∈ S ולכל a ∈ A:</text>
+        <text x="162" y="163" text-anchor="middle" font-size="10" font-family="monospace" fill="#0f766e">V(s) ≥ R(s,a) + γ ∑_{s'} T·V(s')</text>
+        <text x="162" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#134e4a">יתרונות מרכזיים:</text>
+        <text x="50" y="218" font-size="10" fill="#334155">• פתרון מדויק בזמן פולינומי.</text>
+        <text x="50" y="238" font-size="10" fill="#334155">• <strong>Constrained MDP:</strong> הוספת אילוצי תקציב, סוללה ובטיחות שאינם נתמכים ב-VI/PI.</text>
+        <text x="50" y="268" font-size="10" fill="#334155">• שוויון יחיד במצב האופטימלי: V*(s).</text>
+        <rect x="45" y="280" width="235" height="24" rx="6" fill="#134e4a"/>
+        <text x="162" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#ccfbf1">סיבוכיות פולינומית ב-|S| ו-|A|</text>
+
+        <!-- Column 2: POMDP & Belief States -->
+        <rect x="315" y="25" width="265" height="290" rx="16" fill="url(#pomdpGrad105)" stroke="#2563eb" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="330" y="40" width="235" height="30" rx="6" fill="#1e40af"/>
+        <text x="447" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">תצפית חלקית (POMDP)</text>
+        <text x="447" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">המעבר מ-s למצב אמונה b(s):</text>
+        <rect x="330" y="105" width="235" height="70" rx="8" fill="#ffffff" stroke="#bfdbfe" stroke-width="1.5"/>
+        <text x="447" y="125" text-anchor="middle" font-size="10" font-weight="bold" fill="#1d4ed8">התפלגות אמונות על פני המצבים:</text>
+        <text x="447" y="143" text-anchor="middle" font-size="11" font-family="monospace" fill="#1e40af">b(s) = P(s_t = s | היסטוריה)</text>
+        <text x="447" y="163" text-anchor="middle" font-size="9" font-family="monospace" fill="#2563eb">b'(s') ∝ O(o|s',a) ∑_s T·b(s)</text>
+        <text x="447" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e3a8a">אתגרי חישוב:</text>
+        <text x="335" y="218" font-size="10" fill="#334155">• הסביבה המקורית דיסקרטית, אך מרחב האמונות <strong>רציף לחלוטין</strong> (Simplex).</text>
+        <text x="335" y="248" font-size="10" fill="#334155">• פתרון אופטימלי שייך ל-<strong>PSPACE-hard</strong>.</text>
+        <text x="335" y="268" font-size="10" fill="#334155">• פונקציית הערך היא קמורה למקוטעין (PWLC).</text>
+        <rect x="330" y="280" width="235" height="24" rx="6" fill="#1e3a8a"/>
+        <text x="447" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#dbeafe">חישוב מדויק הוא PSPACE-hard</text>
+
+        <!-- Column 3: Reward Shaping (Ng et al. 1999) -->
+        <rect x="600" y="25" width="270" height="290" rx="16" fill="url(#shapingGrad105)" stroke="#d97706" stroke-width="2" filter="url(#shadow105)"/>
+        <rect x="615" y="40" width="240" height="30" rx="6" fill="#b45309"/>
+        <text x="735" y="60" text-anchor="middle" font-size="12" font-weight="900" fill="#ffffff">עיצוב תגמולים (Reward Shaping)</text>
+        <text x="735" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">משפט שימור המדיניות האופטימלית:</text>
+        <rect x="615" y="105" width="240" height="70" rx="8" fill="#ffffff" stroke="#fde68a" stroke-width="1.5"/>
+        <text x="735" y="125" text-anchor="middle" font-size="11" font-family="monospace" font-weight="black" fill="#b45309">F(s, a, s') = γ Φ(s') - Φ(s)</text>
+        <text x="735" y="145" text-anchor="middle" font-size="10" font-weight="bold" fill="#047857">פונקציית פוטנציאל Φ(s) לכל מצב</text>
+        <text x="735" y="163" text-anchor="middle" font-size="9" font-family="monospace" fill="#78350f">R'(s,a,s') = R(s,a,s') + F</text>
+        <text x="735" y="195" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">עקרון הביטול הטלסקופי:</text>
+        <text x="620" y="218" font-size="10" fill="#334155">• הסכום לאורך מסלול מתבטל ברובו:</text>
+        <text x="735" y="235" text-anchor="middle" font-size="9" font-family="monospace" fill="#92400e">∑ γ^t F = -Φ(s_0) + γ^T Φ(s_T)</text>
+        <text x="620" y="255" font-size="10" fill="#334155">• <strong>מובטח מתמטית:</strong> המדיניות האופטימלית תחת R' זהה ב-100% ל-π* המקורית!</text>
+        <rect x="615" y="280" width="240" height="24" rx="6" fill="#92400e"/>
+        <text x="735" y="296" text-anchor="middle" font-size="9" font-weight="bold" fill="#fef3c7">π* נשמרת ללא שינוי (Invariance)</text>
+    </svg>
+</div>
+
+
                 <!-- 1. Linear Programming for MDPs -->
                 <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
@@ -1967,206 +2608,331 @@
             <!-- TAB 10.6: סיכום מאסטר וצ'יט-שיט מקיף לבחינה                    -->
             <!-- ============================================================== -->
             <section id="tab-6" class="tab-content space-y-8 hidden">
-                <!-- Unit Header Card -->
-                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
-                    <div class="relative z-10 space-y-3">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                            <span>יחידת לימוד 10.6</span>
-                            <span>•</span>
-                            <span>צ'יט-שיט מאסטר וריכוז לקראת הבחינה</span>
-                        </div>
-                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
-                            סיכום מאסטר, מטריצת החלטה וצ'יט-שיט מקיף
-                        </h2>
-                        <p class="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed">
-                            ריכוז כלל הנוסחאות המתמטיות, מטריצת קבלת החלטות בין אלגוריתמים, 
-                            טבלה מסכמת של כל תוצאות התרגילים, וצ'ק-ליסט מלכודות אזהרה קריטיות.
-                        </p>
-                    </div>
-                </div>
+<!-- Unit Header Card -->
+<div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+    <div class="relative z-10 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm">
+            <span>יחידת לימוד 10.6</span>
+            <span>•</span>
+            <span>סיכום מאסטר וצ'יט-שיט לבחינה</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+            צ'יט-שיט מאסטר וסיכום מקיף לבחינה: תהליכי החלטה מרקוביים (MDP)
+        </h2>
+        <p class="text-sm md:text-base text-slate-300 max-w-3xl leading-relaxed">
+            ריכוז כל משוואות בלמן, תנאי עצירה והיוון, מטריצת השוואת אלגוריתמי פתרון (VI מול PI מול LP), 
+            ריכוז תוצאות תרגילי המפתח, 10 מלכודות בחינה קריטיות, מילון מונחים מקצועי וגשר פדגוגי לפרק 11.
+        </p>
+    </div>
+</div>
 
-                <!-- 1. Master Formula Table -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="p-2.5 rounded-2xl bg-blue-50 text-blue-600 text-lg font-black">📐</span>
-                        <div>
-                            <h3 class="text-lg md:text-xl font-black text-slate-900">
-                                1. טבלת נוסחאות מאסטר של פרק 10 (MDP)
-                            </h3>
-                            <p class="text-xs text-slate-500">כל הנוסחאות, האופרטורים ותנאי העצירה במבט אחד</p>
-                        </div>
-                    </div>
+<!-- Pedagogical Intro & Intuition Boxes for Tab 10.6 -->
+<!-- INSERT:pedagogy-box-tab-6 -->
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse text-xs md:text-sm">
-                            <thead>
-                                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
-                                    <th class="p-3.5 font-black">מושג / משוואה</th>
-                                    <th class="p-3.5 font-black">נוסחה מתמטית פורמלית</th>
-                                    <th class="p-3.5 font-black">משמעות ודגשים ליישום</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100 font-mono">
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-blue-700">תועלת מהוונת לאורך זמן</td>
-                                    <td class="p-3.5 text-slate-900">$$U(s_0, s_1, \dots) = \sum_{t=0}^\infty \gamma^t R(s_t)$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">טור הנדסי מהוון. חסום תמיד ע"י $\frac{R_{\max}}{1-\gamma}$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-indigo-700">משוואת התוחלת של בלמן</td>
-                                    <td class="p-3.5 text-slate-900">$$U^\pi(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi(s)) U^\pi(s')$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">מערכת $N$ משוואות ליניאריות למדיניות קבועה $\pi$. פתרון ב-$O(|S|^3)$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-purple-700">משוואת האופטימליות של בלמן</td>
-                                    <td class="p-3.5 text-slate-900">$$U^*(s) = R(s) + \gamma \max_{a} \sum_{s'} P(s' \mid s, a) U^*(s')$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">לא-ליניארית בשל ה-$\max$. מגדירה את המדיניות המושלמת $\pi^*$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-emerald-700">חילוץ מדיניות אופטימלית</td>
-                                    <td class="p-3.5 text-slate-900">$$\pi^*(s) = \operatorname{argmax}_a \sum_{s'} P(s' \mid s, a) U^*(s')$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">בחירה חמדנית של הפעולה הממקסמת את תוחלת העתיד.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-amber-700">תנאי עצירה Value Iteration</td>
-                                    <td class="p-3.5 text-slate-900">$$||U_{k+1} - U_k||_\infty < \epsilon \cdot \frac{1-\gamma}{\gamma}$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">מבטיח שגיאה קטנה מ-$\epsilon$ מהאופטימום האמיתי $U^*$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold font-sans text-rose-700">עיצוב תגמול מבוסס פוטנציאל</td>
-                                    <td class="p-3.5 text-slate-900">$$F(s, a, s') = \gamma \Phi(s') - \Phi(s)$$</td>
-                                    <td class="p-3.5 font-sans text-slate-600">טור טלסקופי מתבטל. משמר אינווריאנטיות של המדיניות $\pi^*$.</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+<!-- SVG Diagram 10.6: Global Ecosystem Map -->
+<!-- INSERT:svg-diagram-tab-6 -->
 
-                <!-- 2. Algorithm Decision Matrix -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-lg font-black">🚦</span>
-                        <div>
-                            <h3 class="text-lg md:text-xl font-black text-slate-900">
-                                2. מפת קבלת החלטות הנדסית: איזה אלגוריתם לבחור ומתי?
-                            </h3>
-                            <p class="text-xs text-slate-500">בחירה אופטימלית בהתאם לגודל מרחב המצבים ולאופי האילוצים</p>
-                        </div>
-                    </div>
+<!-- Master Formula Cheat-Sheet Card (Polished High-Contrast Dark Theme) -->
+<div class="bg-slate-900 rounded-3xl p-6 md:p-8 text-white space-y-6 shadow-2xl border border-blue-500/30">
+    <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">📋</span>
+            <div>
+                <h3 class="text-lg md:text-xl font-black text-blue-300">נוסחאות מפתח וקשרי חישוב יסודיים ב-MDP</h3>
+                <p class="text-xs text-slate-400">ריכוז כל הגדרות היסוד, משוואות בלמן, תנאי עצירה וטרנספורמציות לבחינה</p>
+            </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-900/60 text-blue-300 text-xs font-mono font-bold border border-blue-500/30">Bellman Core</span>
+    </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs md:text-sm">
-                        <div class="p-5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-2">
-                            <span class="font-black text-blue-900 text-sm block">Value Iteration (VI)</span>
-                            <p class="text-slate-700"><strong>מתי לבחור?</strong> כאשר מרחב המצבים גדול מאוד ($|S| > 10,000$) ופתרון מערכת משוואות ליניאריות ב-$O(|S|^3)$ בלתי מעשי מבחינת זיכרון וזמן.</p>
-                            <span class="text-blue-600 font-bold block pt-1">יתרון: זיכרון וחישוב זולים לאיטרציה.</span>
-                        </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+        <!-- Left Column -->
+        <div class="space-y-3 bg-slate-800/90 p-5 rounded-2xl border border-slate-700 text-slate-100 shadow-md">
+            <span class="font-bold text-cyan-400 block border-b border-slate-700 pb-2 text-sm">הגדרת MDP, תוחלת והיוון</span>
+            <ul class="space-y-2.5 text-slate-200 text-xs">
+                <li><strong class="text-white font-mono">חמישיית ה-MDP:</strong> $(S, A, T, R, \gamma)$ כאשר $S$ מרחב המצבים, $A$ הפעולות, $T(s,a,s')=P(s'|s,a)$, $R(s,a,s')$ התגמול, ו-$\gamma \in [0, 1)$ פקטור ההיוון.</li>
+                <li><strong class="text-white font-mono">סכום תגמולים מהוון:</strong> $U([s_0, s_1, \dots]) = \sum_{t=0}^\infty \gamma^t R(s_t, a_t, s_{t+1}) \le \frac{R_{\max}}{1-\gamma}$ (חסום תמיד לטור גיאומטרי).</li>
+                <li><strong class="text-white font-mono">חובת סכימת הסתברויות:</strong> לכל מצב $s$ ופעולה $a$: $\sum_{s' \in S} T(s, a, s') = 1.0$. במצב טרמינלי אין מעברים ($V(s_{term}) = R(s_{term})$).</li>
+                <li><strong class="text-white font-mono">תכונת מרקוב:</strong> $P(s_{t+1} \mid s_t, a_t, s_{t-1}, a_{t-1}, \dots) = P(s_{t+1} \mid s_t, a_t)$. העתיד בלתי-תלוי בעבר בהינתן ההווה.</li>
+                <li><strong class="text-white font-mono">אינווריאנטיות לטרנספורמציה:</strong> הכפלה בסקלר חיובי $R' = c R + d$ (כאשר $c > 0$) שומרת על אותה מדיניות אופטימלית $\pi^*$.</li>
+            </ul>
+        </div>
 
-                        <div class="p-5 rounded-2xl bg-purple-50/60 border border-purple-200 space-y-2">
-                            <span class="font-black text-purple-900 text-sm block">Policy Iteration (PI)</span>
-                            <p class="text-slate-700"><strong>מתי לבחור?</strong> כאשר מרחב המצבים בינוני או קטן ($|S| < 1,000$), וכאשר פקטור ההיוון $\gamma$ קרוב מאוד ל-1 (שם VI מתכנס באיטיות מייגעת).</p>
-                            <span class="text-purple-600 font-bold block pt-1">יתרון: התכנסות ב-3 עד 5 צעדים בלבד!</span>
-                        </div>
+        <!-- Right Column -->
+        <div class="space-y-3 bg-slate-800/90 p-5 rounded-2xl border border-slate-700 text-slate-100 shadow-md">
+            <span class="font-bold text-amber-400 block border-b border-slate-700 pb-2 text-sm">משוואות בלמן ואלגוריתמי פתרון</span>
+            <ul class="space-y-2.5 text-slate-200 text-xs">
+                <li><strong class="text-white font-mono">משוואת בלמן למדיניות נתונה π:</strong> $V^\pi(s) = R(s, \pi(s)) + \gamma \sum_{s'} T(s, \pi(s), s') V^\pi(s')$.<br>מטריציונית: $V^\pi = (I - \gamma T^\pi)^{-1} R^\pi$.</li>
+                <li><strong class="text-white font-mono">משוואת בלמן האופטימלית:</strong> $V^*(s) = \max_{a \in A} \left[ R(s,a) + \gamma \sum_{s'} T(s,a,s') V^*(s') \right]$.</li>
+                <li><strong class="text-white font-mono">קשר לערך Q:</strong> $Q^*(s, a) = R(s,a) + \gamma \sum_{s'} T(s,a,s') V^*(s')$ ומתקיים $V^*(s) = \max_a Q^*(s, a)$.</li>
+                <li><strong class="text-white font-mono">תנאי עצירה ב-Value Iteration:</strong> אם $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$, אזי מובטח כי $\|V_{k+1} - V^*\|_\infty < \epsilon$.</li>
+                <li><strong class="text-white font-mono">עיצוב תגמולים (Reward Shaping):</strong> $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$. התגמול $R' = R + F$ שומר על אותה $\pi^*$ הודות לביטול טלסקופי.</li>
+            </ul>
+        </div>
+    </div>
+</div>
 
-                        <div class="p-5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
-                            <span class="font-black text-emerald-900 text-sm block">Linear Programming (LP)</span>
-                            <p class="text-slate-700"><strong>מתי לבחור?</strong> כאשר יש צורך להגדיר <strong>אילוצים קשיחים</strong> על התנהגות הסוכן (למשל: סוללה, מגבלת מהירות, או פליטת גזים ב-Constrained MDP).</p>
-                            <span class="text-emerald-600 font-bold block pt-1">יתרון: גמישות אילוצים ופתרון בסיבוכיות פולינומית.</span>
-                        </div>
-                    </div>
-                </div>
+<!-- Comparison Matrix of MDP Solvers -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <span class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-lg font-black">⚖️</span>
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                מטריצת השוואה הנדסית של אלגוריתמי פתרון ב-MDP
+            </h3>
+            <p class="text-xs text-slate-500">שיקולי בחירה, סיבוכיות זמן וזיכרון, יתרונות ומגבלות של כל גישה</p>
+        </div>
+    </div>
 
-                <!-- 3. Key Exercise Solutions Summary Table -->
-                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
-                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 text-lg font-black">🎯</span>
-                        <div>
-                            <h3 class="text-lg md:text-xl font-black text-slate-900">
-                                3. ריכוז תוצאות 5 תרגילי המפתח (בדיקה עצמית מהירה)
-                            </h3>
-                            <p class="text-xs text-slate-500">עוגני חישוב ופתרונות סופיים לבדיקה עצמית בבחינה</p>
-                        </div>
-                    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse text-xs md:text-sm">
+            <thead>
+                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
+                    <th class="p-3.5 font-black">אלגוריתם</th>
+                    <th class="p-3.5 font-black">מרחב החיפוש</th>
+                    <th class="p-3.5 font-black">סיבוכיות לאיטרציה</th>
+                    <th class="p-3.5 font-black">מספר איטרציות</th>
+                    <th class="p-3.5 font-black">תנאי עצירה</th>
+                    <th class="p-3.5 font-black">מתי לבחור?</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-blue-700">Value Iteration (VI)</td>
+                    <td class="p-3.5 text-slate-700">וקטור ערכים רציף $\mathbb{R}^{|S|}$</td>
+                    <td class="p-3.5 font-mono text-slate-600">$O(|S|^2 \cdot |A|)$</td>
+                    <td class="p-3.5 text-slate-700">גבוה (רציף לפי $\gamma$ ו-$\epsilon$)</td>
+                    <td class="p-3.5 font-mono text-xs text-slate-600">$\|V_{k+1}-V_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$</td>
+                    <td class="p-3.5 text-slate-700 font-medium">מרחבי מצבים ענקיים ($|S| > 10,000$) בהם היפוך מטריצה אינו אפשרי.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-purple-700">Policy Iteration (PI)</td>
+                    <td class="p-3.5 text-slate-700">מרחב מדיניות דיסקרטי $|A|^{|S|}$</td>
+                    <td class="p-3.5 font-mono text-slate-600">$O(|S|^3 + |S|^2 |A|)$</td>
+                    <td class="p-3.5 text-purple-800 font-bold">קטן מאוד (3 עד 5 סיבובים)</td>
+                    <td class="p-3.5 font-mono text-xs text-slate-600">$\pi_{k+1}(s) = \pi_k(s) \quad \forall s$</td>
+                    <td class="p-3.5 text-slate-700 font-medium">מרחבי מצבים קטנים-בינוניים ($|S| < 1,000$) וכאשר $\gamma$ קרוב ל-1.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-teal-700">Modified Policy Iteration</td>
+                    <td class="p-3.5 text-slate-700">משלב ערכים ומדיניות</td>
+                    <td class="p-3.5 font-mono text-slate-600">$O(m \cdot |S|^2 + |S|^2 |A|)$</td>
+                    <td class="p-3.5 text-slate-700">בינוני (מתכנס מהר מ-VI)</td>
+                    <td class="p-3.5 font-mono text-xs text-slate-600">יציבות מדיניות או שגיאת ערך</td>
+                    <td class="p-3.5 text-slate-700 font-medium">הפתרון המעשי הנפוץ ביותר בתעשייה המשלב את יתרונות שני האלגוריתמים.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-emerald-700">Linear Programming (LP)</td>
+                    <td class="p-3.5 text-slate-700">אופטימיזציה מוגבלת</td>
+                    <td class="p-3.5 font-mono text-slate-600">פולינומי (Simplex/Interior Point)</td>
+                    <td class="p-3.5 text-slate-700">פתרון במכה אחת (Solver)</td>
+                    <td class="p-3.5 font-mono text-xs text-slate-600">הגעה לנקודת אופטימום ב-LP</td>
+                    <td class="p-3.5 text-slate-700 font-medium">כאשר יש <strong>אילוצים קשיחים</strong> (Constrained MDP) כגון בטיחות או תקציב.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-right border-collapse text-xs md:text-sm">
-                            <thead>
-                                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
-                                    <th class="p-3.5 font-black">תרגיל מפתח</th>
-                                    <th class="p-3.5 font-black">פרמטרים מרכזיים</th>
-                                    <th class="p-3.5 font-black">ערכים סופיים ותובנה מסכמת</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold text-slate-800">1. פקמן ב-Grid 3x3</td>
-                                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.5, הצלחה 0.8 / 0.1</td>
-                                    <td class="p-3.5 text-slate-700">דטרמיניסטי: $U(1,3)=6.25$, $U(2,2)=25$, $U(3,1)=80$.<br>סטוכסטי (איטרציה 2): $U_2(1,2)=5.00$, $U_2(3,2)=36.00$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold text-slate-800">2. מודל 4 המצבים</td>
-                                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.9, R=[1, 2, 3, 10]</td>
-                                    <td class="p-3.5 text-slate-700">איטרציה 2: $U_2 = [3.25, 7.40, 3.90, 19.00]$.<br>גבולות אנליטיים: $U^*(S_3)=100.0$, $U^*(S_1) \approx \mathbf{85.45}$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold text-slate-800">3. סוכן הביטים (Flip/Swap)</td>
-                                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.8, S={00, 01, 10, 11}</td>
-                                    <td class="p-3.5 text-slate-700">איטרציה 2: $U_2 = [0.72, 2.52, 1.80, 3.60]$.<br>גבול אופטימלי במצב 11: $U^*(11) = \frac{2}{1-0.8} = \mathbf{10.0}$.</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold text-slate-800">4. מערכת 3 המצבים ללא היוון</td>
-                                    <td class="p-3.5 text-slate-600 font-mono">γ = 1, R=[-1, -2, 0]</td>
-                                    <td class="p-3.5 text-slate-700">התכנסות PI תוך 2 איטרציות למדיניות $\pi^* = \{b, a\}$.<br>לולאה מעגלית תחת $\gamma=1$ גורמת למטריצה סינגולרית (מתוקן ע"י $\gamma=0.5$).</td>
-                                </tr>
-                                <tr class="hover:bg-slate-50/60 transition-colors">
-                                    <td class="p-3.5 font-bold text-slate-800">5. עולם ה-101x3</td>
-                                    <td class="p-3.5 text-slate-600 font-mono">100 צעדים, UP מול DOWN</td>
-                                    <td class="p-3.5 text-slate-700">נקודת שוויון קריטית ב-<strong>$\gamma \approx 0.9844$</strong>.<br>אם $\gamma < 0.9844$: UP (הווה עדיף); אם $\gamma > 0.9844$: DOWN (עתיד עדיף).</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+<!-- Key Exercise Solutions Summary Table -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 text-lg font-black">🎯</span>
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                ריכוז תוצאות 5 תרגילי המפתח (עוגני בדיקה עצמית לבחינה)
+            </h3>
+            <p class="text-xs text-slate-500">פתרונות סופיים, ערכים מספריים ותובנות חישוב לבדיקה עצמית מהירה</p>
+        </div>
+    </div>
 
-                <!-- 4. Critical Exam Traps Checklist -->
-                <div class="bg-rose-50/60 border border-rose-200 p-6 md:p-8 rounded-3xl space-y-4">
-                    <div class="flex items-center gap-3">
-                        <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-700 text-lg font-black">⚠️</span>
-                        <h3 class="text-lg md:text-xl font-black text-rose-900">
-                            צ'ק-ליסט מלכודות קריטיות בחישובים ותרגילים מתקדמים
-                        </h3>
-                    </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-slate-700">
-                        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1">
-                            <strong class="text-rose-800 font-bold block">1. שכחת התנגשות בקיר (Bumping into walls):</strong>
-                            <p>כאשר פעולה או החלקה פוגעת בקיר או בגבול הלוח, הסוכן <em>אינו נעלם</em> אלא נשאר במקומו! יש להכפיל את הסתברות ההחלקה בתועלת של התא הנוכחי עצמו.</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1">
-                            <strong class="text-rose-800 font-bold block">2. שימוש ב-max במשוואת תוחלת:</strong>
-                            <p>בשלב Policy Evaluation של Policy Iteration, המדיניות <em>קבועה מראש</em>! אסור להפעיל $\max$; יש להשתמש אך ורק בפעולה שהמדיניות הנוכחית מגדירה.</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1">
-                            <strong class="text-rose-800 font-bold block">3. טעות חישוב נפוצה: 87.45 מול 85.45:</strong>
-                            <p>במערכת 4 המצבים, המשוואה היא $0.55 U^*(S_1) = 47$. החלוקה $47 / 0.55$ מניבה $85.4545\dots$ ולא $87.45$!</p>
-                        </div>
-                        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1">
-                            <strong class="text-rose-800 font-bold block">4. בלבול בין תגמול R לתועלת U:</strong>
-                            <p>מצב טרמינלי מחזיר רק את $R$ שלו ($U=R$). מצב רגיל מחייב תמיד הוספת $\gamma \times \text{Future}$ מעבר לתגמול המיידי.</p>
-                        </div>
-                    </div>
-                </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse text-xs md:text-sm">
+            <thead>
+                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
+                    <th class="p-3.5 font-black">תרגיל מפתח</th>
+                    <th class="p-3.5 font-black">פרמטרים מרכזיים</th>
+                    <th class="p-3.5 font-black">ערכים סופיים ותובנה מסכמת לבחינה</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-800">1. פקמן ב-Grid 3x3</td>
+                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.5, הצלחה 0.8 / החלקה 0.1</td>
+                    <td class="p-3.5 text-slate-700">דטרמיניסטי: $U(1,3)=6.25$, $U(2,2)=25$, $U(3,1)=80$.<br>סטוכסטי (איטרציה 2): $U_2(1,2)=5.00$, $U_2(3,2)=36.00$. התנגשות בקיר משאירה את הסוכן במקומו!</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-800">2. מודל 4 המצבים</td>
+                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.9, R=[1, 2, 3, 10]</td>
+                    <td class="p-3.5 text-slate-700">איטרציה 2: $U_2 = [3.25, 7.40, 3.90, 19.00]$.<br>גבולות אנליטיים: $U^*(S_3)=100.0$, $U^*(S_1) \approx \mathbf{85.45}$ (נפתר דרך $0.55 U^*(S_1)=47$).</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-800">3. סוכן הביטים (Flip/Swap)</td>
+                    <td class="p-3.5 text-slate-600 font-mono">γ = 0.8, S={00, 01, 10, 11}</td>
+                    <td class="p-3.5 text-slate-700">איטרציה 2: $U_2 = [0.72, 2.52, 1.80, 3.60]$.<br>גבול אופטימלי במצב 11: $U^*(11) = \frac{2}{1-0.8} = \mathbf{10.0}$.</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-800">4. מערכת 3 המצבים ללא היוון</td>
+                    <td class="p-3.5 text-slate-600 font-mono">γ = 1, R=[-1, -2, 0]</td>
+                    <td class="p-3.5 text-slate-700">התכנסות PI תוך 2 איטרציות למדיניות $\pi^* = \{b, a\}$.<br>לולאה מעגלית תחת $\gamma=1$ מייצרת מטריצה סינגולרית (מתוקן ע"י $\gamma=0.5$).</td>
+                </tr>
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                    <td class="p-3.5 font-bold text-slate-800">5. עולם ה-101x3</td>
+                    <td class="p-3.5 text-slate-600 font-mono">100 צעדים, UP מול DOWN</td>
+                    <td class="p-3.5 text-slate-700">נקודת שוויון קריטית ב-<strong>$\gamma \approx 0.9844$</strong>.<br>אם $\gamma < 0.9844$: UP (הווה עדיף); אם $\gamma > 0.9844$: DOWN (עתיד עדיף).</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-                <!-- In-Tab Bottom Navigation -->
-                <div class="pt-8 border-t border-slate-200 flex items-center justify-between">
-                    <button onclick="showTab('tab-5')"
-                        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
-                        <span>→ הקודם: 10.5 הרחבות: LP, POMDP ו-Shaping</span>
-                    </button>
-                    <a href="chapter_11.html"
-                        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
-                        <span>לפרק הבא (פרק 11: למידה מונחית ועצי החלטה) ←</span>
-                    </a>
-                </div>
-            </section>
+<!-- 10 Critical Exam Traps & Pitfalls -->
+<div class="bg-rose-50/60 border border-rose-200 p-6 md:p-8 rounded-3xl space-y-6">
+    <div class="flex items-center gap-3 border-b border-rose-200/80 pb-4">
+        <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-700 text-lg font-black">⚠️</span>
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-rose-900">
+                10 מלכודות הבחינה הקריטיות ביותר ב-MDP (צ'ק-ליסט להצלחה בטוחה)
+            </h3>
+            <p class="text-xs text-rose-700">טעויות נפוצות של סטודנטים בחישובי איטרציות, משוואות בלמן ומודלי מעבר</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm text-slate-700">
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">1. שכחת התנגשות בקיר (Bumping into walls):</strong>
+            <p>כאשר פעולה או החלקה סטוכסטית פוגעת בקיר או בגבול הלוח, הסוכן <em>אינו נעלם</em> אלא נשאר במקומו הנוכחי! חובה לחבר את הסתברות ההחלקה הזו לתועלת של התא הנוכחי עצמו.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">2. שימוש שגוי ב-max בשלב Policy Evaluation:</strong>
+            <p>בשלב הערכת המדיניות של Policy Iteration, המדיניות <em>קבועה מראש</em> ($\pi$). אסור להפעיל $\max_a$; יש להשתמש אך ורק בפעולה $a=\pi(s)$ המוגדרת באותה איטרציה!</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">3. בלבול בין מצב טרמינלי למצב רגיל:</strong>
+            <p>מצב טרמינלי מחזיר אך ורק את התגמול המיידי שלו ($V(s_{term}) = R(s_{term})$). אין לו מעברים עתידיים ואין להוסיף עבורו איבר היוון $\gamma V(s')$.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">4. טעות חישוב נפוצה: 87.45 מול 85.45:</strong>
+            <p>במערכת 4 המצבים, המשוואה היא $0.55 U^*(S_1) = 47$. החלוקה $47 / 0.55$ מניבה $85.4545\dots$ בדיוק ולא $87.45$! שימו לב לדיוק האלגברי במחשבון.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">5. שכחת פקטור המתיחה בתנאי העצירה של VI:</strong>
+            <p>התנאי לעצירת איטרציית ערך אינו סתם $\|V_{k+1}-V_k\| < \epsilon$, אלא כולל את פקטור ההיוון: $\|V_{k+1}-V_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$. ללא הפקטור, השגיאה האמיתית תהיה גדולה בהרבה מ-$\epsilon$!</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">6. מעגלים אינסופיים ללא היוון (γ = 1):</strong>
+            <p>כאשר $\gamma = 1$, אם יש מעגל שבו סכום התגמולים אינו אפס, ערך המצבים מתבדר לאינסוף ומערכת המשוואות $(I - T^\pi)$ הופכת לסינגולרית ללא פתרון יחיד!</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">7. הוספת תגמול קבוע בסביבות בעלות אורך משתנה:</strong>
+            <p>הוספת קבוע $c > 0$ לכל הצעדים מעודדת את הסוכן להאריך את המשחק ולסרב להגיע ליעד; הוספת קבוע שלילי מעודדת "התאבדות" מהירה כדי לעצור את הקנסות.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">8. בלבול בין V(s) ל-Q(s, a):</strong>
+            <p>$V(s)$ הוא ערך המצב (סקלאר לכל מצב). $Q(s,a)$ הוא ערך הצמד מצב-פעולה (מטריצה בגודל $|S| \times |A|$). $V$ נגזר מ-$Q$ ע"י מקסימום: $V(s) = \max_a Q(s,a)$.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">9. שגיאת סימון בהחלקה סטוכסטית:</strong>
+            <p>בעת פקודת "צפון", החלקה של 10% שמאלה פירושה מעבר מערבה (ולא דרומה!); החלקה של 10% ימינה פירושה מעבר מזרחה. בדקו תמיד את וקטור הכיוונים.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white border border-rose-200/80 space-y-1.5 shadow-xs">
+            <strong class="text-rose-900 font-bold block text-sm">10. סדר פעולות ב-Reward Shaping:</strong>
+            <p>הפוטנציאל מחייב צורה מדויקת של $F = \gamma \Phi(s') - \Phi(s)$. החלפת סימנים או שכחת $\gamma$ תהרוס את הביטול הטלסקופי ותעוות לחלוטין את המדיניות האופטימלית $\pi^*$!</p>
+        </div>
+    </div>
+</div>
+
+<!-- Professional Terminology Glossary -->
+<div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-4">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
+        <span class="text-2xl">📖</span>
+        <h3 class="text-lg md:text-xl font-black text-slate-900">מילון מונחים מקצועי: תהליכי החלטה מרקוביים (MDP)</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs md:text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">תהליך החלטה מרקובי (MDP)</span>
+            <p class="text-slate-600">מסגרת מתמטית למידול קבלת החלטות בסביבה סטוכסטית שבה התוצאות תלויות בחלקן בפעולת הסוכן ובחלקן באקראיות.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">תכונת מרקוב (Markov Property)</span>
+            <p class="text-slate-600">הנחה שלפיה התפלגות המצב הבא תלויה אך ורק במצב הנוכחי ובפעולה שנבחרה, ללא תלות בהיסטוריית העבר.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">פקטור היוון (Discount Factor - γ)</span>
+            <p class="text-slate-600">ערך בין 0 ל-1 המייצג את העדפת ההווה על פני העתיד ומבטיח התכנסות מתמטית של תגמולים לאורך אופק אינסופי.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">מדיניות סטציונרית (Stationary Policy - π)</span>
+            <p class="text-slate-600">פונקציה הממפה כל מצב לפעולה ($\pi: S \to A$) ללא תלות בזמן שחלף מתחילת התהליך.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">משוואות בלמן (Bellman Equations)</span>
+            <p class="text-slate-600">קשרי שיווי-משקל רקורסיביים הקושרים את ערך המצב לתגמול המיידי ולתוחלת הערך המהוון של המצבים הבאים.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">העתקה מכווצת (Contraction Mapping)</span>
+            <p class="text-slate-600">תכונה של אופרטור בלמן המקטינה את המרחק בין כל שני וקטורי ערך בפקטור $\gamma$ בנורמת המקסימום ($L_\infty$).</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">איטרציית ערך (Value Iteration)</span>
+            <p class="text-slate-600">אלגוריתם תכנון דינמי המעדכן את פונקציית הערך עד להתכנסות לפי חסם $\epsilon$, ורק אז גוזר את המדיניות.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">איטרציית מדיניות (Policy Iteration)</span>
+            <p class="text-slate-600">אלגוריתם המתחלף בין הערכה מדויקת של מדיניות נתונה ($V^\pi$) לבין שיפור חמדני שלה, ומתכנס במספר סופי של צעדים.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">עיצוב תגמולים (Reward Shaping)</span>
+            <p class="text-slate-600">הוספת פונקציית עזר $F = \gamma \Phi(s') - \Phi(s)$ המאיצה את למידת הסוכן מבלי לשנות את המדיניות האופטימלית.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">POMDP</span>
+            <p class="text-slate-600">הרחבה של MDP שבה המצב אינו נצפה ישירות, והסוכן פועל במרחב אמונות רציף (Belief State) המבוסס על תצפיות רועשות.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Pedagogical Bridge to Chapter 11 -->
+<div class="p-6 md:p-8 rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white border border-blue-500/30 shadow-2xl space-y-4">
+    <div class="flex items-center gap-3">
+        <span class="text-3xl">🚀</span>
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-blue-300">גשר פדגוגי לפרק 11: מתכנון מבוסס מודל (Model-Based) ללמידת חיזוק (Model-Free RL)</h3>
+            <p class="text-xs text-slate-400">כיצד תשתית ה-MDP שלמדנו מובילה ישירות לאלגוריתמי Q-Learning ורשתות עצביות עמוקות</p>
+        </div>
+    </div>
+    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+        בפרק 10 הנחנו הנחה משמעותית ביותר: <strong>המודל ידוע במלואו לסוכן!</strong> הסוכן החזיק בראש את טבלאות המעברים $T(s, a, s')$ ואת פונקציית התגמול $R(s,a)$, ולכן כל מה שנדרש היה לבצע חישוב פנימי (Planning) באמצעות משוואות בלמן. אולם מה קורה כאשר הסוכן מושלך לסביבה חדשה שבה <strong>חוקי הפיזיקה והתגמולים אינם ידועים לו מראש?</strong> (רובוט המהלך על אדמת מאדים, סוכן המשחק במשחק מחשב לא מוכר, או מערכת מסחר בבורסה). במצב כזה הסוכן חייב <strong>ללמוד מתוך ניסיון וטעייה (Trial & Error)</strong>! בפרק 11 ניקח את פונקציית ה-$Q(s,a)$ שלמדנו כאן, נשחרר את הצורך בטבלת $T$, ונפתח את אלגוריתמי <strong>Q-Learning ו-SARSA</strong> המהווים את היסודות של למידת חיזוק מודרנית (Reinforcement Learning) ורשתות DQN עמוקות.
+    </p>
+    <div class="pt-2">
+        <a href="chapter_11.html" class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-xs shadow-lg transition-all">
+            <span>המשיכו לפרק 11: למידה מונחית ועצי החלטה / למידת חיזוק</span>
+            <span class="font-mono">←</span>
+        </a>
+    </div>
+</div>
+
+<!-- In-Tab Bottom Navigation -->
+<div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+    <button onclick="showTab('tab-5')"
+        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+        <span>→ הקודם: 10.5 הרחבות: LP, POMDP ו-Shaping</span>
+    </button>
+    <a href="chapter_11.html"
+        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+        <span>לפרק הבא (פרק 11: למידה מונחית ועצי החלטה) ←</span>
+    </a>
+</div>
+</section>
 
         </div><!-- /max-w-5xl -->
     </main>
@@ -2235,7 +3001,7 @@
             <!-- Open Q 1.1 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 1.1: ניתוח תכונת מרקוב מול המציאות והמחיר החישובי של היסטוריה</span>
+                    <span class="text-sm md:text-base">שאלה 1.1: כיצד תכונת מרקוב מונעת קריסה חישובית במידול מצבים, ומהו המחיר של שמירת היסטוריית העבר המלאה?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2265,7 +3031,7 @@
             <!-- Open Q 1.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 1.2: היוון אלגוריתמי והוכחת התכנסות חסומה של טור תגמולים אינסופי</span>
+                    <span class="text-sm md:text-base">שאלה 1.2: כיצד מוכיחים מתמטית ששימוש בפקטור היוון γ < 1 מבטיח התכנסות חסומה של טור תגמולים לאורך אופק אינסופי?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2297,7 +3063,7 @@
             <!-- Open Q 1.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 1.3: דינמיקת הסתברויות וחובת סכימה ל-1 במודל המעברים</span>
+                    <span class="text-sm md:text-base">שאלה 1.3: מדוע מודל המעברים T(s,a,s') מחייב סכימה מותנית מדויקת ל-1, וכיצד מיוצגים מצבים טרמינליים במטריצה?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2327,7 +3093,7 @@
             <!-- Open Q 1.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 1.4: השפעת קנס צעד קבוע (Step Penalty) על התנהגות הסוכן</span>
+                    <span class="text-sm md:text-base">שאלה 1.4: כיצד משפיע שינוי קנס הצעד הקבוע (Step Cost) על אופיו של הסוכן – מזהיר ומחושב ועד לפזיז ונוטל סיכונים?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2357,7 +3123,7 @@
             <!-- Open Q 1.5 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 1.5: אופק אינסופי הלכה למעשה בבעיות רובוטיקה מציאותיות</span>
+                    <span class="text-sm md:text-base">שאלה 1.5: כיצד מיושם בפועל מושג האופק האינסופי (Infinite Horizon) במערכות רובוטיקה הפועלות בעולם פיזי סופי?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2544,7 +3310,7 @@
             <!-- Open Q 2.1 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.1: מדיניות במרחב סטוכסטי לעומת דטרמיניסטי ואפקט הפרפר</span>
+                    <span class="text-sm md:text-base">שאלה 2.1: מהו ההבדל המהותי בין מדיניות דטרמיניסטית למדיניות סטוכסטית, וכיצד רעש בסביבה מייצר 'אפקט פרפר'?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2574,7 +3340,7 @@
             <!-- Open Q 2.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.2: רקורסיה במשוואות בלמן והימנעות מלולאה אינסופית</span>
+                    <span class="text-sm md:text-base">שאלה 2.2: כיצד מבנה הרקורסיה של משוואות בלמן מגדיר שיווי משקל בין ההווה לעתיד ללא גלישה ללולאה אינסופית?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2604,7 +3370,7 @@
             <!-- Open Q 2.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.3: ניתוח אופרטור ה-argmax ושקלול בהסתברויות</span>
+                    <span class="text-sm md:text-base">שאלה 2.3: כיצד פועל אופרטור ה-argmax בבחירת המדיניות מתוך Q(s,a), ומדוע אסור להשתמש בו בהערכת מדיניות נתונה?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2634,7 +3400,7 @@
             <!-- Open Q 2.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.4: האצלת סמכויות בסביבה מרובת סוכנים ומשחקי Minimax</span>
+                    <span class="text-sm md:text-base">שאלה 2.4: כיצד מתרחבות משוואות בלמן לסביבה מרובת סוכנים (Multi-Agent MDPs) ומהו הקשר הישיר לאלגוריתם Minimax?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2666,7 +3432,7 @@
             <!-- Open Q 2.5 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.5: ההבדל המעשי בין Expectation ל-Optimality</span>
+                    <span class="text-sm md:text-base">שאלה 2.5: מהו ההבדל החישובי והמושגי בין עקרון התוחלת (Expectation) לבין עקרון האופטימליות (Optimality) במשוואות בלמן?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2853,7 +3619,7 @@
             <!-- Open Q 3.1 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 3.1: האנטומיה של ה-Contraction Mapping בנורמת המקסימום</span>
+                    <span class="text-sm md:text-base">שאלה 3.1: כיצד מוכיחים שאופרטור בלמן הוא העתקה מכווצת (Contraction Mapping) בנורמת המקסימום L_∞?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2887,7 +3653,7 @@
             <!-- Open Q 3.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 3.2: Trade-offs בבחירת אלגוריתם עבור מודל של 10,000 מצבים</span>
+                    <span class="text-sm md:text-base">שאלה 3.2: מהם שיקולי ה-Trade-offs ההנדסיים בבחירה בין איטרציית ערך לאיטרציית מדיניות במודל ענק של 10,000 מצבים?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2918,7 +3684,7 @@
             <!-- Open Q 3.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 3.3: מנגנון Modified Policy Iteration וחיסכון בעלויות</span>
+                    <span class="text-sm md:text-base">שאלה 3.3: כיצד אלגוריתם Modified Policy Iteration מצליח לחסוך הפיכת מטריצות יקרה באמצעות איטרציות הערכה חלקיות?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2950,7 +3716,7 @@
             <!-- Open Q 3.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 3.4: הוכחת תנאי העצירה ומשמעות הפקטור (1-γ)/γ</span>
+                    <span class="text-sm md:text-base">שאלה 3.4: כיצד פותח תנאי העצירה המדויק של Value Iteration, ומהי המשמעות המתמטית של פקטור המתיחה (1-γ)/γ?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -2984,7 +3750,7 @@
             <!-- Open Q 3.5 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 3.5: הוכחת מונוטוניות ואי-מעגליות של Policy Iteration</span>
+                    <span class="text-sm md:text-base">שאלה 3.5: כיצד מוכיחים פורמלית שאלגוריתם Policy Iteration הוא מונוטוני, אינו נקלע למעגלים, ומתכנס סופית?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3173,7 +3939,7 @@
             <!-- Open Q 4.1 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.1: מתמטיקה של החלטות בעולם ה-101 והגדלת אורך המסלול ל-1,000 צעדים</span>
+                    <span class="text-sm md:text-base">שאלה 4.1: כיצד מחושבת מתמטית נקודת השוויון הקריטית בין מסלול קצר ומסוכן למסלול ארוך ובטוח בעולם ה-101x3?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3203,7 +3969,7 @@
             <!-- Open Q 4.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.2: מטריצת המעברים של סוכן הביטים בפעולת Swap</span>
+                    <span class="text-sm md:text-base">שאלה 4.2: כיצד נבנית מטריצת המעברים T וטבלת התגמולים של סוכן הביטים תחת פעולות Flip ו-Swap?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3235,7 +4001,7 @@
             <!-- Open Q 4.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.3: פתרון אנליטי מדויק של משבר ההיוון בתרגיל 12</span>
+                    <span class="text-sm md:text-base">שאלה 4.3: כיצד פותרים בצורה אנליטית מדויקת מערכת משוואות ליניאריות עבור שלוש מדיניות שונות ללא היוון (γ=1)?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3272,7 +4038,7 @@
             <!-- Open Q 4.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.4: ניתוח הסיכון המחושב של פקמן בסמוך לבור המלכודת</span>
+                    <span class="text-sm md:text-base">שאלה 4.4: כיצד מנתחים את הסיכון המחושב של סוכן הפקמן במשבצת (2,2) בעולם הגריד מול בור המלכודת בהינתן החלקות?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3304,7 +4070,7 @@
             <!-- Open Q 4.5 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 4.5: אינווריאנטיות של המדיניות להכפלת התגמולים בסקלר חיובי</span>
+                    <span class="text-sm md:text-base">שאלה 4.5: כיצד מוכיחים שטרנספורמציה ליניארית חיובית של פונקציית התגמול (R' = c R + d) אינה משנה את המדיניות π*?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3494,7 +4260,7 @@
             <!-- Open Q 5.1 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.1: אינווריאנטיות פוטנציאלית במתמטיקה והביטול הטלסקופי</span>
+                    <span class="text-sm md:text-base">שאלה 5.1: כיצד משפט שימור המדיניות ב-Reward Shaping של Ng et al. מבטל הטיית התנהגות באמצעות ביטול טלסקופי?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3526,7 +4292,7 @@
             <!-- Open Q 5.2 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.2: מצבי אמונה ומורכבות PSPACE-hard ב-POMDP</span>
+                    <span class="text-sm md:text-base">שאלה 5.2: מדוע תהליכי החלטה בתצפית חלקית (POMDP) שייכים ל-PSPACE-hard וכיצד מרחב האמונות הופך לרציף?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3556,7 +4322,7 @@
             <!-- Open Q 5.3 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.3: תכנון תחת אילוצים קשיחים (Constrained MDP) בתכנות ליניארי</span>
+                    <span class="text-sm md:text-base">שאלה 5.3: כיצד ניסוח בעיית MDP כתכנות ליניארי (LP) מאפשר להכפיף את הסוכן לאילוצי בטיחות קשיחים (Constrained MDP)?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3588,7 +4354,7 @@
             <!-- Open Q 5.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.4: דלילות תגמולים (Sparse Rewards) ומשחק Montezuma's Revenge</span>
+                    <span class="text-sm md:text-base">שאלה 5.4: כיצד מתמודדים עם בעיית דלילות התגמולים (Sparse Rewards) במשחקים מורכבים כמו Montezuma's Revenge?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3618,7 +4384,7 @@
             <!-- Open Q 5.5 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 5.5: פונקציית פוטנציאל במערכות פיננסיות ומסחר</span>
+                    <span class="text-sm md:text-base">שאלה 5.5: כיצד מיושמות פונקציות פוטנציאל ועיצוב תגמולים במערכות פיננסיות ומסחר תחת עלויות עסקה ותנודתיות שוק?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -3801,73 +4567,678 @@
         <!-- ============================================================== -->
         <!-- REPOSITORY TAB 10.6: סיכום מאסטר ואינטגרציה                      -->
         <!-- ============================================================== -->
-        <div id="repo-open-tab-6" class="space-y-4">
-            <!-- Open Q 6.1 -->
-            <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
-                <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 6.1: השוואה הנדסית כוללת בין שיטות פתרון (VI מול PI מול LP)</span>
-                    <span class="accordion-chevron font-mono text-slate-400">▼</span>
-                </summary>
-                <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
-                    <div class="space-y-1">
-                        <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
-                        <p>כיצד בוחר מהנדס מערכות בינה מלאכותית את הכלי המתאים ביותר לפתרון בעיית החלטות מורכבת?</p>
-                    </div>
-                    <div class="space-y-1">
-                        <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
-                        <p>אין כלי יחיד שמנצח תמיד: כלי אחד חסכוני בזיכרון, כלי שני מתכנס ב-3 צעדים, וכלי שלישי מאפשר הוספת אילוצי בטיחות.</p>
-                    </div>
-                    <div class="space-y-1">
-                        <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
-                        <p>1. <strong>Value Iteration:</strong> מנצח בעולמות גדולים ($|S| > 10,000$) בשל עלות איטרציה זולה $O(|S|^2 |A|)$.<br>
-                        2. <strong>Policy Iteration:</strong> מנצח בעולמות קטנים-בינוניים עם $\gamma$ גבוה (קרוב ל-1), בזכות התכנסות ב-3 צעדים בלבד.<br>
-                        3. <strong>Linear Programming:</strong> הבחירה היחידה כאשר יש אילוצים קשיחים חיצוניים (Constrained MDP).<br>
-                        4. <strong>Modified PI:</strong> הפתרון המעשי המוביל בשטח המשלב את הטוב מכל העולמות.</p>
-                    </div>
-                    <div class="space-y-1">
-                        <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
-                        <p>שימוש ב-PI בעולם של מיליון מצבים יקרוס מיד עקב חוסר זיכרון להיפוך מטריצה בגודל $10^6 \times 10^6$.</p>
-                    </div>
-                    <div class="space-y-1">
-                        <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
-                        <p>הבחירה תלויה בגודל מרחב המצבים, בקרבת $\gamma$ ל-1, ובנוכחות אילוצי בטיחות קשיחים.</p>
-                    </div>
-                </div>
-            </details>
-        </div>
+        <!-- ============================================================== -->
+<!-- REPOSITORY TAB 10.6: 10 OPEN QUESTIONS & 10 MCQs              -->
+<!-- ============================================================== -->
 
-        <div id="repo-mcq-tab-6" class="space-y-6">
-            <!-- MCQ 6.1 -->
-            <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
-                <div class="text-xs font-bold text-blue-600">שאלה אמריקאית 6.1: תנאי עצירה כולל</div>
-                <p class="font-bold text-slate-800 text-sm">מהו המאפיין המרכזי של תנאי העצירה ב-Value Iteration?</p>
-                <div class="space-y-2">
-                    <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, 'q6_1')">
-                        <span>א. הוא מתבסס על נורמת המקסימום וכולל את הפקטור $(1-\gamma)/\gamma$ כדי להבטיח שגיאה עתידית קטנה מ-$\epsilon$.</span>
-                    </button>
-                    <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_1')">
-                        <span>ב. הוא נעצר ברגע שסכום כל התועלות מתאפס.</span>
-                    </button>
-                    <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_1')">
-                        <span>ג. הוא דורש שהמדיניות תהיה זהה ב-100% בין שתי איטרציות עוקבות.</span>
-                    </button>
-                    <button class="mcq-option-btn" onclick="handleOptionClick(this, false, 'q6_1')">
-                        <span>ד. הוא נקבע תמיד כמספר קבוע של 100 איטרציות ללא קשר לנתונים.</span>
-                    </button>
-                </div>
-                <details class="mcq-explanation mt-2 text-xs border border-slate-200 rounded-xl bg-slate-100/70 p-3">
-                    <summary class="font-bold text-slate-700 cursor-pointer hover:text-blue-600 transition-colors">
-                        📖 הרחבה והסבר מעמיק לשאלה 6.1
-                    </summary>
-                    <div class="mt-2 text-slate-600 leading-relaxed border-t border-slate-200 pt-2 space-y-1.5">
-                        <p><strong>הרעיון המנחה:</strong> חסימת זנב הטור ההנדסי.</p>
-                        <p><strong>ניתוח מעמיק:</strong> התנאי $||U_{k+1}-U_k||_\infty < \epsilon \frac{1-\gamma}{\gamma}$ מבטיח $||U_{k+1}-U^*||_\infty < \epsilon$. מסיח ג' שייך ל-PI ולא ל-VI.</p>
-                        <p><strong>שורה תחתונה:</strong> תשובה א' נכונה.</p>
-                    </div>
-                </details>
+<div id="repo-open-tab-6" class="space-y-4">
+    <!-- Open Q 6.1 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.1: מתי מהנדס בינה מלאכותית יבחר ב-Value Iteration, מתי ב-Policy Iteration ומתי ב-Linear Programming?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>כיצד מקבלים החלטה ארכיטקטונית מושכלת לבחירת אלגוריתם פתרון לבעיית MDP בהינתן גודל מרחב המצבים, פקטור ההיוון ואילוצי המערכת?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>אין אלגוריתם יחיד שמנצח בכל תרחיש: כלי אחד מצטיין בזיכרון וזול לאיטרציה (VI), כלי שני מתכנס בצעדי ענק ספורים (PI), וכלי שלישי מסוגל להתמודד עם אילוצי בטיחות חיצוניים (LP).</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>1. <strong>Value Iteration (VI):</strong> מנצח במרחבי ענק ($|S| > 10,000$), שכן עלות כל איטרציה היא $O(|S|^2 |A|)$ בלבד ואינה דורשת שמירת מטריצה בזיכרון.<br>
+                2. <strong>Policy Iteration (PI):</strong> מנצח כאשר מרחב המצבים קטן-בינוני ($|S| \le 1,000$) וכאשר פקטור ההיוון $\gamma$ קרוב ל-1 (למשל $0.99$), שם VI זוחל באיטיות ואילו PI מתכנס ב-3 עד 5 סיבובים הודות לפתרון מערכת משוואות ליניאריות מדויקת ב-$O(|S|^3)$.<br>
+                3. <strong>Linear Programming (LP):</strong> הבחירה הבלעדית כאשר ישנם אילוצים קשיחים (Constrained MDP) כגון תקציב, פליטת מזהמים או צריכת סוללה שאינם ניתנים לשקלול כציון סקלרי.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הרצת PI על בעיה של $100,000$ מצבים תקרוס מיד עקב חוסר זיכרון (Memory Overflow) בעת ניסיון היפוך מטריצה בגודל $10^5 \times 10^5$. במקרה כזה חובה להשתמש ב-Modified Policy Iteration או ב-VI.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>גודל מרחב המצבים, קרבת $\gamma$ ל-1 ונוכחות אילוצים הם שלושת הפרמטרים הקובעים את בחירת האלגוריתם.</p>
             </div>
         </div>
+    </details>
 
+    <!-- Open Q 6.2 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.2: מדוע תנאי העצירה של Value Iteration מחייב את פקטור המתיחה (1-γ)/γ ומהי המשמעות הגיאומטרית שלו?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>אם המרחק בין שתי איטרציות עוקבות קטן מ-$\epsilon$, מדוע אין זה מבטיח שהמרחק מהפתרון האופטימלי האמיתי קטן מ-$\epsilon$?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>כל איטרציה היא צעד בטור גיאומטרי אינסופי. גם אם צעד בודד קטן, סכום כל הצעדים האינסופיים שנותרו עד לאינסוף יכול להצטבר למרחק גדול בהרבה!</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>לפי אי-שוויון המשולש ותכונת ההעתקה המכווצת: $\|V_{k+1} - V^*\|_\infty \le \sum_{i=1}^\infty \|V_{k+i+1} - V_{k+i}\|_\infty \le \sum_{i=1}^\infty \gamma^i \|V_{k+1} - V_k\|_\infty = \frac{\gamma}{1-\gamma} \|V_{k+1} - V_k\|_\infty$. כדי להבטיח ששגיאת האופטימום תהיה קטנה מ-$\epsilon$, עלינו לדרוש: $\|V_{k+1} - V_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$. כאשר $\gamma \to 1$, הפקטור $\frac{1-\gamma}{\gamma} \to 0$, והאלגוריתם נדרש לבצע צעדים זעירים בהרבה לפני שיוכל לעצור בבטחה.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>עצירה מוקדמת כאשר $\|V_{k+1}-V_k\| < \epsilon$ ללא הפקטור: אם $\gamma = 0.99$ ו-$\epsilon = 0.1$, השגיאה האמיתית עלולה להיות $\frac{0.99}{0.01} \times 0.1 = 9.9$, פי 100 מהשגיאה המבוקשת!</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>פקטור המתיחה $\frac{1-\gamma}{\gamma}$ חוסם את זנב הטור הגיאומטרי האינסופי של שגיאות העתיד.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.3 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.3: כיצד משפיע קנס הצעד R(s) על אופי הסוכן ב-Gridworld (סוכן זהיר, הרפתקן, או אובדני)?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>מדוע שינוי פשוט של מספר בודד בפונקציית התגמול משנה באופן קיצוני את האסטרטגיה של הסוכן בעולם הרשת?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>קנס הצעד מתפקד כ"מס זמן": ככל שזמן השהייה יקר יותר, הסוכן יהיה מוכן להסתכן יותר כדי לסיים את המשימה במהירות.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>1. <strong>$R(s) = -0.01$ עד $-0.04$ (קנס מתון):</strong> הסוכן שמרן וזהיר. הוא מעדיף לעקוף את בור הלבה ($-1.0$) במסלול ארוך ומפותל כדי למזער את הסיכוי להחלקה סטוכסטית של 10%.<br>
+                2. <strong>$R(s) = -0.40$ (קנס בינוני):</strong> הסוכן מוכן לקחת סיכון מחושב. עלות הסיבוב הארוך יקרה מדי, ולכן הוא בוחר בנתיב הישיר הצמוד לבור.<br>
+                3. <strong>$R(s) \le -2.0$ (קנס חריף):</strong> כל צעד עולה יותר מאשר נפילה לבור! הסוכן קופץ מיד לבור של $-1.0$ בצעד הראשון כדי לעצור את צבירת הקנסות.<br>
+                4. <strong>$R(s) > 0$ (בונוס על כל צעד):</strong> הסוכן נמנע מלהגיע ליעד הטרמינלי ומסתובב במעגלים לנצח כדי לצבור תגמול אינסופי.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הגדרת תגמול חיובי בכל צעד בעולם שבו אין יעד טרמינלי מחייב עלולה לגרום לסוכן לסרב להגיע ליעד לעולם (Looping Forever).</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>פונקציית התגמול $R(s)$ אינה רק יעד מספרי, אלא מכתיבה את המאזן המדויק בין מהירות לזהירות.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.4 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.4: מה קורה למערכת המשוואות של Policy Iteration כאשר אין היוון (γ=1) ומדוע נוצרת מטריצה סינגולרית?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>מדוע אלגוריתם הערכת המדיניות (Policy Evaluation) קורס כאשר פקטור ההיוון שווה ל-1 וישנם מעגלים ברשת?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>ללא היוון, תנועה במעגל צוברת אינסוף תגמולים (חיוביים או שליליים), מה שהופך את ערך המצב לבלתי מוגדר ומאפס את הדטרמיננטה של המטריצה.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>מערכת המשוואות ב-Policy Evaluation היא $(I - \gamma T^\pi) V^\pi = R^\pi$. כאשר $\gamma = 1$, המטריצה היא $(I - T^\pi)$. מכיוון שכל שורה במטריצת המעברים $T^\pi$ סוכמת ל-1, סכום השורות של $(I - T^\pi)$ הוא וקטור אפסים, ולכן לוקטור העצמי של 1 יש ערך עצמי 0, מה שגורם לכך ש-$\det(I - T^\pi) = 0$. המטריצה סינגולרית ואינה ניתנת להיפוך, אלא אם קיים מצב טרמינלי הקוטע את המעגלים ומבטיח הגעה אליו בהסתברות 1 (Absorbing State).</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>ניסיון לפתור בעיית אופק אינסופי ללא מצב טרמינלי עם $\gamma=1$ יוביל לחלוקה באפס או לאינסוף פתרונות אפשריים במחשבון.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>היוון $\gamma < 1$ מבטיח שהמטריצה $(I - \gamma T^\pi)$ תהיה בעלת אלכסון דומיננטי בקפידה ולכן הפיכה תמיד.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.5 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.5: כיצד פותר אלגוריתם Modified Policy Iteration את צוואר הבקבוק החישובי של היפוך מטריצות?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>כיצד ניתן ליהנות מההתכנסות המהירה של Policy Iteration מבלי לשלם את מחיר ה-$O(|S|^3)$ של היפוך מטריצה בכל סיבוב?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>במקום לפתור את המערכת בדיוק מושלם עד לאינסוף, מספיק לבצע מספר קטן וקבוע של צעדי הערכה מקורבים (למשל 10 צעדים) כדי לדעת לאן כדאי לשפר את המדיניות.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>ב-Modified Policy Iteration (MPI), שלב ה-Policy Evaluation מוחלף ב-$m$ צעדים של עדכון בלמן ליניארי עבור המדיניות הנוכחית: $V_{k+1}(s) = R(s, \pi(s)) + \gamma \sum_{s'} T(s, \pi(s), s') V_k(s')$, ללא היפוך מטריצה! עלות שלב זה היא $O(m \cdot |S|^2)$ בלבד. מיד לאחר מכן מבוצע שיפור מדיניות חמדני. כאשר $m=1$, האלגוריתם שקול לחלוטין ל-Value Iteration; כאשר $m \to \infty$, הוא שקול ל-Policy Iteration סטנדרטי. ערכי $m$ אופטימליים (כגון $m \approx 10..30$) משיגים את זמן הריצה המעשי הקצר ביותר.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הנחה שחובה לחשב את הערך המדויק $V^\pi$ בכל שלב: למעשה, המדיניות מתייצבת זמן רב לפני שהערכים המספריים מגיעים לדיוק מלא.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>Modified PI הוא גשר דינמי המאפשר שליטה באיזון שבין עלות איטרציה למספר האיטרציות הכולל.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.6 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.6: כיצד משפט שימור המדיניות ב-Reward Shaping מבטיח ביטול טלסקופי לאורך מסלולים?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>כיצד ניתן לתת לסוכן "רמזים" ותגמולי ביניים כדי שימצא את היעד מהר יותר, מבלי לעוות את המטרה הסופית?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>בדומה לאנרגיה פוטנציאלית בפיזיקה, סך האנרגיה במסלול סגור הוא אפס: כל מה שהסוכן "מרוויח" בדרך הלוך, הוא "מפסיד" בדרך חזור.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>לפי משפט Ng, Harada & Russell (1999), פונקציית התגמול המעוצבת חייבת להיות מהצורה $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$, כאשר $\Phi: S \to \mathbb{R}$ היא פונקציית פוטנציאל שרירותית. כאשר סוכמים את התגמולים המהוונים לאורך מסלול אינסופי: $\sum_{t=0}^\infty \gamma^t F(s_t, a_t, s_{t+1}) = \sum_{t=0}^\infty \gamma^{t+1} \Phi(s_{t+1}) - \sum_{t=0}^\infty \gamma^t \Phi(s_t) = -\Phi(s_0)$. כל איברי הביניים מתבטלים בטור טלסקופי! לכן, ההפרש בין כל שתי מדיניות נשאר זהה לחלוטין, והמדיניות האופטימלית $\pi^*$ נשמרת ללא שינוי.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הוספת תגמול ביניים נאיבי שאינו מבוסס פוטנציאל (למשל: $+5$ בכל פעם שמתקרבים לקיר): הסוכן ילמד לרוץ הלוך ושוב ליד הקיר ולעולם לא יגיע למטרה!</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>צורת הפוטנציאל $F = \gamma \Phi(s') - \Phi(s)$ היא תנאי הכרחי ומספיק לשימור מוחלט של המדיניות האופטימלית.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.7 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.7: מדוע בעיות POMDP שייכות למחלקת הסיבוכיות PSPACE-hard וכיצד מרחב האמונות הופך לרציף?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>מה קורה למורכבות החישובית כאשר הסוכן אינו מקבל את מצב העולם $s$ ישירות, אלא רק תצפיות חלקיות רועשות $o$?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>הסוכן כבר לא יכול להחזיק טבלה פשוטה לפי מצבים, אלא חייב לתכנן פעולות עבור "ענן הסתברויות" אינסופי של אפשרויות היכן הוא עשוי להימצא.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>ב-POMDP, הסוכן מנהל <strong>מצב אמונה (Belief State)</strong> $b \in \Delta(S)$, המהווה התפלגות הסתברות רציפה על פני כל המצבים: $b(s) = P(s \mid \text{history})$. על אף שמרחב המצבים המקורי $S$ הוא דיסקרטי וסופי, מרחב האמונות הוא סימפלקס רציף מממדי $|S|-1$. תהליך זה הופך את הבעיה ל-MDP רציף אינסופי. הוכח (Papadimitriou & Tsitsiklis) כי מציאת מדיניות אופטימלית באופק סופי היא NP-complete, ובאופק אינסופי היא <strong>PSPACE-hard</strong> ולעיתים אף Undecidable.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הנחה שניתן פשוט לבחור את המצב הסביר ביותר ($\arg\max_s b(s)$) ולפעול לפיו (Certainty Equivalence): גישה זו נכשלת לחלוטין כאשר יש צורך בפעולות אקטיביות לאיסוף מידע (Information Gathering).</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>חוסר ודאות לגבי המצב הנוכחי מקפיץ את סיבוכיות הבעיה מדיסקרטית פתירה לאינסופית במרחב האמונות.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.8 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.8: כיצד מתמודדים עם התנגשות בקיר במודל המעברים הסטוכסטי ומדוע אסור להתעלם מההסתברות הזו?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>מה קורה להסתברות של פעולה או החלקה שמכוונת לתוך קיר או מעבר לגבולות הלוח בעולם הרשת?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>הקיר אינו "בולע" את הסוכן ואינו משמיד את ההסתברות. הסוכן פשוט נתקל בקיר ומוצא את עצמו נשאר בדיוק באותו התא שממנו יצא!</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>כלל השימור קובע: $\sum_{s'} T(s, a, s') = 1.0$. אם פעולה אמורה להעביר את הסוכן לקיר בהסתברות $p$, הסתברות זו <strong>מצטרפת</strong> להסתברות להישאר בתא הנוכחי $s$. לדוגמה, בתא $(1,2)$ הצמוד לקיר $(2,2)$ ממזרח: אם הסוכן מבצע פעולת "מזרח" בהצלחה של $0.8$, הוא יישאר ב-$(1,2)$ בסיכוי $0.8$ עקב הקיר. אם יש לו גם החלקה צפונה של $0.1$ והחלקה דרומה של $0.1$, משוואת התוחלת שלו תכלול את $0.8 \times V(1,2)$!</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>הטעות הנפוצה ביותר בבחינות: איפוס ההסתברות של התנגשות בקיר או חישוב תוחלת הסוכמת לפחות מ-1, מה שמוביל לערכי $V$ מעוותים לחלוטין.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>התנגשות בקיר מנווטת את ההסתברות בחזרה למצב הנוכחי $s$ ושומרת על נרמול שלם.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.9 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.9: כיצד ניתן למדל אילוצי בטיחות קשיחים ב-Constrained MDP באמצעות תכנות ליניארי שאינם נתמכים ב-VI?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>מה עושים כאשר רוצים למקסם תגמול, אך תחת אילוץ קשיח שתוחלת השימוש בסוללה או פליטת המזהמים לא תעלה על סף קבוע?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>במשוואות בלמן הסטנדרטיות (VI/PI) יש רק תגמול יחיד $R$. תכנות ליניארי (LP) מאפשר להגדיר אינספור שורות של אי-שוויונות נוספים המגבילים את המשתנים.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>ב-Dual LP של בעיית MDP, משתני ההחלטה הם $x(s, a)$ – תדירות המעברים הצפויה של הסוכן בצמד $(s,a)$. פונקציית המטרה ממקסמת את התגמול: $\max_x \sum_{s,a} x(s,a) R(s,a)$. ניתן להוסיף אילוץ בטיחות ליניארי קשיח: $\sum_{s,a} x(s,a) C(s,a) \le \text{Threshold}$, כאשר $C(s,a)$ היא עלות הסיכון. פותר ה-LP (כגון Simplex או Interior Point) מוצא פתרון בזמן פולינומי, כאשר המדיניות האופטימלית עשויה להיות סטוכסטית על מנת לעמוד באילוץ המדויק.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>ניסיון "לקנוס" את הסוכן ב-VI ע"י הפחתת עלות מהתגמול: גישה זו מייצרת מאזן מטושטש שאינו מבטיח עמידה באילוץ קשיח, בניגוד ל-Constrained MDP מדויק.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>תכנות ליניארי הוא המסגרת המתמטית היחידה המאפשרת אופטימיזציה תחת אילוצי בטיחות ותקציב קשיחים.</p>
+            </div>
+        </div>
+    </details>
+
+    <!-- Open Q 6.10 -->
+    <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
+        <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
+            <span class="text-sm md:text-base">שאלה 6.10: מהו ההבדל המהותי בין תכנון מבוסס מודל ב-MDP (פרק 10) לבין למידת חיזוק ללא מודל ב-Q-Learning (פרק 11)?</span>
+            <span class="accordion-chevron font-mono text-slate-400">▼</span>
+        </summary>
+        <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-1">
+                <span class="font-black text-blue-700 block">🎯 שאלת הרקע והדילמה:</span>
+                <p>היכן נגמר התכנון הממוחשב (Planning) ומתחילה הלמידה מתוך ניסיון (Reinforcement Learning)?</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-indigo-700 block">💡 רקע והסבר אינטואיטיבי:</span>
+                <p>תכנון ב-MDP הוא כמו שחקן שחמט שלומד מהספר ויודע מראש את כל החוקים. למידת חיזוק היא כמו ילד המשחק במשחק מחשב בפעם הראשונה וחייב ללחוץ על כפתורים כדי לגלות מה קורה.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-emerald-700 block">🔬 ניתוח אלגוריתמי ומתמטי:</span>
+                <p>ב-MDP (פרק 10), המודל מלא וידוע: הסוכן מכיר את $T(s,a,s')$ ו-$R(s,a)$ ויכול לבצע סכימת תוחלת $\sum_{s'} T(s,a,s') V(s')$ "על הנייר" ללא אינטראקציה פיזית. ב-Reinforcement Learning (פרק 11), המודל אינו ידוע כלל (Model-Free)! הסוכן אינו יכול לסכום על $T$, אלא מבצע פעולה $a$, צופה ב-$(s, a, r, s')$, ומעדכן את הערך בממוצע נע באמצעות נוסחת בלמן לדגימות: $Q(s,a) \leftarrow Q(s,a) + \alpha [r + \gamma \max_{a'} Q(s',a') - Q(s,a)]$.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-rose-700 block">⚠️ מלכודות נפוצות ומקרי קצה:</span>
+                <p>בלבול בין שגיאת בלמן בתכנון לבין שגיאת TD (Temporal Difference) בלמידה: TD מחליפה את התוחלת המתמטית בדגימה יחידה מתוך אינטראקציה חיה.</p>
+            </div>
+            <div class="space-y-1">
+                <span class="font-black text-slate-900 block">🎯 שורה תחתונה ומסקנה טכנית:</span>
+                <p>פרק 10 מעניק את התשתית המתמטית המושלמת (משוואות בלמן), ופרק 11 משחרר את התלות במודל לטובת למידה חיה.</p>
+            </div>
+        </div>
+    </details>
+</div>
+
+<div id="repo-mcq-tab-6" class="space-y-6">
+    <!-- MCQ 6.1 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.1: מאפייני תנאי העצירה ב-Value Iteration</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Stopping Criterion</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהו המאפיין המתמטי המרכזי של תנאי העצירה באלגוריתם איטרציית ערך (Value Iteration)?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-1')" data-correct="true" class="mcq-option-btn">
+                <span>1. הוא מתבסס על נורמת המקסימום וכולל את הפקטור $(1-\gamma)/\gamma$ כדי לחסום את זנב הטור ההנדסי ולהבטיח $\|V_{k+1}-V^*\|_\infty < \epsilon$.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-1')" class="mcq-option-btn">
+                <span>2. הוא דורש שהמדיניות תהיה זהה לחלוטין ב-100% בין שתי איטרציות עוקבות ללא קשר לערכי $V$.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-1')" class="mcq-option-btn">
+                <span>3. הוא מבוסס על הגעה למספר קבוע וידוע מראש של 100 איטרציות בדיוק.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-1')" class="mcq-option-btn">
+                <span>4. הוא נעצר ברגע שסכום כל התועלות השליליות מתאפס.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.1</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> חסימת שגיאת האופטימום הרחוקה באמצעות כיווץ בלמן.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> התנאי $\|V_{k+1}-V_k\|_\infty < \epsilon \frac{1-\gamma}{\gamma}$ גוזר ישירות לפי טור הנדסי כי $\|V_{k+1}-V^*\|_\infty < \epsilon$. מסיח 2 מתאר את תנאי העצירה של Policy Iteration (יציבות מדיניות) ולא של Value Iteration.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.2 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.2: סיבוכיות איטרציה של Policy Evaluation</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-700 font-bold text-xs">Policy Iteration</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהי הסיבוכיות החישובית של שלב הערכת המדיניות (Policy Evaluation) המדויק באלגוריתם Policy Iteration?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-2')" class="mcq-option-btn">
+                <span>1. $O(|S| \cdot |A|)$ באמצעות בדיקת פעולות בלבד.</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-2')" data-correct="true" class="mcq-option-btn">
+                <span>2. $O(|S|^3)$ עקב הצורך בהיפוך מטריצה או פתרון מערכת של $|S|$ משוואות ליניאריות.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-2')" class="mcq-option-btn">
+                <span>3. סיבוכיות אקספוננציאלית של $O(|A|^{|S|})$.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-2')" class="mcq-option-btn">
+                <span>4. $O(1)$ בזמן קבוע לכל מצב.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.2</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> פתרון משוואות ליניאריות מדויק במטריצה ריבועית.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> בהינתן מדיניות קבועה $\pi$, משוואות בלמן הן ליניאריות לחלוטין: $V^\pi = (I - \gamma T^\pi)^{-1} R^\pi$. היפוך מטריצה בגודל $|S| \times |S|$ או דירוג גאוס דורש זמן של $O(|S|^3)$, וזהו צוואר הבקבוק המרכזי של PI.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.3 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.3: תנאי קיום ואינווריאנטיות של פונקציית פוטנציאל</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">Reward Shaping</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהי הצורה הפורמלית המחייבת של פונקציית עיצוב התגמול $F(s, a, s')$ על פי משפט Ng et al., המבטיחה שימור של המדיניות האופטימלית $\pi^*$?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-3')" class="mcq-option-btn">
+                <span>1. $F(s, a, s') = \Phi(s') - \gamma \Phi(s)$</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-3')" data-correct="true" class="mcq-option-btn">
+                <span>2. $F(s, a, s') = \gamma \Phi(s') - \Phi(s)$</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-3')" class="mcq-option-btn">
+                <span>3. $F(s, a, s') = \frac{\Phi(s')}{\Phi(s)} + \gamma$</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-3')" class="mcq-option-btn">
+                <span>4. $F(s, a, s') = \gamma \cdot R(s, a)$ לכל מצב.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.3</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> גזירת ביטול טלסקופי מדויק מול איבר ההיוון.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> הנוסחה מחייבת שהאיבר של המצב הבא יוכפל בפקטור ההיוון $\gamma$, כלומר $\gamma \Phi(s') - \Phi(s)$. החלפת סימנים (כמו במסיח 1) גורמת לעיוות המטרה ועלולה לעודד לולאות אינסופיות.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.4 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.4: התנהגות מצב טרמינלי בעולם הרשת</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs">Terminal States</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מה מתרחש במצב טרמינלי (כגון משבצת $+1$ או $-1$ בגריד) בעת חישוב משוואות בלמן?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-4')" class="mcq-option-btn">
+                <span>1. יש לבחור פעולת $\max_a$ ולסכום את ההסתברות לעבור לתאים שכנים.</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-4')" data-correct="true" class="mcq-option-btn">
+                <span>2. ערך התועלת שווה בדיוק לתגמול המיידי של אותו מצב ($V(s_{term}) = R(s_{term})$) ללא תוספת של ערך עתידי.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-4')" class="mcq-option-btn">
+                <span>3. ערך התועלת מתאפס תמיד ואינו נספר בחישוב הכולל.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-4')" class="mcq-option-btn">
+                <span>4. הסוכן מוחזר באופן אוטומטי למצב ההתחלה $(1,1)$ באותו צעד.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.4</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> סיום המשחק קוטע את אופק הזמן העתידי.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> מצב סיום קוטע את התהליך; אין ממנו מעברים הלאה (או שמעבר לעצמו נותן תגמול 0). לכן $V^*(s_{term}) = R(s_{term})$, ואין להכפיל או לחבר איבר עתידי $\gamma V(s')$.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.5 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.5: תכונת ההעתקה המכווצת (Contraction Mapping)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-700 font-bold text-xs">Contraction Property</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            באיזו נורמה מובטח כי אופרטור בלמן $B$ הוא העתקה מכווצת עם פקטור כיווץ $\gamma$?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-5')" class="mcq-option-btn">
+                <span>1. בנורמה האוקלידית ($L_2$).</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-5')" data-correct="true" class="mcq-option-btn">
+                <span>2. בנורמת המקסימום ($L_\infty$).</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-5')" class="mcq-option-btn">
+                <span>3. בנורמת מנהטן ($L_1$).</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-5')" class="mcq-option-btn">
+                <span>4. אך ורק כאשר $\gamma = 1$.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.5</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> חסימת ההפרש המקסימלי בין שני וקטורי ערך.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> ההוכחה הפורמלית מסתמכת על כך שלכל שני וקטורים $U, V$: $\|B(U) - B(V)\|_\infty \le \gamma \|U - V\|_\infty$. תכונה זו אינה נשמרת תמיד בנורמות $L_1$ או $L_2$, אלא אך ורק בנורמת המקסימום $L_\infty$.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.6 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.6: התנגשות בקיר בגריד 3x3</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold text-xs">Gridworld Dynamics</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            נניח כי סוכן נמצא במשבצת $(1,1)$ ומבצע פקודת "דרום". משבצת זו גובלת בקיר דרומי ובקיר מערבי. מה מתרחש בפועל?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-6')" class="mcq-option-btn">
+                <span>1. הסוכן נעלם מלוח המשחק והאיטרציה נפסלת.</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-6')" data-correct="true" class="mcq-option-btn">
+                <span>2. הסוכן נשאר במשבצת $(1,1)$ הן בפעולה העיקרית והן בהחלקה מערבה, ולכן סיכוי ההישארות ב-$(1,1)$ הוא $0.8 + 0.1 = 0.9$.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-6')" class="mcq-option-btn">
+                <span>3. הסוכן עובר תמיד מזרחה למשבצת $(2,1)$ בהסתברות 1.0.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-6')" class="mcq-option-btn">
+                <span>4. קנס הצעד מוכפל פי 10 עקב הפגיעה בקיר.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.6</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> צבירת הסתברויות התנגשות של קירות שונים.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> בפקודת דרום: 80% פוגע בקיר הדרומי ונשאר ב-$(1,1)$; 10% מחליק מערבה ופוגע בקיר המערבי ולכן גם נשאר ב-$(1,1)$; 10% מחליק מזרחה ועובר ל-$(2,1)$. לכן ההסתברות הכוללת להישאר ב-$(1,1)$ היא $0.8 + 0.1 = 0.9$.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.7 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.7: יתרונו הייחודי של ניסוח תכנות ליניארי (LP)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-700 font-bold text-xs">Linear Programming</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהו היתרון הבלעדי של פתרון בעיית MDP באמצעות תכנות ליניארי (LP) על פני איטרציית ערך ואיטרציית מדיניות?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-7')" class="mcq-option-btn">
+                <span>1. הוא צורך פחות זיכרון מכל שיטה אחרת במרחב של מיליון מצבים.</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-7')" data-correct="true" class="mcq-option-btn">
+                <span>2. היכולת להוסיף אילוצים קשיחים חיצוניים כגון מגבלת תקציב או בטיחות (Constrained MDP).</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-7')" class="mcq-option-btn">
+                <span>3. הוא אינו דורש כלל ידיעה של פונקציית המעברים $T$.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-7')" class="mcq-option-btn">
+                <span>4. הוא תמיד מהיר יותר מ-PI בכל גודל רשת.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.7</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> גמישות אילוצים קשיחים במערכות אופטימיזציה.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> ב-VI ו-PI לא ניתן להגדיר אילוץ קשיח על פונקציית עלות נפרדת (כמו "צריכת דלק מצטברת $\le 50$"). בתכנות ליניארי ניתן להוסיף שורת אילוץ ישירה למודל ולפתור בזמן פולינומי.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.8 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.8: תכונת מרקוב והנחת הזיכרון</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs">Markov Property</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהי המשמעות הפורמלית של תכונת מרקוב (Markov Property) בתהליך קבלת החלטות?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-8')" data-correct="true" class="mcq-option-btn">
+                <span>1. התפלגות המצב העתידי $s_{t+1}$ תלויה אך ורק במצב הנוכחי $s_t$ ובפעולה $a_t$, ובלתי תלויה לחלוטין בכל היסטוריית העבר.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-8')" class="mcq-option-btn">
+                <span>2. הסוכן זוכר את כל 100 הצעדים האחרונים של המשחק.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-8')" class="mcq-option-btn">
+                <span>3. המדיניות חייבת להשתנות בכל צעד בזמן.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-8')" class="mcq-option-btn">
+                <span>4. כל הפעולות מייצרות תמיד מעברים דטרמיניסטיים ללא רעש.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.8</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> ההווה מבודד לחלוטין את העתיד מהעבר.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> $P(s_{t+1} \mid s_t, a_t, s_{t-1}, a_{t-1}, \dots) = P(s_{t+1} \mid s_t, a_t)$. תכונה זו מאפשרת לקבל החלטות אופטימליות מבלי לשמור בזיכרון היסטוריה אקספוננציאלית של צעדים קודמים.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 1 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.9 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.9: חסם הסכום המהוון תחת אופק אינסופי</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">Discount Bound</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            אם התגמול המקסימלי בכל צעד חסום ע"י $R_{\max} = 5$ ופקטור ההיוון הוא $\gamma = 0.9$, מהו החסם העליון התיאורטי על ערך התועלת הכוללת $U$?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-9')" class="mcq-option-btn">
+                <span>1. $5 \times 0.9 = 4.5$</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-9')" data-correct="true" class="mcq-option-btn">
+                <span>2. $\frac{5}{1 - 0.9} = \frac{5}{0.1} = 50.0$</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-9')" class="mcq-option-btn">
+                <span>3. אינסוף ($\infty$), שכן מספר הצעדים הוא אינסופי.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-9')" class="mcq-option-btn">
+                <span>4. $5 \times 10 = 50$, אך רק עבור מדיניות אקראית.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.9</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> סכום טור הנדסי אינסופי עם מנה $\gamma < 1$.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> הטור הוא $\sum_{t=0}^\infty \gamma^t R_{\max} = R_{\max} \sum_{t=0}^\infty \gamma^t = \frac{R_{\max}}{1-\gamma}$. עבור $R_{\max}=5$ ו-$\gamma=0.9$, נקבל $\frac{5}{0.1} = 50$. זהו החסם המקסימלי המבטיח שהערכים לעולם לא יתבדרו.</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 2 נכונה.</p>
+            </div>
+        </details>
+    </div>
+
+    <!-- MCQ 6.10 -->
+    <div class="mcq-card bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-200/60 pb-3">
+            <span class="font-black text-sm text-slate-800">שאלה 6.10: המעבר לתורת למידת החיזוק (פרק 11)</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-bold text-xs">Bridge to RL</span>
+        </div>
+        <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
+            מהו ההבדל המרכזי ביותר שמפריד בין שיטות התכנון של פרק 10 לבין אלגוריתמי למידת החיזוק (כגון Q-Learning) של פרק 11?
+        </p>
+        <div class="space-y-2">
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-10')" class="mcq-option-btn">
+                <span>1. בפרק 11 אין כלל תגמולים והסוכן פועל ללא מטרה.</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-10')" class="mcq-option-btn">
+                <span>2. בפרק 11 משוואות בלמן מבוטלות לחלוטין ומוחלפות בעצי החלטה.</span>
+            </button>
+            <button onclick="handleOptionClick(this, true, 'mcq-10-6-10')" data-correct="true" class="mcq-option-btn">
+                <span>3. בפרק 10 המודל ($T$ ו-$R$) ידוע מראש לסוכן (Model-Based Planning), ואילו בפרק 11 המודל אינו ידוע והסוכן חייב ללמוד מניסיון חי (Model-Free RL).</span>
+            </button>
+            <button onclick="handleOptionClick(this, false, 'mcq-10-6-10')" class="mcq-option-btn">
+                <span>4. בפרק 11 אין שימוש בפקטור היוון $\gamma$.</span>
+            </button>
+        </div>
+        <details class="mcq-explanation bg-white border border-slate-200 rounded-xl overflow-hidden mt-3">
+            <summary class="p-3 bg-slate-100/70 hover:bg-slate-100 flex items-center justify-between text-xs font-bold text-slate-700 cursor-pointer">
+                <span>📖 הרחבה והסבר מעמיק לשאלה 6.10</span>
+                <span class="accordion-chevron font-mono">▼</span>
+            </summary>
+            <div class="p-4 text-xs text-slate-600 space-y-2 leading-relaxed border-t border-slate-200">
+                <p><strong>💡 הרעיון המנחה:</strong> ההבחנה המכוננת בין תכנון מבוסס מודל ללמידה מניסיון עיוור.</p>
+                <p><strong>🔬 ניתוח מעמיק:</strong> ב-MDP קלאסי הסוכן מכיר את כל מטריצת המעברים $T(s,a,s')$ ויכול לחשב תוחלת בראשו. בלמידת חיזוק (RL), הסוכן אינו יודע מה יקרה ויכול ללמוד את ערכי ה-$Q$ רק באמצעות דגימת תוצאות בזמן אמת (Trial & Error).</p>
+                <p><strong>🎯 שורה תחתונה:</strong> תשובה 3 נכונה.</p>
+            </div>
+        </details>
+    </div>
+</div>
     </div><!-- /questions-repo -->
 
     <!-- ============================================================== -->
