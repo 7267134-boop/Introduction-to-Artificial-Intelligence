@@ -1,0 +1,123 @@
+<div id="ch7-svg-tab2" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+        <span class="font-bold text-amber-950">תרשים המחשה 7.2: סריג המתקן הגרעיני 2×2 והיסק לוגי צעד-אחר-צעד (Modus Tollens)</span>
+        <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector & Interactive Layout</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- LEFT: 2x2 Nuclear Facility Grid SVG (5 Cols) -->
+        <div class="lg:col-span-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col items-center justify-center">
+            <svg viewBox="0 0 360 340" class="w-full max-w-sm h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Container for Grid -->
+                <rect x="10" y="10" width="340" height="320" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="180" y="38" fill="#1e293b" font-size="13" font-weight="900" text-anchor="middle">סריג המתקן הגרעיני 2×2</text>
+
+                <!-- Room [0,1] Top-Left -->
+                <rect x="30" y="55" width="140" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="45" y="80" fill="#64748b" font-size="12" font-weight="bold" font-family="monospace">[0,1]</text>
+                <text x="100" y="125" fill="#64748b" font-size="12" font-weight="bold" text-anchor="middle">חדר צפון-מערב</text>
+
+                <!-- Room [1,1] Top-Right -->
+                <rect x="190" y="55" width="140" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="205" y="80" fill="#64748b" font-size="12" font-weight="bold" font-family="monospace">[1,1]</text>
+                <text x="260" y="125" fill="#64748b" font-size="12" font-weight="bold" text-anchor="middle">חדר צפון-מזרח</text>
+
+                <!-- Room [0,0] Bottom-Left (Agent Room) -->
+                <rect x="30" y="195" width="140" height="120" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
+                <text x="45" y="220" fill="#059669" font-size="12" font-weight="bold" font-family="monospace">[0,0]</text>
+                <text x="100" y="248" font-size="28" text-anchor="middle">🤖</text>
+                <text x="100" y="275" fill="#065f46" font-size="12" font-weight="900" text-anchor="middle">סוכן IAEO</text>
+                <text x="100" y="295" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">אין זוהר (¬A, ¬B)</text>
+
+                <!-- Room [1,0] Bottom-Right (Room X / Target) -->
+                <rect x="190" y="195" width="140" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 4" />
+                <text x="205" y="220" fill="#c2410c" font-size="12" font-weight="bold" font-family="monospace">[1,0]</text>
+                <text x="260" y="248" font-size="28" text-anchor="middle">☢️</text>
+                <text x="260" y="275" fill="#9a3412" font-size="12" font-weight="900" text-anchor="middle">חדר X (נעלם)</text>
+                <text x="260" y="295" fill="#c2410c" font-size="10" font-weight="bold" text-anchor="middle">האם יש אורניום?</text>
+
+                <!-- Partition Walls with Highlight Badges -->
+                <!-- Wall A: Horizontal between [0,0] and [0,1] -->
+                <line x1="30" y1="185" x2="170" y2="185" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+                <rect x="75" y="174" width="50" height="22" rx="6" fill="#0284c7" />
+                <text x="100" y="190" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר A</text>
+
+                <!-- Wall B: Vertical between [0,0] and [1,0] -->
+                <line x1="180" y1="195" x2="180" y2="315" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+                <rect x="155" y="244" width="50" height="22" rx="6" fill="#0284c7" />
+                <text x="180" y="260" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר B</text>
+
+                <!-- Wall C: Horizontal between [1,0] and [1,1] -->
+                <line x1="190" y1="185" x2="330" y2="185" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4" />
+                <rect x="235" y="174" width="50" height="22" rx="6" fill="#64748b" />
+                <text x="260" y="190" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר C</text>
+            </svg>
+        </div>
+
+        <!-- RIGHT: Step-by-Step Logical Deduction Card (7 Cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <h4 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+                    <span>⚡</span>
+                    <span>היסק לוגי צעד-אחר-צעד (Modus Tollens)</span>
+                </h4>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">הוכחה פורמלית</span>
+            </div>
+
+            <!-- Step 1: Percept -->
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1 text-xs">
+                <div class="font-black text-emerald-950 flex items-center gap-1.5">
+                    <span>1.</span>
+                    <span>תפיסת חיישן בסביבה (Percept):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    הסוכן מוצב בחדר <span class="font-mono font-bold text-emerald-800">[0,0]</span> ואינו מזהה שום זוהר בקירות:
+                </p>
+                <div class="font-mono font-black text-emerald-900 bg-white p-2 rounded-lg border border-emerald-200 text-xs">
+                    ¬A ∧ ¬B &nbsp;<span class="font-sans font-normal text-slate-500">(בפרט: קיר B אינו זוהר - ¬B)</span>
+                </div>
+            </div>
+
+            <!-- Step 2: Physics Law -->
+            <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1 text-xs">
+                <div class="font-black text-blue-950 flex items-center gap-1.5">
+                    <span>2.</span>
+                    <span>חוק טבע פיזיקלי של המתקן (Physics Law):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    "אם יש אורניום בחדר כלשהו, קירותיו זוהרים משני צדדיהם". עבור חדר X המוקף בקירות B ו-C:
+                </p>
+                <div class="font-mono font-black text-blue-950 bg-white p-2 rounded-lg border border-blue-200 text-xs space-y-0.5">
+                    <div>X ⇒ B &nbsp;∧&nbsp; X ⇒ C</div>
+                    <div class="text-[11px] font-sans text-slate-600 font-normal">בצורת פסוקיות (CNF): <span class="font-mono font-bold text-blue-900">(¬X ∨ B)</span> ו-<span class="font-mono font-bold text-blue-900">(¬X ∨ C)</span></div>
+                </div>
+            </div>
+
+            <!-- Step 3: Resolution / Modus Tollens -->
+            <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 space-y-1 text-xs">
+                <div class="font-black text-purple-950 flex items-center gap-1.5">
+                    <span>3.</span>
+                    <span>גזירה דדוקטיבית (Unit Resolution / Modus Tollens):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    נפעיל רזולוציה בין פסוקית החוק הפיזיקלי לבין תצפית החיישן על הליטרל B:
+                </p>
+                <div class="font-mono font-black text-purple-950 bg-white p-2 rounded-lg border border-purple-200 text-xs flex items-center justify-between">
+                    <span>(¬X ∨ B) &nbsp;עם&nbsp; (¬B) &nbsp;← ביטול B מול ¬B</span>
+                    <span class="text-purple-700 font-black text-sm">⇒ ¬X</span>
+                </div>
+            </div>
+
+            <!-- Final Result Badge -->
+            <div class="p-3 rounded-xl bg-emerald-600 text-white font-black text-center shadow-md text-xs space-y-0.5">
+                <div class="text-xs md:text-sm flex items-center justify-center gap-1.5">
+                    <span>✓</span>
+                    <span>הוכח בוודאות לוגית מוחלטת: ¬X</span>
+                </div>
+                <div class="text-[11px] font-medium text-emerald-100 font-sans">
+                    אין אורניום בחדר הימני-תחתון [1,0] - המתקן בטוח והסוכן יכול לדווח על כך!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

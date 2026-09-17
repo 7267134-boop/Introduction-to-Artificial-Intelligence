@@ -594,7 +594,7 @@
                 if (!btn.querySelector('.badge-feedback')) {
                     const badge = document.createElement('span');
                     badge.className = 'text-emerald-600 font-bold mr-2 badge-feedback';
-                    badge.textContent = 'ג“ ׳×׳©׳•׳‘׳” ׳ ׳›׳•׳ ׳”!';
+                    badge.textContent = '\u2713 \u05EA\u05E9\u05D5\u05D1\u05D4 \u05E0\u05DB\u05D5\u05E0\u05D4!';
                     btn.appendChild(badge);
                 }
 
@@ -611,7 +611,7 @@
                 if (!btn.querySelector('.badge-feedback')) {
                     const badge = document.createElement('span');
                     badge.className = 'text-rose-600 font-bold mr-2 badge-feedback';
-                    badge.textContent = 'ג— ׳©׳’׳•׳™ (׳ ׳¡׳• ׳©׳•׳‘)';
+                    badge.textContent = '\u2717 \u05E9\u05D2\u05D5\u05D9 (\u05E0\u05E1\u05D5 \u05E9\u05D5\u05D1)';
                     btn.appendChild(badge);
                 }
             }
@@ -637,7 +637,7 @@
             </p>
         </div>
 
-        <!-- Navigation Links List -->
+                <!-- Navigation Links List -->
         <div class="relative z-10 flex-1 overflow-y-auto warm-scroll p-3 space-y-1">
             <div class="nav-group-title">נושאי הלימוד של פרק 7</div>
 
@@ -706,17 +706,18 @@
             <div class="nav-group-title">סיכום ואינדקס מושגים</div>
 
             <!-- Tab 6: Summary & Master Cheat Sheet -->
-                        <div class="relative group/nav mb-1">
+            <div class="relative group/nav mb-1">
                 <button onclick="showTab('tab-6')" id="btn-tab-6" class="nav-btn">
-                    <span>נ“ 7.6 ׳¦'׳™׳˜-׳©׳™׳˜ ׳׳׳¡׳˜׳¨, ׳׳™׳׳•׳ ׳׳•׳ ׳—׳™׳ ׳•׳’׳©׳¨</span>
+                    <span>📖 7.6 צ'יט-שיט מאסטר, מילון מונחים וגשר</span>
                 </button>
-                <button onclick="showQuestions('tab-6', '7.6 ׳¦\'׳™׳˜-׳©׳™׳˜ ׳׳׳¡׳˜׳¨, ׳׳™׳׳•׳ ׳׳•׳ ׳—׳™׳ ׳•׳’׳©׳¨', event)"
+                <button onclick="showQuestions('tab-6', '7.6 צ\'יט-שיט מאסטר, מילון מונחים וגשר', event)"
                     class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 group-hover/nav:text-amber-800 hover:border-amber-400 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
-                    title="׳©׳׳׳•׳× ׳•׳×׳¨׳’׳•׳ ׳™׳—׳™׳“׳” 7.6">
-                    ג“
+                    title="שאלות ותרגול יחידה 7.6">
+                    ❓
                 </button>
             </div>
         </div>
+
 
         <div class="relative z-10 p-2.5 border-t border-amber-200/70 bg-white/50 backdrop-blur-md space-y-1.5 mt-auto">
             <!-- Row 1: Previous (Soft Rose) & Next (Soft Sage/Emerald) Buttons with Subtle Shimmer -->
@@ -759,54 +760,6 @@
             <!-- TAB 7.1: תחשיב הפסוקים: שקילויות, טאוטולוגיות והמרת CNF          -->
             <!-- ============================================================== -->
             <section id="tab-1" class="tab-content active space-y-8">
-<div id="ch7-svg-tab1" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>תרשים המחשה וקטורי 7.1: שרשור קדימה ורזולוציה של פסוקיות הורן (Horn Forward Chaining DAG)</span>
-        <span class="text-amber-900 font-bold">Vector SVG</span>
-    </div>
-    <div class="flex justify-center">
-        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <marker id="arrHorn" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#b45309" />
-                </marker>
-            </defs>
-            <!-- Fact Nodes -->
-            <circle cx="80" cy="70" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
-            <text x="80" y="75" fill="#065f46" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">P</text>
-            <text x="80" y="115" fill="#78350f" font-weight="bold" font-size="11" text-anchor="middle">עובדה נתונה</text>
-
-            <circle cx="80" cy="160" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
-            <text x="80" y="165" fill="#065f46" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">Q</text>
-            <text x="80" y="205" fill="#78350f" font-weight="bold" font-size="11" text-anchor="middle">עובדה נתונה</text>
-
-            <!-- Rule 1 Node -->
-            <rect x="220" y="95" width="130" height="45" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-            <text x="285" y="122" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">P ∧ Q ⇒ R</text>
-
-            <!-- Derived R Node -->
-            <circle cx="430" cy="117" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
-            <text x="430" y="122" fill="#78350f" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">R</text>
-            <text x="430" y="162" fill="#92400e" font-weight="bold" font-size="11" text-anchor="middle">עובדה נגזרת</text>
-
-            <!-- Rule 2 & Goal S Node -->
-            <rect x="490" y="97" width="80" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
-            <text x="530" y="122" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">R ⇒ S</text>
-
-            <circle cx="620" cy="117" r="32" fill="#065f46" stroke="#34d399" stroke-width="3" />
-            <text x="620" y="122" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle" font-family="monospace">S</text>
-            <text x="620" y="165" fill="#a7f3d0" font-size="12" font-weight="bold" text-anchor="middle">יעד הוכח! ✓</text>
-
-            <!-- Directed Arrows -->
-            <line x1="110" y1="80" x2="215" y2="105" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
-            <line x1="110" y1="150" x2="215" y2="130" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
-            <line x1="352" y1="117" x2="395" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
-            <line x1="462" y1="117" x2="485" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
-            <line x1="572" y1="117" x2="585" y2="117" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrHorn)" />
-        </svg>
-    </div>
-</div>
-
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white p-8 md:p-10 border border-blue-800/40 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1088,6 +1041,74 @@
                         </div>
                     </div>
 
+                    <div id="ch7-svg-tab1" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+        <span class="font-bold text-amber-950">תרשים המחשה וקטורי 7.1: עץ רזולוציית הפרכה מלאה (Resolution Refutation Tree) - הוכחת טאוטולוגיה</span>
+        <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 760 300" class="w-full max-w-3xl h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <marker id="arrTree71" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#0284c7" />
+                </marker>
+                <marker id="arrTree71Red" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+                    <path d="M0,0 L0,6 L7,3 z" fill="#dc2626" />
+                </marker>
+            </defs>
+
+            <!-- Top Row: The 4 Initial Clauses in CNF -->
+            <!-- Clause 1 -->
+            <rect x="20" y="20" width="220" height="42" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="130" y="46" fill="#0369a1" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">(1) ¬Food ∨ Party ∨ ¬Drinks</text>
+
+            <!-- Clause 2 -->
+            <rect x="270" y="20" width="110" height="42" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="325" y="46" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">(2) Food</text>
+
+            <!-- Clause 3 -->
+            <rect x="410" y="20" width="110" height="42" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+            <text x="465" y="46" fill="#065f46" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">(3) Drinks</text>
+
+            <!-- Clause 4 (Negated Goal) -->
+            <rect x="550" y="20" width="120" height="42" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="610" y="46" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">(4) ¬Party</text>
+
+            <!-- Resolution Step 1: (1) + (2) => (5) -->
+            <line x1="130" y1="62" x2="225" y2="110" stroke="#0284c7" stroke-width="2" marker-end="url(#arrTree71)" />
+            <line x1="325" y1="62" x2="235" y2="110" stroke="#0284c7" stroke-width="2" marker-end="url(#arrTree71)" />
+            <rect x="145" y="75" width="170" height="20" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
+            <text x="230" y="89" fill="#0284c7" font-size="10" font-weight="bold" text-anchor="middle">צעד 1: ביטול Food מול ¬Food</text>
+
+            <!-- Resolvent 5 -->
+            <rect x="150" y="115" width="160" height="42" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" />
+            <text x="230" y="141" fill="#0369a1" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">(5) Party ∨ ¬Drinks</text>
+
+            <!-- Resolution Step 2: (5) + (3) => (6) -->
+            <line x1="230" y1="157" x2="340" y2="195" stroke="#0284c7" stroke-width="2" marker-end="url(#arrTree71)" />
+            <line x1="465" y1="62" x2="360" y2="195" stroke="#0284c7" stroke-width="2" marker-end="url(#arrTree71)" />
+            <rect x="270" y="165" width="170" height="20" rx="4" fill="#ffffff" stroke="#bae6fd" stroke-width="1" />
+            <text x="355" y="179" fill="#0284c7" font-size="10" font-weight="bold" text-anchor="middle">צעד 2: ביטול Drinks מול ¬Drinks</text>
+
+            <!-- Resolvent 6 -->
+            <rect x="295" y="200" width="120" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2" />
+            <text x="355" y="225" fill="#78350f" font-size="13" font-weight="bold" text-anchor="middle" font-family="monospace">(6) Party</text>
+
+            <!-- Resolution Step 3: (6) + (4) => (7) Contradiction -->
+            <line x1="355" y1="240" x2="480" y2="255" stroke="#dc2626" stroke-width="2" marker-end="url(#arrTree71Red)" />
+            <line x1="610" y1="62" x2="520" y2="245" stroke="#dc2626" stroke-width="2" marker-end="url(#arrTree71Red)" />
+            <rect x="420" y="215" width="160" height="20" rx="4" fill="#ffffff" stroke="#fecaca" stroke-width="1" />
+            <text x="500" y="229" fill="#dc2626" font-size="10" font-weight="bold" text-anchor="middle">צעד 3: ביטול Party מול ¬Party</text>
+
+            <!-- Contradiction Node (7) -->
+            <circle cx="505" cy="265" r="22" fill="#fee2e2" stroke="#dc2626" stroke-width="3" />
+            <text x="505" y="273" fill="#dc2626" font-size="20" font-weight="900" text-anchor="middle">□</text>
+            <text x="540" y="270" fill="#065f46" font-size="12" font-weight="900" text-anchor="start">סתירה הושגה! המשפט תקף (טאוטולוגיה) ✓</text>
+        </svg>
+    </div>
+</div>
+
+
                     <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 text-xs md:text-sm flex items-center justify-between shadow-xs">
                         <span>🎯 <strong>מסקנה פדגוגית סופית:</strong> כיוון ששלילת המשפט חסרת ספיקות (Unsatisfiable), המשפט המקורי תקף (Valid) תמיד!</span>
                     </div>
@@ -1121,64 +1142,6 @@
             <!-- TAB 7.2: מידול עולמות וסוכנים: חידת המתקן הגרעיני והמרק         -->
             <!-- ============================================================== -->
             <section id="tab-2" class="tab-content space-y-8">
-<div id="ch7-svg-tab2" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>תרשים המחשה וקטורי 7.2: עולם הוומפוס (Wumpus World 4×4) והסקה לוגית</span>
-        <span class="text-amber-900 font-bold">Vector SVG</span>
-    </div>
-    <div class="flex justify-center">
-        <svg viewBox="0 0 680 280" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- 4x4 Grid Cells -->
-            <g stroke="#cbd5e1" stroke-width="2" fill="#fffefb">
-                <!-- Row 4 -->
-                <rect x="80" y="20" width="55" height="55" rx="6" />
-                <rect x="140" y="20" width="55" height="55" rx="6" />
-                <rect x="200" y="20" width="55" height="55" rx="6" />
-                <rect x="260" y="20" width="55" height="55" rx="6" />
-                <!-- Row 3 -->
-                <rect x="80" y="80" width="55" height="55" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /> <!-- Wumpus -->
-                <rect x="140" y="80" width="55" height="55" rx="6" />
-                <rect x="200" y="80" width="55" height="55" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" /> <!-- Gold -->
-                <rect x="260" y="80" width="55" height="55" rx="6" />
-                <!-- Row 2 -->
-                <rect x="80" y="140" width="55" height="55" rx="6" /> <!-- Stench -->
-                <rect x="140" y="140" width="55" height="55" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" /> <!-- Breeze -->
-                <rect x="200" y="140" width="55" height="55" rx="6" />
-                <rect x="260" y="140" width="55" height="55" rx="6" />
-                <!-- Row 1 -->
-                <rect x="80" y="200" width="55" height="55" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="2.5" /> <!-- Agent Start -->
-                <rect x="140" y="200" width="55" height="55" rx="6" /> <!-- Breeze -->
-                <rect x="200" y="200" width="55" height="55" rx="6" fill="#f1f5f9" stroke="#78716c" stroke-width="2" /> <!-- Pit -->
-                <rect x="260" y="200" width="55" height="55" rx="6" />
-            </g>
-            <!-- Cell Labels & Icons -->
-            <text x="107" y="235" fill="#34d399" font-size="18" text-anchor="middle">🤖</text>
-            <text x="107" y="248" fill="#065f46" font-size="8" font-weight="bold" text-anchor="middle">[1,1] בטוח</text>
-
-            <text x="107" y="172" fill="#991b1b" font-size="14" font-weight="bold" text-anchor="middle">ריח (S)</text>
-            <text x="107" y="112" fill="#ef4444" font-size="18" text-anchor="middle">👾</text>
-            <text x="107" y="128" fill="#991b1b" font-size="8" font-weight="bold" text-anchor="middle">וומפוס!</text>
-
-            <text x="167" y="232" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle">רוח (B)</text>
-            <text x="227" y="232" fill="#94a3b8" font-size="18" text-anchor="middle">🕳️</text>
-            <text x="227" y="248" fill="#334155" font-size="8" font-weight="bold" text-anchor="middle">בור (Pit)</text>
-
-            <text x="227" y="112" fill="#fbbf24" font-size="18" text-anchor="middle">🏆</text>
-            <text x="227" y="128" fill="#92400e" font-size="8" font-weight="bold" text-anchor="middle">זהב (Gold)</text>
-
-            <!-- Explanation Callout Box -->
-            <rect x="340" y="30" width="310" height="210" rx="14" fill="#fffdfa" stroke="#fcd34d" stroke-width="1.5" />
-            <text x="360" y="65" fill="#78350f" font-size="14" font-weight="black" font-family="sans-serif">היסק לוגי בעולם הוומפוס:</text>
-            <text x="360" y="95" fill="#1c1917" font-weight="bold" font-size="11" font-family="monospace">B[1,1] ⇔ (P[1,2] ∨ P[2,1])</text>
-            <text x="360" y="120" fill="#451a03" font-size="11" font-family="sans-serif">• ב-[1,1] אין רוח (¬B[1,1])</text>
-            <text x="360" y="140" fill="#065f46" font-size="11" font-weight="bold" font-family="sans-serif">⇒ [1,2] ו-[2,1] בטוחים מבורות!</text>
-            <text x="360" y="170" fill="#1c1917" font-weight="bold" font-size="11" font-family="monospace">S[1,2] ⇔ (W[1,1] ∨ W[2,2] ∨ W[1,3])</text>
-            <text x="360" y="195" fill="#991b1b" font-size="11" font-family="sans-serif">• הצלבת תפיסות מבודדת את הוומפוס ל-[1,3].</text>
-            <text x="360" y="220" fill="#92400e" font-size="11" font-weight="bold" font-family="sans-serif">סוכן שולף חץ ויורה בבטחה!</text>
-        </svg>
-    </div>
-</div>
-
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-amber-950 to-slate-900 text-white p-8 md:p-10 border border-amber-800/40 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1271,6 +1234,130 @@
                             </tbody>
                         </table>
                     </div>
+                <div id="ch7-svg-tab2" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-500 font-mono">
+        <span class="font-bold text-amber-950">תרשים המחשה 7.2: סריג המתקן הגרעיני 2×2 והיסק לוגי צעד-אחר-צעד (Modus Tollens)</span>
+        <span class="text-amber-900 font-bold bg-amber-100 px-2.5 py-0.5 rounded-full border border-amber-200">Vector & Interactive Layout</span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- LEFT: 2x2 Nuclear Facility Grid SVG (5 Cols) -->
+        <div class="lg:col-span-5 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col items-center justify-center">
+            <svg viewBox="0 0 360 340" class="w-full max-w-sm h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Background Container for Grid -->
+                <rect x="10" y="10" width="340" height="320" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+                <text x="180" y="38" fill="#1e293b" font-size="13" font-weight="900" text-anchor="middle">סריג המתקן הגרעיני 2×2</text>
+
+                <!-- Room [0,1] Top-Left -->
+                <rect x="30" y="55" width="140" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="45" y="80" fill="#64748b" font-size="12" font-weight="bold" font-family="monospace">[0,1]</text>
+                <text x="100" y="125" fill="#64748b" font-size="12" font-weight="bold" text-anchor="middle">חדר צפון-מערב</text>
+
+                <!-- Room [1,1] Top-Right -->
+                <rect x="190" y="55" width="140" height="120" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="205" y="80" fill="#64748b" font-size="12" font-weight="bold" font-family="monospace">[1,1]</text>
+                <text x="260" y="125" fill="#64748b" font-size="12" font-weight="bold" text-anchor="middle">חדר צפון-מזרח</text>
+
+                <!-- Room [0,0] Bottom-Left (Agent Room) -->
+                <rect x="30" y="195" width="140" height="120" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2.5" />
+                <text x="45" y="220" fill="#059669" font-size="12" font-weight="bold" font-family="monospace">[0,0]</text>
+                <text x="100" y="248" font-size="28" text-anchor="middle">🤖</text>
+                <text x="100" y="275" fill="#065f46" font-size="12" font-weight="900" text-anchor="middle">סוכן IAEO</text>
+                <text x="100" y="295" fill="#047857" font-size="10" font-weight="bold" text-anchor="middle">אין זוהר (¬A, ¬B)</text>
+
+                <!-- Room [1,0] Bottom-Right (Room X / Target) -->
+                <rect x="190" y="195" width="140" height="120" rx="12" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="5 4" />
+                <text x="205" y="220" fill="#c2410c" font-size="12" font-weight="bold" font-family="monospace">[1,0]</text>
+                <text x="260" y="248" font-size="28" text-anchor="middle">☢️</text>
+                <text x="260" y="275" fill="#9a3412" font-size="12" font-weight="900" text-anchor="middle">חדר X (נעלם)</text>
+                <text x="260" y="295" fill="#c2410c" font-size="10" font-weight="bold" text-anchor="middle">האם יש אורניום?</text>
+
+                <!-- Partition Walls with Highlight Badges -->
+                <!-- Wall A: Horizontal between [0,0] and [0,1] -->
+                <line x1="30" y1="185" x2="170" y2="185" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+                <rect x="75" y="174" width="50" height="22" rx="6" fill="#0284c7" />
+                <text x="100" y="190" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר A</text>
+
+                <!-- Wall B: Vertical between [0,0] and [1,0] -->
+                <line x1="180" y1="195" x2="180" y2="315" stroke="#0284c7" stroke-width="5" stroke-linecap="round" />
+                <rect x="155" y="244" width="50" height="22" rx="6" fill="#0284c7" />
+                <text x="180" y="260" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר B</text>
+
+                <!-- Wall C: Horizontal between [1,0] and [1,1] -->
+                <line x1="190" y1="185" x2="330" y2="185" stroke="#64748b" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 4" />
+                <rect x="235" y="174" width="50" height="22" rx="6" fill="#64748b" />
+                <text x="260" y="190" fill="#ffffff" font-size="11" font-weight="900" text-anchor="middle">קיר C</text>
+            </svg>
+        </div>
+
+        <!-- RIGHT: Step-by-Step Logical Deduction Card (7 Cols) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-3 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                <h4 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+                    <span>⚡</span>
+                    <span>היסק לוגי צעד-אחר-צעד (Modus Tollens)</span>
+                </h4>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">הוכחה פורמלית</span>
+            </div>
+
+            <!-- Step 1: Percept -->
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1 text-xs">
+                <div class="font-black text-emerald-950 flex items-center gap-1.5">
+                    <span>1.</span>
+                    <span>תפיסת חיישן בסביבה (Percept):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    הסוכן מוצב בחדר <span class="font-mono font-bold text-emerald-800">[0,0]</span> ואינו מזהה שום זוהר בקירות:
+                </p>
+                <div class="font-mono font-black text-emerald-900 bg-white p-2 rounded-lg border border-emerald-200 text-xs">
+                    ¬A ∧ ¬B &nbsp;<span class="font-sans font-normal text-slate-500">(בפרט: קיר B אינו זוהר - ¬B)</span>
+                </div>
+            </div>
+
+            <!-- Step 2: Physics Law -->
+            <div class="p-3 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1 text-xs">
+                <div class="font-black text-blue-950 flex items-center gap-1.5">
+                    <span>2.</span>
+                    <span>חוק טבע פיזיקלי של המתקן (Physics Law):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    "אם יש אורניום בחדר כלשהו, קירותיו זוהרים משני צדדיהם". עבור חדר X המוקף בקירות B ו-C:
+                </p>
+                <div class="font-mono font-black text-blue-950 bg-white p-2 rounded-lg border border-blue-200 text-xs space-y-0.5">
+                    <div>X ⇒ B &nbsp;∧&nbsp; X ⇒ C</div>
+                    <div class="text-[11px] font-sans text-slate-600 font-normal">בצורת פסוקיות (CNF): <span class="font-mono font-bold text-blue-900">(¬X ∨ B)</span> ו-<span class="font-mono font-bold text-blue-900">(¬X ∨ C)</span></div>
+                </div>
+            </div>
+
+            <!-- Step 3: Resolution / Modus Tollens -->
+            <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 space-y-1 text-xs">
+                <div class="font-black text-purple-950 flex items-center gap-1.5">
+                    <span>3.</span>
+                    <span>גזירה דדוקטיבית (Unit Resolution / Modus Tollens):</span>
+                </div>
+                <p class="text-slate-700 leading-relaxed text-xs">
+                    נפעיל רזולוציה בין פסוקית החוק הפיזיקלי לבין תצפית החיישן על הליטרל B:
+                </p>
+                <div class="font-mono font-black text-purple-950 bg-white p-2 rounded-lg border border-purple-200 text-xs flex items-center justify-between">
+                    <span>(¬X ∨ B) &nbsp;עם&nbsp; (¬B) &nbsp;← ביטול B מול ¬B</span>
+                    <span class="text-purple-700 font-black text-sm">⇒ ¬X</span>
+                </div>
+            </div>
+
+            <!-- Final Result Badge -->
+            <div class="p-3 rounded-xl bg-emerald-600 text-white font-black text-center shadow-md text-xs space-y-0.5">
+                <div class="text-xs md:text-sm flex items-center justify-center gap-1.5">
+                    <span>✓</span>
+                    <span>הוכח בוודאות לוגית מוחלטת: ¬X</span>
+                </div>
+                <div class="text-[11px] font-medium text-emerald-100 font-sans">
+                    אין אורניום בחדר הימני-תחתון [1,0] - המתקן בטוח והסוכן יכול לדווח על כך!
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
                 </div>
 
                 <!-- Section 2: Knowledge Base & CNF -->
@@ -1439,51 +1526,6 @@
             <!-- TAB 7.3: פתרון תעלומות: תעלומת הרצח של דן ויוריסטיקות רזולוציה   -->
             <!-- ============================================================== -->
             <section id="tab-3" class="tab-content space-y-8">
-<div id="ch7-svg-tab3" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>תרשים המחשה וקטורי 7.3: עץ החיפוש של אלגוריתם DPLL עם Unit Propagation</span>
-        <span class="text-amber-900 font-bold">Vector SVG</span>
-    </div>
-    <div class="flex justify-center">
-        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Root -->
-            <circle cx="340" cy="35" r="22" fill="#2563eb" stroke="#60a5fa" stroke-width="2" />
-            <text x="340" y="40" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Root</text>
-
-            <!-- Level 1 Branches -->
-            <line x1="322" y1="48" x2="200" y2="90" stroke="#78716c" stroke-width="2" />
-            <line x1="358" y1="48" x2="480" y2="90" stroke="#78716c" stroke-width="2" />
-            <text x="245" y="65" fill="#1e40af" font-weight="bold" font-size="11" font-family="monospace">P = True</text>
-            <text x="435" y="65" fill="#991b1b" font-weight="bold" font-size="11" font-family="monospace">P = False</text>
-
-            <!-- Node Left: Unit Clause Propagation -->
-            <rect x="130" y="90" width="140" height="36" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
-            <text x="200" y="112" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">Unit Prop: Q=True</text>
-
-            <!-- Node Right: Conflict -->
-            <rect x="420" y="90" width="120" height="36" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
-            <text x="480" y="112" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">פסוקית ריקה ⊥</text>
-
-            <!-- Level 2 Branch from Left -->
-            <line x1="200" y1="126" x2="130" y2="175" stroke="#78716c" stroke-width="2" />
-            <line x1="200" y1="126" x2="270" y2="175" stroke="#78716c" stroke-width="2" />
-            <text x="145" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = True</text>
-            <text x="250" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = False</text>
-
-            <!-- Leaves -->
-            <rect x="75" y="175" width="110" height="35" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
-            <text x="130" y="197" fill="#065f46" font-size="12" font-weight="900" text-anchor="middle">מודל מספק! ✓</text>
-
-            <rect x="230" y="175" width="80" height="35" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5" />
-            <text x="270" y="197" fill="#57534e" font-weight="bold" font-size="11" text-anchor="middle">חסימה ⊥</text>
-
-            <!-- Backtracking Arc -->
-            <path d="M 480 128 Q 480 170 365 170" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 4" />
-            <text x="430" y="175" fill="#e11d48" font-size="10" font-weight="bold">Backtrack (נסיגה אחורה)</text>
-        </svg>
-    </div>
-</div>
-
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-rose-950 to-slate-900 text-white p-8 md:p-10 border border-rose-800/40 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -1749,6 +1791,50 @@
                             </p>
                         </div>
                     </div>
+                <div id="ch7-svg-tab3" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.3: עץ החיפוש של אלגוריתם DPLL עם Unit Propagation</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Root -->
+            <circle cx="340" cy="35" r="22" fill="#2563eb" stroke="#60a5fa" stroke-width="2" />
+            <text x="340" y="40" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Root</text>
+
+            <!-- Level 1 Branches -->
+            <line x1="322" y1="48" x2="200" y2="90" stroke="#78716c" stroke-width="2" />
+            <line x1="358" y1="48" x2="480" y2="90" stroke="#78716c" stroke-width="2" />
+            <text x="245" y="65" fill="#1e40af" font-weight="bold" font-size="11" font-family="monospace">P = True</text>
+            <text x="435" y="65" fill="#991b1b" font-weight="bold" font-size="11" font-family="monospace">P = False</text>
+
+            <!-- Node Left: Unit Clause Propagation -->
+            <rect x="130" y="90" width="140" height="36" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="200" y="112" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">Unit Prop: Q=True</text>
+
+            <!-- Node Right: Conflict -->
+            <rect x="420" y="90" width="120" height="36" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="480" y="112" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">פסוקית ריקה ⊥</text>
+
+            <!-- Level 2 Branch from Left -->
+            <line x1="200" y1="126" x2="130" y2="175" stroke="#78716c" stroke-width="2" />
+            <line x1="200" y1="126" x2="270" y2="175" stroke="#78716c" stroke-width="2" />
+            <text x="145" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = True</text>
+            <text x="250" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = False</text>
+
+            <!-- Leaves -->
+            <rect x="75" y="175" width="110" height="35" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="130" y="197" fill="#065f46" font-size="12" font-weight="900" text-anchor="middle">מודל מספק! ✓</text>
+
+            <rect x="230" y="175" width="80" height="35" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5" />
+            <text x="270" y="197" fill="#57534e" font-weight="bold" font-size="11" text-anchor="middle">חסימה ⊥</text>
+
+            <!-- Backtracking Arc -->
+            <path d="M 480 128 Q 480 170 365 170" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 4" />
+            <text x="430" y="175" fill="#e11d48" font-size="10" font-weight="bold">Backtrack (נסיגה אחורה)</text>
+        </svg>
+    </div>
+</div>
                 </div>
 
                 <!-- Section 5: Simulation 7.3 Container -->
@@ -1783,34 +1869,6 @@
             <!-- TAB 7.4: לוגיקה מסדר ראשון (FOL): כמתים וחידת האנשים בחדר       -->
             <!-- ============================================================== -->
             <section id="tab-4" class="tab-content space-y-8">
-<div id="ch7-svg-tab4" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>תרשים המחשה וקטורי 7.4: סמנטיקה של כמתים בלוגיקה מסדר ראשון ודואליות דה-מורגן</span>
-        <span class="text-amber-900 font-bold">Vector SVG</span>
-    </div>
-    <div class="flex justify-center">
-        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Universal Quantifier Domain -->
-            <rect x="30" y="25" width="290" height="180" rx="14" fill="#f8fafc" stroke="#3b82f6" stroke-width="2" />
-            <text x="175" y="55" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">כמת כולל: ∀x P(x)</text>
-            <circle cx="90" cy="110" r="16" fill="#1d4ed8" /><text x="90" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
-            <circle cx="175" cy="100" r="16" fill="#1d4ed8" /><text x="175" y="105" fill="#fff" font-size="10" text-anchor="middle">P(b)</text>
-            <circle cx="260" cy="110" r="16" fill="#1d4ed8" /><text x="260" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
-            <text x="175" y="155" fill="#065f46" font-weight="bold" font-size="11" text-anchor="middle">כל האיברים בעולם מקיימים את P</text>
-            <text x="175" y="180" fill="#1e40af" font-size="11" font-weight="bold" font-family="monospace">P(a) ∧ P(b) ∧ P(c) ∧ ...</text>
-
-            <!-- Existential Quantifier Domain with Counterexample -->
-            <rect x="360" y="25" width="290" height="180" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2" />
-            <text x="505" y="55" fill="#9d174d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">דואליות דה-מורגן: ¬∀x P(x) ≡ ∃x ¬P(x)</text>
-            <circle cx="420" cy="110" r="16" fill="#1d4ed8" /><text x="420" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
-            <circle cx="505" cy="100" r="18" fill="#be185d" stroke="#f43f5e" stroke-width="2" /><text x="505" y="105" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">¬P(b)</text>
-            <circle cx="590" cy="110" r="16" fill="#1d4ed8" /><text x="590" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
-            <text x="505" y="155" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">דוגמה נגדית אחת (b) שוברת את הכולל!</text>
-            <text x="505" y="180" fill="#9d174d" font-size="11" font-weight="bold" font-family="monospace">קיום של אי-קיום: ∃x ¬P(x)</text>
-        </svg>
-    </div>
-</div>
-
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-purple-950 to-slate-900 text-white p-8 md:p-10 border border-purple-800/40 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2016,6 +2074,33 @@
                             </div>
                         </div>
                     </div>
+                <div id="ch7-svg-tab4" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.4: סמנטיקה של כמתים בלוגיקה מסדר ראשון ודואליות דה-מורגן</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Universal Quantifier Domain -->
+            <rect x="30" y="25" width="290" height="180" rx="14" fill="#f8fafc" stroke="#3b82f6" stroke-width="2" />
+            <text x="175" y="55" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">כמת כולל: ∀x P(x)</text>
+            <circle cx="90" cy="110" r="16" fill="#1d4ed8" /><text x="90" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
+            <circle cx="175" cy="100" r="16" fill="#1d4ed8" /><text x="175" y="105" fill="#fff" font-size="10" text-anchor="middle">P(b)</text>
+            <circle cx="260" cy="110" r="16" fill="#1d4ed8" /><text x="260" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
+            <text x="175" y="155" fill="#065f46" font-weight="bold" font-size="11" text-anchor="middle">כל האיברים בעולם מקיימים את P</text>
+            <text x="175" y="180" fill="#1e40af" font-size="11" font-weight="bold" font-family="monospace">P(a) ∧ P(b) ∧ P(c) ∧ ...</text>
+
+            <!-- Existential Quantifier Domain with Counterexample -->
+            <rect x="360" y="25" width="290" height="180" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2" />
+            <text x="505" y="55" fill="#9d174d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">דואליות דה-מורגן: ¬∀x P(x) ≡ ∃x ¬P(x)</text>
+            <circle cx="420" cy="110" r="16" fill="#1d4ed8" /><text x="420" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
+            <circle cx="505" cy="100" r="18" fill="#be185d" stroke="#f43f5e" stroke-width="2" /><text x="505" y="105" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">¬P(b)</text>
+            <circle cx="590" cy="110" r="16" fill="#1d4ed8" /><text x="590" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
+            <text x="505" y="155" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">דוגמה נגדית אחת (b) שוברת את הכולל!</text>
+            <text x="505" y="180" fill="#9d174d" font-size="11" font-weight="bold" font-family="monospace">קיום של אי-קיום: ∃x ¬P(x)</text>
+        </svg>
+    </div>
+</div>
                 </div>
 
                 <!-- Section 4: Simulation 7.4 Container -->
@@ -2050,47 +2135,6 @@
             <!-- TAB 7.5: רזולוציה מתקדמת ב-FOL: סקולמיזציה, האחדה והדר המאושרת -->
             <!-- ============================================================== -->
             <section id="tab-5" class="tab-content space-y-8">
-<div id="ch7-svg-tab5" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
-    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
-        <span>תרשים המחשה וקטורי 7.5: עץ סתירה ברזולוציה מסדר ראשון (FOL Resolution Refutation Tree)</span>
-        <span class="text-amber-900 font-bold">Vector SVG</span>
-    </div>
-    <div class="flex justify-center">
-        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
-            <!-- Parent Clauses 1 & 2 -->
-            <rect x="60" y="25" width="220" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
-            <text x="170" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Pass(x, y) ∨ Happy(x)</text>
-
-            <rect x="400" y="25" width="200" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
-            <text x="500" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Pass(Hadar, Math)</text>
-
-            <!-- Unification Connector Lines -->
-            <line x1="170" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
-            <line x1="500" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
-
-            <!-- MGU Box -->
-            <rect x="250" y="90" width="180" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
-            <text x="340" y="110" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">θ = {x/Hadar, y/Math}</text>
-
-            <!-- Resolvent Clause -->
-            <rect x="230" y="130" width="220" height="35" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
-            <text x="340" y="152" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Happy(Hadar)</text>
-
-            <!-- Negated Goal Connection -->
-            <rect x="500" y="130" width="160" height="35" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
-            <text x="580" y="152" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Happy(Hadar)</text>
-
-            <line x1="340" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
-            <line x1="580" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
-
-            <!-- Contradiction Box -->
-            <circle cx="440" cy="195" r="20" fill="#fef2f2" stroke="#dc2626" stroke-width="3" />
-            <text x="440" y="202" fill="#dc2626" font-size="18" font-weight="900" text-anchor="middle">□</text>
-            <text x="515" y="200" fill="#065f46" font-size="12" font-weight="bold">סתירה הושגה! מ.ש.ל</text>
-        </svg>
-    </div>
-</div>
-
                 <!-- Unit Hero Banner -->
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-cyan-950 to-slate-900 text-white p-8 md:p-10 border border-cyan-800/40 shadow-2xl">
                     <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2359,6 +2403,47 @@
                             <span class="text-rose-200 font-sans text-xs">רזולוציה (4)+(10) על Lucky(Hadar)</span>
                         </div>
                     </div>
+
+                    <div id="ch7-svg-tab5" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+        <span>תרשים המחשה וקטורי 7.5: עץ סתירה ברזולוציה מסדר ראשון (FOL Resolution Refutation Tree)</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
+    </div>
+    <div class="flex justify-center">
+        <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
+            <!-- Parent Clauses 1 & 2 -->
+            <rect x="60" y="25" width="220" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="170" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Pass(x, y) ∨ Happy(x)</text>
+
+            <rect x="400" y="25" width="200" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="500" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Pass(Hadar, Math)</text>
+
+            <!-- Unification Connector Lines -->
+            <line x1="170" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
+            <line x1="500" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
+
+            <!-- MGU Box -->
+            <rect x="250" y="90" width="180" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="340" y="110" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">θ = {x/Hadar, y/Math}</text>
+
+            <!-- Resolvent Clause -->
+            <rect x="230" y="130" width="220" height="35" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="340" y="152" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Happy(Hadar)</text>
+
+            <!-- Negated Goal Connection -->
+            <rect x="500" y="130" width="160" height="35" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="580" y="152" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Happy(Hadar)</text>
+
+            <line x1="340" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
+            <line x1="580" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
+
+            <!-- Contradiction Box -->
+            <circle cx="440" cy="195" r="20" fill="#fef2f2" stroke="#dc2626" stroke-width="3" />
+            <text x="440" y="202" fill="#dc2626" font-size="18" font-weight="900" text-anchor="middle">□</text>
+            <text x="515" y="200" fill="#065f46" font-size="12" font-weight="bold">סתירה הושגה! מ.ש.ל</text>
+        </svg>
+    </div>
+</div>
 
                     <div class="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-xl text-xs font-bold">
                         🎉 מסקנה: הוכח בהצלחה ברזולוציה מלאה כי הדר מאושרת בהכרח ($Happy(Hadar)$)!
