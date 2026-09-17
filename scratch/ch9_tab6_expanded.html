@@ -1,0 +1,426 @@
+<!-- Unit Header Card -->
+<div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+    <div class="relative z-10 space-y-3">
+        <div class="flex items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-black bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-sm">יחידה 9.6</span>
+            <span class="text-xs font-bold text-blue-300">סיכום רוחבי ומדריך מהיר לבחינה</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+            צ'יט-שיט מאסטר וסיכום מקיף לבחינה: רשתות בייסיאניות מתקדמות
+        </h2>
+        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+            ריכוז כל הנוסחאות, חוקי d-separation ו-Bayes-Ball, צעדי אלגוריתם Variable Elimination, מטריצת השוואת אלגוריתמי הסקה, 10 מלכודות בחינה נפוצות, מילון מונחים מקצועי וגשר לפרק 10.
+        </p>
+    </div>
+</div>
+
+<!-- Pedagogical Intro & Intuition Boxes for Tab 9.6 -->
+<!-- INSERT:pedagogy-box-tab-6 -->
+
+<!-- SVG Diagram 9.6: Ecosystem Map -->
+<!-- INSERT:svg-diagram-tab-6 -->
+
+<!-- Master Formula Cheat-Sheet Card (Polished High-Contrast Dark Theme) -->
+<div class="bg-slate-900 rounded-3xl p-6 md:p-8 text-white space-y-6 shadow-2xl border border-blue-500/30">
+    <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">📋</span>
+            <div>
+                <h3 class="text-lg md:text-xl font-black text-blue-300">נוסחאות מפתח וקשרי חישוב יסודיים</h3>
+                <p class="text-xs text-slate-400">חוקי יסוד לפתרון תרגילים וחישובי גדלי CPT ברשתות בייסיאניות</p>
+            </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-blue-900/60 text-blue-300 text-xs font-mono font-bold border border-blue-500/30">Core Formulas</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs md:text-sm">
+        <!-- Left Column -->
+        <div class="space-y-3 bg-slate-800/90 p-5 rounded-2xl border border-slate-700 text-slate-100 shadow-md">
+            <span class="font-bold text-cyan-400 block border-b border-slate-700 pb-2 text-sm">נוסחאות יסוד, גדלי CPT ומודלים פרמטריים</span>
+            <ul class="space-y-2.5 text-slate-200 text-xs">
+                <li class="leading-relaxed">• <strong class="text-white">כלל השרשרת לפירוק DAG:</strong><br>
+                    <span class="font-mono text-cyan-300 text-sm">$P(X_1,\dots,X_n) = \prod_{i=1}^n P(X_i \mid \text{Parents}(X_i))$</span>
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">גודל CPT חופשי (משתנה בדיד כללי):</strong><br>
+                    <span class="font-mono text-cyan-300 text-sm">$(d_X - 1) \times \prod_{j=1}^k d_{parent_j}$</span> (עבור משתנה בינארי: $1 \times 2^k$)
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">מודל Noisy-OR (חיסכון ליניארי בפרמטרים):</strong><br>
+                    <span class="font-mono text-cyan-300 text-sm">$P(Y=1 \mid \mathbf{X}) = 1 - \prod_{i: X_i=1} q_i$</span> כאשר $q_i = P(Y=0 \mid X_i=1)$
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">מודל Leaky Noisy-OR (גורם רקע נסתר):</strong><br>
+                    <span class="font-mono text-cyan-300 text-sm">$P(Y=1 \mid \mathbf{X}) = 1 - q_0 \prod_{i: X_i=1} q_i$</span> ($q_0$ מייצג דליפת רקע)
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">דחיקה לשוליים (Marginalization / Law of Total Probability):</strong><br>
+                    <span class="font-mono text-cyan-300 text-sm">$P(X) = \sum_y P(X, y) = \sum_y P(X \mid y)P(y)$</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Column -->
+        <div class="space-y-3 bg-slate-800/90 p-5 rounded-2xl border border-slate-700 text-slate-100 shadow-md">
+            <span class="font-bold text-amber-400 block border-b border-slate-700 pb-2 text-sm">חוקי d-separation, שמיכת מרקוב ו-Bayes-Ball</span>
+            <ul class="space-y-2.5 text-slate-200 text-xs">
+                <li class="leading-relaxed">• <strong class="text-white">שרשרת ($X \to Y \to Z$):</strong><br>
+                    $Y$ נסתר = פתוח | $Y$ נצפה = חסום (<span class="text-emerald-400 font-bold">$X \perp Z \mid Y$</span>)
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">מזלג ($X \leftarrow Y \to Z$):</strong><br>
+                    $Y$ נסתר = פתוח | $Y$ נצפה = חסום (<span class="text-emerald-400 font-bold">$X \perp Z \mid Y$</span>)
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">התכנסות/קוליידר ($X \to Y \leftarrow Z$):</strong><br>
+                    $Y$ וצאצאיו נסתרים = <span class="text-rose-400 font-bold">חסום!</span> | $Y$ או צאצא נצפה = <span class="text-emerald-400 font-bold">פעיל (פתוח)!</span>
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">שמיכת מרקוב (Markov Blanket):</strong><br>
+                    $\text{MB}(X) = \text{Parents}(X) \cup \text{Children}(X) \cup \text{Spouses}(X)$
+                </li>
+                <li class="leading-relaxed">• <strong class="text-white">צומת עקרה (Barren Node Rule):</strong><br>
+                    עלה שאינו נצפה ואינו מטרת השאילתה נמחק מיד עוד לפני הפעלת אלגוריתם VE.
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- Comprehensive Inference Algorithm Comparison Matrix -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600">⚖️</span>
+                <span>מטריצת השוואת אלגוריתמי הסקה ברשתות בייסיאניות</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">מתי להשתמש בכל אלגוריתם? השוואת סיבוכיות זמן, זיכרון, יתרונות ומגבלות</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">Algorithm Matrix</span>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-right text-xs md:text-sm border-collapse">
+            <thead>
+                <tr class="bg-slate-100/80 text-slate-800 border-b border-slate-200">
+                    <th class="p-3 font-black">אלגוריתם</th>
+                    <th class="p-3 font-black">סוג הסקה</th>
+                    <th class="p-3 font-black">סיבוכיות זמן</th>
+                    <th class="p-3 font-black">סיבוכיות זיכרון</th>
+                    <th class="p-3 font-black">יתרון מנצח</th>
+                    <th class="p-3 font-black">צוואר בקבוק עיקרי</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200/70 text-slate-700">
+                <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-slate-900">מנייה נאיבית (Enumeration)</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">מדויקת</span></td>
+                    <td class="p-3 font-mono text-rose-600">$O(n \cdot d^n)$</td>
+                    <td class="p-3 font-mono text-emerald-600">$O(n)$</td>
+                    <td class="p-3">פשוט ביותר למימוש, חיסכון בזיכרון</td>
+                    <td class="p-3 text-rose-700">פיצוץ זמן אקספוננציאלי ($n > 25$ קורס)</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 bg-blue-50/30">
+                    <td class="p-3 font-bold text-blue-900">Variable Elimination (VE)</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">מדויקת</span></td>
+                    <td class="p-3 font-mono text-blue-700">$O(n \cdot d^{w+1})$</td>
+                    <td class="p-3 font-mono text-blue-700">$O(d^{w+1})$</td>
+                    <td class="p-3 font-bold text-blue-900">אופטימלי לגרפים דלילים (רוחב עץ $w \le 15$)</td>
+                    <td class="p-3">מציאת סדר העלמה אופטימלי היא NP-קשה</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-purple-900">עץ קליקות (Junction Tree)</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold">מדויקת</span></td>
+                    <td class="p-3 font-mono text-purple-700">$O(N_C \cdot d^w)$</td>
+                    <td class="p-3 font-mono text-purple-700">$O(N_C \cdot d^w)$</td>
+                    <td class="p-3">מחשב שוליות של כל המשתנים ב-2 מעברי מסרים</td>
+                    <td class="p-3">דרישות זיכרון כבדות לאחסון כל הקליקות</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80">
+                    <td class="p-3 font-bold text-amber-900">שקילת נראות (Likelihood Weighting)</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-xs font-bold">מקורבת</span></td>
+                    <td class="p-3 font-mono text-slate-700">$O(N \cdot |E|)$</td>
+                    <td class="p-3 font-mono text-emerald-600">$O(n)$</td>
+                    <td class="p-3">מתמודד עם גרפים ענקיים, כל דגימה תורמת</td>
+                    <td class="p-3 text-amber-800">מתנוון למשקלים אפסיים כשהראיות נדירות</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 bg-cyan-50/30">
+                    <td class="p-3 font-bold text-cyan-900">דגימת גיבס (Gibbs Sampling / MCMC)</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 text-xs font-bold">מקורבת MCMC</span></td>
+                    <td class="p-3 font-mono text-slate-700">$O(N \cdot |\text{MB}|)$</td>
+                    <td class="p-3 font-mono text-emerald-600">$O(n)$</td>
+                    <td class="p-3 font-bold text-cyan-900">עמיד לראיות נדירות; תלוי רק בשמיכת מרקוב</td>
+                    <td class="p-3">דורש שלב חימום (Burn-in), דגימות תלויות עוקבות</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Summary of Exam Problem Results -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="border-b border-slate-100 pb-4">
+        <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+            <span class="text-blue-600">🎯</span>
+            <span>ריכוז תוצאות החישוב המספריות של בעיות הליבה בקורס</span>
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">בדיקה מהירה של תוצאות סופיות לכל אחד מהתרחישים המרכזיים בבחינות</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block text-sm">1. בעיית הבחירות והמדיניות (סדום):</span>
+            <ul class="space-y-1.5 font-mono text-slate-700 text-xs">
+                <li>• $P(M) = 0.667(0.1) + 0.25(0.9) = \mathbf{0.2917}$</li>
+                <li>• $P(G \mid M) = \frac{0.0667}{0.2917} \approx \mathbf{0.2286} \quad (22.86\%)$</li>
+                <li>• $P(G \mid \neg C) = \frac{0.06666}{0.5729} \approx \mathbf{0.1163} \quad (11.63\%)$</li>
+                <li>• $P(B) = \mathbf{0.2583}, \quad P(C \mid B) \approx \mathbf{0.3871}$</li>
+                <li>• שריון מרקוב: $P(B \mid M, G) = P(B \mid M) = \mathbf{0.40}$</li>
+            </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block text-sm">2. בעיית האבחון הרפואי (Explaining Away):</span>
+            <ul class="space-y-1.5 font-mono text-slate-700 text-xs">
+                <li>• $P(+g, +a, +b, +s) = 0.1 \times 1.0 \times 0.4 \times 1.0 = \mathbf{0.04}$</li>
+                <li>• שוליות מחלה א': $P(+a) = 1.0(0.1) + 0.1(0.9) = \mathbf{0.19}$</li>
+                <li>• הסקה ללא ראיה: $P(+a \mid +b) = P(+a) = \mathbf{0.19}$ (אי-תלות)</li>
+                <li>• הסבר חלופי: $P(+a \mid +s, +b) = \frac{0.076}{0.076 + 0.2592} \approx \mathbf{0.2267}$</li>
+            </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block text-sm">3. בעיית גדלי ה-CPT וסדר המשתנים:</span>
+            <ul class="space-y-1.5 font-mono text-slate-700 text-xs">
+                <li>• 5 משתנים בינאריים: $1 + 1 + 2 + 2 + 4 = \mathbf{10 \text{ ערכים}}$</li>
+                <li>• סדר משתנים לא סיבתי ($D, A, B, E, C$): $1 + 2 + 4 + 2 + 4 = \mathbf{13 \text{ ערכים}}$</li>
+                <li>• מעבר ל-$A(5)$ ו-$E(5)$: $4 + 1 + 1 + 80 + 10 = \mathbf{96 \text{ ערכים}}$ (מול 15)</li>
+            </ul>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <span class="font-bold text-slate-900 block text-sm">4. הנדסה לאחור (טבלת 8 שורות):</span>
+            <ul class="space-y-1.5 text-slate-700 text-xs">
+                <li>• $A$ בלתי תלוי בקבוצה $\{B, C\}$: $P(A, B, C) = P(A)P(B, C)$</li>
+                <li>• $B$ ו-$C$ תלויים: $P(B=1, C=0) = 0 \neq 0.15$ (פוסל רשת 1 ו-6)</li>
+                <li>• <strong class="text-blue-700">רשת 3 ($A$ מנותק, $C \to B$)</strong> היא המייצגת המינימלית הנכונה!</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- 10 Classic Exam Pitfalls & Traps -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="border-b border-slate-100 pb-4">
+        <h3 class="text-lg md:text-xl font-black text-rose-900 flex items-center gap-2">
+            <span>⚠️</span>
+            <span>10 מלכודות הבחינה הקלאסיות ברשתות בייסיאניות (איך לא ליפול בפח!)</span>
+        </h3>
+        <p class="text-xs text-slate-500 mt-1">טעויות חוזרות של סטודנטים בבחינות מהשנים האחרונות וכיצד להימנע מהן</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+        <!-- Pitfall 1 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>1. בלבול בין היעדר קשת לבין אי-תלות שולית</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> הנחה שאם אין קשת ישירה בין $X$ ל-$Z$, הם בהכרח בלתי-תלויים ($X \perp Z$).</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> שגוי לחלוטין! אם קיים ביניהם מסלול של שרשרת ($X \to Y \to Z$) או מזלג ($X \leftarrow Y \to Z$) כאשר $Y$ נסתר, המידע זורם בחופשיות והם תלויים לחלוטין.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 2 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>2. מתי קוליידר באמת נפתח? (אב מול צאצא)</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> תצפית בהורה של קוליידר פותחת את המסלול.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> קוליידר ($X \to Y \leftarrow Z$) נפתח <strong>אך ורק</strong> אם $Y$ בעצמו או אחד מצאצאיו ($Y \to \dots \to W$) נצפה! תצפית באב קדמון של $X$ אינה פותחת את $Y$.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 3 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>3. שכחת ה- (d-1) בספירת פרמטרים חופשיים</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> כפל ערכי המשתנה בכל הצירופים: $d \times \prod d_{parent}$.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> סכום ההסתברויות בכל שורת CPT הוא בדיוק 1. לכן הערך האחרון נקבע אוטומטית. חובה לכפול ב-$(d-1)$ בלבד!</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 4 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>4. כשל שיעור הבסיס (Base Rate Fallacy)</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> הנחה שבדיקה עם 99% דיוק מעידה על 99% סיכוי למחלה נדירה.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> חוק בייס תלוי בשכיחות הפריורית $P(Disease)$. אם המחלה שכיחה ב-1 ל-10,000, רוב התוצאות החיוביות הן False Positives!</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 5 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>5. שכחת הנרמול (קבוע α) באלגוריתם VE</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> סכימה של הגורם הסופי ומחשבה שערכיו מייצגים הסתברויות תקפות שסכומן אינו 1.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> בהינתן ראיות, הגורם הסופי $f(Q)$ אינו מנורמל. חובה לנרמל על ידי חלוקה בסכום ערכיו: $\alpha = 1 / \sum_q f(q)$.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 6 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>6. מחיקת עלי ראיה תחת Barren Node Rule</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> מחיקת צומת עלה שמכיל תצפית (ראיה $e$).</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> כלל צומת עקרה חל אך ורק על עלים <strong>בלתי-נצפים</strong>. אם בעלה יש ראיה, הסכום אינו 1 ואסור למחוק אותו!</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 7 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>7. שכחת ההורים המשותפים (Spouses) בשמיכת מרקוב</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> הגדרת שמיכת מרקוב כהורים וילדים בלבד.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> הילדים הם קוליידרים! ידיעת הילד פותחת מסלול להורה האחר שלו (ההורה המשותף). לכן חובה לכלול גם את ההורים הנוספים של כל הילדים.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 8 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>8. הנחת שוויון זמנים בין סדרי העלמה שונים</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> חשיבה שכל סדר העלמה ייתן את אותה סיבוכיות ריצה.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> סדר גרוע יוצר גורם ענק (קליקה בגודל $O(2^n)$) וקורס. סדר טוב (יוריסטיקת Min-Fill) שומר על גורמים קטנים $O(2^w)$ ומסתיים בשניות.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 9 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>9. שקילות מרקובית: היפוך חץ אסור</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> היפוך חץ במבנה V-structure ($X \to Y \leftarrow Z$) בטענה שהגרף שקול מרקובית.</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> V-structures בלתי-מוסריים (ללא קשת בין ההורים) חייבים להישמר בכיוונם המדויק! רק חצים שאינם יוצרים או הורסים V-structures מותרים בהיפוך.</p>
+            </div>
+        </details>
+
+        <!-- Pitfall 10 -->
+        <details class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden">
+            <summary class="p-4 font-bold text-slate-800 flex items-center justify-between cursor-pointer hover:bg-slate-100/70">
+                <span>10. בלבול בין דגימת גיבס לשקילת נראות בראיות נדירות</span>
+                <span class="accordion-chevron font-mono text-slate-400">▼</span>
+            </summary>
+            <div class="p-4 bg-white border-t border-slate-200 text-xs text-slate-700 space-y-2 leading-relaxed">
+                <p><strong class="text-rose-700">המלכודת:</strong> שימוש ב-Likelihood Weighting כאשר הראיה בעלת הסתברות אפסית ($10^{-6}$).</p>
+                <p><strong class="text-emerald-700">התיקון:</strong> בראיה נדירה, כמעט כל המשקלים ב-LW יהיו 0, וההערכה תהיה חסרת ערך. במצב זה יש להשתמש ב-Gibbs Sampling / MCMC המקבעת את הראיות וחוקרת את מרחב המצבים הרלוונטי בלבד.</p>
+            </div>
+        </details>
+    </div>
+</div>
+
+<!-- Comprehensive Professional Glossary -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="border-b border-slate-100 pb-4 flex items-center justify-between">
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-slate-900 flex items-center gap-2">
+                <span class="text-blue-600">📖</span>
+                <span>מילון מונחים מקצועי: מושגי מפתח ברשתות בייסיאניות</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-1">הגדרות מתמטיות ואינטואיטיביות של כל מונחי הפרק</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold border border-blue-200/60">Glossary</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">DAG (Directed Acyclic Graph)</span>
+            <p class="text-slate-600">גרף מכוון ללא מעגלים. הצמתים מייצגים משתנים מקריים, והחצים מקודדים קשרים סטטיסטיים וסיבתיים ישירים.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">CPT (Conditional Probability Table)</span>
+            <p class="text-slate-600">טבלת הסתברויות מותנות המפרטת את ההתפלגות $P(X \mid \text{Parents}(X))$ עבור כל צירוף אפשרי של ערכי ההורים.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">תכונת מרקוב המקומית (Local Markov Property)</span>
+            <p class="text-slate-600">כל צומת בלתי-תלוי מותנית בכל הצמתים שאינם צאצאיו, בהינתן הוריו הישירים בלבד.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">קוליידר / התכנסות (Collider / V-Structure)</span>
+            <p class="text-slate-600">מבנה $X \to Y \leftarrow Z$ שבו שני חצים נפגשים באותו צומת. חסום כברירת מחדל, ונפתח כאשר $Y$ או צאצאו נצפים.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">Explaining Away (הסבר חלופי)</span>
+            <p class="text-slate-600">תופעה במבנה קוליידר נצפה, שבה אימות סיבה אחת מקטין את ההסתברות של סיבה חלופית לאותה תוצאה.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">שמיכת מרקוב (Markov Blanket)</span>
+            <p class="text-slate-600">קבוצת הצמתים המבודדת צומת $X$ לחלוטין מכל שאר הגרף: הוריו, ילדיו, וההורים הנוספים של ילדיו.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">גורם (Factor) ב-Variable Elimination</span>
+            <p class="text-slate-600">טבלה רב-ממדית הממפה צירופי ערכים של קבוצת משתנים למספרים אי-שליליים (אינה בהכרח מנורמלת ל-1).</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">רוחב עץ (Treewidth)</span>
+            <p class="text-slate-600">מדד למידת ה"צפיפות" והמעגליות הלא-מכוונת של הגרף, הקובע את גודל הגורם המקסימלי באלגוריתם VE.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">צומת עקרה (Barren Node)</span>
+            <p class="text-slate-600">צומת עלה בלתי-נצפה שאינו משתנה המטרה. סכימה עליו שווה תמיד ל-1, וניתן למחוק אותו ואת צאצאיו מראש.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1">
+            <span class="font-bold text-blue-900 block">ציון BIC (Bayesian Information Criterion)</span>
+            <p class="text-slate-600">מדד ללמידת מבנה המאזן בין נראות המודל ($\log L$) לבין קנס על כמות הקשתות: $-\frac{\log N}{2} \cdot \text{Dim}(G)$.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Pedagogical Bridge to Chapter 10 -->
+<div class="p-6 md:p-8 rounded-3xl bg-gradient-to-r from-blue-900 via-indigo-950 to-slate-900 text-white border border-blue-500/30 shadow-2xl space-y-4">
+    <div class="flex items-center gap-3">
+        <span class="text-3xl">🚀</span>
+        <div>
+            <h3 class="text-lg md:text-xl font-black text-blue-300">גשר לפרק 10: מאי-ודאות פסיבית לקבלת החלטות אקטיבית</h3>
+            <p class="text-xs text-slate-400">כיצד הידע שנרכש ברשתות בייסיאניות מהווה את התשתית למודלי החלטה ולמידת חיזוק (RL)</p>
+        </div>
+    </div>
+    <p class="text-slate-200 text-xs md:text-sm leading-relaxed">
+        בפרקים 8 ו-9 עסקנו בהסקה פסיבית: הסוכן קיבל תצפיות וחישב מחדש את מידת אמונתו ($P(Q \mid e)$). אך סוכן תבוני אמיתי אינו מסתפק בהתבוננות — עליו <strong>לפעול בעולם כדי למקסם תועלת (Utility)</strong>! בפרק 10 נרחיב את הרשתות הבייסיאניות באמצעות הוספת <strong>צומתי החלטה</strong> (מלבנים) ו<strong>צומתי תועלת</strong> (מעוינים) וניצור <strong>רשתות החלטה (Influence Diagrams)</strong>. בהמשך, נרחיב זאת לרצף של החלטות לאורך זמן תחת אי-ודאות — <strong>תהליכי החלטה מרקוביים (MDP)</strong>, משוואות בלמן, ואלגוריתמי Value Iteration שיובילו אותנו ישירות ללמידת חיזוק מודרנית (Reinforcement Learning).
+    </p>
+    <div class="pt-2">
+        <a href="chapter_10.html" class="inline-flex items-center gap-2 py-2.5 px-5 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 text-white font-bold text-xs shadow-lg transition-all">
+            <span>המשיכו לפרק 10: תהליכי החלטה מרקוביים (MDP)</span>
+            <span class="font-mono">←</span>
+        </a>
+    </div>
+</div>
+
+<!-- In-Tab Bottom Navigation -->
+<div class="pt-8 border-t border-slate-200 flex items-center justify-between">
+    <button onclick="showTab('tab-5')"
+        class="py-3 px-6 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-sm transition-all flex items-center gap-2 cursor-pointer">
+        <span>→ הקודם: 9.5 הנדסה לאחור ו-Bayes-Ball</span>
+    </button>
+    <a href="chapter_10.html"
+        class="py-3 px-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer">
+        <span>הבא: פרק 10 - תהליכי החלטה מרקוביים (MDP) ←</span>
+    </a>
+</div>

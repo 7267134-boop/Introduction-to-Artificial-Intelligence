@@ -7,7 +7,7 @@ window.initSim9_4 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl overflow-hidden font-sans border-2 border-stone-700/80 shadow-2xl select-none" dir="rtl">
+    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl overflow-hidden font-sans border-2 border-slate-700/80 shadow-2xl select-none" dir="rtl">
         <!-- Header Bar -->
         <div class="flex flex-wrap items-center justify-between p-4 border-b border-amber-200/80 bg-amber-50/90 gap-3">
             <div class="flex items-center gap-3">
@@ -15,19 +15,19 @@ window.initSim9_4 = function (containerId) {
                     9.4
                 </div>
                 <div>
-                    <h4 class="font-black text-sm text-stone-900 flex items-center gap-2">
+                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
                         <span>סדר משתנים טופולוגי, קשתות גישור ו-Variable Elimination</span>
                         <span class="text-[10px] px-2 py-0.5 rounded-md bg-emerald-900/60 text-emerald-300 font-mono">Fill-in Edges & Factors</span>
                     </h4>
-                    <p class="text-[11px] text-stone-600">השוואת רשת סיבתית (10 ערכים) מול רשת שנבנתה בסדר הפוך (13 ערכים) ואלגוריתם העלמת משתנים</p>
+                    <p class="text-[11px] text-slate-700">השוואת רשת סיבתית (10 ערכים) מול רשת שנבנתה בסדר הפוך (13 ערכים) ואלגוריתם העלמת משתנים</p>
                 </div>
             </div>
             <!-- Toggle Order View -->
-            <div class="flex items-center gap-1.5 bg-stone-200/70 p-1 rounded-xl border border-stone-300 text-xs">
-                <button id="btn-order-causal" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-emerald-600 text-stone-900 shadow-sm cursor-pointer">
+            <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl border border-slate-300 text-xs">
+                <button id="btn-order-causal" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-emerald-600 text-slate-900 shadow-sm cursor-pointer">
                     רשת סיבתית מקורית (10 ערכים)
                 </button>
-                <button id="btn-order-reordered" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
+                <button id="btn-order-reordered" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer">
                     סדר הפוך D,A,B,E,C (13 ערכים)
                 </button>
             </div>
@@ -94,7 +94,7 @@ window.initSim9_4 = function (containerId) {
                     </div>
 
                     <!-- Breakdown Table -->
-                    <div id="box-breakdown-details" class="p-3 bg-amber-50/80 rounded-xl border border-amber-200/80 text-xs font-mono text-stone-700 space-y-1">
+                    <div id="box-breakdown-details" class="p-3 bg-amber-50/80 rounded-xl border border-amber-200/80 text-xs font-mono text-slate-800 space-y-1">
                         <!-- Populated by JS -->
                     </div>
                 </div>
@@ -107,7 +107,7 @@ window.initSim9_4 = function (containerId) {
                     <span class="text-xs font-bold text-slate-200 border-b border-amber-200/80 pb-2">
                         שלבי העלמת משתנים (Variable Elimination Factors)
                     </span>
-                    <div class="space-y-2 text-xs font-mono text-stone-700">
+                    <div class="space-y-2 text-xs font-mono text-slate-800">
                         <div class="p-2.5 rounded-lg bg-amber-50/80 border border-amber-200/80">
                             <span class="text-sky-950 font-bold block font-bold font-sans">שלב 1: Factor Multiplication</span>
                             איחוד כל ה-CPTs המכילים את משתנה ההעלמה $B$:<br>
@@ -126,7 +126,7 @@ window.initSim9_4 = function (containerId) {
                     <span class="text-xs font-bold text-amber-300 flex items-center gap-1.5 border-b border-amber-200/80 pb-1.5">
                         <span>כלל הצומת העקר (Barren Node Rule)</span>
                     </span>
-                    <p class="text-xs text-stone-700 leading-relaxed">
+                    <p class="text-xs text-slate-800 leading-relaxed">
                         אם צומת בעלה אינו מופיע בשאילתה ואינו חלק מקבוצת הראיות (למשל צומת $D$ בשאילתה על $E$), ניתן <strong>למחוק אותו מיידית מהרשת</strong> באפס זמן ריצה מבלי להכפיל כלל את ה-CPT שלו, מכיוון ש-$\sum_d P(d \mid b) = 1.0$ מתבטל תמיד ל-1!
                     </p>
                 </div>
@@ -145,8 +145,8 @@ window.initSim9_4 = function (containerId) {
 
     function renderOrder(order) {
         if (order === 'causal') {
-            btnCausal.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-emerald-600 text-stone-900 shadow-sm cursor-pointer';
-            btnReordered.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnCausal.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-emerald-600 text-slate-900 shadow-sm cursor-pointer';
+            btnReordered.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
 
             titleGraph.textContent = 'מבנה הרשת המקורית (סדר סיבתי טבעי: A, C, B, D, E)';
             titleGraph.className = 'text-xs font-bold text-emerald-950 font-bold';
@@ -168,8 +168,8 @@ window.initSim9_4 = function (containerId) {
                 <div class="text-emerald-300 font-bold border-t border-amber-200/80 pt-1">סך הכל: 1 + 1 + 2 + 2 + 4 = 10 ערכים חופשיים (מינימלי ואופטימלי!)</div>
             `;
         } else {
-            btnCausal.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
-            btnReordered.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-rose-600 text-stone-900 shadow-sm cursor-pointer';
+            btnCausal.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
+            btnReordered.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-rose-600 text-slate-900 shadow-sm cursor-pointer';
 
             titleGraph.textContent = 'מבנה הרשת שנבנתה מחדש בסדר D, A, B, E, C (קשתות גישור עודפות!)';
             titleGraph.className = 'text-xs font-bold text-rose-400';

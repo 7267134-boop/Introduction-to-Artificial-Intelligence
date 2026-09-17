@@ -7,7 +7,7 @@ window.initSim9_1 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl overflow-hidden font-sans border-2 border-stone-700/80 shadow-2xl select-none" dir="rtl">
+    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-900 rounded-3xl overflow-hidden font-sans border-2 border-slate-700/80 shadow-2xl select-none" dir="rtl">
         <!-- Header Bar -->
         <div class="flex flex-wrap items-center justify-between p-4 border-b border-amber-200/80 bg-amber-50/90 gap-3">
             <div class="flex items-center gap-3">
@@ -15,22 +15,22 @@ window.initSim9_1 = function (containerId) {
                     9.1
                 </div>
                 <div>
-                    <h4 class="font-black text-sm text-stone-900 flex items-center gap-2">
+                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
                         <span>קללת הממדיות: חישוב גדלי CPT ומודל Noisy-OR</span>
                         <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-300 font-mono">Curse of Dimensionality</span>
                     </h4>
-                    <p class="text-[11px] text-stone-600">השוואת משתנים בינאריים מול רב-ערכיים ודחיסת פרמטרים ליניארית ב-Noisy-OR</p>
+                    <p class="text-[11px] text-slate-700">השוואת משתנים בינאריים מול רב-ערכיים ודחיסת פרמטרים ליניארית ב-Noisy-OR</p>
                 </div>
             </div>
             <!-- Mode Switcher -->
-            <div class="flex items-center gap-1.5 bg-stone-200/70 p-1 rounded-xl border border-stone-300 text-xs">
-                <button id="btn-mode-standard" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-stone-900 shadow-sm cursor-pointer">
+            <div class="flex items-center gap-1.5 bg-slate-200/70 p-1 rounded-xl border border-slate-300 text-xs">
+                <button id="btn-mode-standard" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-slate-900 shadow-sm cursor-pointer">
                     רשת בוליאנית (15 פרמטרים)
                 </button>
-                <button id="btn-mode-multistate" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
+                <button id="btn-mode-multistate" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer">
                     הרחבה רב-ערכית (96 פרמטרים)
                 </button>
-                <button id="btn-mode-noisyor" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
+                <button id="btn-mode-noisyor" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer">
                     דחיסת Noisy-OR
                 </button>
             </div>
@@ -106,12 +106,12 @@ window.initSim9_1 = function (containerId) {
                     </div>
 
                     <!-- Formula Explanation Card -->
-                    <div class="p-3 bg-white/90 rounded-xl border border-amber-200/80 text-[11px] font-mono text-stone-700 space-y-1.5">
+                    <div class="p-3 bg-white/90 rounded-xl border border-amber-200/80 text-[11px] font-mono text-slate-800 space-y-1.5">
                         <div class="flex items-center justify-between text-sky-950 font-bold font-bold font-sans">
                             <span>נוסחת חישוב גודל טבלת CPT לצומת יחיד:</span>
-                            <span class="text-xs text-stone-600">$(d - 1) \\times \\prod_{i} d_{p_i}$</span>
+                            <span class="text-xs text-slate-700">$(d - 1) \\times \\prod_{i} d_{p_i}$</span>
                         </div>
-                        <div id="math-cpt-breakdown" class="text-stone-600 leading-relaxed text-xs">
+                        <div id="math-cpt-breakdown" class="text-slate-700 leading-relaxed text-xs">
                             A: (2-1) = 1 | S: (2-1) = 1 | H: (2-1) = 1 | E: (2-1)×(2×2×2) = 8 | C: (2-1)×(2×2) = 4
                         </div>
                     </div>
@@ -122,17 +122,17 @@ window.initSim9_1 = function (containerId) {
                     <span class="text-xs font-bold text-amber-950 font-bold block">פרמטרים של מודל Noisy-OR לצומת E (עבור כל הורה):</span>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                         <div class="space-y-1">
-                            <label class="text-stone-600 text-[11px] block">הסתברות $q_A$ (כישלון הפעלה מ-A):</label>
+                            <label class="text-slate-700 text-[11px] block">הסתברות $q_A$ (כישלון הפעלה מ-A):</label>
                             <input id="slider-qa" type="range" min="0.05" max="0.95" step="0.05" value="0.2" class="w-full accent-blue-500 cursor-pointer">
                             <span id="val-qa" class="text-sky-950 font-bold font-mono text-[11px]">q_A = 0.20 ($p_A = 0.80$)</span>
                         </div>
                         <div class="space-y-1">
-                            <label class="text-stone-600 text-[11px] block">הסתברות $q_S$ (כישלון הפעלה מ-S):</label>
+                            <label class="text-slate-700 text-[11px] block">הסתברות $q_S$ (כישלון הפעלה מ-S):</label>
                             <input id="slider-qs" type="range" min="0.05" max="0.95" step="0.05" value="0.3" class="w-full accent-blue-500 cursor-pointer">
                             <span id="val-qs" class="text-sky-950 font-bold font-mono text-[11px]">q_S = 0.30 ($p_S = 0.70$)</span>
                         </div>
                         <div class="space-y-1">
-                            <label class="text-stone-600 text-[11px] block">הסתברות $q_H$ (כישלון הפעלה מ-H):</label>
+                            <label class="text-slate-700 text-[11px] block">הסתברות $q_H$ (כישלון הפעלה מ-H):</label>
                             <input id="slider-qh" type="range" min="0.05" max="0.95" step="0.05" value="0.4" class="w-full accent-blue-500 cursor-pointer">
                             <span id="val-qh" class="text-sky-950 font-bold font-mono text-[11px]">q_H = 0.40 ($p_H = 0.60$)</span>
                         </div>
@@ -157,9 +157,9 @@ window.initSim9_1 = function (containerId) {
                     <!-- Beaker / Bar Graph Visualizer -->
                     <div class="space-y-3">
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-stone-600">
+                            <div class="flex justify-between text-[11px] text-slate-700">
                                 <span>צומת A</span>
-                                <span id="bar-val-a" class="font-mono text-stone-900">1</span>
+                                <span id="bar-val-a" class="font-mono text-slate-900">1</span>
                             </div>
                             <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-a" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
@@ -167,9 +167,9 @@ window.initSim9_1 = function (containerId) {
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-stone-600">
+                            <div class="flex justify-between text-[11px] text-slate-700">
                                 <span>צומת S</span>
-                                <span id="bar-val-s" class="font-mono text-stone-900">1</span>
+                                <span id="bar-val-s" class="font-mono text-slate-900">1</span>
                             </div>
                             <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-s" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
@@ -177,9 +177,9 @@ window.initSim9_1 = function (containerId) {
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-stone-600">
+                            <div class="flex justify-between text-[11px] text-slate-700">
                                 <span>צומת H</span>
-                                <span id="bar-val-h" class="font-mono text-stone-900">1</span>
+                                <span id="bar-val-h" class="font-mono text-slate-900">1</span>
                             </div>
                             <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-h" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
@@ -187,7 +187,7 @@ window.initSim9_1 = function (containerId) {
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-stone-600 font-bold">
+                            <div class="flex justify-between text-[11px] text-slate-700 font-bold">
                                 <span class="text-indigo-400">צומת E (מוקד ההתפוצצות)</span>
                                 <span id="bar-val-e" class="font-mono text-indigo-300">8</span>
                             </div>
@@ -197,9 +197,9 @@ window.initSim9_1 = function (containerId) {
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-stone-600">
+                            <div class="flex justify-between text-[11px] text-slate-700">
                                 <span>צומת C</span>
-                                <span id="bar-val-c" class="font-mono text-stone-900">4</span>
+                                <span id="bar-val-c" class="font-mono text-slate-900">4</span>
                             </div>
                             <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-c" class="h-full bg-cyan-500 transition-all duration-300" style="width: 26.6%;"></div>
@@ -210,11 +210,11 @@ window.initSim9_1 = function (containerId) {
                     <!-- Comparison Box -->
                     <div id="box-comparison-result" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-stone-600">התפלגות משותפת ללא רשת:</span>
+                            <span class="text-slate-700">התפלגות משותפת ללא רשת:</span>
                             <span id="val-joint-unconstrained" class="font-mono font-bold text-rose-400">2⁵ - 1 = 31</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-stone-600">סך פרמטרים בטבלאות CPT:</span>
+                            <span class="text-slate-700">סך פרמטרים בטבלאות CPT:</span>
                             <span id="val-cpt-constrained" class="font-mono font-bold text-emerald-950 font-bold">15 פרמטרים</span>
                         </div>
                         <div class="flex items-center justify-between border-t border-amber-200/80/80 pt-1.5 text-blue-300 font-black">
@@ -230,7 +230,7 @@ window.initSim9_1 = function (containerId) {
                     <div class="p-2.5 bg-amber-50/80 rounded-lg font-mono text-xs text-cyan-300 leading-relaxed break-words">
                         $P(A) \\cdot P(\\neg S) \\cdot P(H) \\cdot P(E \\mid A, \\neg S, H) \\cdot P(\\neg C \\mid E, H)$
                     </div>
-                    <p class="text-[11px] text-stone-600 leading-normal">
+                    <p class="text-[11px] text-slate-700 leading-normal">
                         פירוק זה מוכיח מדוע $P(A, \\neg C, E) \\neq P(A)P(\\neg C)P(E)$ — המשתנים אינם בלתי תלויים לחלוטין אלא מקושרים דרך מסלולי השפעה ישירים.
                     </p>
                 </div>
@@ -280,9 +280,9 @@ window.initSim9_1 = function (containerId) {
 
     function updateView() {
         if (currentMode === 'standard') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-stone-900 shadow-sm cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-slate-900 shadow-sm cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
             panelNoisyor.classList.add('hidden');
 
             labelStatus.textContent = 'מצב: 5 משתנים בינאריים';
@@ -312,9 +312,9 @@ window.initSim9_1 = function (containerId) {
             valCpt.textContent = '15 פרמטרים';
             valSavings.textContent = '51.6% חיסכון במקום';
         } else if (currentMode === 'multistate') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-stone-900 shadow-sm cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-slate-900 shadow-sm cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
             panelNoisyor.classList.add('hidden');
 
             labelStatus.textContent = 'הרחבה: A ו-E בעלי 5 מצבים (|d|=5)';
@@ -344,9 +344,9 @@ window.initSim9_1 = function (containerId) {
             valCpt.textContent = '96 פרמטרים';
             valSavings.textContent = '76.0% חיסכון ביחס למלאה';
         } else if (currentMode === 'noisyor') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-stone-900 shadow-sm cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-700 hover:text-slate-900 cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-slate-900 shadow-sm cursor-pointer';
             panelNoisyor.classList.remove('hidden');
 
             labelStatus.textContent = 'דחיסה: Noisy-OR מודל ליניארי';
