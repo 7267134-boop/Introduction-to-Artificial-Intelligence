@@ -1,0 +1,499 @@
+﻿<!-- Unit Header Card -->
+<div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+    <div class="relative z-10 space-y-3">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            <i class="fa-solid fa-bookmark"></i>
+            <span>יחידת לימוד 11.6</span>
+            <span>•</span>
+            <span>סיכום מאסטר מקיף</span>
+        </div>
+        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+            סיכום מאסטר, צ'יט-שיט נוסחאות ומלכודות קריטיות
+        </h2>
+        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+            דף נוסחאות מרוכז בניגודיות מוגברת, מטריצת השוואה מלאה בין אלגוריתמי עצי החלטה (ID3, C4.5, CART, Random Forest), 10 מלכודות מבחן שכיחות, מילון מונחים מקצועי וגשר פדגוגי לחזית ה-AI.
+        </p>
+    </div>
+</div>
+
+<div id="pedagogy-box-tab-6">
+    <!-- Intro & Depth Box: Tab 11.6 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: מהפכת האנסמבלים (Ensemble Methods) ומדוע שלם עולה על סך חלקיו</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            מדוע בעולם מדעי הנתונים המודרני כמעט אף אחד לא משתמש בעץ החלטה בודד? התשובה נעוצה ב<strong>פירוק השגיאה להטיה ושונות (Bias-Variance Tradeoff)</strong>: עץ החלטה מלא סובל מהטיה נמוכה (Low Bias) אך משונות גבוהה ביותר (High Variance) – שינוי של דוגמה אחת במדגם האימון עלול להפוך לחלוטין את מבנה העץ כולו.
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            הפתרון הגאוני הוא <strong>אנסמבלים מבוססי יערות אקראיים (Random Forests) ו-Bagging</strong>: במקום לבטוח בעץ יחיד, אנו מאמנים מאות עצים שונים על דגימות Bootstrap עם תת-מרחב תכונות אקראי ($m \approx \sqrt{p}$), ומבצעים הצבעת רוב. תורת ההסתברות (משפט הגבול המרכזי) מוכיחה כי ממוצע התחזיות של מודלים בלתי תלויים מצמצם את השונות בפקטור של $\frac{1}{M}$, ומייצר מודל יציב, מדויק וחסין להפליא לרעש.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: מועצת מומחים רפואית ותא הטייס המשולש</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            כשחולה עומד בפני ניתוח מוח מורכב, הוא לעולם לא יסתמך על חוות דעת של רופא בודד – מבריק ככל שיהיה, הרופא עלול להיות עייף, מוטה או לטעות. במקום זאת, בית החולים מכנס קונסיליום: פאנל של 20 מנתחים בכירים מתחומים שונים, שכל אחד מהם בוחן את הבדיקות מזווית ייחודית ומצביע על ההליך הרצוי.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            גם במטוסי נוסעים מודרניים פועלים שלושה מחשבי טיסה נפרדים במקביל (Triple Redundancy), והמטוס מציית להצבעת הרוב ביניהם. זהו בדיוק העיקרון של <strong>Random Forest</strong>: חוכמת ההמונים הממוחשבת הופכת עשרות "מומחים חלשים" ולא יציבים למערכת קבלת החלטות חסינה ובלתי מנוצחת.
+        </p>
+    </div>
+</div>
+
+<div id="svg-diagram-tab-6" class="my-8 bg-white rounded-3xl p-4 md:p-6 border border-amber-200/80 shadow-md">
+    <div class="mb-4 pb-3 border-b border-slate-100 flex items-center justify-between">
+        <div>
+            <h4 class="text-base md:text-lg font-black text-slate-900 flex items-center gap-2">
+                <span class="text-amber-600">📊</span>
+                <span>תרשים 11.6: מפת האקוסיסטם הכוללת של למידה מונחית ועצי החלטה</span>
+            </h4>
+            <p class="text-xs text-slate-500 mt-1">השתלשלות האלגוריתמים: מ-ID3 ו-C4.5 הקלאסיים, דרך CART, ועד שיטות אנסמבל מתקדמות ויערות אקראיים</p>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200/70">מפת על אינטגרטיבית</span>
+    </div>
+
+    <svg viewBox="0 0 900 320" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+        <defs>
+            <linearGradient id="ecoRoot116" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fffbeb"/>
+                <stop offset="100%" stop-color="#fde68a"/>
+            </linearGradient>
+            <linearGradient id="ecoTree116" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#eff6ff"/>
+                <stop offset="100%" stop-color="#bfdbfe"/>
+            </linearGradient>
+            <linearGradient id="ecoEns116" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ecfdf5"/>
+                <stop offset="100%" stop-color="#a7f3d0"/>
+            </linearGradient>
+            <linearGradient id="ecoAdv116" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fdf4ff"/>
+                <stop offset="100%" stop-color="#f5d0fe"/>
+            </linearGradient>
+            <filter id="shadow116" x="-5%" y="-5%" width="110%" height="110%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity="0.08"/>
+            </filter>
+            <marker id="arrowAmber116" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+            </marker>
+        </defs>
+
+        <!-- Root Hub: Supervised Learning -->
+        <rect x="40" y="115" width="180" height="90" rx="16" fill="url(#ecoRoot116)" stroke="#d97706" stroke-width="2.5" filter="url(#shadow116)"/>
+        <text x="130" y="145" text-anchor="middle" font-weight="900" font-size="15" fill="#92400e">למידה מונחית</text>
+        <text x="130" y="168" text-anchor="middle" font-size="12" font-weight="bold" fill="#b45309">Supervised Learning</text>
+        <text x="130" y="190" text-anchor="middle" font-size="10" fill="#78350f">מידול פונקציית מטרה מתוך מדגם</text>
+
+        <!-- Connector: Root -> Single Trees -->
+        <path d="M 220 145 L 320 90" fill="none" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arrowAmber116)"/>
+        <!-- Connector: Root -> Ensembles -->
+        <path d="M 220 175 L 320 230" fill="none" stroke="#059669" stroke-width="2.5" marker-end="url(#arrowAmber116)"/>
+
+        <!-- Branch 1: Single Trees Family (Top) -->
+        <rect x="330" y="35" width="250" height="115" rx="14" fill="url(#ecoTree116)" stroke="#2563eb" stroke-width="2" filter="url(#shadow116)"/>
+        <text x="455" y="60" text-anchor="middle" font-weight="900" font-size="14" fill="#1e3a8a">עצי החלטה בודדים (White-Box)</text>
+        <text x="350" y="85" font-size="11" fill="#1e40af">&bull; <strong>ID3:</strong> Information Gain קלאסי, פיצול מרובה בדיד</text>
+        <text x="350" y="105" font-size="11" fill="#1e40af">&bull; <strong>C4.5:</strong> Gain Ratio, תמיכה ברציפים וערכים חסרים</text>
+        <text x="350" y="125" font-size="11" fill="#1e40af">&bull; <strong>CART:</strong> Gini Impurity, פיצול בינארי, רגרסיה וסיווג</text>
+
+        <!-- Branch 2: Ensembles Family (Bottom) -->
+        <rect x="330" y="175" width="250" height="115" rx="14" fill="url(#ecoEns116)" stroke="#059669" stroke-width="2" filter="url(#shadow116)"/>
+        <text x="455" y="200" text-anchor="middle" font-weight="900" font-size="14" fill="#065f46">שיטות אנסמבל (Ensemble Gold Standard)</text>
+        <text x="350" y="225" font-size="11" fill="#047857">&bull; <strong>Bagging:</strong> אימון מקבילי על מדגמי Bootstrap</text>
+        <text x="350" y="245" font-size="11" fill="#047857">&bull; <strong>Random Forest:</strong> דגימת תת-מרחב תכונות sqrt(p)</text>
+        <text x="350" y="265" font-size="11" fill="#047857">&bull; <strong>Boosting / XGBoost:</strong> תיקון טעויות סדרתי חכם</text>
+
+        <!-- Connector: Single Trees -> Modern Horizon -->
+        <path d="M 580 90 L 650 135" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrowAmber116)"/>
+        <!-- Connector: Ensembles -> Modern Horizon -->
+        <path d="M 580 230 L 650 185" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrowAmber116)"/>
+
+        <!-- Branch 3: Beyond Horizon (Far Right) -->
+        <rect x="660" y="95" width="200" height="130" rx="16" fill="url(#ecoAdv116)" stroke="#7c3aed" stroke-width="2" filter="url(#shadow116)"/>
+        <text x="760" y="125" text-anchor="middle" font-weight="900" font-size="14" fill="#581c87">גשר לאופקים הבאים</text>
+        <text x="760" y="150" text-anchor="middle" font-size="11" font-weight="bold" fill="#6b21a8">פרק 12: מודלים ליניאריים</text>
+        <text x="760" y="170" text-anchor="middle" font-size="10" fill="#7e22ce">Perceptron, רגרסיה לוגיסטית ו-SVM</text>
+        <line x1="680" y1="180" x2="840" y2="180" stroke="#f0abfc" stroke-width="1"/>
+        <text x="760" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="#4a044e">פרק 13: רשתות עצביות עמוקות (DL)</text>
+    </svg>
+</div>
+
+<!-- Formula Cheat-Sheet Section (High Contrast Dark Cards) -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-square-root-variable"></i>
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-slate-900">צ'יט-שיט נוסחאות ליבה: למידה מונחית ועצי החלטה</h3>
+            <p class="text-xs text-slate-500">Essential Mathematical Equations for Rapid Recall & Exam Calculations</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Formula 1: Hypothesis Space -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-amber-400 font-bold text-xs uppercase tracking-wider">מרחב השערות בוליאני</div>
+            <div class="font-mono text-center text-lg text-white font-bold py-1">
+                $$|\mathcal{H}| = 2^{2^n}$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                עבור $n$ תכונות בוליאניות, יש $2^n$ צירופי קלט ו-$2^{2^n}$ פונקציות אפשריות. למידה מחייבת הטיה אינדוקטיבית!
+            </p>
+        </div>
+
+        <!-- Formula 2: General Entropy -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-cyan-400 font-bold text-xs uppercase tracking-wider">אנטרופיית שאנון (Shannon Entropy)</div>
+            <div class="font-mono text-center text-lg text-white font-bold py-1">
+                $$H(Y) = -\sum_{i=1}^k p_i \log_2(p_i)$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                מדד לחוסר הסדר. במקרה קצה: $0 \log_2(0) \equiv 0$. מקסימלי בהתפלגות אחידה ($\log_2 k$) ומינימלי במצב טהור (0).
+            </p>
+        </div>
+
+        <!-- Formula 3: Boolean Entropy B(q) -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-emerald-400 font-bold text-xs uppercase tracking-wider">אנטרופיה בוליאנית $B(q)$</div>
+            <div class="font-mono text-center text-lg text-white font-bold py-1">
+                $$B(q) = -q \log_2 q - (1-q) \log_2(1-q)$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                פרבולה סימטרית על פני $q \in [0,1]$. מגיעה לשיא $B(0.5) = 1.0$ ביט, ומתאפסת ב-$B(0) = B(1) = 0$.
+            </p>
+        </div>
+
+        <!-- Formula 4: Remainder -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-rose-400 font-bold text-xs uppercase tracking-wider">שארית משוקללת (Remainder)</div>
+            <div class="font-mono text-center text-sm text-white font-bold py-1">
+                $$\text{Rem}(A) = \sum_{v \in \text{Val}(A)} \frac{|S_v|}{|S|} H(S_v)$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                ממוצע משוקלל של האנטרופיה שנותרת בכל תת-קבוצה לאחר הפיצול לפי ערכי התכונה $A$.
+            </p>
+        </div>
+
+        <!-- Formula 5: Information Gain -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-indigo-400 font-bold text-xs uppercase tracking-wider">תוספת אינפורמציה (Information Gain)</div>
+            <div class="font-mono text-center text-base text-white font-bold py-1">
+                $$IG(A) = H(S) - \text{Remainder}(A)$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                הרווח הנקי בצמצום אי-הוודאות. תמיד אי-שלילי: $IG(A) \ge 0$. בוחרים תכונה הממקסמת ערך זה!
+            </p>
+        </div>
+
+        <!-- Formula 6: C4.5 Gain Ratio -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-yellow-400 font-bold text-xs uppercase tracking-wider">יחס תוספת (C4.5 Gain Ratio)</div>
+            <div class="font-mono text-center text-sm text-white font-bold py-1">
+                $$\text{GR}(A) = \frac{IG(A)}{\text{SplitInfo}(A)}$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                מעניש תכונות בעלות ערכים ייחודיים מרובים (כמו ת"ז) המנפחות את $IG$ באופן שקרי.
+            </p>
+        </div>
+
+        <!-- Formula 7: CART Gini Impurity -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-teal-400 font-bold text-xs uppercase tracking-wider">מדד ג'יני (CART Gini Impurity)</div>
+            <div class="font-mono text-center text-base text-white font-bold py-1">
+                $$\text{Gini}(S) = 1 - \sum_{i=1}^k p_i^2$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                מדד אי-טוהר חלופי לאנטרופיה שאינו דורש חישוב לוגריתמי יקר. בסיווג בינארי: $\text{Gini} \in [0, 0.5]$.
+            </p>
+        </div>
+
+        <!-- Formula 8: Cost-Complexity Pruning -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-fuchsia-400 font-bold text-xs uppercase tracking-wider">גיזום עלות-מורכבות ($R_\alpha$)</div>
+            <div class="font-mono text-center text-sm text-white font-bold py-1">
+                $$R_\alpha(T) = R(T) + \alpha |\tilde{T}|$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                $R(T)$ שגיאת העץ, $|\tilde{T}|$ מספר העלים. $\alpha$ קובע את הקנס: $\alpha=0$ נותן עץ מלא, $\alpha \to \infty$ משאיר שורש בלבד.
+            </p>
+        </div>
+
+        <!-- Formula 9: Random Forest Subspace -->
+        <div class="p-5 rounded-2xl bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-white border border-slate-700/80 space-y-2 shadow-lg">
+            <div class="text-sky-400 font-bold text-xs uppercase tracking-wider">דגימת תכונות ביער אקראי</div>
+            <div class="font-mono text-center text-base text-white font-bold py-1">
+                $$m = \lfloor \sqrt{p} \rfloor \quad \text{(Classification)}$$
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+                בכל צומת בוחרים תת-מרחב אקראי של $m$ תכונות בלבד מתוך $p$. מונע מתכונה דומיננטית להשתלט על כל העצים ומקטין שונות.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Algorithm Comparison Matrix -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-table-columns"></i>
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-slate-900">מטריצת השוואה מקיפה: אלגוריתמי עצי החלטה ואנסמבל</h3>
+            <p class="text-xs text-slate-500">Structural Comparison Across Modern Decision Tree Paradigms</p>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto">
+        <table class="w-full text-right border-collapse text-xs md:text-sm">
+            <thead>
+                <tr class="bg-slate-900 text-white">
+                    <th class="p-3.5 rounded-tr-xl">קריטריון</th>
+                    <th class="p-3.5">ID3 (Quinlan 1986)</th>
+                    <th class="p-3.5">C4.5 (Quinlan 1993)</th>
+                    <th class="p-3.5">CART (Breiman 1984)</th>
+                    <th class="p-3.5 rounded-tl-xl">Random Forest (2001)</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">מדד פיצול (Split Criterion)</td>
+                    <td class="p-3 font-mono text-blue-700 font-semibold">Information Gain ($IG$)</td>
+                    <td class="p-3 font-mono text-indigo-700 font-semibold">Gain Ratio ($\text{GR}$)</td>
+                    <td class="p-3 font-mono text-emerald-700 font-semibold">Gini Impurity</td>
+                    <td class="p-3 font-mono text-purple-700 font-semibold">Gini על $\sqrt{p}$ תכונות</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">סוגי תכונות נתמכות</td>
+                    <td class="p-3">בדידות וקטגוריות בלבד</td>
+                    <td class="p-3">בדידות + רציפות (דיסקרטיזציה)</td>
+                    <td class="p-3">בדידות + רציפות</td>
+                    <td class="p-3">כל הסוגים (עוצמתי לנתוני טבלה)</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">מבנה העץ (Branching)</td>
+                    <td class="p-3">מרובה ענפים (ענף לכל ערך)</td>
+                    <td class="p-3">מרובה ענפים (בדיד) / בינארי (רציף)</td>
+                    <td class="p-3 font-bold text-emerald-700">בינארי בלבד (Strictly Binary)</td>
+                    <td class="p-3">יער של מאות עצים בינאריים</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">אסטרטגיית גיזום (Pruning)</td>
+                    <td class="p-3 text-rose-600 font-bold">ללא גיזום מובנה (Overfits)</td>
+                    <td class="p-3 text-indigo-700">Pessimistic Error Pruning</td>
+                    <td class="p-3 text-emerald-700">Cost-Complexity ($R_\alpha(T)$)</td>
+                    <td class="p-3 text-purple-700">ללא גיזום (מבוטל ע"י מיצוע)</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">טיפול בנתונים חסרים</td>
+                    <td class="p-3 text-rose-600">אינו תומך (קריסה)</td>
+                    <td class="p-3">משקולות הסתברותיות לענפים</td>
+                    <td class="p-3">משתנים חלופיים (Surrogate Splits)</td>
+                    <td class="p-3">זקיפת נתונים מבוססת קרבה (Proximity)</td>
+                </tr>
+                <tr class="hover:bg-slate-50/80 transition-colors">
+                    <td class="p-3 font-bold text-slate-900 bg-slate-50/50">יכולת הסבר (Explainability)</td>
+                    <td class="p-3 text-emerald-700 font-bold">גבוהה מאוד (חוקי IF-THEN)</td>
+                    <td class="p-3 text-emerald-700 font-bold">גבוהה מאוד</td>
+                    <td class="p-3 text-emerald-700 font-bold">גבוהה מאוד</td>
+                    <td class="p-3 text-amber-600 font-bold">קופסה אפורה / חשיבות תכונות</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- 10 Critical Exam Traps & Pitfalls -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-slate-900">10 מלכודות מבחן קריטיות בלמידה מונחית ועצי החלטה</h3>
+            <p class="text-xs text-slate-500">Common Academic Pitfalls & Edge Cases to Master for Exams</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Trap 1 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">1</span>
+                <span>מלכודת תעודת הזהות (High Cardinality ID Trap)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                תכונה בעלת ערכים ייחודיים רבים (כמו מספר ת"ז או שם לקוח) תפצל כל דוגמה לעלה טהור בודד, ותשיג $\text{Remainder}=0$ ו-$IG$ מקסימלי שקרי! המודל לא לומד שום חוקיות. הפתרון: שימוש ב-Gain Ratio המעניש $\text{SplitInfo}$ גבוה.
+            </p>
+        </div>
+
+        <!-- Trap 2 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">2</span>
+                <span>עיוורון החמדנות בבעיית ה-XOR / Parity</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                בפונקציית זוגיות, לכל תכונה בודדת יש $IG=0$ בדיוק. אלגוריתם חמדן ייבחר תכונה אקראית וייצר עץ ענק בגודל $2^n$. אין משמעות לכך ש-$IG=0$ – ייתכן ששילוב של 2 תכונות יחד פותר את הבעיה במושלם!
+            </p>
+        </div>
+
+        <!-- Trap 3 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">3</span>
+                <span>אפקט האופק בגיזום מראש (Pre-Pruning Horizon Effect)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                עצירת גידול העץ אם $IG < \epsilon$ מפספסת תכונות סינרגטיות. זו הסיבה שגיזום בדיעבד (Post-Pruning) תמיד עדיף: הוא בונה את העץ במלואו ורק אז גוזם מהעלים כלפי מעלה לפי ביצועי Validation.
+            </p>
+        </div>
+
+        <!-- Trap 4 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">4</span>
+                <span>איסור השימוש ב-Training Set להערכת גיזום ב-REP</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                באלגוריתם Reduced Error Pruning, אם נבדוק את השגיאה על קבוצת האימון – אף ענף לעולם לא ייגזם, כי העץ הלא גזום כבר משיג עליה 100%! חובה להשתמש ב-Validation Set נפרד לחלוטין.
+            </p>
+        </div>
+
+        <!-- Trap 5 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">5</span>
+                <span>ההבדל הדק בין Parent Mode ל-Current Mode ב-DTL</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                אם קבוצת הדוגמאות ריקה (תנאי 2) – העלה מקבל את רוב האב (Parent Mode). אם נותרו דוגמאות אך אזלו התכונות (תנאי 3) – העלה מקבל את הרוב המקומי מבין הדוגמאות הנוכחיות (Current Mode)! ערבוב ביניהם זו טעות נפוצה בבחינה.
+            </p>
+        </div>
+
+        <!-- Trap 6 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">6</span>
+                <span>האם אנטרופיה יכולה לעלות על 1?</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                עבור סיווג בינארי ($k=2$), האנטרופיה חסומה ב-$H(Y) \le 1$. אך עבור $k > 2$ מחלקות, האנטרופיה יכולה להגיע עד $\log_2(k)$! לדוגמה, בהתפלגות אחידה של 4 מחלקות: $H(Y) = \log_2(4) = 2.0$ ביטים.
+            </p>
+        </div>
+
+        <!-- Trap 7 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">7</span>
+                <span>ספי פיצול לתכונות רציפות (Continuous Splits)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                בפיצול תכונה רציפה ($x \le c$), אין צורך לבדוק את כל הערכים האפשריים! ממיינים את הערכים, ובוחנים ספים $c = (x_i + x_{i+1})/2$ <em>אך ורק בנקודות שבהן תגית המחלקה מתחלפת</em>.
+            </p>
+        </div>
+
+        <!-- Trap 8 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">8</span>
+                <span>אי-יציבות מול אנסמבל (Instability & Variance)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                עץ החלטה בודד הוא בעל הטיה נמוכה ושונות גבוהה. יער אקראי מקטין את השונות ע"י מיצוע עצים רבים, אך הוא מקריב את ה-White-box Interpretability – כבר אי אפשר להציג את ההחלטה ככלל לוגי פשוט.
+            </p>
+        </div>
+
+        <!-- Trap 9 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">9</span>
+                <span>הגבלת פיצולים מקבילים לצירים (Axis-Aligned Hyperplanes)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                עצי החלטה קלאסיים מפצלים אך ורק במקביל לצירי התכונות ($x_1 \le c$). אם גבול ההפרדה האמיתי הוא אלכסוני ($x_1 + x_2 \ge 1$), העץ ייאלץ לבנות קירוב "מדרגות" עמוק ומסורבל מאוד.
+            </p>
+        </div>
+
+        <!-- Trap 10 -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 hover:border-amber-400 transition-colors">
+            <div class="flex items-center gap-2 text-amber-700 font-bold text-sm">
+                <span class="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-xs">10</span>
+                <span>משמעות מקרי הקיצון ב-Cost-Complexity ($\alpha$)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                בפונקציה $R_\alpha(T) = R(T) + \alpha|\tilde{T}|$: כאשר $\alpha = 0$, נקבל את העץ המלא ללא גיזום. כאשר $\alpha \to \infty$, הקנס על עלים אינסופי ונקבל עץ בעל עלה יחיד (שורש בלבד עם רוב גלובלי).
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Professional Glossary -->
+<div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg">
+            <i class="fa-solid fa-spell-check"></i>
+        </div>
+        <div>
+            <h3 class="text-xl font-bold text-slate-900">מילון מונחים מקצועי: מושגי יסוד</h3>
+            <p class="text-xs text-slate-500">Key Academic Terminology for Supervised Learning & Trees</p>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">הטיה אינדוקטיבית (Inductive Bias)</div>
+            <div class="text-slate-600 leading-relaxed">אוסף ההנחות המוקדמות שמודל הלמידה נוקט כדי להכליל מדוגמאות העבר למקרים עתידיים שטרם נראו (כגון הנחת עצי החלטה קצרים).</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">תערו של אוקאם (Occam's Razor)</div>
+            <div class="text-slate-600 leading-relaxed">עיקרון פילוסופי-מתמטי הקובע כי מבין כל ההשערות העקביות עם הנתונים, יש להעדיף את ההשערה הפשוטה ביותר.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">מודל קופסה לבנה (White-Box Model)</div>
+            <div class="text-slate-600 leading-relaxed">מודל שבו כל מסלול החלטה ניתן לפירוש ולהסבר מלא בשפה אנושית ובחוקי היסק לוגיים, בניגוד לרשתות עצביות עמוקות.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">חיפוש חמדני (Greedy Top-Down Search)</div>
+            <div class="text-slate-600 leading-relaxed">אלגוריתם הבוחר בכל שלב את הפיצול הטוב ביותר מקומית ללא חזרה לאחור (No Backtracking), המשמש כפתרון מעשי לבעיית ה-NP-Complete.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">עלה טהור (Pure Leaf)</div>
+            <div class="text-slate-600 leading-relaxed">צומת בעץ שבו כל הדוגמאות שייכות לאותה המחלקה בדיוק ($H=0$), המהווה תנאי עצירה ראשון באלגוריתם DTL.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">אפקט האופק (Horizon Effect)</div>
+            <div class="text-slate-600 leading-relaxed">מגבלה של אלגוריתם חמדן שאינו מסוגל לראות מעבר לצעד הבודד, ועלול לפסול תכונות שרק בשילוב עם תכונה נוספת ייצרו פיצול מושלם.</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">Reduced Error Pruning (REP)</div>
+            <div class="text-slate-600 leading-relaxed">אלגוריתם גיזום בדיעבד הבודק באופן שיטתי האם החלפת תת-עץ בעלה מקטינה או אינה משנה את שגיאת המודל על קבוצת אימות (Validation).</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col gap-1">
+            <div class="font-bold text-slate-900">מאזן הטיה-שונות (Bias-Variance Tradeoff)</div>
+            <div class="text-slate-600 leading-relaxed">האיזון בין שגיאת תת-התאמה (הטיה גבוהה עקב עץ קטן מדי) לשגיאת התאמת-יתר (שונות גבוהה עקב עץ עמוק ומסועף ששינן רעש).</div>
+        </div>
+    </div>
+</div>
+
+<!-- Pedagogical Bridge to Next Horizons -->
+<div class="bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 rounded-3xl p-8 border border-indigo-500/30 text-white space-y-4 shadow-xl">
+    <div class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-400 font-bold text-lg">
+            <i class="fa-solid fa-rocket"></i>
+        </span>
+        <h3 class="text-xl font-black text-white">גשר פדגוגי: מעצי החלטה אל אנסמבל ובינה מלאכותית מודרנית</h3>
+    </div>
+    <p class="text-sm md:text-base text-slate-200 leading-relaxed">
+        בפרק זה השלמנו את המסע מתוך הלמידה האינדוקטיבית הבסיסית אל עצי ההחלטה המפורשים (White-box models). הבנו את עוצמתה של תורת האינפורמציה של שאנון, את האלגוריתמיקה החמדנית של DTL/ID3, ואת מדע הגיזום שמציל מודלים מהתאמת-יתר.
+    </p>
+    <p class="text-sm text-slate-300 leading-relaxed">
+        אך עולם ה-Machine Learning אינו עוצר כאן: ההבנה של אי-יציבות העץ הבודד הובילה ישירות להמצאת <strong>היערות האקראיים (Random Forests)</strong> ושיטות ה-<strong>Gradient Boosting (XGBoost)</strong> השולטות כיום בכל תחרות מדעי נתונים טבלאיים בעולם. במקביל, רעיונות הפיצול הרציף והמזעור הדיפרנציאבילי סללו את הדרך לרשתות נוירונים עמוקות (Deep Learning) – היכן שחוקי ההיסק מתחלפים במשקולות רציפות וגרדיאנטים.
+    </p>
+</div>

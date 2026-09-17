@@ -1,0 +1,207 @@
+<!-- ============================================================== -->
+<!-- TAB 11.1 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-1">
+    <!-- Intro & Depth Box: Tab 11.1 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: הפער האינדוקטיבי ופרדוקס מרחב ההשערות</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            בלוגיקה דדוקטיבית קלאסית, המסקנה נובעת בוודאות מוחלטת מתוך ההנחות ($A \to B$). לעומת זאת, <strong>למידה אינדוקטיבית</strong> נדרשת לבצע "זינוק אמוני" מתמטי: מתוך מדגם תצפיות סופי וחלקי בלבד $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$, עלינו להכליל ולגלות את פונקציית המטרה האמיתית $f: \mathcal{X} \to \mathcal{Y}$ של היקום.
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            אם נבחן $n$ תכונות בוליאניות, מרחב הקלטים האפשריים מכיל $2^n$ צירופים, ומספר הפונקציות הבוליאניות האפשריות השונות הוא <strong>$|\mathcal{H}| = 2^{2^n}$</strong> – גודל כפול-מעריכי מפלצתי! (עבור 6 תכונות בלבד מדובר בכ-$1.8 \times 10^{19}$ פונקציות). אינספור פונקציות שונות בתוך $\mathcal{H}$ יסכימו במדויק עם נתוני האימון, אך יחזו תוצאות הפוכות לחלוטין על נתון חדש. לכן, <em>למידה ללא הנחות מוקדמות היא בלתי אפשרית מתמטית</em>! הפתרון הוא <strong>הטיה אינדוקטיבית (Inductive Bias)</strong> המונחית על ידי <strong>תערו של אוקאם (Occam's Razor)</strong>: העדפת ההשערה הפשוטה והקומפקטית ביותר המסבירה את הנתונים.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: משחק 20 השאלות והצופה הזר</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            דמיינו תייר מכוכב אחר שמביט מבעד לחלון על משחק שחמט. אף אחד לא מסביר לו את החוקים, והוא רואה רק 10 מהלכים ראשונים. קיימים טריליוני "ספרי חוקים" שונים שעקביים עם 10 המהלכים הללו – כולל חוק מופרך שטוען שבמהלך ה-11 הפרש הופך ליונה ועף מהלוח.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            מדוע המוח האנושי אינו שוקל אפילו את האפשרות הזו? כי אנחנו מתוכנתים לחפש חוקיות אלגנטית, הרמונית ופשוטה. הלמידה המונחית פועלת בדיוק כך: היא אינה מחפשת סתם "נוסחה שמסכימה עם העבר", אלא את התבנית הקומפקטית ביותר שיש לה סיכוי אמיתי להמשיך לתפקד נכון גם בעתיד.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 11.2 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-2">
+    <!-- Intro & Depth Box: Tab 11.2 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: פילוסופיית הקופסה הלבנה וחיפוש חמדני</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            <strong>מדוע עצי החלטה הם מודל הדגל של ה-White-Box AI?</strong> בשונה מרשתות עצביות עמוקות הפועלות כ"קופסה שחורה" בלתי ניתנת לפיענוח, עץ החלטה מעניק <em>שקיפות מלאה (Interpretability)</em>: כל החלטה ניתנת לתרגום ישיר לרצף של כללי היסק לוגיים ($IF \dots THEN$).
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            עם זאת, התיאוריה מוכיחה כי <strong>מציאת עץ ההחלטה האופטימלי הקטן ביותר היא בעיה NP-Complete</strong>! חיפוש מלא על פני כל העצים האפשריים אינו מעשי חישובית. לכן אלגוריתם DTL (ו-ID3) מאמץ <strong>גישה חמדנית (Greedy Top-Down Induction)</strong>: בכל צומת נבחרת התכונה המפצלת הטובה ביותר מקומית, מבלי להביט צעד אחד קדימה (No Backtracking). מנגנון זה מחייב <strong>3 תנאי עצירה רקורסיביים מוחלטים</strong>:
+            <br>1. <em>עלה טהור:</em> כל הדוגמאות שנותרו שייכות לאותה מחלקה.
+            <br>2. <em>ענף ריק:</em> לא הגיעו דוגמאות לענף (נחזיר עלה עם רוב האב - Default Prior).
+            <br>3. <em>מיצוי תכונות עם רעש:</em> נותרו דוגמאות בעלות תוויות שונות אך ללא תכונות נוספות להבדלה (נחזיר עלה עם רוב מקומי - Current Mode).
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: הרופא המומחה במיון דחוף</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            כשמטופל נכנס לחדר מיון, הרופא אינו שואל 40 שאלות אקראיות בסדר שרירותי ("מה מידת הנעליים שלך?", "האם אכלת תפוח אתמול?"). הרופא המנוסה שואל קודם כל את השאלה המבדלת והקריטית ביותר: "האם יש כאב חריף בחזה או קוצר נשימה?".
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            תשובה אחת חותכת מיד 90% מהמחלות האפשריות ומנתבת את המטופל למסלול ייעודי. בכל שלב, הרופא שואל את השאלה הבאה שמצמצמת את חוסר הוודאות בצורה המרבית. עץ החלטה מבצע בדיוק את אותו הליך אבחון מובנה וקפדני – שלב אחר שלב, עד לקבלת דיאגנוזה ודאית.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 11.3 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-3">
+    <!-- Intro & Depth Box: Tab 11.3 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: תורת המידע וכימות חוסר הוודאות של שנון</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            כיצד אלגוריתם מתמטי יודע איזה פיצול הוא "הטוב ביותר"? קלוד שנון (Claude Shannon, 1948) הניח את היסודות למהפכת המידע עם הגדרת <strong>האנטרופיה $H(V)$</strong>: כמות המידע הממוצעת (בביטים) הנדרשת לקידוד תוצאה של משתנה אקראי. עבור תוצאה בוליאנית עם הסתברות $q$ להצלחה:
+            $$B(q) = -q \log_2(q) - (1-q) \log_2(1-q)$$
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            כאשר $q=0.5$ (אי-ודאות מקסימלית, הטלת מטבע הוגן), $B(0.5) = 1.0\text{ bit}$. כאשר הקבוצה טהורה לחלוטין ($q=0$ או $q=1$), מתקיים בהגדרה $0 \log_2(0) = 0$ והאנטרופיה מתאפסת $B(q) = 0$. <strong>רווח המידע (Information Gain)</strong> הוא מדד השיפור:
+            $$IG(A) = H(Y) - \text{Remainder}(A)$$
+            כאשר $\text{Remainder}(A) = \sum_{v} \frac{p_v + n_v}{p + n} B\left(\frac{p_v}{p_v + n_v}\right)$ הוא ממוצע האנטרופיות המשוקלל של תת-הקבוצות לאחר הפיצול.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: תחנת רדיו רועשת ופיצוח קוד מורס</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            דמיינו שאתם מאזינים למקלט רדיו ישן שמשדר רעש "שלג" סטטי מחריש אוזניים. זהו מצב של <strong>אנטרופיה מקסימלית (1 ביט)</strong>: כל שבריר שנייה מלא ברעש כאוטי ואין לכם שמץ של מושג איזה צליל יגיע מיד.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            פתאום מישהו מסובב את כפתור התדרים והאות מתייצב על צליל מורס קבוע וברור: 'ביפ... ביפ...'. חוסר הוודאות צנח לאפס! <strong>רווח המידע (Information Gain)</strong> הוא בדיוק המרחק שבין הרעש הסטטי המבולבל לצליל הצלול והחד. בכל צומת בעץ ההחלטה, אנו בוחרים את השאלה שמסובבת את כפתור הרדיו ומנקה את כמות הרעש הגדולה ביותר.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 11.4 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-4">
+    <!-- Intro & Depth Box: Tab 11.4 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: טרגדיית התאמת-היתר ומדע הגיזום</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            אם נאפשר לאלגוריתם DTL לרוץ ללא מגבלה על נתונים ללא סתירות, הוא תמיד יבנה עץ בעל <strong>0% שגיאת אימון ($E_{train} = 0$)</strong>. אך זוהי אשליה מסוכנת: העץ אינו לומד את החוקיות הכללית, אלא פשוט <em>משנן את רעשי המדגם (Overfitting)</em>. ככל שהעץ עמוק ומסועף יותר, השונות שלו (Variance) מזנקת, ושגיאת ההכללה על נתונים חדשים ($E_{test}$) מתפוצצת.
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            כדי להילחם בכך פותחו שתי אסטרטגיות גיזום מרכזיות:
+            <br>1. <strong>גיזום מקדים (Pre-pruning / Early Stopping):</strong> עצירת פיצול הצומת מראש אם מספר הדוגמאות קטן מדי או שרווח המידע אינו מובהק סטטיסטית (מבחן $\chi^2$). חיסרון: קוצר ראייה (Horizon Effect).
+            <br>2. <strong>גיזום פוסט-אופטימיזציה (Post-pruning / Cost-Complexity):</strong> גידול עץ מלא ואז כריתת ענפים מלמטה למעלה על ידי מזעור פונקציית העלות הממושטרת $R_\alpha(T) = R(T) + \alpha |T|$ על גבי קבוצת אימות בלתי תלויה (Validation Set).
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: הסטודנט שמשנן מבחנים מול הבנה עקרונית</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            חשבו על סטודנט שמכין עצמו למבחן על ידי שינון מוחלט של כל הפתרונות מ-10 השנים האחרונות, עד רמת הפסיק והנקודה. בבחינות התרגול בבית הוא משיג 100 עגול! אך בבחינה האמיתית, המרצה משנה רק ספרה אחת קטנה בשאלה. הסטודנט ששינן נכשל לחלוטין כי הוא לא הבין את העיקרון הפיזיקלי, אלא רק שינן את צירוף המילים.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            עץ החלטה שאינו גזום מתנהג בדיוק כמו הסטודנט הזה: הוא מייצר ענף נפרד לכל תצפית חריגה ורועשת. <strong>גיזום העץ (Pruning)</strong> הוא פעולת המשמעת שמאלצת את המודל למחוק את החוקים המיקרוסקופיים ולהישאר אך ורק עם עקרונות המפתח הרחבים והחזקים.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 11.5 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-5">
+    <!-- Intro & Depth Box: Tab 11.5 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: הגיאומטריה של גבולות ההחלטה ומלכודת ה-Parity</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            מבחינה גיאומטרית במרחב התכונות ה-Continuous/Discrete, עץ החלטה חותך את המרחב באמצעות <strong>היפר-מישורים המקבילים לצירים (Axis-Aligned Orthogonal Splits)</strong>. משמעות הדבר: כל עלה מייצג היפר-מלבן במרחב.
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            מגבלה מבנית זו מביאה לקושי מהותי בשני תרחישים קלאסיים:
+            <br>1. <strong>גבול החלטה אלכסוני ($X_1 + X_2 > c$):</strong> עץ החלטה נאלץ לקרב את הקו האלכסוני באמצעות "גרם מדרגות" מסועף ועמוק של עשרות פיצולים אורתוגונליים.
+            <br>2. <strong>פונקציית הזוגיות (Parity / XOR Function):</strong> אם $Y = X_1 \oplus X_2 \oplus \dots \oplus X_n$, כל תכונה בודדת מציגה בדיוק חצי חיוביים וחצי שליליים בכל ענף, ולכן <em>רווח המידע של כל תכונה בודדת הוא 0 עגול ($IG=0$)</em>! אלגוריתם חמדן עיוור לחלוטין לקשרים כאלה ואינו מסוגל להתקדם ללא הרחבת מרחב התכונות או מעבר למודלים עמוקים.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: מתגי התאורה בחדר המדרגות</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            חשבו על מערכת תאורה בחדר מדרגות עם 3 מתגים שונים (בכניסה, בקומה הראשונה ובקומה השנייה). האור דולק אם ורק אם מספר המתגים המורמים הוא אי-זוגי (פונקציית XOR תלת-ממדית).
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            אם תבחנו מתג אחד בלבד במנותק ("האם מתג 1 למעלה?"), תגלו שבדיוק ב-50% מהמקרים האור דולק וב-50% הוא כבוי. ידיעת מצבו של מתג בודד אינה מקדמת אתכם אפילו במילימטר לקראת פתרון הבעיה! רק כאשר בוחנים את כל 3 המתגים יחד כצירוף שלם, התמונה מתבהרת. זוהי בדיוק "נקודת התורפה" של עצי החלטה חמדניים, שבוחנים כל תכונה בנפרד ומחמיצים תלויות הדדיות מורכבות.
+        </p>
+    </div>
+</div>
+
+<!-- ============================================================== -->
+<!-- TAB 11.6 PEDAGOGICAL BOXES (LIGHT GOLDEN-AMBER THEME)          -->
+<!-- ============================================================== -->
+<div id="pedagogy-box-tab-6">
+    <!-- Intro & Depth Box: Tab 11.6 -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-blue-50/95 via-indigo-50/80 to-slate-50 border border-blue-200/90 shadow-xs mb-6 space-y-2">
+        <div class="flex items-center gap-3 mb-1">
+            <span class="text-2xl">👋</span>
+            <h3 class="text-lg font-black text-blue-950">להבין את האינטואיציה שמאחורי הקלעים: מהפכת האנסמבלים (Ensemble Methods) ומדוע שלם עולה על סך חלקיו</h3>
+        </div>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            מדוע בעולם מדעי הנתונים המודרני כמעט אף אחד לא משתמש בעץ החלטה בודד? התשובה נעוצה ב<strong>פירוק השגיאה להטיה ושונות (Bias-Variance Tradeoff)</strong>: עץ החלטה מלא סובל מהטיה נמוכה (Low Bias) אך משונות גבוהה ביותר (High Variance) – שינוי של דוגמה אחת במדגם האימון עלול להפוך לחלוטין את מבנה העץ כולו.
+        </p>
+        <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+            הפתרון הגאוני הוא <strong>אנסמבלים מבוססי יערות אקראיים (Random Forests) ו-Bagging</strong>: במקום לבטוח בעץ יחיד, אנו מאמנים מאות עצים שונים על דגימות Bootstrap עם תת-מרחב תכונות אקראי ($m \approx \sqrt{p}$), ומבצעים הצבעת רוב. תורת ההסתברות (משפט הגבול המרכזי) מוכיחה כי ממוצע התחזיות של מודלים בלתי תלויים מצמצם את השונות בפקטור של $\frac{1}{M}$, ומייצר מודל יציב, מדויק וחסין להפליא לרעש.
+        </p>
+    </div>
+
+    <!-- Intuition Box: Eye-Level Analogy -->
+    <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-50/90 via-[#fffdfa] to-orange-50/70 border border-amber-200/90 mb-8 space-y-3 shadow-xs">
+        <h4 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+            <span>💡</span>
+            <span>אינטואיציה בגובה העיניים: מועצת מומחים רפואית ותא הטייס המשולש</span>
+        </h4>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            כשחולה עומד בפני ניתוח מוח מורכב, הוא לעולם לא יסתמך על חוות דעת של רופא בודד – מבריק ככל שיהיה, הרופא עלול להיות עייף, מוטה או לטעות. במקום זאת, בית החולים מכנס קונסיליום: פאנל של 20 מנתחים בכירים מתחומים שונים, שכל אחד מהם בוחן את הבדיקות מזווית ייחודית ומצביע על ההליך הרצוי.
+        </p>
+        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+            גם במטוסי נוסעים מודרניים פועלים שלושה מחשבי טיסה נפרדים במקביל (Triple Redundancy), והמטוס מציית להצבעת הרוב ביניהם. זהו בדיוק העיקרון של <strong>Random Forest</strong>: חוכמת ההמונים הממוחשבת הופכת עשרות "מומחים חלשים" ולא יציבים למערכת קבלת החלטות חסינה ובלתי מנוצחת.
+        </p>
+    </div>
+</div>

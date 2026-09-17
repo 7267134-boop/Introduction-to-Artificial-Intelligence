@@ -1,0 +1,441 @@
+﻿<div id="repo-open-tab-6">
+    <div class="space-y-4">
+        <!-- Open Question 6.1 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.1: מהו הפער האינדוקטיבי (Inductive Leap), ומדוע למידת מכונה ללא הטיה אינדוקטיבית (Inductive Bias) היא בלתי אפשרית מתמטית?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הסבירו מדוע למידת מכונה אינדוקטיבית נבדלת מהותית מהיסק דדוקטיבי, מהו גודלו של מרחב ההשערות הבוליאני $|\mathcal{H}|$, ומדוע הכרחי לנקוט בהטיה אינדוקטיבית מבוססת תערו של אוקאם כדי להשיג הכללה על נתונים חדשים.</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> בלוגיקה דדוקטיבית, המסקנה נובעת מתוך ההנחות בוודאות מתמטית מוחלטת ($A \to B$). לעומת זאת, בלמידה אינדוקטיבית המודל מקבל מדגם סופי $\mathcal{D} = \{(x_i, y_i)\}_{i=1}^N$ ונדרש לבצע "זינוק אינדוקטיבי" אל פונקציית מטרה אינסופית $f: \mathcal{X} \to \mathcal{Y}$.</p>
+                <p>במרחב בוליאני עם $n$ תכונות, קיימים $2^n$ קלטים שונים, ומספר הפונקציות האפשריות הוא $|\mathcal{H}| = 2^{2^n}$. מתוך אינספור הפונקציות הללו, קיימות רבבות פונקציות שונות המסכימות באופן מושלם עם מדגם האימון $\mathcal{D}$, אך יתנו תוצאות הפוכות לחלוטין על כל נקודה חדשה $x_{new} \notin \mathcal{D}$. ללא הנחה מוקדמת (הטיה אינדוקטיבית), לאלגוריתם אין שום נימוק הגיוני להעדיף סיווג אחד על פני משנהו (משפטי No Free Lunch). ההטיה האינדוקטיבית בעצי החלטה מעוגנת ב<strong>תערו של אוקאם</strong>: העדפת עצי החלטה קצרים וקומפקטיים על פני עצים ארוכים ומנופחים.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.2 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.2: מדוע מציאת עץ החלטה מינימלי גלובלית היא בעיה NP-Complete, וכיצד אלגוריתם DTL מתגבר עליה?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הגדירו את מורכבות החיפוש במרחב כלל עצי ההחלטה האפשריים, והסבירו את עקרון הפעולה של אלגוריתם DTL (ו-ID3) כחיפוש חמדני (Greedy Heuristic Search) ללא חזרה לאחור.</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> מציאת עץ ההחלטה הקטן ביותר (מינימום צמתים או מינימום עומק ממוצע) שעקבי עם נתוני האימון הוכחה כבעיה NP-Complete (הוכחה על ידי Hyafil & Rivest ב-1976). מספר העצים האפשריים גדל סופר-מעריכית עם מספר התכונות, ולכן חיפוש אקסיומטי ממצה אינו בר-ביצוע.</p>
+                <p>אלגוריתם DTL מתגבר על כך באמצעות <strong>חיפוש חמדני מלמעלה למטה (Top-Down Greedy Induction)</strong> בשיטת הפרד ומשול (Divide-and-Conquer): בכל צומת נבחרת התכונה הממקסמת את המדד המקומי (Information Gain) באופן מיידי, ללא בדיקת העתיד וללא חזרה לאחור (No Backtracking). שיטה זו אינה מבטיחה אופטימום גלובלי, אך היא פועלת בזמן פולינומי מהיר $O(p \cdot N \cdot \log N)$ ומייצרת עצים קומפקטיים ויעילים ביותר בפועל.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.3 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.3: מהם שלושת תנאי העצירה הרקורסיביים באלגוריתם DTL, ומהו ההבדל המהותי בין Parent Mode לבין Current Mode?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> פרטו במדויק את שלושת תנאי העצירה של אלגוריתם DTL. באיזה מצב מוחזר רוב צומת האב (Parent Mode), באיזה מצב מוחזר רוב מקומי (Current Mode), ומה המשמעות הסטטיסטית של כל מקרה?</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> שלושת תנאי העצירה הרקורסיביים של DTL מגדירים יצירת עלה סופי:</p>
+                <p>1. <strong>עלה טהור (Pure Node):</strong> כל הדוגמאות הנוכחיות שייכות לאותה המחלקה ($y$). נוצר עלה פלט עם התווית $y$. האנטרופיה המקומית היא 0, וההחלטה מושלמת.</p>
+                <p>2. <strong>קבוצת דוגמאות ריקה ($examples = \emptyset$):</strong> לענף זה לא הגיעה אף דוגמת אימון (למשל, אין במסד הנתונים לקוח שמתאים לשילוב התכונות). האלגוריתם מחזיר עלה הנושא את <strong>ערך הרוב של צומת האב (Parent Mode / Default)</strong>. הרציונל: בהיעדר עדות מקומית, ההערכה הטובה ביותר היא הפריאור שהיה תקף שלב אחד קודם בעץ.</p>
+                <p>3. <strong>אזלו התכונות להבדלה ($attributes = \emptyset$) אך הדוגמאות מעורבות:</strong> נותרו דוגמאות בעלות תוויות שונות, אך ערכי כל התכונות שלהן זהים לחלוטין! נוצר עלה הנושא את <strong>הרוב המקומי של הדוגמאות הנוכחיות (Current Mode)</strong>. מקרה זה מעיד על קיומו של רעש במדידה או משתנים נסתרים (Latent Variables) שאינם נכללים בסט התכונות. שבירת שוויון תתבצע שרירותית.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.4 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.4: כיצד אנטרופיית שאנון $H(Y)$ מודדת אי-ודאות בביטים, ומדוע מוגדר מתמטית $0 \log_2(0) \equiv 0$?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הסבירו את המשמעות הפיזיקלית והמתמטית של נוסחת אנטרופיית שאנון, מדוע הבסיס 2 מייצג שאלות בינאריות, וכיצד כלל לופיטל מוכיח שגבול הביטוי $p \log_2(p)$ כאשר $p \to 0$ שווה ל-0.</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> אנטרופיית שאנון $H(Y) = -\sum_{i=1}^k p_i \log_2(p_i)$ מייצגת את כמות המידע הממוצעת המינימלית (בביטים) הנדרשת לקידוד תוצאה מתוך משתנה אקראי. בסיס 2 נבחר משום שהוא שווה למספר שאלות ה"כן/לא" האופטימליות הדרושות לזיהוי המצב על פי עקרונות קידוד הופמן (Huffman Coding).</p>
+                <p>כאשר לאחת המחלקות יש הסתברות $p=0$, הביטוי $\log_2(0)$ אינו מוגדר ($\to -\infty$). אולם, לפי כלל לופיטל (L'Hôpital):
+                $$\lim_{p \to 0^+} p \ln(p) = \lim_{p \to 0^+} \frac{\ln(p)}{1/p} = \lim_{p \to 0^+} \frac{1/p}{-1/p^2} = \lim_{p \to 0^+} (-p) = 0$$
+                לכן, אירוע שהסתברותו היא אפס אינו תורם דבר לאי-הוודאות של המערכת, וההגדרה $0 \log_2(0) \equiv 0$ שומרת על רציפות מלאה של פונקציית האנטרופיה.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.5 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.5: מהי "מלכודת תעודת הזהות" בתכונות בעלות ערכים ייחודיים רבים, וכיצד מדד ה-Gain Ratio ב-C4.5 פותר אותה?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> מדוע מדד Information Gain נוטה לבחור תכונות עם ריבוי ערכים קטגוריים (High Cardinality), כיצד מוגדר מדד ה-Split Information, וכיצד ה-Gain Ratio מאזן את הבחירה?</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> אם נוסיף לנתוני האימון תכונה ייחודית כגון "מספר תעודת זהות" או "מספר טלפון", לכל דוגמה במדגם יהיה ערך שונה של התכונה. פיצול לפי תכונה זו ייצור $N$ ענפים שונים, שבכל אחד מהם דוגמה בודדת בלבד! האנטרופיה בכל ענף תהיה 0, ומכאן שהשארית תהיה $\text{Remainder}=0$, וה-Information Gain יהיה מקסימלי: $IG(\text{ID}) = H(S)$. העץ יבחר בת"ז כשורש, אך מודל זה הוא חסר ערך לחלוטין (התאמת-יתר טהורה) משום שאינו מכליל ללקוחות חדשים.</p>
+                <p>אלגוריתם C4.5 פותר זאת באמצעות <strong>Gain Ratio</strong>:
+                $$\text{GainRatio}(A) = \frac{IG(A)}{\text{SplitInfo}(A)}, \quad \text{כאשר } \text{SplitInfo}(A) = -\sum_{v=1}^d \frac{|S_v|}{|S|} \log_2 \frac{|S_v|}{|S|}$$
+                האיבר $\text{SplitInfo}(A)$ מודד את האנטרופיה הפנימית של החלוקה לענפים. עבור תכונה כמו ת"ז עם $N$ ענפים, $\text{SplitInfo} = \log_2(N)$ הוא עצום, מה שגורם למכנה להתנפח ול-Gain Ratio להתרסק לקראת 0, ובכך מונע את בחירתה.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.6 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.6: מדוע אלגוריתמי עצי החלטה חמדניים נכשלים לחלוטין בפונקציית הזוגיות (Parity / XOR), וכיצד גרף BDD פותר זאת?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> נתחו את חישוב ה-Information Gain עבור פונקציית Parity על $n$ משתנים. מדוע העץ החמדן מתעוור ומשכפל תתי-עצים, וכיצד Binary Decision Diagram (BDD) מאחד מצבים שקולים?</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> בפונקציית XOR ($y = x_1 \oplus x_2 \oplus \dots \oplus x_n$), ערך המטרה מתהפך בכל פעם שמשתנה בודד מחליף ערך מ-0 ל-1. אם נבודד משתנה יחיד $x_i$ ונפצל לפיו, בכל אחד משני הענפים חצי מהדוגמאות הנותרות יהיו חיוביות וחצי שליליות ($p=0.5$). לכן, האנטרופיה בענפים נשארת 1.0 בדיוק, והשארית היא 1.0. כתוצאה מכך:
+                $$IG(x_i) = 1.0 - 1.0 = 0 \quad \forall i$$
+                האלגוריתם החמדן אינו רואה שום יתרון באף תכונה ובוחר פיצולים באופן שרירותי. העץ נאלץ לבצע פיצול מלא בכל המשתנים, מה שיוצר עץ מלא עם $2^n$ עלים המשכפל תת-עצים זהים שוב ושוב.</p>
+                <p>לעומת זאת, <strong>גרף החלטה בינארי (BDD)</strong> הוא גרף מכוון ללא מעגלים (DAG) המזהה תת-מבנים איזומורפיים ומאחד צמתים בעלי פונקציית מעבר זהה. ב-BDD, פונקציית Parity מיוצגת על ידי $2n$ צמתים בלבד ($O(n)$ ליניארי), ללא אף שכפול מיותר.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.7 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.7: מהו אפקט האופק (Horizon Effect) בגיזום מראש (Pre-Pruning), ומדוע גיזום בדיעבד (Post-Pruning) עדיף עליו משמעותית?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הגדירו את ההבדל בין גיזום מראש לעומת גיזום בדיעבד. מהו אפקט האופק המכשיל גיזום מראש, וכיצד אלגוריתם Reduced Error Pruning (REP) פועל בדיעבד?</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> ב<strong>גיזום מראש (Pre-Pruning / Early Stopping)</strong>, אנו עוצרים את התרחבות העץ בזמן האימון אם המדד (כגון $IG$) יורד מתחת לסף מסוים $\epsilon$, או אם עומק העץ הגיע למקסימום. הסכנה הקריטית בגישה זו היא <strong>אפקט האופק (Horizon Effect)</strong>: תכונה מסוימת עשויה להיראות חסרת ערך בצעד הנוכחי ($IG \approx 0$, כמו ב-XOR), אך היא מהווה מפתח הכרחי שפותח פיצולים מבריקים של 100% טוהר בצעד הבא! גיזום מוקדם קוטע את הענף ומפספס את התגלית.</p>
+                <p>ב<strong>גיזום בדיעבד (Post-Pruning)</strong>, אנו נותנים לעץ לצמוח במלואו עד ל-100% התאמה (Overfitting מכוון). רק לאחר סיום הבנייה, האלגוריתם סורק את העץ מלמטה למעלה (Bottom-Up) ובוחן האם כדאי להסיר תתי-עצים. בשיטת REP (Reduced Error Pruning), בודקים את העץ על קבוצת אימות בלתי תלויה: אם כיווץ תת-עץ לעלה אינו מעלה את שיעור השגיאה ב-Validation Set, גוזמים את הענף. גישה זו "רואה מעבר לאופק" ומבטיחה ביצועי הכללה עדיפים בהרבה.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.8 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.8: כיצד פועל אלגוריתם Cost-Complexity Pruning ($R_\alpha(T)$), ומהי המשמעות המתמטית של מקרי הקיצון $\alpha=0$ ו-$\alpha \to \infty$?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הסבירו את נוסחת ה-Cost-Complexity באלגוריתם CART, את תפקידו של פרמטר המורכבות $\alpha$, וכיצד מוצאים את ערך $\alpha$ האופטימלי באמצעות אימות צולב (Cross-Validation).</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> אלגוריתם CART מגדיר פונקציית מחיר המאזנת בין שגיאת העץ הטהורה לבין מספר העלים שבו:
+                $$R_\alpha(T) = R(T) + \alpha |\tilde{T}|$$
+                כאשר $R(T)$ היא שגיאת הסיווג המצטברת של העץ, $|\tilde{T}|$ הוא מספר עלי העץ, ו-$\alpha \ge 0$ הוא פרמטר רגולריזציה (קנס על מורכבות).</p>
+                <p>• עבור <strong>$\alpha = 0$</strong>: אין שום קנס על גודל העץ. העץ האופטימלי הממזער את $R_0(T)$ הוא העץ המלא המקסימלי ללא שום גיזום ($T_{max}$).
+                <br>• עבור <strong>$\alpha \to \infty$</strong>: הקנס על כל עלה נוסף שואף לאינסוף. הפתרון הממזער הוא עץ טריוויאלי בעל עלה יחיד ($|\tilde{T}|=1$, שורש בלבד שמנבא את הרוב במדגם).
+                <br>בפועל, ככל שמגדילים את $\alpha$ ברציפות מ-0 לאינסוף, מתקבלת סדרה סופית של תתי-עצים מקוננים: $T_{max} = T_0 \supset T_1 \supset T_2 \dots \supset T_{root}$. באמצעות $k$-Fold Cross-Validation בוחרים את ערך ה-$\alpha$ שמשיג את שגיאת ההכללה המינימלית ביותר.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.9 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.9: כיצד נקבעים ספי פיצול אופטימליים עבור תכונות רציפות בעצי החלטה, ומדוע נדרש לבדוק אך ורק נקודות היפוך תגית?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> כיצד ממירים תכונה רציפה לפיצול בינארי ($A \le c$ מול $A > c$), מדוע אין צורך לבדוק אינסוף ערכים, ומהי ההוכחה שנקודת הפיצול המקסימלית מתרחשת תמיד בין דוגמאות בעלות תוויות שונות?</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> עבור תכונה רציפה $A$, האלגוריתם ממיין את כל ערכי הדוגמאות בסדר עולה: $v_1 \le v_2 \le \dots \le v_N$. לכאורה, יש אינסוף נקודות סף ממשיות לבדיקה. אולם חלוקת הדוגמאות לקבוצות $\{x \le c\}$ ו-$\{x > c\}$ משתנה אך ורק כאשר $c$ עובר בין שני ערכים עוקבים $v_i$ ו-$v_{i+1}$, ולכן די לבדוק ספי אמצע: $c = \frac{v_i + v_{i+1}}{2}$.</p>
+                <p>יתרה מזאת, הוכח מתמטית (Fayyad & Irani 1992) כי <strong>אם לשתי דוגמאות עוקבות $v_i, v_{i+1}$ יש אותה תווית מחלקה ($y_i = y_{i+1}$), סף הפיצול ביניהן לעולם לא ימקסם את ה-Information Gain!</strong> פיצול אופטימלי מתרחש בהכרח בנקודות שבהן יש חילוף תגית ($y_i \neq y_{i+1}$). משפט זה מצמצם דרמטית את מספר הספים המועמדים לבדיקה ומאיץ את האלגוריתם בעשרות מונים.</p>
+            </div>
+        </details>
+
+        <!-- Open Question 6.10 -->
+        <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                <span>שאלה 6.10: מהי בעיית אי-היציבות (High Variance) בעץ החלטה יחיד, וכיצד יערות אקראיים (Random Forests) מנטרלים אותה באמצעות Bagging ו-$\sqrt{p}$?</span>
+                <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+            </summary>
+            <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                <p><strong>שאלה מלאה:</strong> הסבירו את תופעת חוסר היציבות של עצי החלטה (אפקט הדומינו), מהו אלגוריתם Bootstrap Aggregating (Bagging), ומדוע בחירת תת-מרחב אקראי של תכונות $\sqrt{p}$ חיונית ליצירת דה-קורלציה בין עצי היער.</p>
+                <p><strong>תשובה אקדמית מפורטת:</strong> עצי החלטה בודדים סובלים מ<strong>אי-יציבות מבנית חריפה (High Instability)</strong>: מכיוון שהפיצול בשורש נקבע על סמך הפרשים דקים של $IG$, שינוי או הוספה של דוגמת אימון אחת ויחידה עלולים לגרום לבחירת תכונה שונה בשורש. הדבר גורם ל"אפקט דומינו" המשנה לחלוטין את כל ענפי העץ שמתחתיו, ומייצר שונות גבוהה (High Variance).</p>
+                <p>יער אקראי (Random Forest) מנטרל בעיה זו באמצעות שני מנגנונים סינרגטיים:
+                <br>1. <strong>Bagging (Bootstrap Aggregation):</strong> דוגמים עם החזרות $B$ מדגמי אימון שונים בגודל $N$, ומאמנים על כל אחד עץ החלטה עמוק ומלא ללא גיזום. על פי חוק המספרים הגדולים, מיצוע תחזיות של $B$ מודלים בלתי תלויים מקטין את השונות בפקטור של $1/B$.
+                <br>2. <strong>Random Subspace ($\sqrt{p}$ Features):</strong> אם קיימת במדגם תכונה אחת חזקה ודומיננטית במיוחד, כל עצי ה-Bagging יבחרו בה בשורש, והתחזיות של העצים יהיו בעלות קורלציה גבוהה (Correlated Trees), מה שמבטל את יתרון המיצוע. הפתרון של בריימן: בכל צומת וצומת בכל עץ, נבחר תת-מרחב אקראי של $m = \lfloor \sqrt{p} \rfloor$ תכונות בלבד, ומתוכן בלבד נבחר הפיצול הטוב ביותר. הדבר כופה דה-קורלציה עמוקה בין העצים ומייצר את אחד המודלים היציבים והמדויקים ביותר בעולם מדעי הנתונים.</p>
+            </div>
+        </details>
+    </div>
+</div>
+
+<div id="repo-mcq-tab-6">
+    <div class="space-y-6">
+        <!-- MCQ 1 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-1">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 1 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-700">מרחב השערות</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                עבור בעיית סיווג המוגדרת על ידי $n=4$ תכונות קלט בוליאניות ותגית מטרה בוליאנית יחידה, מהו הגודל המדויק של מרחב כלל ההשערות האפשריות $|\mathcal{H}|$?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-1-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. $2^4 = 16$ השערות אפשריות.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-1-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. $2 \times 2^4 = 32$ השערות אפשריות.
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-1-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. $2^{2^4} = 2^{16} = 65,536$ השערות אפשריות.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-1-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. $4^2 = 16$ השערות אפשריות.
+                </button>
+            </div>
+            <details id="mcq-6-1-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>עבור $n$ משתנים בוליאניים יש $2^n = 2^4 = 16$ צירופי קלט שונים (שורות בטבלת האמת). פונקציה בוליאנית מקצה לכל אחד מ-16 הצירופים ערך של 0 או 1. לכן יש $2^{16} = 65,536$ פונקציות בוליאניות אפשריות שונות במרחב $\mathcal{H}$.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 2 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-2">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 2 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-cyan-100 text-cyan-700">אנטרופיית שאנון</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                מהי האנטרופיה $H(Y)$ של משתנה אקראי בעל 8 מחלקות אפשריות המתפלגות באופן אחיד לחלוטין ($p_i = \frac{1}{8}$ לכל $i$)?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-2-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. $H(Y) = 1.0$ ביט (אנטרופיה מקסימלית תמיד חסומה ב-1).
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-2-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. $H(Y) = 3.0$ ביטים ($\log_2(8) = 3$).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-2-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. $H(Y) = 0.125$ ביטים ($1/8$).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-2-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. $H(Y) = 8.0$ ביטים.
+                </button>
+            </div>
+            <details id="mcq-6-2-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>לפי נוסחת שאנון: $H(Y) = -\sum_{i=1}^8 \frac{1}{8} \log_2(\frac{1}{8}) = -8 \cdot \frac{1}{8} \cdot (-3) = 3.0$ ביטים. רק בסיווג בינארי האנטרופיה חסומה ב-1.0; עבור $k$ מחלקות בהתפלגות אחידה, האנטרופיה היא בדיוק $\log_2(k)$.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 3 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-3">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 3 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700">אלגוריתם DTL</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                במהלך ריצת אלגוריתם DTL, מתקבל ענף שבו קבוצת הדוגמאות ריקה לחלוטין ($examples = \emptyset$). מה מבצע האלגוריתם?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-3-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. קורס וזורק שגיאת זמן ריצה (Division by Zero).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-3-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. יוצר עלה עם סיווג אקראי בהסתברות 50-50.
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-3-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. יוצר עלה הנושא את סיווג הרוב של צומת האב (Parent Mode / Default).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-3-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. ממשיך לפצל רקורסיבית לפי התכונה הבאה בתור.
+                </button>
+            </div>
+            <details id="mcq-6-3-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>זהו תנאי עצירה מס' 2 של DTL. כאשר לא הגיעו דוגמאות לענף מסוים (ערך תכונה נדיר), המודל מסתמך על הפריאור שהיה תקף בצומת האב (Parent Mode) ויוצר עלה עם ערך רוב זה.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 4 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-4">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 4 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-700">תורת האינפורמציה</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                אם פיצול לפי תכונה $A$ מניב בכל אחד מתתי-הענפים את אותה התפלגות תוויות בדיוק כפי שהייתה לפני הפיצול, מהי תוספת האינפורמציה $IG(A)$?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-4-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. $IG(A) = 0$ בדיוק.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-4-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. $IG(A) = 1.0$ ביט.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-4-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. $IG(A) < 0$ (תוספת שלילית עקב פיצול מיותר).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-4-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. לא ניתן לחשב ללא מספר הדוגמאות המדויק.
+                </button>
+            </div>
+            <details id="mcq-6-4-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>אם ההתפלגות בכל ענף זהה להתפלגות המקורית, אזי האנטרופיה בכל ענף שווה ל-$H(S)$, והשארית היא $\text{Remainder}(A) = \sum \frac{|S_v|}{|S|} H(S) = H(S)$. לכן $IG(A) = H(S) - H(S) = 0$.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 5 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-5">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 5 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">אלגוריתם C4.5</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                מדוע אלגוריתם C4.5 מעדיף להשתמש במדד ה-Gain Ratio במקום ב-Information Gain הקלאסי של ID3?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-5-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. משום ש-Gain Ratio מאיץ את חישוב הלוגריתמים.
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-5-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. כדי להעניש תכונות בעלות מספר רב של ערכים קטגוריים (כמו ת"ז) המנפחות את $IG$ באופן שקרי.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-5-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. כדי להבטיח שהעץ הנוצר יהיה בינארי בלבד.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-5-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. משום ש-Information Gain אינו תומך בהסתברויות שליליות.
+                </button>
+            </div>
+            <details id="mcq-6-5-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>מדד $IG$ נוטה באופן מובהק לתכונות בעלות ערכים ייחודיים רבים. חלוקה ב-$\text{SplitInfo}$ (האנטרופיה הפנימית של החלוקה לענפים) מענישה פיצול מרובה ומנטרלת את ההטיה לטובת תכונות חסרות כושר הכללה.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 6 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-6">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 6 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-700">גיזום עלות-מורכבות</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                באלגוריתם Cost-Complexity Pruning ($R_\alpha(T) = R(T) + \alpha |\tilde{T}|$), מה יהיה מבנה העץ האופטימלי כאשר פרמטר הקנס $\alpha \to \infty$?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-6-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. העץ המלא המקסימלי ללא שום גיזום ($T_{max}$).
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-6-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. עץ טריוויאלי בעל עלה יחיד (צומת שורש בלבד המנבא את רוב הנתונים).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-6-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. עץ בעל עומק 2 בדיוק.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-6-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. לא קיים פתרון יציב והאלגוריתם נכנס ללולאה אינסופית.
+                </button>
+            </div>
+            <details id="mcq-6-6-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>כאשר $\alpha \to \infty$, כל עלה נוסף מעבר לראשון מוסיף קנס אינסופי לפונקציית המחיר. כדי למזער את $R_\alpha(T)$, העץ יכווץ את כל הענפים עד שיישאר שורש יחיד בלבד ($|\tilde{T}|=1$).</p>
+            </details>
+        </div>
+
+        <!-- MCQ 7 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-7">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 7 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700">פונקציית XOR / Parity</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                כיצד מגיב אלגוריתם DTL כאשר הוא נדרש ללמוד את פונקציית הזוגיות $y = x_1 \oplus x_2 \oplus x_3$?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-7-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. הוא מזהה את התכונה $x_1$ כבעלת ה-$IG$ הגבוה ביותר ובונה עץ בעל 3 עלים.
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-7-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. לכל תכונה בודדת יש $IG=0$, והאלגוריתם נאלץ לפצל שרירותית עץ מלא בגודל $2^3 = 8$ עלים.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-7-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. האלגוריתם עוצר מיד בתנאי עצירה מס' 1 כי הדוגמאות טהורות.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-7-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. העץ מתכנס אוטומטית לגרף BDD קומפקטי.
+                </button>
+            </div>
+            <details id="mcq-6-7-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>בפונקציית XOR, כל משתנה בודד מותיר חצי חיוביים וחצי שליליים בכל ענף, ולכן $IG=0$ לכולם. האלגוריתם החמדן "עיוור" לחלוטין לקשר הסינרגטי ובונה עץ מלא בגודל מעריכי $2^n$.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 8 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-8">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 8 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-700">אלגוריתם CART ו-Gini</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                באלגוריתם CART המשתמש במדד Gini Impurity ($\text{Gini} = 1 - \sum p_i^2$), מהו ערך המדד עבור צומת שבו כל 50 הדוגמאות שייכות למחלקה החיובית?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-8-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. $\text{Gini} = 0.0$ בדיוק.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-8-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. $\text{Gini} = 0.5$.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-8-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. $\text{Gini} = 1.0$.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-8-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. $\text{Gini} = 50.0$.
+                </button>
+            </div>
+            <details id="mcq-6-8-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>עבור צומת טהור לחלוטין: $p_1 = 1.0$ ו-$p_2 = 0$. לכן: $\text{Gini} = 1 - (1^2 + 0^2) = 1 - 1 = 0.0$. בדומה לאנטרופיה, מדד ג'יני מתאפס עבור צומת טהור ומגיע למקסימום של 0.5 בסיווג בינארי מעורב (50-50).</p>
+            </details>
+        </div>
+
+        <!-- MCQ 9 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-9">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 9 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-700">Random Forests</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                באימון יער אקראי (Random Forest) למשימת סיווג על מסד נתונים הכולל $p=49$ תכונות, כמה תכונות נדגמות באקראי בכל צומת כברירת מחדל?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-9-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. כל 49 התכונות ($m=p$).
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-9-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. מחצית מהתכונות ($m = 49/2 = 24$).
+                </button>
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-9-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. $m = \lfloor \sqrt{49} \rfloor = 7$ תכונות.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-9-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. תכונה אחת בלבד ($m=1$).
+                </button>
+            </div>
+            <details id="mcq-6-9-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>על פי הכלל הקלאסי של בריימן לסיווג, בכל פיצול נבחר תת-מרחב אקראי בגודל $m = \lfloor \sqrt{p} \rfloor$. עבור $p=49$, נדגמות $m = \sqrt{49} = 7$ תכונות בלבד. דגימה זו מבטיחה דה-קורלציה עמוקה בין עצי היער.</p>
+            </details>
+        </div>
+
+        <!-- MCQ 10 -->
+        <div class="mcq-card p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" id="mcq-6-10">
+            <div class="flex items-center justify-between text-xs text-slate-500 font-bold">
+                <span>שאלה 10 מתוך 10</span>
+                <span class="px-2 py-0.5 rounded bg-orange-100 text-orange-700">גיזום REP</span>
+            </div>
+            <p class="font-bold text-sm text-slate-800">
+                מדוע אלגוריתם Reduced Error Pruning (REP) חייב להשתמש בקבוצת אימות נפרדת (Validation Set), ואינו יכול להסתמך על קבוצת האימון?
+            </p>
+            <div class="space-y-2">
+                <button onclick="checkMcqAnswer(this, true, 'mcq-6-10-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    1. משום שהעץ המלא משיג שגיאה מינימלית (לעיתים 0%) על קבוצת האימון, ואף ענף לעולם לא ייגזם.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-10-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    2. משום שקבוצת האימון נמחקת מהזיכרון מיד לאחר בניית העץ.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-10-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    3. משום שעל קבוצת האימון לא ניתן לחשב את מדד האנטרופיה.
+                </button>
+                <button onclick="checkMcqAnswer(this, false, 'mcq-6-10-exp')" class="w-full text-right p-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 transition-colors text-xs md:text-sm font-medium">
+                    4. משום ש-REP מיועד אך ורק למודלים של רגרסיה.
+                </button>
+            </div>
+            <details id="mcq-6-10-exp" class="hidden mt-3 p-3.5 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+                <summary class="font-bold text-slate-900 cursor-pointer mb-1">הסבר מפורט:</summary>
+                <p>עץ ההחלטה הלא-גזום אופטימיזציה ישירה על קבוצת האימון, ולכן הסרת כל ענף יכולה רק להגדיל או לשמור על שגיאת האימון. קבוצת אימות בלתי תלויה היא היחידה שמספקת עדות אמיתית לגבי כושר ההכללה ומאפשרת זיהוי ענפים מיותרים ששיננו רעש.</p>
+            </details>
+        </div>
+    </div>
+</div>

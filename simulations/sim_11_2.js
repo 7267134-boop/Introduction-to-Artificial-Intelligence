@@ -42,18 +42,18 @@ class DataCascadeLab {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-slate-800 rounded-3xl p-6 border-2 border-slate-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
                 <!-- Header -->
                 <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-indigo-500/20 text-indigo-400 text-xl font-black">⚙️</span>
                         <div>
-                            <h3 class="text-lg md:text-xl font-black text-stone-900">מפל הנתונים החזותי: סימולטור DTL</h3>
-                            <p class="text-xs text-stone-600">המחשת החלוקה ההיררכית, ענפים טהורים ותנאי העצירה של ID3</p>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">מפל הנתונים החזותי: סימולטור DTL</h3>
+                            <p class="text-xs text-slate-600">המחשת החלוקה ההיררכית, ענפים טהורים ותנאי העצירה של ID3</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-stone-600 font-mono">12 דוגמאות אימון:</span>
+                        <span class="text-xs text-slate-600 font-mono">12 דוגמאות אימון:</span>
                         <span class="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">6 ממתינים (Yes)</span>
                         <span class="px-2.5 py-1 rounded-full text-xs font-black bg-rose-500/20 text-rose-400 border border-rose-500/30">6 עוזבים (No)</span>
                     </div>
@@ -62,8 +62,8 @@ class DataCascadeLab {
                 <!-- Control Bar -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-white/90 p-4 rounded-2xl border border-amber-200/80">
                     <div>
-                        <label class="text-xs font-bold text-stone-700 block mb-1.5">תכונת פיצול ראשי (שורש העץ):</label>
-                        <select id="cascade-root-attr" class="w-full py-2 px-3 rounded-xl bg-stone-100 text-stone-900 text-xs font-bold border border-amber-200/80 cursor-pointer">
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">תכונת פיצול ראשי (שורש העץ):</label>
+                        <select id="cascade-root-attr" class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold border border-amber-200/80 cursor-pointer">
                             <option value="patrons" selected>מספר סועדים (Patrons) - מומלץ (IG=0.541)</option>
                             <option value="type">סוג מסעדה (Type) - נחות (IG=0.000)</option>
                             <option value="hungry">רעב (Hungry) - בינוני (IG=0.196)</option>
@@ -71,15 +71,15 @@ class DataCascadeLab {
                     </div>
 
                     <div id="cascade-second-container">
-                        <label class="text-xs font-bold text-stone-700 block mb-1.5">פיצול משנה לתעלת Full המעורבת:</label>
-                        <select id="cascade-second-attr" class="w-full py-2 px-3 rounded-xl bg-stone-100 text-stone-900 text-xs font-bold border border-amber-200/80 cursor-pointer">
+                        <label class="text-xs font-bold text-slate-700 block mb-1.5">פיצול משנה לתעלת Full המעורבת:</label>
+                        <select id="cascade-second-attr" class="w-full py-2 px-3 rounded-xl bg-slate-100 text-slate-900 text-xs font-bold border border-amber-200/80 cursor-pointer">
                             <option value="hungry" selected>רעב (Hungry)</option>
                             <option value="type">סוג מסעדה (Type)</option>
                         </select>
                     </div>
 
                     <div class="flex items-end gap-2">
-                        <button id="btn-cascade-restart" class="w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-stone-900 font-black text-xs shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                        <button id="btn-cascade-restart" class="w-full py-2 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-slate-900 font-black text-xs shadow-lg shadow-indigo-500/20 transition-all cursor-pointer flex items-center justify-center gap-1.5">
                             <span>הפעל מפל כדורים ↺</span>
                         </button>
                     </div>
@@ -94,19 +94,19 @@ class DataCascadeLab {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                     <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 space-y-1">
                         <span class="font-black text-emerald-400 block text-sm">תנאי 2: עלה טהור (Pure Leaf)</span>
-                        <p class="text-stone-700">
+                        <p class="text-slate-700">
                             כאשר כל הכדורים בערוץ מסוים הם באותו צבע (למשל 4 כדורים ירוקים ב-Some), חוסר הוודאות נעלם ($H=0$) והעץ נועל עלה סופי מיד ללא פיצול נוסף.
                         </p>
                     </div>
                     <div class="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/30 space-y-1">
                         <span class="font-black text-amber-400 block text-sm">פיצול רקורסיבי (Recursion)</span>
-                        <p class="text-stone-700">
+                        <p class="text-slate-700">
                             ערוץ מעורב (כמו Full עם 2 ירוקים ו-4 אדומים) שומר על אנטרופיה ($H=0.918$). האלגוריתם קורא לעצמו רקורסיבית ומפצל שוב לפי התכונה הבאה!
                         </p>
                     </div>
                     <div class="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/30 space-y-1">
                         <span class="font-black text-indigo-300 block text-sm">תנאי 3: הצבעת רוב (MODE)</span>
-                        <p class="text-stone-700">
+                        <p class="text-slate-700">
                             אם תכונות נגמרו או שיש רעש סותר, האלגוריתם עוצר ומכריע לפי סיווג הרוב בקרב הדוגמאות שהגיעו לאותו עלה (טיפול מובנה באי-שלמות).
                         </p>
                     </div>

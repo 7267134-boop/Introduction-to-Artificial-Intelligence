@@ -1,0 +1,96 @@
+﻿=== TAB 1 ===
+<section id="tab-1" class="tab-content space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>יחידת לימוד 11.1</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            מודל הלמידה האינדוקטיבית ולמידה מונחית
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            מבוא מתמטי ופילוסופי ללמידת מכונה: הגדרת בעיית הקירוב של פונקציית המטרה $f$ באמצעות השערה $h$, מרחב ההשערות $\mathcal{H}$ וגודלו הכפול-מעריכי $2^{2^n}$, סיווג מול רגרסיה, פרדיגמות הלמידה והעיקרון המנחה של תערו של אוקאם.
+                        </p
+=== TAB 2 ===
+<section id="tab-2" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-sitemap"></i>
+                            <span>יחידת לימוד 11.2</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            עצי החלטה ואלגוריתם הלמידה DTL / ID3
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            היררכיית עץ החלטה, מודל "קופסה לבנה" (White-box model), הוכחת ה-NP-שלמות של מציאת עץ אופטימלי, הפסאודו-קוד של אלגוריתם DTL ושלושת תנאי העצירה הקריטיים, ודוגמת ההמתנה במסעדה.
+                        </p>
+                    </div>
+          
+=== TAB 3 ===
+<section id="tab-3" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-chart-pie"></i>
+                            <span>יחידת לימוד 11.3</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            תורת האינפורמציה: אנטרופיה, שארית ותוספת מידע
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            היסודות המתמטיים של קלוד שאנון לבחירת תכונות ב-DTL: מדד האנטרופיה $H(Y)$, אנטרופיה מותנית ושארית (Remainder), תוספת אינפורמציה (Information Gain - $IG$), וחישוב צעד-אחר-צעד עבור בעיית המסעדה.
+                        </p>
+        
+=== TAB 4 ===
+<section id="tab-4" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-scissors"></i>
+                            <span>יחידת לימוד 11.4</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            התאמת-יתר, גיזום (Pruning) ושיווי משקל הטיות-שונות
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            התמודדות עם תופעת ה-Overfitting בעצי החלטה עמוקים: מאזן Bias-Variance, אפקט האופק (Horizon Effect), גיזום מראש לעומת גיזום בדיעבד, אלגוריתמי REP ו-Cost-Complexity ($R_\alpha(T)$), ומבוא לאנסמבל ויערות אקראיים (Random Forests)
+=== TAB 5 ===
+<section id="tab-5" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-microscope"></i>
+                            <span>יחידת לימוד 11.5</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            אבחון מורכבויות, גרפי החלטה ומקרי בוחן מעמיקים
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            ניתוח מתמטי ותרגול מעשי מלא: עץ החלטה מול גרף החלטה (BDD) בפונקציית XOR, שאלת העדפת קפה ($IG=0.014$), שאלת פעילות ספורטיבית והוכחת $IG=0$, חידת המתמחה המתחזה, ובניית עץ החלטה שלם לסרטים עם שבירת שוויונות.
+                      
+=== TAB 6 ===
+<section id="tab-6" class="tab-content hidden space-y-8">
+                <!-- Unit Header Card -->
+                <div class="bg-gradient-to-r from-blue-950 via-slate-900 to-indigo-950 p-8 rounded-3xl border border-blue-500/30 shadow-2xl relative overflow-hidden">
+                    <div class="relative z-10 space-y-3">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-black bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                            <i class="fa-solid fa-bookmark"></i>
+                            <span>יחידת לימוד 11.6</span>
+                        </div>
+                        <h2 class="text-2xl md:text-3xl font-black text-white tracking-tight">
+                            סיכום מאסטר, צ'יט-שיט נוסחאות ומלכודות קריטיות
+                        </h2>
+                        <p class="text-slate-300 text-sm md:text-base leading-relaxed max-w-3xl">
+                            דף נוסחאות מרוכז, טבלת השוואת מודלים, צ'ק-ליסט של טעויות נפוצות ומלכודות עומק בלמידה מונחית ובעצי החלטה.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Formula Cheat-Sheet Car
