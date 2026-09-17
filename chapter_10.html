@@ -823,7 +823,7 @@
                         <p>
                             בלב המודל ניצבת <strong>תכונת מרקוב</strong>. תכונה זו קובעת כי העתיד בלתי-תלוי בעבר בהינתן ההווה:
                         </p>
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-md">
                             $$P(s_{t+1} \mid s_t, a_t, s_{t-1}, a_{t-1}, \dots, s_0, a_0) = P(s_{t+1} \mid s_t, a_t)$$
                         </div>
                         <p>
@@ -864,7 +864,7 @@
                         <p>
                             הפתרון המתמטי האלגנטי הוא שימוש ב<strong>תגמולים מהוונים (Discounted Rewards)</strong> באמצעות מקדם חיסכון $0 < \gamma < 1$:
                         </p>
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-md">
                             $$U(s_0, s_1, s_2, \dots) = R(s_0) + \gamma R(s_1) + \gamma^2 R(s_2) + \dots = \sum_{t=0}^\infty \gamma^t R(s_t)$$
                         </div>
 
@@ -912,7 +912,7 @@
                     <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         בסימולציה שלפניכם נבחן בפועל סביבת MDP בת 16 מצבים ($4 \times 4$). נבדוק כיצד הסתברויות המעבר מפעילות תנועה סטוכסטית וכיצד שינוי מקדם החיסכון $\gamma$ משנה את "טווח הראייה" של הסוכן.
                     </p>
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-blue-400/20 space-y-2 text-xs text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-blue-300 space-y-2 text-xs text-stone-800 shadow-xs">
                         <strong class="text-blue-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
                         <ul class="list-disc list-inside space-y-1 text-slate-400">
                             <li><strong>חצי התנועה (▲ ◀ ▼ ▶):</strong> נסו להזיז את הסוכן. שימו לב שבכל לחיצה מופיעות "חלליות רפאים" הממחישות את הפיצול ההסתברותי של $P(s' \mid s, a)$!</li>
@@ -976,7 +976,7 @@
                         <p>
                             לפיכך, הפתרון לבעיית MDP אינו מסלול, אלא <strong>מדיניות (Policy)</strong>, המסומנת באות $\pi$:
                         </p>
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-md">
                             $$\pi: S \to A \quad \text{או} \quad \pi(s) = a$$
                         </div>
                         <p>
@@ -1063,7 +1063,7 @@
                             <p class="text-xs text-slate-600">
                                 משמשת להערכת תועלת של <em>מדיניות קבועה ונתונה</em> $\pi$. מאחר שהפעולה בכל מצב ידועה מראש ($a = \pi(s)$), אין כאן שום בחירה:
                             </p>
-                            <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                            <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-sm">
                                 $$U^\pi(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi(s)) U^\pi(s')$$
                             </div>
                             <p class="text-xs text-slate-700">
@@ -1084,7 +1084,7 @@
                             <p class="text-xs text-slate-600">
                                 מגדירה את ערכי התועלת האופטימליים $U^*(s)$ של המדיניות המושלמת $\pi^*$. כאן הסוכן בורר את הפעולה הממקסמת מתוך כל הפעולות האפשריות:
                             </p>
-                            <div class="p-4 rounded-xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                            <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-sm">
                                 $$U^*(s) = R(s) + \gamma \max_{a \in A} \sum_{s'} P(s' \mid s, a) U^*(s')$$
                             </div>
                             <p class="text-xs text-slate-700">
@@ -1122,7 +1122,7 @@
                         <p>
                             הסוכן מפעיל את אופרטור ה-<strong>$\arg\max$</strong> על תוחלת התועלות העתידיות:
                         </p>
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-md">
                             $$\pi^*(s) = \operatorname{argmax}_{a \in A} \sum_{s'} P(s' \mid s, a) U^*(s')$$
                         </div>
                         <p class="text-xs md:text-sm text-slate-600">
@@ -1146,7 +1146,7 @@
                     <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         בסימולציה הבאה מוצגת רשת צינורות בת 5 מצבים. מיכל זהב ($+100$) ומיכל זפת ($-80$) מזרימים נוזלי תועלת לאחור. נחקור כיצד משוואת התוחלת משקללת את הזרימה לפי מדיניות נתונה, וכיצד משוואת האופטימליות מפעילה שסתומים חכמים המנתבים רק את הנתיב המושלם.
                     </p>
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-indigo-400/20 space-y-2 text-xs text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-indigo-300 space-y-2 text-xs text-stone-800 shadow-xs">
                         <strong class="text-indigo-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
                         <ul class="list-disc list-inside space-y-1 text-slate-400">
                             <li><strong>מתג Expectation / Optimality:</strong> עברו בין מצב תוחלת (זרימה ליניארית לפי שסתומים מוגדרים) לבין מצב אופטימליות (שסתומי ה-$\max$ ננעלים אוטומטית על הנתיב המניב תועלת מקסימלית).</li>
@@ -1215,7 +1215,7 @@
                             1. מאתחלים את וקטור התועלות לערכים שרירותיים (לרוב אפסים: $U_0(s) = 0$ או לתגמול המיידי $U_0(s) = R(s)$).<br>
                             2. בכל איטרציה $k+1$, מעדכנים את התועלת של כל מצב $s \in S$ על בסיס התועלות מהאיטרציה הקודמת:
                         </p>
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-center text-sm md:text-base shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-md">
                             $$U_{k+1}(s) \leftarrow R(s) + \gamma \max_{a \in A} \sum_{s'} P(s' \mid s, a) U_k(s')$$
                         </div>
                         <p>
@@ -1231,7 +1231,7 @@
                                 $$||U - V||_\infty = \max_{s \in S} |U(s) - V(s)|$$
                                 הוכח מתמטית כי אופרטור בלמן מקיים את תכונת <strong>העתקת הכיווץ (Contraction Mapping)</strong>:
                             </p>
-                            <div class="p-3 rounded-xl bg-slate-900 text-indigo-300 font-mono text-center text-sm">
+                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-indigo-950 font-bold font-mono text-center text-sm border border-amber-200/90 shadow-xs">
                                 $$||\mathcal{T}(U) - \mathcal{T}(V)||_\infty \le \gamma ||U - V||_\infty$$
                             </div>
                             <p>
@@ -1245,7 +1245,7 @@
                             <p>
                                 מאחר שההתכנסות היא אסימפטוטית, יש לקבוע מתי לעצור את האלגוריתם כך שהשגיאה ביחס לערך האמיתי $U^*$ לא תעלה על סף נתון $\epsilon$. המשפט המתמטי קובע כי אם השינוי בין שתי איטרציות עוקבות מקיים:
                             </p>
-                            <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-center text-sm">
+                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-amber-950 font-bold font-mono text-center text-sm border border-amber-200/90 shadow-xs">
                                 $$||U_{k+1} - U_k||_\infty < \epsilon \cdot \frac{1 - \gamma}{\gamma}$$
                             </div>
                             <p>
@@ -1386,7 +1386,7 @@
                     <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         בסימולציה שלפניכם מוצג אותו עולם מבוך $3 \times 3$ במקביל לשני האלגוריתמים. צד שמאל מריץ Value Iteration (מפת חום), וצד ימין מריץ Policy Iteration (חיצי כיוון).
                     </p>
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-purple-400/20 space-y-2 text-xs text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-purple-300 space-y-2 text-xs text-stone-800 shadow-xs">
                         <strong class="text-purple-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
                         <ul class="list-disc list-inside space-y-1 text-slate-400">
                             <li><strong>כפתור "צעד איטרציה יחיד":</strong> לחצו פעם אחת לצפייה בשלב בודד בשני האלגוריתמים. שימו לב: ב-PI החצים מתיישרים ומתייצבים כבר אחרי 2–3 קליקים!</li>
@@ -1490,11 +1490,11 @@
                             <div class="space-y-2 text-xs md:text-sm text-slate-800">
                                 <p><strong>איטרציה 1:</strong> כל המצבים הלא-סופיים מאותחלים ב-0. המצבים הטרמינליים מקבלים את תגמולם המיידי.</p>
                                 <p><strong>איטרציה 2:</strong></p>
-                                <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs space-y-1">
+                                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-amber-950 font-bold font-mono text-xs space-y-1 border border-amber-200/90 shadow-xs">
                                     <div>U₂(1,2) [עם פעולה DOWN]: מעבר מביא ל-(1,1)[+25] ב-0.8, מחליק ימינה ל-(2,1)[-100] ב-0.1, ומחליק שמאלה לקיר ב-0.1:</div>
                                     <div class="text-white">U₂(1,2) = 0.5 × [0.8 × 25 + 0.1 × (-100) + 0.1 × 0] = 0.5 × (20 - 10) = 5.00</div>
                                 </div>
-                                <div class="p-3 rounded-xl bg-slate-900 text-amber-300 font-mono text-xs space-y-1">
+                                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-amber-950 font-bold font-mono text-xs space-y-1 border border-amber-200/90 shadow-xs">
                                     <div>U₂(3,2) [עם פעולה UP]: מעבר מביא ל-(3,3)[+100] ב-0.8, ומחליק ל-(2,2)[0] ב-0.1 ולבור ב-0.1:</div>
                                     <div class="text-white">U₂(3,2) = 0.5 × [0.8 × 100 + 0.1 × (-80) + 0.1 × 0] = 0.5 × (80 - 8) = 36.00</div>
                                 </div>
@@ -1586,7 +1586,7 @@
                         </p>
 
                         <!-- Bellman Equations for Bit Flipper -->
-                        <div class="p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs md:text-sm space-y-1.5 shadow-inner">
+                        <div class="p-4 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-xs md:text-sm space-y-1.5 border border-amber-200/90 shadow-md">
                             <div class="text-cyan-300 font-bold mb-1">מערכת משוואות בלמן האופטימליות למודל הביטים:</div>
                             <div>U(00) = 0 + 0.8 · max[ 0.9 U(10) + 0.1 U(00),   U(00) ]</div>
                             <div>U(01) = 1 + 0.8 · max[ 0.9 U(11) + 0.1 U(01),   U(10) ]</div>
@@ -1698,7 +1698,7 @@
                         </ul>
 
                         <!-- Analytical Threshold Formula -->
-                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs md:text-sm space-y-2 shadow-inner">
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-xs md:text-sm space-y-2 border border-amber-200/90 shadow-md">
                             <div class="text-blue-400 font-bold">נוסחאות התועלת כסדרות הנדסיות סופיות:</div>
                             <div>U(UP)   = 50γ - ∑_{t=2}^{101} γ^t = 50γ - γ² · (1 - γ¹⁰⁰) / (1 - γ)</div>
                             <div>U(DOWN) = -50γ + ∑_{t=2}^{101} γ^t = -50γ + γ² · (1 - γ¹⁰⁰) / (1 - γ)</div>
@@ -1736,7 +1736,7 @@
                     <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         עברו בין הלשוניות השונות של הסימולציה ובחנו בפועל: את גרף עולם ה-101 ונקודת המפגש, את פקמן החומק ממלכודת הקרח, את איטרציות 4 המצבים, ואת התייצבות סוכן הביטים.
                     </p>
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-cyan-400/20 space-y-2 text-xs text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-cyan-300 space-y-2 text-xs text-stone-800 shadow-xs">
                         <strong class="text-cyan-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
                         <ul class="list-disc list-inside space-y-1 text-slate-400">
                             <li><strong>בלשונית עולם ה-101:</strong> גררו את סליידר $\gamma$ וחפשו את נקודת המפגש $0.9844$. ראו כיצד תיבת ההחלטה הופכת מכחול (UP) לירוק (DOWN)!</li>
@@ -1808,7 +1808,7 @@
                                 <p class="text-xs text-slate-600 leading-relaxed">
                                     אנו מחפשים את וקטור התועלות המינימלי $U(s)$ המהווה חסם עליון לכל הפעולות:
                                 </p>
-                                <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1">
+                                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-xs space-y-1 border border-amber-200/90 shadow-xs">
                                     <div class="text-blue-400">min ∑_{s} U(s)</div>
                                     <div class="text-slate-400">subject to:</div>
                                     <div class="text-emerald-400">U(s) ≥ R(s,a) + γ ∑_{s'} P(s'|s,a) U(s')</div>
@@ -1822,7 +1822,7 @@
                                 <p class="text-xs text-slate-600 leading-relaxed">
                                     משתני ההחלטה הם <strong>מידות אכלוס (Occupancy Measures $\mu(s,a)$)</strong> – התדירות או ההסתברות המצטברת שבה הסוכן יבקר בצמד מצב-פעולה $(s,a)$ במהלך מסלולו המהוון:
                                 </p>
-                                <div class="p-3 rounded-xl bg-slate-900 text-slate-100 font-mono text-xs space-y-1">
+                                <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 font-mono text-xs space-y-1 border border-amber-200/90 shadow-xs">
                                     <div class="text-indigo-400">max ∑_{s,a} μ(s,a) R(s,a)</div>
                                     <div class="text-slate-400">subject to flow conservation</div>
                                 </div>
@@ -1872,7 +1872,7 @@
                                 מאחר שהסוכן אינו יודע את המצב המדויק, הוא מתחזק <strong>התפלגות הסתברות רציפה</strong> $b(s)$ על פני כל המצבים ($b(s) \ge 0, \sum_s b(s) = 1$).<br>
                                 בכל צעד, בעקבות ביצוע פעולה $a$ וקליטת תצפית חיישן $o$, הסוכן מעדכן את האמונה שלו באמצעות <strong>חוק בייס</strong>:
                             </p>
-                            <div class="p-3 rounded-xl bg-slate-900 text-purple-300 font-mono text-center text-xs md:text-sm">
+                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-purple-950 font-bold font-mono text-center text-xs md:text-sm border border-amber-200/90 shadow-xs">
                                 $$b'(s') = \alpha \cdot P(o \mid s', a) \sum_{s \in S} P(s' \mid s, a) b(s)$$
                             </div>
                             <p class="text-slate-600 text-xs">
@@ -1909,7 +1909,7 @@
                             <p class="text-slate-800 leading-relaxed">
                                 תוספת של פונקציית תגמול עזר $F(s, a, s')$ <strong>תשמר באופן מוחלט את המדיניות האופטימלית המקורית $\pi^*$</strong> (כלומר לא תשנה את הפתרון האמיתי של הבעיה) <em>אם ורק אם</em> היא נגזרת מתוך <strong>פונקציית פוטנציאל מתמטית $\Phi(s)$</strong> במבנה הבא:
                             </p>
-                            <div class="p-4 rounded-xl bg-slate-900 text-rose-300 font-mono text-center text-sm md:text-base shadow-inner">
+                            <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-rose-950 font-bold font-mono text-center text-sm md:text-base border border-amber-200/90 shadow-sm">
                                 $$F(s, a, s') = \gamma \Phi(s') - \Phi(s)$$
                             </div>
                             <div class="p-3 rounded-xl bg-white border border-rose-200 text-slate-700 space-y-1.5">
@@ -1936,7 +1936,7 @@
                     <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
                         בסימולציה שלפניכם מוצג מסלול פלטפורמר שבו המטרה בסוף מעניקה $+1000$. נבחן את 3 מצבי הלמידה: שוטטות דלילה, לולאת Reward Hacking שבה הסוכן ננעל על מטבע ביניים, ועיצוב מבוסס פוטנציאל המזניק אותו ישירות לקו הסיום.
                     </p>
-                    <div class="p-4 rounded-2xl bg-slate-950/70 border border-rose-400/20 space-y-2 text-xs text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-rose-300 space-y-2 text-xs text-stone-800 shadow-xs">
                         <strong class="text-rose-300 font-bold block text-sm">איך משתמשים בסימולציה?</strong>
                         <ul class="list-disc list-inside space-y-1 text-slate-400">
                             <li><strong>מצב 1: תגמול דליל (Sparse Rewards):</strong> הפעילו את הסוכן וראו כיצד הוא משוטט באקראי ימינה ושמאלה ללא שום מושג היכן המטרה.</li>

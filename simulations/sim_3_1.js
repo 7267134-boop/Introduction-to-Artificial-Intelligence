@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.1: מעבדת אלגוריתם גנטי אינטראקטיבי (פתרון בעיית 10 הקלפים)
  * -------------------------------------------------------------
@@ -11,14 +11,14 @@ window.initSim3_1 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-6">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
             <!-- Header & Problem Statement -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
-                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
                         <span class="text-xl">🧬</span> מעבדת אלגוריתם גנטי: פתרון בעיית 10 הקלפים
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">
+                    <p class="text-xs text-stone-600 mt-1 font-medium">
                         חלוקת קלפים 1-10 לשתי חמישיות: <strong class="text-emerald-400">קבוצה 1 (סכום 36)</strong> ו-<strong class="text-blue-400">קבוצה 2 (מכפלה 360)</strong>
                     </p>
                 </div>
@@ -27,34 +27,34 @@ window.initSim3_1 = function (containerId) {
                         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                         מוכן להרצה
                     </span>
-                    <span class="text-xs text-slate-400 font-mono">דור: <strong id="sim31-gen-counter" class="text-white text-sm">0</strong></span>
+                    <span class="text-xs text-stone-600 font-mono">דור: <strong id="sim31-gen-counter" class="text-stone-900 text-sm font-bold">0</strong></span>
                 </div>
             </div>
 
             <!-- Dashboard / Metrics Row -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">כושר שיא (Best Fitness)</span>
-                    <span id="sim31-best-fitness" class="text-lg font-black text-emerald-400 font-mono">0.000</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">כושר שיא (Best Fitness)</span>
+                    <span id="sim31-best-fitness" class="text-lg font-black text-emerald-800 font-mono font-bold">0.000</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">סכום קבוצה 1 (יעד: 36)</span>
-                    <span id="sim31-best-sum" class="text-lg font-black text-emerald-300 font-mono">-</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">סכום קבוצה 1 (יעד: 36)</span>
+                    <span id="sim31-best-sum" class="text-lg font-black text-emerald-800 font-mono font-bold">-</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">מכפלת קבוצה 2 (יעד: 360)</span>
-                    <span id="sim31-best-prod" class="text-lg font-black text-blue-300 font-mono">-</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">מכפלת קבוצה 2 (יעד: 360)</span>
+                    <span id="sim31-best-prod" class="text-lg font-black text-amber-800 font-mono font-bold">-</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">גודל חמישיות</span>
-                    <span id="sim31-best-sizes" class="text-lg font-black text-amber-300 font-mono">-</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">גודל חמישיות</span>
+                    <span id="sim31-best-sizes" class="text-lg font-black text-amber-900 font-mono font-bold">-</span>
                 </div>
             </div>
 
             <!-- Visual Split: Left = Best Chromosome View, Right = Fitness Graph -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <!-- Best Individual Card Breakdown -->
-                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 space-y-4">
+                <div class="bg-white/85 p-4 rounded-xl border border-amber-200/80 shadow-xs space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-slate-300">הפרט המוביל בדור הנוכחי</span>
                         <span id="sim31-optimal-alert" class="hidden text-xs font-bold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/40">
@@ -64,7 +64,7 @@ window.initSim3_1 = function (containerId) {
 
                     <!-- Chromosome Bit Vector -->
                     <div>
-                        <span class="text-[11px] text-slate-400 block mb-1">ייצוג כרומוזום (0 = קבוצה 1, 1 = קבוצה 2):</span>
+                        <span class="text-[11px] text-stone-600 block font-medium mb-1">ייצוג כרומוזום (0 = קבוצה 1, 1 = קבוצה 2):</span>
                         <div id="sim31-chromosome-bits" class="grid grid-cols-10 gap-1 font-mono text-center text-xs">
                             <!-- Injected dynamically -->
                         </div>
@@ -75,18 +75,18 @@ window.initSim3_1 = function (containerId) {
                         <div class="bg-emerald-950/30 p-3 rounded-lg border border-emerald-500/30">
                             <span class="text-xs font-bold text-emerald-300 block mb-1">🟢 קבוצה 1 (סכום)</span>
                             <div id="sim31-group1-cards" class="flex flex-wrap gap-1.5 my-2"></div>
-                            <span class="text-[11px] text-slate-300">סכום: <strong id="sim31-calc-sum" class="text-emerald-400 font-mono">0</strong> (שגיאה: <span id="sim31-err-sum" class="font-mono">0</span>)</span>
+                            <span class="text-[11px] text-slate-300">סכום: <strong id="sim31-calc-sum" class="text-emerald-800 font-mono font-bold">0</strong> (שגיאה: <span id="sim31-err-sum" class="font-mono">0</span>)</span>
                         </div>
                         <div class="bg-blue-950/30 p-3 rounded-lg border border-blue-500/30">
                             <span class="text-xs font-bold text-blue-300 block mb-1">🔵 קבוצה 2 (מכפלה)</span>
                             <div id="sim31-group2-cards" class="flex flex-wrap gap-1.5 my-2"></div>
-                            <span class="text-[11px] text-slate-300">מכפלה: <strong id="sim31-calc-prod" class="text-blue-400 font-mono">0</strong> (שגיאה: <span id="sim31-err-prod" class="font-mono">0</span>)</span>
+                            <span class="text-[11px] text-slate-300">מכפלה: <strong id="sim31-calc-prod" class="text-amber-800 font-mono font-bold">0</strong> (שגיאה: <span id="sim31-err-prod" class="font-mono">0</span>)</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Fitness Convergence Canvas -->
-                <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 flex flex-col">
+                <div class="bg-white/85 p-4 rounded-xl border border-amber-200/80 shadow-xs flex flex-col">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-slate-300">התכנסות הכושר (Fitness Over Generations)</span>
                         <div class="flex items-center gap-3 text-[10px]">
@@ -95,7 +95,7 @@ window.initSim3_1 = function (containerId) {
                         </div>
                     </div>
                     <div class="flex-1 min-h-[160px] relative">
-                        <canvas id="sim31-fitness-canvas" class="w-full h-full block rounded-lg bg-slate-900/80 border border-slate-800"></canvas>
+                        <canvas id="sim31-fitness-canvas" class="w-full h-full block rounded-lg bg-[#fffefb] border border-amber-200/80 shadow-inner"></canvas>
                     </div>
                 </div>
             </div>
@@ -129,7 +129,7 @@ window.initSim3_1 = function (containerId) {
                 <!-- Action Buttons -->
                 <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-700/60">
                     <div class="flex items-center gap-2">
-                        <button id="sim31-btn-start" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+                        <button id="sim31-btn-start" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
                             <span>▶ הרצה אוטומטית</span>
                         </button>
                         <button id="sim31-btn-step" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs transition-all flex items-center gap-1.5">
@@ -141,7 +141,7 @@ window.initSim3_1 = function (containerId) {
                     </div>
                     <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
                         <span>💡 יעד אופטימלי:</span>
-                        <code class="text-emerald-400 font-mono">[2, 7, 8, 9, 10]</code> + <code class="text-blue-400 font-mono">[1, 3, 4, 5, 6]</code>
+                        <code class="text-emerald-800 font-mono font-bold">[2, 7, 8, 9, 10]</code> + <code class="text-amber-800 font-mono font-bold">[1, 3, 4, 5, 6]</code>
                     </div>
                 </div>
             </div>
@@ -379,7 +379,7 @@ window.initSim3_1 = function (containerId) {
         g1Container.innerHTML = '';
         CARDS.filter((_, idx) => best.chromo[idx] === 0).forEach(card => {
             const span = document.createElement('span');
-            span.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono font-bold text-xs border border-emerald-500/30";
+            span.className = "px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-800 font-mono font-bold font-bold text-xs border border-emerald-500/30";
             span.innerText = card;
             g1Container.appendChild(span);
         });
@@ -391,7 +391,7 @@ window.initSim3_1 = function (containerId) {
         g2Container.innerHTML = '';
         CARDS.filter((_, idx) => best.chromo[idx] === 1).forEach(card => {
             const span = document.createElement('span');
-            span.className = "px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono font-bold text-xs border border-blue-500/30";
+            span.className = "px-2 py-0.5 rounded bg-blue-500/20 text-amber-800 font-mono font-bold font-bold text-xs border border-blue-500/30";
             span.innerText = card;
             g2Container.appendChild(span);
         });
@@ -424,7 +424,7 @@ window.initSim3_1 = function (containerId) {
         isRunning = false;
         if (animId) clearTimeout(animId);
         document.getElementById('sim31-btn-start').innerHTML = "▶ הרצה אוטומטית";
-        document.getElementById('sim31-btn-start').className = "px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5";
+        document.getElementById('sim31-btn-start').className = "px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5";
     }
 
     document.getElementById('sim31-btn-start').addEventListener('click', () => {

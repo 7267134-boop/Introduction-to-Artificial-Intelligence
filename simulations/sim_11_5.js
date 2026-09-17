@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_11_5.js
  * מחשבון הפיצולים ובונה העצים האינטראקטיבי (The Interactive Split & Tree Builder)
  * פרק 11 - למידה מונחית ועצי החלטה | מבוא לבינה מלאכותית 20551
@@ -24,29 +24,29 @@ class SplitCalculatorLab {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900/95 p-6 rounded-3xl border border-cyan-500/30 text-white font-sans shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-400 text-xl font-black">🧪</span>
                         <div>
-                            <h3 class="text-lg md:text-xl font-black text-white">זירת מקרי הבוחן: מחשבון פיצולים ו-BDD</h3>
-                            <p class="text-xs text-slate-400">ניתוח חישובי מעמיק של תרגילי המפתח מתוך החומר האקדמי</p>
+                            <h3 class="text-lg md:text-xl font-black text-stone-900">זירת מקרי הבוחן: מחשבון פיצולים ו-BDD</h3>
+                            <p class="text-xs text-stone-600">ניתוח חישובי מעמיק של תרגילי המפתח מתוך החומר האקדמי</p>
                         </div>
                     </div>
 
                     <!-- Case Study Switcher Pills -->
-                    <div class="flex flex-wrap gap-1.5 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
-                        <button id="btn-case-coffee" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer bg-cyan-600 text-white shadow-md">
+                    <div class="flex flex-wrap gap-1.5 bg-amber-50/80 p-1.5 rounded-2xl border border-amber-200/80">
+                        <button id="btn-case-coffee" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer bg-cyan-600 text-stone-900 shadow-md">
                             1. העדפת קפה ☕
                         </button>
-                        <button id="btn-case-sport" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white">
+                        <button id="btn-case-sport" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-stone-900">
                             2. התאמת ספורט 🏃
                         </button>
-                        <button id="btn-case-movie" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white">
+                        <button id="btn-case-movie" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-stone-900">
                             3. בחירת סרט 🎬
                         </button>
-                        <button id="btn-case-xor" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white">
+                        <button id="btn-case-xor" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-stone-900">
                             4. עץ מול גרף XOR 💎
                         </button>
                     </div>
@@ -69,9 +69,9 @@ class SplitCalculatorLab {
                 const btn = document.getElementById(`btn-case-${name}`);
                 if (btn) {
                     if (name === c) {
-                        btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer bg-cyan-600 text-white shadow-md';
+                        btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer bg-cyan-600 text-stone-900 shadow-md';
                     } else {
-                        btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-slate-400 hover:text-white';
+                        btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer text-stone-600 hover:text-stone-900';
                     }
                 }
             });
@@ -102,12 +102,12 @@ class SplitCalculatorLab {
     renderCoffeeCase(vp) {
         vp.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-7 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                <div class="lg:col-span-7 bg-amber-50/80 p-5 rounded-2xl border border-amber-200/80 space-y-3">
                     <span class="text-xs font-black text-amber-300 block">טבלת 10 דוגמאות אימון: העדפת קפה (6 אוהב, 4 לא)</span>
                     <div class="overflow-x-auto text-xs">
                         <table class="w-full text-right font-mono text-[11px]">
                             <thead>
-                                <tr class="text-slate-400 border-b border-slate-800">
+                                <tr class="text-stone-600 border-b border-amber-200/80">
                                     <th class="p-1.5">#</th>
                                     <th class="p-1.5">מים</th>
                                     <th class="p-1.5">קפה</th>
@@ -115,7 +115,7 @@ class SplitCalculatorLab {
                                     <th class="p-1.5 text-center">אוהב (מטרה)</th>
                                 </tr>
                             </thead>
-                            <tbody class="divide-y divide-slate-900 text-slate-300">
+                            <tbody class="divide-y divide-slate-900 text-stone-700">
                                 <tr><td class="p-1.5">1-4</td><td>ארוך</td><td>רגיל</td><td>בלי / סוכר / מלאכותי</td><td class="text-emerald-400 text-center font-bold">כן (4)</td></tr>
                                 <tr><td class="p-1.5">5-6</td><td>קצר</td><td>רגיל</td><td>סוכר / מלאכותי</td><td class="text-rose-400 text-center font-bold">לא (2)</td></tr>
                                 <tr><td class="p-1.5">7</td><td>קצר</td><td>כפול</td><td>בלי</td><td class="text-rose-400 text-center font-bold">לא (1)</td></tr>
@@ -127,12 +127,12 @@ class SplitCalculatorLab {
                 </div>
 
                 <div class="lg:col-span-5 space-y-3">
-                    <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-2 text-xs">
+                    <div class="p-4 rounded-2xl bg-stone-100/80 border border-amber-200/80 space-y-2 text-xs">
                         <span class="font-black text-cyan-300 block text-sm">חישוב רווח המידע של "כמות הקפה":</span>
-                        <div class="space-y-1 font-mono text-slate-300">
+                        <div class="space-y-1 font-mono text-stone-700">
                             <div>• אנטרופיית שורש: <span class="text-amber-300 font-bold">H(Likes) = 0.972 bit</span></div>
-                            <div>• קפה רגיל (4+, 2-): <span class="text-slate-400">H = 0.918 bit (משקל 0.6)</span></div>
-                            <div>• קפה כפול (2+, 2-): <span class="text-slate-400">H = 1.000 bit (משקל 0.4)</span></div>
+                            <div>• קפה רגיל (4+, 2-): <span class="text-stone-600">H = 0.918 bit (משקל 0.6)</span></div>
+                            <div>• קפה כפול (2+, 2-): <span class="text-stone-600">H = 1.000 bit (משקל 0.4)</span></div>
                             <div class="pt-1 text-purple-300">• Remainder = 0.6×0.918 + 0.4×1.0 = <span class="font-bold">0.958 bit</span></div>
                             <div class="pt-1 text-emerald-400 text-sm font-black">• IG(Coffee) = 0.972 - 0.958 = <span class="text-base text-rose-400">0.014 bit</span></div>
                         </div>
@@ -150,10 +150,10 @@ class SplitCalculatorLab {
     renderSportCase(vp) {
         vp.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                <div class="lg:col-span-6 bg-amber-50/80 p-5 rounded-2xl border border-amber-200/80 space-y-3">
                     <span class="text-xs font-black text-amber-300 block">קרב התכונות על שורש העץ: זמן מול אנרגיה (8 דוגמאות)</span>
-                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs space-y-2">
-                        <span class="font-mono text-slate-400">אנטרופיה התחלתית (5 פילאטיס, 3 ריצה):</span>
+                    <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 text-xs space-y-2">
+                        <span class="font-mono text-stone-600">אנטרופיה התחלתית (5 פילאטיס, 3 ריצה):</span>
                         <div class="text-base font-black text-amber-400 font-mono">H(Sport) = 0.9544 bit</div>
                     </div>
 
@@ -161,7 +161,7 @@ class SplitCalculatorLab {
                         <div class="p-3 rounded-xl bg-blue-950/40 border border-blue-500/30 flex justify-between items-center">
                             <div>
                                 <strong class="text-blue-300 block">תכונה א': זמן (בוקר, צהריים, ערב)</strong>
-                                <span class="text-slate-400 font-mono">בוקר(2,2 H=1), צהריים(3,0 H=0), ערב(0,1 H=0)</span>
+                                <span class="text-stone-600 font-mono">בוקר(2,2 H=1), צהריים(3,0 H=0), ערב(0,1 H=0)</span>
                             </div>
                             <span class="text-sm font-black text-emerald-400 font-mono">IG = 0.4544</span>
                         </div>
@@ -169,7 +169,7 @@ class SplitCalculatorLab {
                         <div class="p-3 rounded-xl bg-purple-950/40 border border-purple-500/30 flex justify-between items-center">
                             <div>
                                 <strong class="text-purple-300 block">תכונה ב': אנרגיה (עייף, ערני)</strong>
-                                <span class="text-slate-400 font-mono">עייף(3,0 H=0), ערני(2,3 H=0.971)</span>
+                                <span class="text-stone-600 font-mono">עייף(3,0 H=0), ערני(2,3 H=0.971)</span>
                             </div>
                             <span class="text-sm font-black text-amber-400 font-mono">IG = 0.3476</span>
                         </div>
@@ -177,7 +177,7 @@ class SplitCalculatorLab {
                 </div>
 
                 <div class="lg:col-span-6 space-y-4">
-                    <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-slate-200 leading-relaxed space-y-2">
+                    <div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-xs text-stone-800 leading-relaxed space-y-2">
                         <div class="flex items-center gap-2">
                             <span class="text-base">🏆</span>
                             <strong class="text-emerald-300 text-sm font-black">הכרעת ה-ID3: תכונת הזמן מנצחת!</strong>
@@ -187,7 +187,7 @@ class SplitCalculatorLab {
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300 leading-relaxed space-y-2">
+                    <div class="p-4 rounded-2xl bg-stone-100/80 border border-amber-200/80 text-xs text-stone-700 leading-relaxed space-y-2">
                         <strong class="text-amber-300 block font-bold">שאלת עומק: האם IG של תכונה בינארית יכול להיות 0?</strong>
                         <p>
                             <strong>כן בהחלט!</strong> אם תכונה בינארית מפצלת את הנתונים לשני חצאים שבכל אחד מהם נשמר בדיוק יחס האב (למשל חצי חיובי וחצי שלילי בכל ענף), האנטרופיה המותנית שווה בדיוק לאנטרופיית האב, ולכן תוספת המידע היא אפס מוחלט ($IG = 0$).
@@ -201,9 +201,9 @@ class SplitCalculatorLab {
     renderMovieCase(vp) {
         vp.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                <div class="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                <div class="lg:col-span-6 bg-amber-50/80 p-5 rounded-2xl border border-amber-200/80 space-y-3">
                     <span class="text-xs font-black text-amber-300 block">התרת שוויון בבחירת סרט (9 דוגמאות: 4 אוהב, 5 לא)</span>
-                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono space-y-1 text-slate-300">
+                    <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 text-xs font-mono space-y-1 text-stone-700">
                         <div>• H(S) = B(4/9) = 0.991 bit</div>
                         <div>• Guns (אקדחים): Remainder = 4/9 B(3/4) + 5/9 B(2/5)</div>
                         <div>• Clowns (ליצנים): Remainder = 4/9 B(1/4) + 5/9 B(3/5)</div>
@@ -216,9 +216,9 @@ class SplitCalculatorLab {
                     </div>
                 </div>
 
-                <div class="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-slate-800 space-y-3">
+                <div class="lg:col-span-6 bg-amber-50/80 p-5 rounded-2xl border border-amber-200/80 space-y-3">
                     <span class="text-xs font-black text-emerald-400 block">עץ ההחלטה הסופי שנבנה:</span>
-                    <div class="font-mono text-xs text-slate-200 space-y-1.5 bg-slate-900 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-mono text-xs text-stone-800 space-y-1.5 bg-white/90 p-3.5 rounded-xl border border-amber-200/80">
                         <div class="text-blue-400 font-bold">אקדחים? (Root)</div>
                         <div class="pr-3">├── כן: ליצנים?</div>
                         <div class="pr-6">│   ├── כן ──> <span class="text-rose-400 font-bold">לא אוהב</span> (עלה טהור)</div>
@@ -239,30 +239,30 @@ class SplitCalculatorLab {
     renderXorCase(vp) {
         vp.innerHTML = `
             <div class="space-y-4">
-                <div class="flex items-center justify-between bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div class="flex items-center justify-between bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80">
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-bold text-slate-300">בחר ייצוג לפונקציית הזוגיות תלת-משתנית:</span>
+                        <span class="text-xs font-bold text-stone-700">בחר ייצוג לפונקציית הזוגיות תלת-משתנית:</span>
                     </div>
                     <div class="flex gap-2">
-                        <button id="btn-xor-tree" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${this.xorView === 'tree' ? 'bg-purple-600 text-white shadow-md' : 'bg-slate-800 text-slate-400'}">
+                        <button id="btn-xor-tree" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${this.xorView === 'tree' ? 'bg-purple-600 text-stone-900 shadow-md' : 'bg-stone-100 text-stone-600'}">
                             עץ החלטה מלא (Tree)
                         </button>
-                        <button id="btn-xor-bdd" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${this.xorView === 'bdd' ? 'bg-cyan-600 text-white shadow-md' : 'bg-slate-800 text-slate-400'}">
+                        <button id="btn-xor-bdd" class="py-1.5 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${this.xorView === 'bdd' ? 'bg-cyan-600 text-stone-900 shadow-md' : 'bg-stone-100 text-stone-600'}">
                             גרף החלטה דחוס (BDD / DAG) 💎
                         </button>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div class="lg:col-span-7 bg-slate-950 p-4 rounded-2xl border border-slate-800 flex justify-center">
+                    <div class="lg:col-span-7 bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80 flex justify-center">
                         <canvas id="xor-canvas" width="500" height="280" class="block max-w-full h-auto"></canvas>
                     </div>
 
                     <div class="lg:col-span-5 space-y-3">
-                        <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-2 text-xs">
+                        <div class="p-4 rounded-2xl bg-stone-100/80 border border-amber-200/80 space-y-2 text-xs">
                             <span class="font-black text-amber-300 block text-sm">השוואת סיבוכיות מבנה:</span>
-                            <div class="space-y-1.5 text-slate-300">
-                                <div class="flex justify-between border-b border-slate-700 pb-1">
+                            <div class="space-y-1.5 text-stone-700">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span>מדד השוואה</span>
                                     <span class="font-bold">עץ החלטה מול גרף החלטה</span>
                                 </div>
@@ -407,7 +407,7 @@ class SplitCalculatorLab {
 
     drawNode(ctx, x, y, label, color) {
         ctx.save();
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fffefb';
         ctx.strokeStyle = color;
         ctx.lineWidth = 2;
         ctx.beginPath();

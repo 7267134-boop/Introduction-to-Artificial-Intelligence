@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 7: תרגול מעמיק בלוגיקה פורמלית בבינה מלאכותית
  * סימולציה 7.3: חדר החקירות של תעלומת הרצח ומנוע רזולוציה לינארית (Murder Mystery Solver)
  * --------------------------------------------------------------------------------------
@@ -75,28 +75,28 @@ window.initSim7_3 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🔍</span>
-                            <h3 class="text-xl font-black text-white">חדר החקירות של תעלומת הרצח ומנוע רזולוציה לינארית</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">תרגול מודרך מקיף</span>
+                            <h3 class="text-xl font-black text-stone-900">חדר החקירות של תעלומת הרצח ומנוע רזולוציה לינארית</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-950 font-bold border border-rose-500/30">תרגול מודרך מקיף</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             חקירת 4 חשודים ברצח של דן, המרת עדויות ל-9 פסוקיות CNF, והוכחה ממוקדת באמצעות Linear & Unit Resolution.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim73-tab-suspects" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'suspects_arena' ? 'bg-rose-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim73-tab-suspects" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'suspects_arena' ? 'bg-rose-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🕵️ זירת החשודים והעדויות
                         </button>
-                        <button id="sim73-tab-linear" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'linear_proof' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim73-tab-linear" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'linear_proof' ? 'bg-blue-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             ⚡ עץ רזולוציה לינארית
                         </button>
-                        <button id="sim73-tab-heuristics" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'heuristics_lab' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim73-tab-heuristics" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'heuristics_lab' ? 'bg-emerald-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🎯 מעבדת Set of Support
                         </button>
                     </div>
@@ -108,12 +108,12 @@ window.initSim7_3 = function (containerId) {
                         <!-- Suspect Cards Grid -->
                         <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                             <!-- Guy -->
-                            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2 hover:border-slate-700 transition-all">
+                            <div class="bg-white/90 border border-amber-200/80 shadow-xs rounded-2xl p-4 space-y-2 hover:border-amber-200/80 transition-all">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-black text-sm text-slate-200">גיא (Guy)</span>
+                                    <span class="font-black text-sm text-stone-800">גיא (Guy)</span>
                                     <span class="text-xl">🧑‍💼</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-xl border border-slate-800/80">
+                                <div class="text-[11px] text-stone-600 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
                                     "אני לא רצחתי. דודי היה חבר של דן, ועופר שנא את דן."
                                 </div>
                                 <div class="text-[10px] text-slate-500 font-mono">
@@ -122,15 +122,15 @@ window.initSim7_3 = function (containerId) {
                             </div>
 
                             <!-- Dudi (The Killer) -->
-                            <div class="bg-slate-950/70 border-2 border-rose-600/60 rounded-2xl p-4 space-y-2 relative shadow-lg shadow-rose-950/30">
+                            <div class="bg-white/90 border-2 border-rose-600/60 rounded-2xl p-4 space-y-2 relative shadow-lg shadow-rose-950/30">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-black text-sm text-rose-300">דודי (Dudi)</span>
+                                    <span class="font-black text-sm text-rose-950 font-bold">דודי (Dudi)</span>
                                     <span class="text-xl animate-pulse">🔪</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-xl border border-slate-800/80">
+                                <div class="text-[11px] text-stone-600 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
                                     "הייתי מחוץ לעיר ביום הרצח (לא עם דן). אני אפילו לא מכיר אותו!"
                                 </div>
-                                <div class="text-[10px] text-rose-400 font-mono font-bold">
+                                <div class="text-[10px] text-rose-950 font-bold font-mono font-bold">
                                     ¬Killer(Dudi) ⇒ ¬Friend(Dudi,Dan) ∧ ¬With(Dudi)
                                 </div>
                                 <div class="absolute -top-2.5 -left-2 bg-rose-600 text-white font-black text-[9px] px-2 py-0.5 rounded-full uppercase">
@@ -139,12 +139,12 @@ window.initSim7_3 = function (containerId) {
                             </div>
 
                             <!-- Ofer -->
-                            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2 hover:border-slate-700 transition-all">
+                            <div class="bg-white/90 border border-amber-200/80 shadow-xs rounded-2xl p-4 space-y-2 hover:border-amber-200/80 transition-all">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-black text-sm text-slate-200">עופר (Ofer)</span>
+                                    <span class="font-black text-sm text-stone-800">עופר (Ofer)</span>
                                     <span class="text-xl">🧔</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-xl border border-slate-800/80">
+                                <div class="text-[11px] text-stone-600 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
                                     "אני חף מפשע! ראיתי במו עיניי את גיא ודודי יחד עם דן ממש לפני הרצח!"
                                 </div>
                                 <div class="text-[10px] text-slate-500 font-mono">
@@ -153,12 +153,12 @@ window.initSim7_3 = function (containerId) {
                             </div>
 
                             <!-- Tzachi -->
-                            <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-4 space-y-2 hover:border-slate-700 transition-all">
+                            <div class="bg-white/90 border border-amber-200/80 shadow-xs rounded-2xl p-4 space-y-2 hover:border-amber-200/80 transition-all">
                                 <div class="flex items-center justify-between">
-                                    <span class="font-black text-sm text-slate-200">צחי (Tzachi)</span>
+                                    <span class="font-black text-sm text-stone-800">צחי (Tzachi)</span>
                                     <span class="text-xl">🕵️</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-xl border border-slate-800/80">
+                                <div class="text-[11px] text-stone-600 bg-amber-50/70 p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
                                     שותק. לא מסר עדות.
                                 </div>
                                 <div class="text-[10px] text-slate-500">
@@ -168,12 +168,12 @@ window.initSim7_3 = function (containerId) {
                         </div>
 
                         <!-- Single Liar Axiom Box -->
-                        <div class="bg-slate-950/60 p-4 rounded-2xl border border-rose-900/40 flex items-center justify-between">
+                        <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs border border-rose-900/40 flex items-center justify-between">
                             <div class="flex items-center gap-3">
                                 <span class="text-2xl">⚖️</span>
                                 <div class="text-xs space-y-0.5">
-                                    <span class="font-black text-rose-300">אקסיומת החקירה: רק הרוצח משקר!</span>
-                                    <p class="text-slate-400">
+                                    <span class="font-black text-rose-950 font-bold">אקסיומת החקירה: רק הרוצח משקר!</span>
+                                    <p class="text-stone-600">
                                         כל מי שאינו הרוצח דובר אמת מוחלטת (¬Killer(x) ⇒ עדותו). בדיוק אדם אחד ביצע את הרצח.
                                     </p>
                                 </div>
@@ -189,10 +189,10 @@ window.initSim7_3 = function (containerId) {
                 ${activeTab === 'linear_proof' ? `
                     <div class="space-y-6">
                         <!-- Controls Bar -->
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs">
                             <div>
-                                <span class="text-xs text-slate-400 font-bold">מצב ההוכחה:</span>
-                                <div class="text-sm font-black ${murderStep === 6 ? 'text-emerald-400 animate-pulse' : 'text-blue-400'}">
+                                <span class="text-xs text-stone-600 font-bold">מצב ההוכחה:</span>
+                                <div class="text-sm font-black ${murderStep === 6 ? 'text-emerald-950 font-bold animate-pulse' : 'text-blue-400'}">
                                     ${murderStep === 0 ? 'שלב 0: שלילת הטענה ¬Killer(Dudi)' :
                                       murderStep < 6 ? `צעד ${murderStep} מתוך 6: נגזרה פסוקית (${steps[murderStep].num})` :
                                       '🎉 סתירה מלאה! נגזרה הפסוקית הריקה □. דודי הוא הרוצח!'}
@@ -202,10 +202,10 @@ window.initSim7_3 = function (containerId) {
                                 <button onclick="window.sim73_stepProof()" ${murderStep >= 6 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-black bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:pointer-events-none text-white shadow-lg">
                                     ⚡ צעד רזולוציה הבא (${murderStep}/6)
                                 </button>
-                                <button onclick="window.sim73_autoPlay()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">
+                                <button onclick="window.sim73_autoPlay()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold">
                                     ▶️ הפעלה רציפה
                                 </button>
-                                <button onclick="window.sim73_resetProof()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">
+                                <button onclick="window.sim73_resetProof()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold">
                                     🔄 איפוס
                                 </button>
                             </div>
@@ -214,25 +214,25 @@ window.initSim7_3 = function (containerId) {
                         <!-- Live Derivation Chain -->
                         <div class="space-y-3 font-mono text-xs">
                             ${steps.slice(0, murderStep + 1).map((s, idx) => `
-                                <div class="p-3.5 rounded-2xl border transition-all ${idx === murderStep ? (idx === 6 ? 'bg-rose-950/50 border-rose-500 shadow-xl shadow-rose-950/60' : 'bg-blue-950/40 border-blue-500 shadow-lg shadow-blue-950/40') : 'bg-slate-950/60 border-slate-800 text-slate-400'} flex flex-col md:flex-row md:items-center justify-between gap-3 animate-fadeIn">
+                                <div class="p-3.5 rounded-2xl border transition-all ${idx === murderStep ? (idx === 6 ? 'bg-rose-950/50 border-rose-500 shadow-xl shadow-rose-950/60' : 'bg-blue-950/40 border-blue-500 shadow-lg shadow-blue-950/40') : 'bg-stone-100 border-stone-300 text-stone-600'} flex flex-col md:flex-row md:items-center justify-between gap-3 animate-fadeIn">
                                     <div class="flex items-center gap-3">
                                         <span class="px-2.5 py-1 rounded-xl ${idx === 6 ? 'bg-rose-600 text-white font-black' : 'bg-blue-900/60 text-blue-300 font-bold'} text-xs">
                                             (${s.num})
                                         </span>
-                                        <span class="text-sm font-black ${idx === 6 ? 'text-white' : 'text-cyan-300'}">
+                                        <span class="text-sm font-black ${idx === 6 ? 'text-white' : 'text-sky-950 font-bold'}">
                                             ${s.clause}
                                         </span>
                                     </div>
-                                    <div class="text-right md:text-left text-slate-300 font-sans text-xs">
-                                        <div class="font-bold text-[11px] ${idx === 6 ? 'text-rose-300' : 'text-emerald-400'}">${s.rule}</div>
-                                        <div class="text-[10px] text-slate-400">${s.desc}</div>
+                                    <div class="text-right md:text-left text-stone-700 font-sans text-xs">
+                                        <div class="font-bold text-[11px] ${idx === 6 ? 'text-rose-950 font-bold' : 'text-emerald-950 font-bold'}">${s.rule}</div>
+                                        <div class="text-[10px] text-stone-600">${s.desc}</div>
                                     </div>
                                 </div>
                             `).join('')}
                         </div>
 
                         <!-- Technical Callout -->
-                        <div class="bg-slate-950/60 p-4 rounded-2xl border border-blue-900/40 text-xs text-slate-300 space-y-1">
+                        <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs border border-blue-900/40 text-xs text-stone-700 space-y-1">
                             <span class="font-black text-blue-300">מדוע זוהי רזולוציה לינארית (Linear Resolution)?</span>
                             <p class="leading-relaxed">
                                 שימו לב לשרשרת: כל צעד $i+1$ לקח את הפסוקית שנגזרה ישירות בצעד $i$ (Center Clause) והצליב אותה עם פסוקית מקורית מבסיס הידע (Side Clause). עץ ההוכחה הוא קו ישר (Spine), מה שמבטיח זיכרון קבוע $O(d)$ ויעילות מקסימלית!
@@ -244,16 +244,16 @@ window.initSim7_3 = function (containerId) {
                 <!-- Tab 3: Heuristics Lab -->
                 ${activeTab === 'heuristics_lab' ? `
                     <div class="space-y-4">
-                        <div class="bg-slate-950/60 p-5 rounded-2xl border border-slate-800 space-y-4">
+                        <div class="bg-white/90 p-5 rounded-2xl border border-amber-200/80 shadow-xs space-y-4">
                             <div class="flex items-center justify-between">
-                                <h4 class="text-xs font-black text-emerald-400">
+                                <h4 class="text-xs font-black text-emerald-950 font-bold">
                                     🎯 השוואת אסטרטגיות: Set of Support מול רזולוציה עיוורת (Naive Blind)
                                 </h4>
                                 <div class="flex items-center gap-2">
-                                    <button onclick="window.sim73_setHeuristic('set_of_support')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${activeHeuristic === 'set_of_support' ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'}">
+                                    <button onclick="window.sim73_setHeuristic('set_of_support')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${activeHeuristic === 'set_of_support' ? 'bg-emerald-600 text-white' : 'bg-stone-200/70 text-stone-600 font-bold'}">
                                         קבוצת תמיכה (Set of Support)
                                     </button>
-                                    <button onclick="window.sim73_setHeuristic('naive_blind')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${activeHeuristic === 'naive_blind' ? 'bg-amber-600 text-white' : 'bg-slate-800 text-slate-400'}">
+                                    <button onclick="window.sim73_setHeuristic('naive_blind')" class="px-3 py-1 rounded-xl text-xs font-bold transition-all ${activeHeuristic === 'naive_blind' ? 'bg-amber-600 text-white' : 'bg-stone-200/70 text-stone-600 font-bold'}">
                                         חיפוש עיוור (Naive)
                                     </button>
                                 </div>
@@ -261,18 +261,18 @@ window.initSim7_3 = function (containerId) {
 
                             <!-- Heuristic Comparison Display -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
-                                    <span class="font-bold text-slate-200">חיפוש עיוור ללא הנחיה:</span>
-                                    <div class="p-3 bg-slate-950 rounded-lg text-rose-300 font-mono text-[11px] leading-relaxed">
+                                <div class="bg-amber-50/70 p-4 rounded-xl border border-amber-200/80 shadow-xs space-y-2 text-xs">
+                                    <span class="font-bold text-stone-800">חיפוש עיוור ללא הנחיה:</span>
+                                    <div class="p-3 bg-white/90 border border-amber-200/80 shadow-xs rounded-lg text-rose-950 font-bold font-mono text-[11px] leading-relaxed">
                                         • מצליב אקראית את כל זוגות הפסוקיות ב-KB.<br>
                                         • מייצר מאות פסוקיות טאוטולוגיות ומיותרות כגון Killer(Guy) v ¬Killer(Ofer).<br>
                                         • מספר צעדים עד סתירה: 48 צעדים מבוזבזים!
                                     </div>
                                 </div>
 
-                                <div class="bg-slate-900 p-4 rounded-xl border border-emerald-900/50 space-y-2 text-xs">
-                                    <span class="font-bold text-emerald-300">חיפוש מונחה Set of Support:</span>
-                                    <div class="p-3 bg-slate-950 rounded-lg text-emerald-300 font-mono text-[11px] leading-relaxed">
+                                <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200 shadow-xs space-y-2 text-xs">
+                                    <span class="font-bold text-emerald-950 font-bold">חיפוש מונחה Set of Support:</span>
+                                    <div class="p-3 bg-white/90 border border-amber-200/80 shadow-xs rounded-lg text-emerald-950 font-bold font-mono text-[11px] leading-relaxed">
                                         • מאפשר רזולוציה אך ורק עם נגזרת של שאילתת המטרה (¬Killer(Dudi)).<br>
                                         • חוסם חיבורים עקרים בין עובדות רקע.<br>
                                         • מספר צעדים עד סתירה: 6 צעדים ישירים בלבד!

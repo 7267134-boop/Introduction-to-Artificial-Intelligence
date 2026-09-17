@@ -1,4 +1,4 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 1: יסודות הבינה המלאכותית
  * סימולציה 1.2: מעבדת עולם שואב האבק והשוואת חמש ארכיטקטורות הסוכנים
@@ -68,27 +68,27 @@ class Sim12VacuumAgentLab {
 
     renderHTML() {
         return `
-            <div class="sim-wrapper bg-slate-900/95 text-slate-200 rounded-3xl p-5 md:p-7 border border-slate-800 shadow-xl overflow-hidden" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl overflow-hidden" dir="rtl">
                 <!-- Header & Controls -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-amber-200/80">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h4 class="text-lg md:text-xl font-black text-white">סימולטור 1.2: מעבדת עולם שואב האבק וארכיטקטורות סוכנים</h4>
-                            <span class="text-[10px] bg-indigo-950 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-750">Russell & Norvig World</span>
+                            <h4 class="text-lg md:text-xl font-black text-stone-900">סימולטור 1.2: מעבדת עולם שואב האבק וארכיטקטורות סוכנים</h4>
+                            <span class="text-[10px] bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full border border-amber-300 font-bold">Russell & Norvig World</span>
                         </div>
                         <p class="text-xs text-slate-400">התנסו ב-5 סוגי סוכנים, שנה את מאפייני הסביבה וראו בזמן אמת מדוע סוכן רפלקס פשוט נכשל בלי זיכרון פנימי!</p>
                     </div>
 
                     <!-- Mandatory Control Modes -->
                     <div class="flex items-center gap-2 flex-wrap">
-                        <button id="sim12-btn-step" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+                        <button id="sim12-btn-step" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
                             <span>⏭ צעד אחד קדימה (Step)</span>
                         </button>
-                        <button id="sim12-btn-autorun" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5">
+                        <button id="sim12-btn-autorun" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
                             <span>▶ הרצה רציפה (Auto Run)</span>
                         </button>
-                        <button id="sim12-btn-reset" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-200 font-bold text-xs border border-slate-700 hover:border-rose-700 transition-all flex items-center gap-1">
+                        <button id="sim12-btn-reset" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 font-bold text-xs border border-amber-200/80 shadow-xs transition-all flex items-center gap-1">
                             <span>🔄 איפוס</span>
                         </button>
                     </div>
@@ -98,23 +98,23 @@ class Sim12VacuumAgentLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
                     <!-- Left: 4-Room Visual World (7 Cols) -->
                     <div class="lg:col-span-7 flex flex-col gap-4">
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4 shadow-inner">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 shadow-xs">
                             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
                                 <span>עולם שואב האבק (4 Rooms 2x2 Grid)</span>
                                 <span class="text-emerald-300 font-bold">לחצו על חדר להוספת/הסרת אבק 🧹</span>
                             </div>
 
                             <!-- 2x2 Rooms Grid Visualizer -->
-                            <div class="grid grid-cols-2 gap-4 aspect-square max-h-[380px] p-3.5 bg-[#0f172a] rounded-2xl border border-slate-750">
+                            <div class="grid grid-cols-2 gap-4 aspect-square max-h-[380px] p-3.5 bg-[#fffdfa] rounded-2xl border border-amber-200/90 shadow-inner">
                                 ${['A', 'B', 'D', 'C'].map(roomKey => `
                                     <div id="sim12-room-${roomKey}" onclick="window.sim12Instance.toggleDirt('${roomKey}')" class="relative rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none group">
                                         <!-- Room Label -->
-                                        <div class="absolute top-3 right-3 font-mono font-black text-sm text-slate-400 group-hover:text-white">
+                                        <div class="absolute top-3 right-3 font-mono font-black text-sm text-stone-700 group-hover:text-amber-950 font-bold">
                                             חדר ${roomKey}
                                         </div>
 
                                         <!-- Fog of war indicator -->
-                                        <div id="sim12-fog-${roomKey}" class="absolute inset-0 bg-slate-900/90 backdrop-blur-sm rounded-xl flex items-center justify-center text-slate-400 text-xs font-mono hidden pointer-events-none">
+                                        <div id="sim12-fog-${roomKey}" class="absolute inset-0 bg-stone-800/75 backdrop-blur-sm rounded-xl flex items-center justify-center text-stone-100 font-bold text-xs font-mono hidden pointer-events-none">
                                             <span>🌫 ערפל קרב (לא נצפה)</span>
                                         </div>
 
@@ -135,17 +135,17 @@ class Sim12VacuumAgentLab {
 
                             <!-- Live Sensor & Actuator Telemetry -->
                             <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-3 gap-3 text-center text-xs font-mono">
-                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
-                                    <span class="text-slate-400 block text-[10px] uppercase">מיקום חיישן (Sensors)</span>
-                                    <span id="sim12-sensor-loc" class="text-sky-300 font-bold text-sm">חדר A</span>
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
+                                    <span class="text-stone-600 block text-[10px] uppercase font-bold">מיקום חיישן (Sensors)</span>
+                                    <span id="sim12-sensor-loc" class="text-amber-900 font-extrabold text-sm">חדר A</span>
                                 </div>
-                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
-                                    <span class="text-slate-400 block text-[10px] uppercase">מצב רצפה (Percept)</span>
-                                    <span id="sim12-sensor-status" class="text-amber-300 font-bold text-sm">מלוכלך</span>
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
+                                    <span class="text-stone-600 block text-[10px] uppercase font-bold">מצב רצפה (Percept)</span>
+                                    <span id="sim12-sensor-status" class="text-amber-800 font-extrabold text-sm">מלוכלך</span>
                                 </div>
-                                <div class="bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
-                                    <span class="text-slate-400 block text-[10px] uppercase">פעולת מפעיל (Actuator)</span>
-                                    <span id="sim12-actuator-action" class="text-emerald-300 font-bold text-sm">Suck</span>
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
+                                    <span class="text-stone-600 block text-[10px] uppercase font-bold">פעולת מפעיל (Actuator)</span>
+                                    <span id="sim12-actuator-action" class="text-emerald-800 font-extrabold text-sm">Suck</span>
                                 </div>
                             </div>
                         </div>
@@ -154,29 +154,29 @@ class Sim12VacuumAgentLab {
                     <!-- Right: Agent Switcher & Tutor Deep Dive (5 Cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <!-- Agent Architecture Selector -->
-                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4">
-                            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 shadow-xs">
+                            <h5 class="text-xs font-bold text-stone-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <span>🧠</span>
                                 <span>בחרו ארכיטקטורת סוכן:</span>
                             </h5>
                             <div class="space-y-1.5" id="sim12-agent-buttons">
-                                <button data-type="simple-reflex" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-blue-500 bg-blue-950/40 text-xs font-bold text-white transition-all flex items-center justify-between">
+                                <button data-type="simple-reflex" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border-2 border-amber-500 bg-amber-100/90 text-xs font-extrabold text-amber-950 shadow-xs transition-all flex items-center justify-between">
                                     <span>1. סוכן רפלקס פשוט (Simple Reflex)</span>
                                     <span class="text-[10px] text-amber-300">ללא זיכרון</span>
                                 </button>
-                                <button data-type="model-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-bold text-slate-300 hover:border-slate-700 transition-all flex items-center justify-between">
+                                <button data-type="model-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition-all flex items-center justify-between">
                                     <span>2. סוכן עם מודל פנימי (Model-Based)</span>
                                     <span class="text-[10px] text-emerald-300">עם זיכרון</span>
                                 </button>
-                                <button data-type="goal-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-bold text-slate-300 hover:border-slate-700 transition-all flex items-center justify-between">
+                                <button data-type="goal-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition-all flex items-center justify-between">
                                     <span>3. סוכן מבוסס מטרה (Goal-Based)</span>
                                     <span class="text-[10px] text-purple-300">מתכנן יעד</span>
                                 </button>
-                                <button data-type="utility-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-bold text-slate-300 hover:border-slate-700 transition-all flex items-center justify-between">
+                                <button data-type="utility-based" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition-all flex items-center justify-between">
                                     <span>4. סוכן מבוסס תועלת (Utility-Based)</span>
                                     <span class="text-[10px] text-cyan-300">איזון רווח/עלות</span>
                                 </button>
-                                <button data-type="learning" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-bold text-slate-300 hover:border-slate-700 transition-all flex items-center justify-between">
+                                <button data-type="learning" class="sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition-all flex items-center justify-between">
                                     <span>5. סוכן לומד (Learning Agent)</span>
                                     <span class="text-[10px] text-pink-300">משתפר מניסיון</span>
                                 </button>
@@ -184,7 +184,7 @@ class Sim12VacuumAgentLab {
                         </div>
 
                         <!-- Environment Dimensions Switcher -->
-                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 text-xs">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 shadow-xs text-xs">
                             <h5 class="font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <span>🌐</span>
                                 <span>הגדרת ממדי סביבת המשימה (PEAS):</span>
@@ -192,14 +192,14 @@ class Sim12VacuumAgentLab {
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
                                     <label class="text-[10px] text-slate-400 block mb-1">נצפות (Observability):</label>
-                                    <select id="sim12-select-obs" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-1.5 text-slate-200 text-xs font-mono">
+                                    <select id="sim12-select-obs" class="w-full bg-white border border-amber-200/90 rounded-lg p-1.5 text-stone-800 font-bold text-xs font-mono">
                                         <option value="full">נצפית במלואה (Fully)</option>
                                         <option value="partial">נצפית חלקית (Partially)</option>
                                     </select>
                                 </div>
                                 <div>
                                     <label class="text-[10px] text-slate-400 block mb-1">דטרמיניזם (Determinism):</label>
-                                    <select id="sim12-select-det" class="w-full bg-slate-950 border border-slate-800 rounded-lg p-1.5 text-slate-200 text-xs font-mono">
+                                    <select id="sim12-select-det" class="w-full bg-white border border-amber-200/90 rounded-lg p-1.5 text-stone-800 font-bold text-xs font-mono">
                                         <option value="deterministic">דטרמיניסטית</option>
                                         <option value="stochastic">סטוכסטית (החלקה)</option>
                                     </select>
@@ -208,7 +208,7 @@ class Sim12VacuumAgentLab {
                         </div>
 
                         <!-- Live Tutor Educational Insight Box -->
-                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 flex-1">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 shadow-xs flex-1">
                             <h5 class="text-xs font-bold text-amber-300 mb-1 flex items-center gap-1.5">
                                 <span>💡</span>
                                 <span>תובנה פדגוגית על התנהגות הסוכן:</span>
@@ -293,9 +293,9 @@ class Sim12VacuumAgentLab {
         this.agentType = type;
         document.querySelectorAll('.sim12-agent-btn').forEach(btn => {
             if (btn.getAttribute('data-type') === type) {
-                btn.className = 'sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-blue-500 bg-blue-950/40 text-xs font-bold text-white transition-all flex items-center justify-between';
+                btn.className = 'sim12-agent-btn w-full text-right p-2.5 rounded-xl border-2 border-amber-500 bg-amber-100/90 text-xs font-extrabold text-amber-950 shadow-xs transition-all flex items-center justify-between';
             } else {
-                btn.className = 'sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-slate-800 bg-slate-950 text-xs font-bold text-slate-300 hover:border-slate-700 transition-all flex items-center justify-between';
+                btn.className = 'sim12-agent-btn w-full text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-700 hover:bg-amber-50 hover:border-amber-300 transition-all flex items-center justify-between';
             }
         });
         this.updateTutorInsight();
@@ -458,7 +458,7 @@ class Sim12VacuumAgentLab {
         clearInterval(this.animationTimer);
         const btn = document.getElementById('sim12-btn-autorun');
         if (btn) {
-            btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5';
+            btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5';
             btn.innerHTML = '<span>▶ הרצה רציפה (Auto Run)</span>';
         }
     }
@@ -507,11 +507,11 @@ class Sim12VacuumAgentLab {
 
             if (roomEl) {
                 if (isCurrent) {
-                    roomEl.className = 'relative rounded-2xl border-2 border-sky-400 bg-sky-950/30 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none ring-2 ring-sky-400/30 shadow-md';
+                    roomEl.className = 'relative rounded-2xl border-2 border-orange-500 bg-amber-100/80 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none ring-2 ring-orange-400/40 shadow-md';
                 } else if (isDirty) {
-                    roomEl.className = 'relative rounded-2xl border-2 border-amber-400/40 bg-amber-950/20 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none';
+                    roomEl.className = 'relative rounded-2xl border-2 border-amber-300 bg-amber-50/70 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none shadow-xs';
                 } else {
-                    roomEl.className = 'relative rounded-2xl border-2 border-slate-700/60 bg-slate-800/40 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none';
+                    roomEl.className = 'relative rounded-2xl border-2 border-emerald-300/80 bg-emerald-50/50 transition-all duration-300 flex flex-col items-center justify-center p-4 cursor-pointer select-none shadow-xs';
                 }
             }
 

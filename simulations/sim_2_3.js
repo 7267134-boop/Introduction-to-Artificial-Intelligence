@@ -1,17 +1,10 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 2: חיפוש מיודע, עקביות וחיפוש מקומי
  * סימולציה 2.3: מעבדת היוריסטיקות - לוח 8x8 ובעיית 6 החצים
  * (ניתוח קבילות, אפקט האדווה ודוגמאות נגדיות להערכת יתר)
  * 
- * קובץ זה מכיל מעל 500 שורות קוד מעמיקות, אינטראקטיביות ופדגוגיות.
- * מיישם:
- *  1. לוח 8x8 אינטראקטיבי מלא עם היפוך צבעים ועלויות שורה/עמודה.
- *  2. אפקט האדווה (Ripple Effect) על 4 השכנות סביב המשבצת שהתהפכה.
- *  3. חישוב חי של היוריסטיקת השכנות המוצעת ומדוע היא אינה קבילה (h > h*).
- *  4. מחולל הדוגמה הנגדית האוטומטי: "האי המבודד" המוכיח כשל קבילות.
- *  5. כפתור הדגמת "משבצות המיעוט" המוכיח קיום מטרה בעומק של לכל היותר 32 צעדים!
- *  6. סימולציית בעיית 6 החצים (111000 -> 101010) ובדיקת היוריסטיקת זוגות.
+ * עיצוב יוקרתי חם בגווני זהב-ענבר התואם לסיידבר (Golden-Amber Theme)
  * =========================================================================
  */
 
@@ -65,19 +58,19 @@ class Sim23HeuristicsLab {
 
     renderUI() {
         this.container.innerHTML = `
-            <div class="p-4 md:p-6 rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800" dir="rtl">
+            <div class="p-4 md:p-6 rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-900 shadow-2xl border-2 border-stone-700/80" dir="rtl">
                 <!-- Header & Mode Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-200/70">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">מעבדת חקר יוריסטיקות</span>
-                        <h3 class="text-lg md:text-xl font-black text-white mt-1">בחינת קבילות: לוח 8x8 ובעיית החצים</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 border border-amber-300/80">מעבדת חקר יוריסטיקות</span>
+                        <h3 class="text-lg md:text-xl font-black text-stone-900 mt-1">בחינת קבילות: לוח 8x8 ובעיית החצים</h3>
                     </div>
 
-                    <div class="flex items-center gap-2 bg-slate-800/90 p-1.5 rounded-xl border border-slate-700 text-xs">
-                        <button id="sim-2-3-btn-mode-board" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-white shadow">
+                    <div class="flex items-center gap-2 bg-amber-100/70 p-1.5 rounded-xl border border-amber-200/80 text-xs">
+                        <button id="sim-2-3-btn-mode-board" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow">
                             משחק לוח 8x8 (2⁶⁴ מצבים)
                         </button>
-                        <button id="sim-2-3-btn-mode-arrows" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white">
+                        <button id="sim-2-3-btn-mode-arrows" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-700 hover:text-stone-950">
                             בעיית 6 החצים (111000)
                         </button>
                     </div>
@@ -89,16 +82,16 @@ class Sim23HeuristicsLab {
                         <!-- Left: 8x8 Interactive Grid (7 cols) -->
                         <div class="lg:col-span-7 flex flex-col items-center">
                             <!-- Board Wrapper -->
-                            <div class="p-3.5 bg-slate-950 rounded-2xl border border-slate-800 shadow-inner flex flex-col items-center">
-                                <div class="flex justify-between w-full text-[11px] text-slate-400 px-6 mb-1 font-mono">
+                            <div class="p-3.5 bg-amber-50/70 rounded-2xl border border-amber-200/90 shadow-sm flex flex-col items-center">
+                                <div class="flex justify-between w-full text-[11px] text-stone-600 px-6 mb-1 font-mono font-medium">
                                     <span>עמודה 1</span>
                                     <span>עמודות 2-7</span>
                                     <span>עמודה 8 (עלות 8 ללבן)</span>
                                 </div>
-                                <div id="sim-2-3-grid-container" class="grid grid-cols-8 gap-1 p-1 bg-slate-900 rounded-xl border border-slate-700">
+                                <div id="sim-2-3-grid-container" class="grid grid-cols-8 gap-1 p-1.5 bg-[#fefaf0] rounded-xl border border-amber-200/80 shadow-inner">
                                     <!-- 64 cells dynamically rendered -->
                                 </div>
-                                <div class="flex justify-between w-full text-[11px] text-slate-400 px-6 mt-1 font-mono">
+                                <div class="flex justify-between w-full text-[11px] text-stone-600 px-6 mt-1 font-mono font-medium">
                                     <span>שורה 1 (עלות 1 לשחור)</span>
                                     <span>שורה 8 (עלות 8 לשחור)</span>
                                 </div>
@@ -106,13 +99,13 @@ class Sim23HeuristicsLab {
 
                             <!-- Quick Preset Actions -->
                             <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs">
-                                <button id="sim-2-3-btn-counterexample" class="px-3 py-1.5 rounded-xl bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 border border-rose-500/40 font-bold transition-all cursor-pointer">
+                                <button id="sim-2-3-btn-counterexample" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold transition-all shadow-sm cursor-pointer">
                                     🎯 טען דוגמה נגדית (אי מבודד)
                                 </button>
-                                <button id="sim-2-3-btn-minority" class="px-3 py-1.5 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/40 font-bold transition-all cursor-pointer">
+                                <button id="sim-2-3-btn-minority" class="px-3 py-1.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 border border-blue-300 font-bold transition-all shadow-sm cursor-pointer">
                                     ♟️ סמן משבצות מיעוט (הוכחת עומק ≤ 32)
                                 </button>
-                                <button id="sim-2-3-btn-mono-goal" class="px-3 py-1.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/40 font-bold transition-all cursor-pointer">
+                                <button id="sim-2-3-btn-mono-goal" class="px-3 py-1.5 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 border border-emerald-300 font-bold transition-all shadow-sm cursor-pointer">
                                     ✨ פתור ללוח שחור אחיד
                                 </button>
                             </div>
@@ -121,40 +114,40 @@ class Sim23HeuristicsLab {
                         <!-- Right: Pedagogical Metrics & Heuristics Breakdown (5 cols) -->
                         <div class="lg:col-span-5 flex flex-col gap-3">
                             <!-- Live Heuristic Breakdown Card -->
-                            <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
-                                <h4 class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
+                            <div class="p-4 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm">
+                                <h4 class="text-xs font-bold text-stone-800 mb-2 flex items-center justify-between">
                                     <span>חישוב היוריסטיקת השכנות המוצעת:</span>
-                                    <span id="sim-2-3-h-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                                    <span id="sim-2-3-h-badge" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300">
                                         אינה קבילה!
                                     </span>
                                 </h4>
-                                <div class="p-2.5 bg-slate-950 rounded-lg font-mono text-xs text-center border border-slate-800 text-amber-400">
+                                <div class="p-2.5 bg-amber-50/90 rounded-xl font-mono text-xs text-center border border-amber-200/80 text-amber-900 font-bold">
                                     h(n) = Σ (2 - x_ij) עבור x_ij &lt; 2
                                 </div>
                                 <div class="grid grid-cols-2 gap-2 my-2 text-center text-xs">
-                                    <div class="p-2 rounded bg-slate-900 border border-slate-700/60">
-                                        <span class="text-slate-400 text-[10px] block">ציון היוריסטי h(n)</span>
-                                        <span id="sim-2-3-val-h" class="text-base font-black text-amber-400 font-mono">0</span>
+                                    <div class="p-2 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                                        <span class="text-stone-600 text-[10px] block">ציון היוריסטי h(n)</span>
+                                        <span id="sim-2-3-val-h" class="text-base font-black text-amber-800 font-mono">0</span>
                                     </div>
-                                    <div class="p-2 rounded bg-slate-900 border border-slate-700/60">
-                                        <span class="text-slate-400 text-[10px] block">עלות אמיתית משוערת h*(n)</span>
-                                        <span id="sim-2-3-val-hstar" class="text-base font-black text-emerald-400 font-mono">0</span>
+                                    <div class="p-2 rounded-xl bg-amber-50/60 border border-amber-200/70">
+                                        <span class="text-stone-600 text-[10px] block">עלות אמיתית משוערת h*(n)</span>
+                                        <span id="sim-2-3-val-hstar" class="text-base font-black text-emerald-700 font-mono">0</span>
                                     </div>
                                 </div>
-                                <p id="sim-2-3-admissibility-feedback" class="text-[11px] text-slate-300 leading-relaxed">
+                                <p id="sim-2-3-admissibility-feedback" class="text-[11px] text-stone-700 leading-relaxed">
                                     טוען ניתוח קבילות...
                                 </p>
                             </div>
 
                             <!-- Game Rules & Cost Model -->
-                            <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs space-y-2">
-                                <span class="font-bold text-blue-400 block">מודל העלויות בלוח:</span>
-                                <div class="p-2 rounded bg-slate-950 font-mono text-[11px] space-y-1">
-                                    <div>• לבן ← שחור: <b class="text-blue-300">עלות = מספר שורה (i)</b></div>
-                                    <div>• שחור ← לבן: <b class="text-amber-300">עלות = מספר עמודה (j)</b></div>
-                                    <div>• סך עלות מצטברת שהושקעה: <b class="text-emerald-400" id="sim-2-3-spent-cost">0</b></div>
+                            <div class="p-4 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm text-xs space-y-2">
+                                <span class="font-bold text-amber-900 block">מודל העלויות בלוח:</span>
+                                <div class="p-2.5 rounded-xl bg-amber-50/70 font-mono text-[11px] space-y-1 text-stone-800 border border-amber-200/70">
+                                    <div>• לבן ← שחור: <b class="text-blue-700">עלות = מספר שורה (i)</b></div>
+                                    <div>• שחור ← לבן: <b class="text-amber-800">עלות = מספר עמודה (j)</b></div>
+                                    <div>• סך עלות מצטברת שהושקעה: <b class="text-emerald-700 font-bold" id="sim-2-3-spent-cost">0</b></div>
                                 </div>
-                                <div class="p-2 rounded bg-blue-950/40 border border-blue-800/40 text-[11px] text-slate-300 leading-relaxed">
+                                <div class="p-2.5 rounded-xl bg-blue-50/80 border border-blue-200 text-[11px] text-blue-950 leading-relaxed">
                                     <b>מבחן המטרה:</b> כל משבצת חייבת להחזיק לפחות 2 שכנות באותו הצבע שלה (משבצות שאינן עומדות בתנאי מסומנות באדום).
                                 </div>
                             </div>
@@ -164,50 +157,50 @@ class Sim23HeuristicsLab {
 
                 <!-- ARROWS MODE WRAPPER (Hidden by default) -->
                 <div id="sim-2-3-arrows-section" class="my-4 hidden">
-                    <div class="p-6 bg-slate-950 rounded-2xl border border-slate-800 text-center">
-                        <span class="text-xs text-indigo-400 font-mono font-bold block mb-2">בעיית ששת החצים: 111000 ← 101010</span>
-                        <h4 class="text-base font-black text-white mb-4">הפיכת זוגות סמוכים (b=5) מול היוריסטיקת שגיאות</h4>
+                    <div class="p-6 bg-[#fffdfa] rounded-2xl border border-amber-200/90 shadow-sm text-center">
+                        <span class="text-xs text-amber-800 font-mono font-bold block mb-2">בעיית ששת החצים: 111000 ← 101010</span>
+                        <h4 class="text-base font-black text-stone-900 mb-4">הפיכת זוגות סמוכים (b=5) מול היוריסטיקת שגיאות</h4>
 
                         <!-- Arrows Render Strip -->
                         <div class="flex items-center justify-center gap-3 my-6">
-                            <div id="sim-2-3-arrows-display" class="flex gap-2 p-3 bg-slate-900 rounded-2xl border border-slate-700">
+                            <div id="sim-2-3-arrows-display" class="flex gap-2 p-3 bg-amber-50/70 rounded-2xl border border-amber-200/80 shadow-inner">
                                 <!-- 6 arrows -->
                             </div>
                         </div>
 
                         <!-- Target Comparison Strip -->
                         <div class="flex items-center justify-center gap-4 text-xs font-mono mb-6">
-                            <span class="text-slate-400">מצב יעד רצוי:</span>
-                            <span class="text-emerald-400 font-bold tracking-widest text-sm">[ ▶ ◀ ▶ ◀ ▶ ◀ ] (101010)</span>
+                            <span class="text-stone-600 font-semibold">מצב יעד רצוי:</span>
+                            <span class="text-emerald-700 font-bold tracking-widest text-sm">[ ▶ ◀ ▶ ◀ ▶ ◀ ] (101010)</span>
                         </div>
 
                         <!-- 5 Pair Flip Buttons -->
                         <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
-                            <span class="text-xs text-slate-400 font-semibold w-full block mb-1">בחר זוג סמוך להיפוך כיוון (עלות 1):</span>
-                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 text-xs font-mono font-bold transition-all" data-pair="0">הפוך זוג 1-2</button>
-                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 text-xs font-mono font-bold transition-all" data-pair="1">הפוך זוג 2-3</button>
-                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 text-xs font-mono font-bold transition-all" data-pair="2">הפוך זוג 3-4</button>
-                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 text-xs font-mono font-bold transition-all" data-pair="3">הפוך זוג 4-5</button>
-                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 text-xs font-mono font-bold transition-all" data-pair="4">הפוך זוג 5-6</button>
+                            <span class="text-xs text-stone-600 font-semibold w-full block mb-1">בחר זוג סמוך להיפוך כיוון (עלות 1):</span>
+                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-mono font-bold transition-all shadow-sm cursor-pointer" data-pair="0">הפוך זוג 1-2</button>
+                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-mono font-bold transition-all shadow-sm cursor-pointer" data-pair="1">הפוך זוג 2-3</button>
+                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-mono font-bold transition-all shadow-sm cursor-pointer" data-pair="2">הפוך זוג 3-4</button>
+                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-mono font-bold transition-all shadow-sm cursor-pointer" data-pair="3">הפוך זוג 4-5</button>
+                            <button class="sim-2-3-flip-arrow-btn px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 text-xs font-mono font-bold transition-all shadow-sm cursor-pointer" data-pair="4">הפוך זוג 5-6</button>
                         </div>
 
                         <!-- Arrows Insight Box -->
-                        <div class="max-w-xl mx-auto p-3.5 bg-slate-900 rounded-xl border border-slate-800 text-xs text-slate-300 text-right leading-relaxed">
-                            <b class="text-amber-400 block mb-1">למה ספירת חצים שגויים אינה קבילה?</b>
-                            אם יש 2 חצים שגויים הסמוכים זה לזה (למשל במקומות 3-4), היוריסטיקת שגיאות סופרת <span class="font-mono text-rose-400">h = 2</span>.
-                            אבל בפעולה אחת בודדת (היפוך זוג 3-4) שעלותה 1 אנו מתקנים את שניהם יחד! כלומר העלות האמיתית היא <span class="font-mono text-emerald-400">C* = 1</span>.
-                            מכיוון ש-h(n) > C*(n), ההיוריסטיקה מעריכה הערכת יתר ולכן <b>פסולה לחלוטין משימוש ב-A*</b>!
+                        <div class="max-w-xl mx-auto p-3.5 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-stone-800 text-right leading-relaxed">
+                            <b class="text-amber-900 block mb-1">למה ספירת חצים שגויים אינה קבילה?</b>
+                            אם יש 2 חצים שגויים הסמוכים זה לזה (למשל במקומות 3-4), היוריסטיקת שגיאות סופרת <span class="font-mono text-rose-700 font-bold">h = 2</span>.
+                            אבל בפעולה אחת בודדת (היפוך זוג 3-4) שעלותה 1 אנו מתקנים את שניהם יחד! כלומר העלות האמיתית היא <span class="font-mono text-emerald-700 font-bold">C* = 1</span>.
+                            מכיוון ש-h(n) &gt; C*(n), ההיוריסטיקה מעריכה הערכת יתר ולכן <b>פסולה לחלוטין משימוש ב-A*</b>!
                         </div>
                     </div>
                 </div>
 
                 <!-- Footer Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
-                    <button id="sim-2-3-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-amber-200/70">
+                    <button id="sim-2-3-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                         <span>▶</span>
                         <span>הרצה אוטומטית (סיור פדגוגי)</span>
                     </button>
-                    <button id="sim-2-3-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                    <button id="sim-2-3-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold transition-colors cursor-pointer shadow-sm">
                         <span>איפוס לוח ומדדים</span>
                     </button>
                 </div>
@@ -225,16 +218,16 @@ class Sim23HeuristicsLab {
 
         btnBoard?.addEventListener('click', () => {
             this.activeMode = 'board';
-            btnBoard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-white shadow';
-            btnArrows.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white';
+            btnBoard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow';
+            btnArrows.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-700 hover:text-stone-950';
             boardSec?.classList.remove('hidden');
             arrowsSec?.classList.add('hidden');
         });
 
         btnArrows?.addEventListener('click', () => {
             this.activeMode = 'arrows';
-            btnArrows.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-indigo-600 text-white shadow';
-            btnBoard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white';
+            btnArrows.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow';
+            btnBoard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-700 hover:text-stone-950';
             arrowsSec?.classList.remove('hidden');
             boardSec?.classList.add('hidden');
             this.renderArrows();
@@ -287,9 +280,9 @@ class Sim23HeuristicsLab {
                 const isViolating = sameNeighbors < 2;
 
                 const cell = document.createElement('div');
-                cell.className = `w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center font-mono text-[10px] font-bold cursor-pointer transition-all duration-200 select-none ${
-                    val === 1 ? 'bg-slate-900 text-white border border-slate-700' : 'bg-slate-100 text-slate-900 border border-slate-300'
-                } ${isViolating ? 'ring-2 ring-rose-500 ring-offset-1 ring-offset-slate-900' : ''}`;
+                cell.className = `w-7 h-7 sm:w-8 sm:h-8 rounded flex items-center justify-center font-mono text-[10px] font-bold cursor-pointer transition-all duration-200 select-none shadow-sm ${
+                    val === 1 ? 'bg-stone-900 text-amber-200 border border-stone-700' : 'bg-white text-stone-900 border border-amber-200'
+                } ${isViolating ? 'ring-2 ring-rose-500 ring-offset-1 ring-offset-amber-50' : ''}`;
 
                 cell.title = `משבצת (${r+1},${c+1}) | צבע: ${val ? 'שחור' : 'לבן'} | שכנות זהות: ${sameNeighbors}/4 | עלות היפוך: ${val ? c+1 : r+1}`;
                 cell.textContent = sameNeighbors;
@@ -356,24 +349,28 @@ class Sim23HeuristicsLab {
         if (violatingCount === 0) {
             if (valHStar) valHStar.textContent = '0 (הגענו למטרה!)';
             if (badge) {
-                badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
                 badge.textContent = 'מצב מטרה חוקי! ✓';
             }
-            if (feedback) feedback.innerHTML = '<span class="text-emerald-400 font-bold">כל משבצת מחזיקה לפחות 2 שכנות באותו צבע! הושג מצב מטרה חוקי.</span>';
+            if (feedback) feedback.innerHTML = '<span class="text-emerald-700 font-bold">כל משבצת מחזיקה לפחות 2 שכנות באותו צבע! הושג מצב מטרה חוקי.</span>';
         } else {
             // Check counterexample conditions
             if (whiteCount === 1 && this.board[0][3] === 0) {
                 // Isolated white island in row 1
                 if (valHStar) valHStar.textContent = '1 (היפוך בודד בשורה 1)';
                 if (badge) {
-                    badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 animate-pulse';
+                    badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300 animate-pulse';
                     badge.textContent = 'כשל קבילות ודאי! h > h*';
                 }
                 if (feedback) {
-                    feedback.innerHTML = `<span class="text-rose-400 font-bold">הוכחה מתמטית לאי-קבילות:</span> היוריסטיקה מעריכה <span class="font-mono text-amber-400">h = ${hValue}</span>, אך היפוך המשבצת הלבנה לשחורה דורש פעולה אחת בעלות <span class="font-mono text-emerald-400">1</span> בלבד (שורה 1)! מכיוון ש-${hValue} > 1, היוריסטיקה מעריכה הערכת יתר ואינה קבילה.`;
+                    feedback.innerHTML = `<span class="text-rose-700 font-bold">הוכחה מתמטית לאי-קבילות:</span> היוריסטיקה מעריכה <span class="font-mono text-amber-800 font-bold">h = ${hValue}</span>, אך היפוך המשבצת הלבנה לשחורה דורש פעולה אחת בעלות <span class="font-mono text-emerald-700 font-bold">1</span> בלבד (שורה 1)! מכיוון ש-${hValue} > 1, היוריסטיקה מעריכה הערכת יתר ואינה קבילה.`;
                 }
             } else {
                 if (valHStar) valHStar.textContent = `≤ ${Math.min(whiteCount, blackCount)}`;
+                if (badge) {
+                    badge.className = 'px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-100 text-rose-800 border border-rose-300';
+                    badge.textContent = 'אינה קבילה!';
+                }
                 if (feedback) {
                     feedback.innerHTML = `נמצאו ${violatingCount} משבצות ללא 2 שכנות זהות. לבנות: ${whiteCount}, שחורות: ${blackCount}. משבצות המיעוט (${Math.min(whiteCount, blackCount)}) מבטיחות הגעה למטרה בעומק של לכל היותר 32 היפוכים!`;
                 }
@@ -411,13 +408,13 @@ class Sim23HeuristicsLab {
             const r = Math.floor(idx / 8);
             const c = idx % 8;
             if (this.board[r][c] === minorityVal) {
-                cell.classList.add('scale-110', 'bg-amber-400', 'text-slate-950', 'z-10');
+                cell.classList.add('scale-110', 'bg-amber-400', 'text-stone-950', 'ring-2', 'ring-amber-600', 'z-10');
             }
         });
 
         const feedback = document.getElementById('sim-2-3-admissibility-feedback');
         if (feedback) {
-            feedback.innerHTML = `<span class="text-amber-300 font-bold">סומנו ${minorityCount} משבצות מיעוט (צהוב):</span> היפוך כל המשבצות המסומנות ייקח לכל היותר ${minorityCount} צעדים ויביא את הלוח כולו לצבע אחיד (מצב מטרה מובטח בעומק ≤ 32)!`;
+            feedback.innerHTML = `<span class="text-amber-800 font-bold">סומנו ${minorityCount} משבצות מיעוט (צהוב):</span> היפוך כל המשבצות המסומנות ייקח לכל היותר ${minorityCount} צעדים ויביא את הלוח כולו לצבע אחיד (מצב מטרה מובטח בעומק ≤ 32)!`;
         }
     }
 
@@ -433,7 +430,7 @@ class Sim23HeuristicsLab {
             const isMatch = (dir === this.arrowsTarget[idx]);
             const el = document.createElement('div');
             el.className = `w-10 h-12 rounded-xl flex items-center justify-center text-xl font-bold border transition-all ${
-                isMatch ? 'bg-emerald-950/70 border-emerald-500 text-emerald-300 shadow-sm' : 'bg-rose-950/70 border-rose-500 text-rose-300 animate-pulse'
+                isMatch ? 'bg-emerald-100 border-emerald-400 text-emerald-800 shadow-sm' : 'bg-rose-100 border-rose-400 text-rose-800 animate-pulse shadow-sm'
             }`;
             el.textContent = dir === 1 ? '▶' : '◀';
             el.title = `חץ ${idx + 1}: ${dir === 1 ? 'ימינה (1)' : 'שמאלה (0)'} | יעד: ${this.arrowsTarget[idx] === 1 ? 'ימינה' : 'שמאלה'}`;

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 4: חיפוש יריבותי ו-CSP
  * סימולציה 4.1: מעבדת עצי משחק ותרגול מתקדם של גיזום אלפא-בטא
  * -------------------------------------------------------------
@@ -45,9 +45,9 @@ window.initSim4_1 = function (containerId) {
     let playbackSpeed = 900; // ms
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
                     <h3 class="text-xl font-black text-white flex items-center gap-2">
                         <span class="text-2xl">✂️</span> מעבדת גיזום אלפא-בטא ותרגול עצי משחק
@@ -77,7 +77,7 @@ window.initSim4_1 = function (containerId) {
                         תרגיל ג' (סימנים מתחלפים)
                     </button>
                 </div>
-                <div id="sim41-preset-desc" class="text-xs text-sky-300 bg-slate-900/60 p-3 rounded-xl border border-slate-700/40">
+                <div id="sim41-preset-desc" class="text-xs text-sky-300 bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
                     טוען תיאור...
                 </div>
             </div>
@@ -103,7 +103,7 @@ window.initSim4_1 = function (containerId) {
             </div>
 
             <!-- SVG Tree Visualizer Display Area -->
-            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 overflow-x-auto relative">
+            <div class="bg-white p-4 rounded-2xl border border-slate-800 overflow-x-auto relative">
                 <div class="min-w-[780px] h-[360px] relative">
                     <svg id="sim41-svg" class="w-full h-full block select-none"></svg>
                 </div>
@@ -129,7 +129,7 @@ window.initSim4_1 = function (containerId) {
                     </button>
                 </div>
 
-                <div class="flex items-center gap-3 text-xs text-slate-400">
+                <div class="flex items-center gap-3 text-xs text-stone-600 font-medium">
                     <span>מהירות:</span>
                     <button id="sim41-speed-slow" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700">איטי</button>
                     <button id="sim41-speed-norm" class="px-2 py-1 rounded bg-blue-600 text-white font-bold">רגיל</button>
@@ -692,7 +692,7 @@ window.initSim4_1 = function (containerId) {
         playIcon.textContent = "⏸";
         playText.textContent = "השהה";
         statusPill.textContent = "פועל...";
-        statusPill.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        statusPill.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 font-bold";
 
         playTimer = setInterval(() => {
             stepForward();

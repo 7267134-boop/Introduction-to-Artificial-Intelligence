@@ -1,4 +1,4 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 2: חיפוש מיודע, עקביות וחיפוש מקומי
  * סימולציה 2.2: מפענח המבנים הבינאריים, עץ המספרים וחיפוש דו-כיווני
@@ -80,18 +80,18 @@ class Sim22BinaryTreeLab {
 
     renderUI() {
         this.container.innerHTML = `
-            <div class="p-4 md:p-6 rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800" dir="rtl">
+            <div class="p-4 md:p-6 rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 shadow-2xl border-2 border-stone-700/80" dir="rtl">
                 <!-- Header & Algorithm Selector -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-200/80">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">מעבדת טופולוגיה ורפורמולציה</span>
-                        <h3 class="text-lg md:text-xl font-black text-white mt-1">עץ המספרים האינסופי: k → 2k, 2k+1</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300/80 font-bold">מעבדת טופולוגיה ורפורמולציה</span>
+                        <h3 class="text-lg md:text-xl font-black text-stone-900 mt-1">עץ המספרים האינסופי: k → 2k, 2k+1</h3>
                     </div>
 
                     <!-- Target selector -->
-                    <div class="flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700 text-xs">
-                        <span class="text-slate-400 font-semibold">מצב מטרה (Goal):</span>
-                        <select id="sim-2-2-target-select" class="bg-slate-950 text-white font-mono font-bold px-2.5 py-1 rounded border border-slate-700 cursor-pointer">
+                    <div class="flex items-center gap-2 bg-white/85 px-3 py-1.5 rounded-xl border border-amber-200/80 text-xs shadow-xs">
+                        <span class="text-stone-700 font-bold">מצב מטרה (Goal):</span>
+                        <select id="sim-2-2-target-select" class="bg-amber-50 text-stone-900 font-mono font-bold px-2.5 py-1 rounded border border-amber-300/80 cursor-pointer">
                             <option value="11" selected>11 (קלאסי)</option>
                             <option value="6">6</option>
                             <option value="9">9</option>
@@ -103,20 +103,20 @@ class Sim22BinaryTreeLab {
                 </div>
 
                 <!-- Algorithm Switcher Tabs -->
-                <div class="flex flex-wrap items-center gap-1.5 my-3 p-1.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-bold">
-                    <button id="sim-2-2-btn-algo-bfs" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all bg-blue-600 text-white shadow">
+                <div class="flex flex-wrap items-center gap-1.5 my-3 p-1.5 rounded-xl bg-white/80 border border-amber-200/80 text-xs font-bold shadow-xs">
+                    <button id="sim-2-2-btn-algo-bfs" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-stone-900 shadow-xs">
                         BFS (לרוחב)
                     </button>
-                    <button id="sim-2-2-btn-algo-dls" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                    <button id="sim-2-2-btn-algo-dls" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-stone-600 hover:text-amber-900">
                         DLS (עומק 3)
                     </button>
-                    <button id="sim-2-2-btn-algo-ids" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                    <button id="sim-2-2-btn-algo-ids" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-stone-600 hover:text-amber-900">
                         IDS (העמקה)
                     </button>
-                    <button id="sim-2-2-btn-algo-bidi" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                    <button id="sim-2-2-btn-algo-bidi" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-stone-600 hover:text-amber-900">
                         דו-כיווני (b=1) 🚀
                     </button>
-                    <button id="sim-2-2-btn-algo-bin" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                    <button id="sim-2-2-btn-algo-bin" class="sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-stone-600 hover:text-amber-900">
                         רפורמולציה בינארית 💡
                     </button>
                 </div>
@@ -125,17 +125,17 @@ class Sim22BinaryTreeLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4">
                     <!-- Tree Canvas -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="relative rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800 min-h-[330px] flex items-center justify-center">
+                        <div class="relative rounded-2xl overflow-hidden bg-[#fffefb] border border-amber-200/80 min-h-[330px] shadow-inner flex items-center justify-center">
                             <canvas id="sim-2-2-canvas" width="650" height="330" class="w-full h-auto block"></canvas>
                         </div>
                         <!-- Live Binary Decoder Strip -->
-                        <div id="sim-2-2-binary-strip" class="mt-2.5 p-3 rounded-xl bg-gradient-to-r from-blue-950/70 to-indigo-950/70 border border-blue-500/30 text-xs flex items-center justify-between">
+                        <div id="sim-2-2-binary-strip" class="mt-2.5 p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs flex items-center justify-between shadow-xs">
                             <div class="flex items-center gap-2">
                                 <span class="text-base">🔢</span>
-                                <span class="text-slate-300 font-semibold">ייצוג בינארי ישיר:</span>
-                                <span id="sim-2-2-binary-display" class="font-mono font-extrabold text-blue-400 text-sm">11₁₀ = 1011₂</span>
+                                <span class="text-stone-700 font-semibold">ייצוג בינארי ישיר:</span>
+                                <span id="sim-2-2-binary-display" class="font-mono font-extrabold text-amber-900 font-bold text-sm">11₁₀ = 1011₂</span>
                             </div>
-                            <div id="sim-2-2-binary-route" class="font-mono text-emerald-400 font-bold">
+                            <div id="sim-2-2-binary-route" class="font-mono text-emerald-800 font-bold">
                                 '011' → [שמאל, ימין, ימין]
                             </div>
                         </div>
@@ -145,62 +145,62 @@ class Sim22BinaryTreeLab {
                     <div class="lg:col-span-5 flex flex-col gap-3">
                         <!-- Metrics & Counters Card -->
                         <div class="grid grid-cols-3 gap-2 text-center text-xs">
-                            <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-slate-400 text-[10px] block">צמתים שפותחו</span>
-                                <span id="sim-2-2-stat-nodes" class="text-lg font-black text-blue-400 font-mono">1</span>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
+                                <span class="text-stone-600 text-[10px] block font-medium">צמתים שפותחו</span>
+                                <span id="sim-2-2-stat-nodes" class="text-lg font-black text-amber-900 font-mono">1</span>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-slate-400 text-[10px] block">גורם הסתעפות</span>
-                                <span id="sim-2-2-stat-branch" class="text-lg font-black text-amber-400 font-mono">b = 2</span>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
+                                <span class="text-stone-600 text-[10px] block font-medium">גורם הסתעפות</span>
+                                <span id="sim-2-2-stat-branch" class="text-lg font-black text-amber-800 font-mono">b = 2</span>
                             </div>
-                            <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-slate-400 text-[10px] block">סיבוכיות מקום</span>
-                                <span id="sim-2-2-stat-space" class="text-lg font-black text-emerald-400 font-mono">O(bᵈ)</span>
+                            <div class="p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
+                                <span class="text-stone-600 text-[10px] block font-medium">סיבוכיות מקום</span>
+                                <span id="sim-2-2-stat-space" class="text-lg font-black text-emerald-800 font-mono">O(bᵈ)</span>
                             </div>
                         </div>
 
                         <!-- Current Order Box -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                            <span class="text-slate-400 text-xs font-semibold block mb-1">סדר ביקור הצמתים (Order of Visit):</span>
-                            <div id="sim-2-2-order-box" class="p-2 rounded-lg bg-slate-950 font-mono text-xs text-blue-300 min-h-[38px] flex flex-wrap gap-1 items-center">
+                        <div class="p-3.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
+                            <span class="text-stone-700 text-xs font-semibold block mb-1">סדר ביקור הצמתים (Order of Visit):</span>
+                            <div id="sim-2-2-order-box" class="p-2 rounded-lg bg-amber-50/80 border border-amber-200/70 font-mono text-xs text-stone-900 min-h-[38px] flex flex-wrap gap-1 items-center">
                                 1
                             </div>
                         </div>
 
                         <!-- Pedagogical Insight Box -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs flex-1 flex flex-col justify-between">
                             <div>
-                                <h4 class="text-xs font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                                <h4 class="text-xs font-bold text-stone-900 mb-1.5 flex items-center gap-1.5">
                                     <span>💡</span>
                                     <span id="sim-2-2-insight-title">ניתוח פדגוגי מעמיק</span>
                                 </h4>
-                                <p id="sim-2-2-insight-text" class="text-xs text-slate-300 leading-relaxed">
+                                <p id="sim-2-2-insight-text" class="text-xs text-stone-700 leading-relaxed">
                                     טוען ניתוח...
                                 </p>
                             </div>
-                            <div class="mt-2 pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
+                            <div class="mt-2 pt-2 border-t border-amber-200/70 flex items-center justify-between text-[11px] text-stone-600">
                                 <span id="sim-2-2-step-info">איטרציה 1</span>
-                                <span id="sim-2-2-mode-badge" class="font-bold text-blue-400">Breadth-First Search</span>
+                                <span id="sim-2-2-mode-badge" class="font-bold text-amber-900">Breadth-First Search</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Controls Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-amber-200/80">
                     <div class="flex items-center gap-2">
-                        <button id="sim-2-2-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                        <button id="sim-2-2-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                             <span>▶</span>
                             <span>הרצה אוטומטית (Auto Run)</span>
                         </button>
-                        <button id="sim-2-2-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer" disabled>
+                        <button id="sim-2-2-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 transition-colors cursor-pointer" disabled>
                             <span>צעד אחורה</span>
                         </button>
-                        <button id="sim-2-2-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/40 transition-colors cursor-pointer">
+                        <button id="sim-2-2-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold transition-colors cursor-pointer shadow-xs">
                             <span>צעד הבא</span>
                         </button>
                     </div>
-                    <button id="sim-2-2-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                    <button id="sim-2-2-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold transition-colors cursor-pointer shadow-xs">
                         <span>איפוס (Reset)</span>
                     </button>
                 </div>
@@ -235,11 +235,11 @@ class Sim22BinaryTreeLab {
         const setTab = (activeBtn, algo) => {
             tabBtns.forEach(b => {
                 if (b) {
-                    b.className = 'sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white';
+                    b.className = 'sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all text-stone-600 hover:text-amber-900';
                 }
             });
             if (activeBtn) {
-                activeBtn.className = 'sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all bg-blue-600 text-white shadow font-bold';
+                activeBtn.className = 'sim-2-2-tab-btn px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-stone-900 shadow-xs font-bold';
             }
             this.currentAlgorithm = algo;
             this.stopAutoRun();
@@ -373,7 +373,8 @@ class Sim22BinaryTreeLab {
     drawTree() {
         if (!this.ctx || !this.canvas) return;
         const ctx = this.ctx;
-        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        ctx.fillStyle = '#fffefb';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
         const current = this.traceSteps[this.currentStep] || this.traceSteps[0];
         const visited = current.visitedSoFar || [];
@@ -390,11 +391,11 @@ class Sim22BinaryTreeLab {
                 ctx.lineTo(node.x, node.y);
 
                 if (isTraversed) {
-                    ctx.strokeStyle = '#38bdf8';
-                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = '#ea580c';
+                    ctx.lineWidth = 3.5;
                 } else {
-                    ctx.strokeStyle = '#334155';
-                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = '#d97706';
+                    ctx.lineWidth = 1.8;
                 }
                 ctx.stroke();
 
@@ -404,7 +405,7 @@ class Sim22BinaryTreeLab {
                     const midY = (parent.y + node.y) / 2;
                     const isLeft = (node.val % 2 === 0);
 
-                    ctx.fillStyle = isTraversed ? '#38bdf8' : '#64748b';
+                    ctx.fillStyle = isTraversed ? '#c2410c' : '#78350f';
                     ctx.font = 'bold 10px monospace';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
@@ -424,7 +425,7 @@ class Sim22BinaryTreeLab {
             if (isCurrent) {
                 ctx.beginPath();
                 ctx.arc(node.x, node.y, radius + 7, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(56, 189, 248, 0.3)';
+                ctx.fillStyle = 'rgba(234, 88, 12, 0.25)';
                 ctx.fill();
             }
 
@@ -432,20 +433,20 @@ class Sim22BinaryTreeLab {
             ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
 
             if (isTarget) {
-                ctx.fillStyle = isCurrent ? '#059669' : '#064e3b';
-                ctx.strokeStyle = '#10b981';
+                ctx.fillStyle = isCurrent ? '#fef3c7' : '#ecfdf5';
+                ctx.strokeStyle = '#059669';
                 ctx.lineWidth = 3;
             } else if (isCurrent) {
-                ctx.fillStyle = '#2563eb';
-                ctx.strokeStyle = '#60a5fa';
+                ctx.fillStyle = '#fed7aa';
+                ctx.strokeStyle = '#ea580c';
                 ctx.lineWidth = 2.5;
             } else if (isVisited) {
-                ctx.fillStyle = '#1e3a8a';
-                ctx.strokeStyle = '#38bdf8';
+                ctx.fillStyle = '#fef08a';
+                ctx.strokeStyle = '#ca8a04';
                 ctx.lineWidth = 2;
             } else {
-                ctx.fillStyle = '#0f172a';
-                ctx.strokeStyle = '#334155';
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#fcd34d';
                 ctx.lineWidth = 1.5;
             }
 
@@ -453,7 +454,7 @@ class Sim22BinaryTreeLab {
             ctx.stroke();
 
             // Node Value Text
-            ctx.fillStyle = isTarget ? '#a7f3d0' : (isVisited ? '#ffffff' : '#94a3b8');
+            ctx.fillStyle = '#1c1917';
             ctx.font = 'bold 12px monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_11_4.js
  * מזמרת הגיזום ופרמטר ה-Alpha (The Alpha Pruner)
  * פרק 11 - למידה מונחית ועצי החלטה | מבוא לבינה מלאכותית 20551
@@ -76,18 +76,18 @@ class AlphaPrunerLab {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900/95 p-6 rounded-3xl border border-rose-500/30 text-white font-sans shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-400 text-xl font-black">✂️</span>
                         <div>
-                            <h3 class="text-lg md:text-xl font-black text-white">מזמרת הגיזום ופרמטר ה-Alpha</h3>
-                            <p class="text-xs text-slate-400">חקר Cost-Complexity Pruning $R_\\alpha(T) = R(T) + \\alpha |\\tilde{T}|$ ומאזן Bias-Variance</p>
+                            <h3 class="text-lg md:text-xl font-black text-stone-900">מזמרת הגיזום ופרמטר ה-Alpha</h3>
+                            <p class="text-xs text-stone-600">חקר Cost-Complexity Pruning $R_\\alpha(T) = R(T) + \\alpha |\\tilde{T}|$ ומאזן Bias-Variance</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-400 font-mono">נוסחת העלות:</span>
+                        <span class="text-xs text-stone-600 font-mono">נוסחת העלות:</span>
                         <span class="px-2.5 py-1 rounded-full text-xs font-black bg-purple-500/20 text-purple-300 border border-purple-500/30 font-mono">
                             R_α(T) = R(T) + α|T|
                         </span>
@@ -98,10 +98,10 @@ class AlphaPrunerLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Left: Interactive Tree & Boundary Canvas (7 cols) -->
                     <div class="lg:col-span-7 space-y-3">
-                        <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-inner flex flex-col items-center p-3">
+                        <div class="relative bg-amber-50/80 rounded-2xl border border-amber-200/80 overflow-hidden shadow-inner flex flex-col items-center p-3">
                             <canvas id="prune-canvas" width="560" height="380" class="block max-w-full h-auto"></canvas>
                         </div>
-                        <div class="flex justify-between text-[11px] text-slate-400 px-1 font-mono">
+                        <div class="flex justify-between text-[11px] text-stone-600 px-1 font-mono">
                             <span>צד שמאל: מבנה העץ המגודל</span>
                             <span>צד ימין: מפת גבולות החלטה (2D)</span>
                         </div>
@@ -110,9 +110,9 @@ class AlphaPrunerLab {
                     <!-- Right: Controls, Metrics & Bias-Variance Curves (5 cols) -->
                     <div class="lg:col-span-5 space-y-4">
                         <!-- Alpha Slider Control -->
-                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-3">
+                        <div class="p-4 rounded-2xl bg-stone-100/60 border border-amber-200/80 space-y-3">
                             <div class="flex items-center justify-between">
-                                <label class="text-xs font-bold text-slate-300">פרמטר עונש מורכבות (α - Penalty):</label>
+                                <label class="text-xs font-bold text-stone-700">פרמטר עונש מורכבות (α - Penalty):</label>
                                 <span id="prune-alpha-val" class="text-sm font-black text-rose-400 font-mono">α = 0.000</span>
                             </div>
                             <input id="slider-alpha" type="range" min="0" max="4" value="0" step="1" class="w-full accent-rose-500 cursor-pointer">
@@ -125,42 +125,42 @@ class AlphaPrunerLab {
 
                         <!-- Metrics Scoreboard -->
                         <div class="grid grid-cols-3 gap-2.5 text-center">
-                            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-[10px] text-slate-400 block font-bold">מספר עלים (|T|)</span>
+                            <div class="p-3 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                <span class="text-[10px] text-stone-600 block font-bold">מספר עלים (|T|)</span>
                                 <span id="metric-leaves" class="text-lg font-black text-purple-400 font-mono">14</span>
                             </div>
-                            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-[10px] text-slate-400 block font-bold">שגיאת אימון</span>
+                            <div class="p-3 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                <span class="text-[10px] text-stone-600 block font-bold">שגיאת אימון</span>
                                 <span id="metric-train" class="text-lg font-black text-emerald-400 font-mono">0.0%</span>
                             </div>
-                            <div class="p-3 rounded-xl bg-slate-800/80 border border-slate-700">
-                                <span class="text-[10px] text-slate-400 block font-bold">שגיאת מבחן</span>
+                            <div class="p-3 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                <span class="text-[10px] text-stone-600 block font-bold">שגיאת מבחן</span>
                                 <span id="metric-test" class="text-lg font-black text-rose-400 font-mono">32.0%</span>
                             </div>
                         </div>
 
                         <!-- Status & Explanation Card -->
-                        <div class="p-4 rounded-2xl bg-slate-800/70 border border-slate-700 space-y-2">
+                        <div class="p-4 rounded-2xl bg-stone-100/70 border border-amber-200/80 space-y-2">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full" id="prune-status-dot" style="background-color: #ec4899;"></span>
                                 <span id="prune-status-title" class="text-xs font-black text-rose-300">
                                     התאמת-יתר קיצונית (Severe Overfitting)
                                 </span>
                             </div>
-                            <p id="prune-status-desc" class="text-xs text-slate-300 leading-relaxed">
+                            <p id="prune-status-desc" class="text-xs text-stone-700 leading-relaxed">
                                 העץ מכיל 14 עלים ומפצל עד לרמת הדוגמה הבודדת. שגיאת אימון 0% אך שגיאת מבחן 32% עקב שינון רעשים!
                             </p>
                         </div>
 
                         <!-- Quick Stage Preset Buttons -->
                         <div class="grid grid-cols-3 gap-2">
-                            <button id="btn-stage-full" class="py-2 px-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-all cursor-pointer">
+                            <button id="btn-stage-full" class="py-2 px-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-slate-700 border border-amber-200/80 text-stone-700 transition-all cursor-pointer">
                                 עץ מלא (α=0)
                             </button>
                             <button id="btn-stage-optimal" class="py-2 px-2 rounded-xl text-xs font-black bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/50 text-emerald-300 shadow-md transition-all cursor-pointer">
                                 נקודת זהב ⭐
                             </button>
-                            <button id="btn-stage-stump" class="py-2 px-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-all cursor-pointer">
+                            <button id="btn-stage-stump" class="py-2 px-2 rounded-xl text-xs font-bold bg-stone-100 hover:bg-slate-700 border border-amber-200/80 text-stone-700 transition-all cursor-pointer">
                                 גזום לשורש
                             </button>
                         </div>
@@ -258,7 +258,7 @@ class AlphaPrunerLab {
         const rx = paneW * 0.5;
         const ry = 40;
 
-        ctx.fillStyle = '#1e293b';
+        ctx.fillStyle = '#fffefb';
         ctx.strokeStyle = '#60a5fa';
         ctx.lineWidth = 2;
         ctx.beginPath();
@@ -293,7 +293,7 @@ class AlphaPrunerLab {
 
         // Draw L1 nodes
         [l1x1, l1x2].forEach((x, i) => {
-            ctx.fillStyle = '#1e293b';
+            ctx.fillStyle = '#fffefb';
             ctx.strokeStyle = stage.treeLevel >= 2 ? '#a78bfa' : '#10b981';
             ctx.beginPath();
             ctx.arc(x, l1y, 12, 0, Math.PI * 2);
@@ -379,7 +379,7 @@ class AlphaPrunerLab {
         ctx.fillText('גבול ההחלטה (Decision Boundaries)', mx + mw / 2, oy + 22);
 
         // Map box
-        ctx.fillStyle = '#020617';
+        ctx.fillStyle = '#fffefb';
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.5;
         ctx.fillRect(mx, my, mw, mh);

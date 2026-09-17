@@ -1,4 +1,4 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 1: יסודות הבינה המלאכותית
  * סימולציה 1.3: מעבדת פריסת מרחב מצבים לעץ חיפוש ומניעת התפוצצות אינסופית
@@ -52,13 +52,13 @@ class Sim13StateToTreeLab {
 
     renderHTML() {
         return `
-            <div class="sim-wrapper bg-slate-900/95 text-slate-200 rounded-3xl p-5 md:p-7 border border-slate-800 shadow-xl overflow-hidden" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl overflow-hidden" dir="rtl">
                 <!-- Top Toolbar & Modes -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-amber-200/80">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h4 class="text-lg md:text-xl font-black text-white">סימולטור 1.3: פריסת מרחב מצבים לעץ חיפוש (Graph vs Tree)</h4>
+                            <h4 class="text-lg md:text-xl font-black text-stone-900">סימולטור 1.3: פריסת מרחב מצבים לעץ חיפוש (Graph vs Tree)</h4>
                             <span class="text-[10px] bg-indigo-950 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-750">State vs Node Engine</span>
                         </div>
                         <p class="text-xs text-slate-400">צפו כיצד גרף סופי בן 5 מצבים מייצר עץ אינסופי (Tree Search) וכיצד רשימת סגורים (Graph Search) מונעת אסון זיכרון.</p>
@@ -82,7 +82,7 @@ class Sim13StateToTreeLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
                     <!-- Left: Search Tree Canvas (7 Cols) -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4 shadow-inner flex-1 flex flex-col">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4 shadow-inner flex-1 flex flex-col">
                             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                                 <span>עץ החיפוש הנוצר On-The-Fly (Search Tree)</span>
                                 <span class="text-sky-300 font-bold">לחצו על צומת בעץ לפירוק הנתונים שלו 🔍</span>
@@ -98,10 +98,10 @@ class Sim13StateToTreeLab {
                                 <div>
                                     <span class="text-slate-300 block mb-1 font-bold">סוג אלגוריתם החיפוש:</span>
                                     <div class="grid grid-cols-2 gap-2">
-                                        <button id="sim13-btn-treesearch" class="p-2 rounded-lg bg-sky-600 text-white font-bold text-center text-xs transition-all border border-sky-400">
+                                        <button id="sim13-btn-treesearch" class="p-2 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-center text-xs transition-all shadow-xs">
                                             חיפוש עץ (ללא זיכרון)
                                         </button>
-                                        <button id="sim13-btn-graphsearch" class="p-2 rounded-lg bg-slate-900/80 text-slate-300 font-bold text-center text-xs transition-all border border-slate-700 hover:border-slate-600">
+                                        <button id="sim13-btn-graphsearch" class="p-2 rounded-lg bg-white/90 text-stone-700 font-bold text-center text-xs transition-all border border-amber-200/80 hover:bg-amber-50">
                                             חיפוש גרף (Closed Set)
                                         </button>
                                     </div>
@@ -121,7 +121,7 @@ class Sim13StateToTreeLab {
                     <!-- Right: Physical Graph & Node Data Structure Inspector (5 Cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <!-- Physical State Graph Card -->
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4">
                             <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                                 <span class="flex items-center gap-1.5">
                                     <span>🗺</span>
@@ -131,7 +131,7 @@ class Sim13StateToTreeLab {
                             </h5>
                             
                             <!-- Mini Map of the State Space Graph -->
-                            <div class="p-3 bg-slate-900/80 rounded-xl border border-slate-750 flex items-center justify-around text-xs font-mono font-bold">
+                            <div class="p-3 bg-white/85 rounded-xl border border-amber-200/80 flex items-center justify-around text-xs font-mono font-bold shadow-xs">
                                 <div class="px-3 py-2 rounded-xl bg-sky-950/60 border border-sky-600/60 text-sky-200">S (Start)</div>
                                 <span class="text-slate-500">⟶</span>
                                 <div class="px-3 py-2 rounded-xl bg-purple-950/60 border border-purple-600/60 text-purple-200">A</div>
@@ -143,29 +143,29 @@ class Sim13StateToTreeLab {
                         </div>
 
                         <!-- Data Structure Inspector (The Core Difference: State vs Node) -->
-                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 flex-1">
-                            <h5 class="text-xs font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 flex-1 shadow-xs">
+                            <h5 class="text-xs font-bold text-amber-950 font-bold mb-2 flex items-center gap-1.5">
                                 <span>📋</span>
                                 <span>מפרק נתוני צומת (Node Data Structure Inspector):</span>
                             </h5>
-                            <div id="sim13-node-inspector" class="bg-slate-950 p-3 rounded-xl border border-slate-800 font-mono text-xs space-y-2">
-                                <div class="flex justify-between border-b border-slate-800/80 pb-1">
+                            <div id="sim13-node-inspector" class="bg-amber-50/90 p-3 rounded-xl border border-amber-200/80 font-mono text-xs space-y-2 text-stone-900 shadow-xs">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span class="text-slate-400">מזהה צומת בעץ (Node ID):</span>
                                     <span id="sim13-insp-id" class="text-white font-bold">#0 (שורש)</span>
                                 </div>
-                                <div class="flex justify-between border-b border-slate-800/80 pb-1">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span class="text-slate-400">מצב פיזי (State):</span>
-                                    <span id="sim13-insp-state" class="text-cyan-400 font-bold">S</span>
+                                    <span id="sim13-insp-state" class="text-amber-900 font-black">S</span>
                                 </div>
-                                <div class="flex justify-between border-b border-slate-800/80 pb-1">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span class="text-slate-400">מצביע לאב (Parent Pointer):</span>
                                     <span id="sim13-insp-parent" class="text-slate-500">null (שורש העץ)</span>
                                 </div>
-                                <div class="flex justify-between border-b border-slate-800/80 pb-1">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span class="text-slate-400">פעולה שהובילה אליו (Action):</span>
                                     <span id="sim13-insp-action" class="text-amber-400">Initial State</span>
                                 </div>
-                                <div class="flex justify-between border-b border-slate-800/80 pb-1">
+                                <div class="flex justify-between border-b border-amber-200/80 pb-1">
                                     <span class="text-slate-400">עלות מסלול מצטברת ($g$):</span>
                                     <span id="sim13-insp-cost" class="text-emerald-400 font-bold">0</span>
                                 </div>
@@ -184,22 +184,22 @@ class Sim13StateToTreeLab {
                 </div>
 
                 <!-- Bottom Telemetry Bar -->
-                <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-slate-400">
+                <div class="mt-5 pt-4 border-t border-amber-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-stone-600">
                     <div>
                         <span>צמתים שנוצרו (Generated):</span>
-                        <b id="sim13-stat-gen" class="text-cyan-400 block text-base font-black">1</b>
+                        <b id="sim13-stat-gen" class="text-amber-900 block text-base font-black">1</b>
                     </div>
                     <div>
                         <span>צמתים שהורחבו (Expanded):</span>
-                        <b id="sim13-stat-exp" class="text-blue-400 block text-base font-black">0</b>
+                        <b id="sim13-stat-exp" class="text-amber-800 block text-base font-black">0</b>
                     </div>
                     <div>
                         <span>צמתים ברשימת סגורים (Closed):</span>
-                        <b id="sim13-stat-closed" class="text-purple-400 block text-base font-black">0</b>
+                        <b id="sim13-stat-closed" class="text-purple-900 block text-base font-black">0</b>
                     </div>
                     <div>
                         <span>גודל חזית החיפוש (Fringe):</span>
-                        <b id="sim13-stat-fringe" class="text-amber-400 block text-base font-black">1</b>
+                        <b id="sim13-stat-fringe" class="text-orange-800 block text-base font-black">1</b>
                     </div>
                 </div>
             </div>
@@ -223,7 +223,7 @@ class Sim13StateToTreeLab {
             btnTree.addEventListener('click', () => {
                 this.setMode('tree-search');
                 btnTree.className = 'p-2 rounded-lg bg-cyan-600 text-white font-bold text-center text-xs transition-all border border-cyan-400';
-                btnGraph.className = 'p-2 rounded-lg bg-slate-950 text-slate-400 font-bold text-center text-xs transition-all border border-slate-800 hover:border-slate-700';
+                btnGraph.className = 'p-2 rounded-lg bg-white/85 text-stone-600 font-bold text-center text-xs transition-all border border-amber-200/80 hover:bg-amber-50';
             });
         }
 
@@ -231,7 +231,7 @@ class Sim13StateToTreeLab {
             btnGraph.addEventListener('click', () => {
                 this.setMode('graph-search');
                 btnGraph.className = 'p-2 rounded-lg bg-purple-600 text-white font-bold text-center text-xs transition-all border border-purple-400';
-                btnTree.className = 'p-2 rounded-lg bg-slate-950 text-slate-400 font-bold text-center text-xs transition-all border border-slate-800 hover:border-slate-700';
+                btnTree.className = 'p-2 rounded-lg bg-white/85 text-stone-600 font-bold text-center text-xs transition-all border border-amber-200/80 hover:bg-amber-50';
             });
         }
 
@@ -400,7 +400,7 @@ class Sim13StateToTreeLab {
         clearInterval(this.animationTimer);
         const btn = document.getElementById('sim13-btn-autorun');
         if (btn) {
-            btn.className = 'px-3.5 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5';
+            btn.className = 'px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5';
             btn.innerHTML = '<span>▶ הרצה אוטומטית (Auto Run)</span>';
         }
     }
@@ -446,7 +446,7 @@ class Sim13StateToTreeLab {
         const h = canvas.height;
 
         // Soft dark-slate background fill
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fffefb';
         ctx.fillRect(0, 0, w, h);
 
         // Compute level coordinates for tree
@@ -482,7 +482,7 @@ class Sim13StateToTreeLab {
                     ctx.beginPath();
                     ctx.moveTo(parent.x, parent.y);
                     ctx.lineTo(node.x, node.y);
-                    ctx.strokeStyle = node.pruned ? 'rgba(251, 113, 133, 0.4)' : 'rgba(148, 163, 184, 0.35)';
+                    ctx.strokeStyle = node.pruned ? '#f43f5e' : '#d97706';
                     ctx.setLineDash(node.pruned ? [3, 3] : []);
                     ctx.stroke();
                     ctx.setLineDash([]);
@@ -502,18 +502,18 @@ class Sim13StateToTreeLab {
             ctx.arc(node.x, node.y, 14, 0, Math.PI * 2);
 
             if (node.pruned) {
-                ctx.fillStyle = '#3f1b24'; // soft muted rose
-                ctx.strokeStyle = '#fb7185';
+                ctx.fillStyle = '#fee2e2';
+                ctx.strokeStyle = '#e11d48';
             } else if (isGoal) {
-                ctx.fillStyle = '#064e3b'; // soft emerald
-                ctx.strokeStyle = '#6ee7b7';
+                ctx.fillStyle = '#d1fae5';
+                ctx.strokeStyle = '#059669';
                 ctx.shadowColor = 'rgba(110, 231, 183, 0.4)';
                 ctx.shadowBlur = 8;
             } else if (node.expanded) {
-                ctx.fillStyle = '#1e293b'; // soft slate
-                ctx.strokeStyle = '#818cf8'; // soft lavender
+                ctx.fillStyle = '#fef3c7';
+                ctx.strokeStyle = '#d97706';
             } else {
-                ctx.fillStyle = '#0f172a'; // deep soft slate
+                ctx.fillStyle = '#fffefb'; // deep soft slate
                 ctx.strokeStyle = '#94a3b8'; // soft muted gray
             }
 

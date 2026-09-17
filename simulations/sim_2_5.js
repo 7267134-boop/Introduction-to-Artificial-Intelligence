@@ -1,17 +1,10 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 2: חיפוש מיודע, עקביות וחיפוש מקומי
  * סימולציה 2.5: זירת האופטימיזציה המקומית והחישול המדומה (Local Search Arena)
  * (Steepest Ascent, Sideways Moves + Limit, Simulated Annealing & Beam Search)
  * 
- * קובץ זה מכיל מעל 500 שורות קוד מעמיקות, אינטראקטיביות ופדגוגיות.
- * מיישם:
- *  1. משטח גיאוגרפי טופולוגי רב-פסגות (Landscape) הכולל: מקסימום מקומי, מישור (Plateau), אוכף, ומקסימום גלובלי.
- *  2. סוכן טיפוס הרים תלול (Steepest Ascent) הנלכד במקסימום מקומי ראשון.
- *  3. סוכן מהלכי צד (Sideways Moves) עם מונה חסם (Limit) לחציית מישורים.
- *  4. מנוע חישול מדומה (Simulated Annealing) עם בקרת טמפרטורה T ונוסחת בולצמן: P = e^(ΔE / T).
- *  5. נחיל חיפוש אלומה מקומי (Local Beam Search) עם הדגמת אובדן גיוון מול ברירה סטוכסטית (Stochastic Beam).
- *  6. בקרים אינטראקטיביים: Auto Run, סליידר טמפרטורה חי, מד הסתברות והסבר פדגוגי.
+ * עיצוב יוקרתי חם בגווני זהב-ענבר התואם לסיידבר (Golden-Amber Theme)
  * =========================================================================
  */
 
@@ -74,25 +67,25 @@ class Sim25LocalSearchArena {
 
     renderUI() {
         this.container.innerHTML = `
-            <div class="p-4 md:p-6 rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800" dir="rtl">
+            <div class="p-4 md:p-6 rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-900 shadow-2xl border-2 border-stone-700/80" dir="rtl">
                 <!-- Header & Strategy Selector -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-200/70">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">זירת אופטימיזציה מקומית</span>
-                        <h3 class="text-lg md:text-xl font-black text-white mt-1">טיפוס גבעה, חישול מדומה וחיפוש אלומה (Beam)</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 border border-amber-300/80">זירת אופטימיזציה מקומית</span>
+                        <h3 class="text-lg md:text-xl font-black text-stone-900 mt-1">טיפוס גבעה, חישול מדומה וחיפוש אלומה (Beam)</h3>
                     </div>
 
-                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs font-bold">
-                        <button id="sim-2-5-btn-sa" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all bg-purple-600 text-white shadow">
+                    <div class="flex flex-wrap items-center gap-1.5 bg-amber-100/70 p-1.5 rounded-xl border border-amber-200/80 text-xs font-bold">
+                        <button id="sim-2-5-btn-sa" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow">
                             חישול מדומה (Simulated Annealing)
                         </button>
-                        <button id="sim-2-5-btn-beam" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-5-btn-beam" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             חיפוש אלומה (Beam k=5)
                         </button>
-                        <button id="sim-2-5-btn-sahc" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-5-btn-sahc" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             טיפוס תלול (Steepest)
                         </button>
-                        <button id="sim-2-5-btn-sideways" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-5-btn-sideways" class="sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             מהלכי צד (Sideways)
                         </button>
                     </div>
@@ -102,81 +95,81 @@ class Sim25LocalSearchArena {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4">
                     <!-- Left: 2D Elevation Canvas (7 cols) -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="relative rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800 min-h-[320px] flex items-center justify-center">
+                        <div class="relative rounded-2xl overflow-hidden bg-[#fffefb] border border-amber-200/90 min-h-[320px] flex items-center justify-center shadow-inner">
                             <canvas id="sim-2-5-canvas" width="650" height="320" class="w-full h-auto block"></canvas>
                             <!-- Global / Local Peak Markers -->
-                            <div class="absolute top-2 left-16 text-[11px] font-bold text-amber-400 font-mono bg-slate-900/80 px-2 py-0.5 rounded border border-amber-500/40">
+                            <div class="absolute top-2.5 left-3 text-[10px] sm:text-[11px] font-bold text-amber-900 font-mono bg-amber-100/90 px-2 py-0.5 rounded-lg border border-amber-300/80 shadow-sm">
                                 פסגה מקומית (Local Max)
                             </div>
-                            <div class="absolute top-2 right-16 text-[11px] font-bold text-emerald-400 font-mono bg-slate-900/80 px-2 py-0.5 rounded border border-emerald-500/40">
+                            <div class="absolute top-2.5 right-3 text-[10px] sm:text-[11px] font-bold text-emerald-900 font-mono bg-emerald-100/90 px-2 py-0.5 rounded-lg border border-emerald-300/80 shadow-sm">
                                 פסגה גלובלית (Global Max) 👑
                             </div>
                         </div>
 
                         <!-- Live Formula Ribbon -->
-                        <div class="mt-2.5 p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs flex items-center justify-between font-mono">
-                            <span class="text-slate-400 font-semibold">נוסחת בולצמן לקבלת צעד נחות (הרעה ΔE &lt; 0):</span>
-                            <span class="text-purple-400 font-bold text-sm">P = e^(ΔE / T)</span>
+                        <div class="mt-2.5 p-2.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs flex items-center justify-between font-mono">
+                            <span class="text-stone-700 font-semibold">נוסחת בולצמן לקבלת צעד נחות (הרעה ΔE &lt; 0):</span>
+                            <span class="text-amber-800 font-bold text-sm">P = e^(ΔE / T)</span>
                         </div>
                     </div>
 
                     <!-- Right: Parameters, Gauges & Physics (5 cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-3">
                         <!-- Annealing Controls (Temperature Gauge) -->
-                        <div id="sim-2-5-sa-controls" class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                        <div id="sim-2-5-sa-controls" class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm">
                             <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-xs font-bold text-slate-300">בקרת טמפרטורה (Cooling Schedule):</h4>
-                                <span id="sim-2-5-temp-display" class="font-mono text-purple-400 font-bold text-xs">T = 100°</span>
+                                <h4 class="text-xs font-bold text-stone-800">בקרת טמפרטורה (Cooling Schedule):</h4>
+                                <span id="sim-2-5-temp-display" class="font-mono text-amber-800 font-bold text-xs">T = 100°</span>
                             </div>
-                            <input type="range" id="sim-2-5-slider-temp" min="1" max="150" value="100" class="w-full accent-purple-500 cursor-pointer">
-                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                            <input type="range" id="sim-2-5-slider-temp" min="1" max="150" value="100" class="w-full accent-amber-600 cursor-pointer">
+                            <div class="flex justify-between text-[10px] text-stone-600 mt-1">
                                 <span>T שואף ל-0 (הופך לחמדן)</span>
                                 <span>T גבוה (הילוך אקראי חופשי)</span>
                             </div>
                         </div>
 
                         <!-- Probability / Acceptance Meter -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                        <div class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm">
                             <div class="flex justify-between items-center text-xs mb-1.5">
-                                <span class="text-slate-400 font-semibold">הסתברות קבלת צעדים גרועים (P):</span>
-                                <span id="sim-2-5-prob-val" class="font-mono text-emerald-400 font-bold">100%</span>
+                                <span class="text-stone-600 font-semibold">הסתברות קבלת צעדים גרועים (P):</span>
+                                <span id="sim-2-5-prob-val" class="font-mono text-amber-800 font-bold">100%</span>
                             </div>
-                            <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
-                                <div id="sim-2-5-prob-bar" class="h-full bg-gradient-to-r from-purple-500 to-emerald-400 transition-all duration-300" style="width: 100%;"></div>
+                            <div class="w-full h-3 bg-amber-100 rounded-full overflow-hidden border border-amber-200">
+                                <div id="sim-2-5-prob-bar" class="h-full bg-gradient-to-r from-amber-500 to-orange-500 transition-all duration-300" style="width: 100%;"></div>
                             </div>
                         </div>
 
                         <!-- Pedagogical Narrative Box -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm flex-1 flex flex-col justify-between">
                             <div>
-                                <h4 class="text-xs font-bold text-slate-300 mb-1.5 flex items-center gap-1.5">
+                                <h4 class="text-xs font-bold text-stone-900 mb-1.5 flex items-center gap-1.5">
                                     <span>💡</span>
                                     <span id="sim-2-5-status-title">חישול מדומה (Simulated Annealing)</span>
                                 </h4>
-                                <p id="sim-2-5-status-desc" class="text-xs text-slate-300 leading-relaxed">
+                                <p id="sim-2-5-status-desc" class="text-xs text-stone-700 leading-relaxed">
                                     בתחילת התהליך כאשר הטמפרטורה T גבוהה, המערכת מוכנה לקבל כמעט כל ירידה (P ≈ 1) במטרה לברוח ממלכודות מקומיות. ככל ש-T יורד, היא מתמקדת בפסגה הגבוהה ביותר.
                                 </p>
                             </div>
-                            <div class="mt-2 pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
-                                <span>גובה נוכחי: <b id="sim-2-5-curr-elev" class="text-purple-300 font-mono">120m</b></span>
-                                <span>סטטוס: <b id="sim-2-5-curr-state" class="text-emerald-400">חוקר מרחב</b></span>
+                            <div class="mt-2 pt-2 border-t border-amber-200/70 flex items-center justify-between text-[11px] text-stone-600">
+                                <span>גובה נוכחי: <b id="sim-2-5-curr-elev" class="text-amber-800 font-mono">120m</b></span>
+                                <span>סטטוס: <b id="sim-2-5-curr-state" class="text-emerald-700 font-bold">חוקר מרחב</b></span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Controls Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-amber-200/70">
                     <div class="flex items-center gap-2">
-                        <button id="sim-2-5-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                        <button id="sim-2-5-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                             <span>▶</span>
                             <span>הפעל חישול / טיפוס</span>
                         </button>
-                        <button id="sim-2-5-btn-step" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors cursor-pointer">
+                        <button id="sim-2-5-btn-step" class="px-3.5 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-colors cursor-pointer font-bold">
                             <span>צעד יחיד</span>
                         </button>
                     </div>
-                    <button id="sim-2-5-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                    <button id="sim-2-5-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold transition-colors cursor-pointer shadow-sm">
                         <span>אתחול (Reset)</span>
                     </button>
                 </div>
@@ -191,28 +184,42 @@ class Sim25LocalSearchArena {
         const btnBeam = document.getElementById('sim-2-5-btn-beam');
         const btnSahc = document.getElementById('sim-2-5-btn-sahc');
         const btnSideways = document.getElementById('sim-2-5-btn-sideways');
-        const sliderTemp = document.getElementById('sim-2-5-slider-temp');
         const btnAuto = document.getElementById('sim-2-5-btn-autorun');
         const btnStep = document.getElementById('sim-2-5-btn-step');
         const btnReset = document.getElementById('sim-2-5-btn-reset');
+        const sliderTemp = document.getElementById('sim-2-5-slider-temp');
 
         const tabs = [btnSa, btnBeam, btnSahc, btnSideways];
-        const switchMode = (activeBtn, mode) => {
+        const switchAgent = (targetBtn, agent) => {
             tabs.forEach(b => {
-                if (b) b.className = 'sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white';
+                if (b) b.className = 'sim-2-5-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950';
             });
-            if (activeBtn) activeBtn.className = 'sim-2-5-tab px-3 py-1.5 rounded-lg transition-all bg-purple-600 text-white shadow font-bold';
-            this.selectedAgent = mode;
+            if (targetBtn) targetBtn.className = 'sim-2-5-tab px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow font-bold';
+            this.selectedAgent = agent;
             this.stopAutoRun();
-            this.resetPositions();
+
+            // Toggle SA controls visibility
+            const saControls = document.getElementById('sim-2-5-sa-controls');
+            if (saControls) {
+                if (agent === 'sa') saControls.classList.remove('opacity-40', 'pointer-events-none');
+                else saControls.classList.add('opacity-40', 'pointer-events-none');
+            }
+
             this.drawLandscape();
             this.updateMetrics();
         };
 
-        btnSa?.addEventListener('click', () => switchMode(btnSa, 'sa'));
-        btnBeam?.addEventListener('click', () => switchMode(btnBeam, 'beam'));
-        btnSahc?.addEventListener('click', () => switchMode(btnSahc, 'sahc'));
-        btnSideways?.addEventListener('click', () => switchMode(btnSideways, 'sideways'));
+        btnSa?.addEventListener('click', () => switchAgent(btnSa, 'sa'));
+        btnBeam?.addEventListener('click', () => switchAgent(btnBeam, 'beam'));
+        btnSahc?.addEventListener('click', () => switchAgent(btnSahc, 'sahc'));
+        btnSideways?.addEventListener('click', () => switchAgent(btnSideways, 'sideways'));
+
+        btnAuto?.addEventListener('click', () => this.toggleAutoRun());
+        btnStep?.addEventListener('click', () => {
+            this.stopAutoRun();
+            this.takeSingleStep();
+        });
+        btnReset?.addEventListener('click', () => this.resetSimulation());
 
         sliderTemp?.addEventListener('input', (e) => {
             this.temp = parseFloat(e.target.value);
@@ -220,33 +227,21 @@ class Sim25LocalSearchArena {
             if (tempDisp) tempDisp.textContent = `T = ${Math.round(this.temp)}°`;
             this.updateMetrics();
         });
-
-        btnAuto?.addEventListener('click', () => this.toggleAutoRun());
-        btnStep?.addEventListener('click', () => this.takeSingleStep());
-        btnReset?.addEventListener('click', () => {
-            this.stopAutoRun();
-            this.resetPositions();
-            this.drawLandscape();
-            this.updateMetrics();
-        });
     }
 
-    resetPositions() {
+    resetSimulation() {
+        this.stopAutoRun();
         this.temp = 100;
+        this.currentSaPos = 80;
+        this.kParticles = [50, 120, 240, 380, 520];
         const sliderTemp = document.getElementById('sim-2-5-slider-temp');
-        if (sliderTemp) sliderTemp.value = '100';
+        if (sliderTemp) sliderTemp.value = 100;
         const tempDisp = document.getElementById('sim-2-5-temp-display');
         if (tempDisp) tempDisp.textContent = `T = 100°`;
-
-        if (this.selectedAgent === 'sahc') {
-            this.currentSaPos = 90; // will climb local peak around 140
-        } else if (this.selectedAgent === 'sideways') {
-            this.currentSaPos = 240; // in front of the flat plateau
-        } else if (this.selectedAgent === 'sa') {
-            this.currentSaPos = 100; // in valley
-        } else if (this.selectedAgent === 'beam') {
-            this.kParticles = [60, 110, 220, 360, 480];
-        }
+        const btnAuto = document.getElementById('sim-2-5-btn-autorun');
+        if (btnAuto) btnAuto.innerHTML = '<span>▶</span><span>הפעל חישול / טיפוס</span>';
+        this.drawLandscape();
+        this.updateMetrics();
     }
 
     drawLandscape() {
@@ -254,8 +249,12 @@ class Sim25LocalSearchArena {
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
-        // 1. Draw Grid
-        ctx.strokeStyle = '#1e293b';
+        // Background
+        ctx.fillStyle = '#fffefb';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+        // 1. Draw Subtle Grid
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.08)';
         ctx.lineWidth = 1;
         for (let x = 0; x < this.canvas.width; x += 35) {
             ctx.beginPath();
@@ -270,7 +269,7 @@ class Sim25LocalSearchArena {
             ctx.stroke();
         }
 
-        // 2. Draw Mountain Surface
+        // 2. Draw Mountain Surface with Golden-Amber Gradient
         ctx.beginPath();
         ctx.moveTo(0, this.canvas.height);
         for (let x = 0; x <= this.width; x += 3) {
@@ -282,8 +281,8 @@ class Sim25LocalSearchArena {
         ctx.closePath();
 
         const grad = ctx.createLinearGradient(0, 0, 0, this.canvas.height);
-        grad.addColorStop(0, 'rgba(147, 51, 234, 0.45)');
-        grad.addColorStop(1, 'rgba(15, 23, 42, 0.95)');
+        grad.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
+        grad.addColorStop(1, 'rgba(254, 243, 199, 0.85)');
         ctx.fillStyle = grad;
         ctx.fill();
 
@@ -295,7 +294,7 @@ class Sim25LocalSearchArena {
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = '#a855f7';
+        ctx.strokeStyle = '#d97706';
         ctx.lineWidth = 3;
         ctx.stroke();
 
@@ -306,13 +305,13 @@ class Sim25LocalSearchArena {
                 const py = this.canvas.height - this.elevationAt(px);
                 ctx.beginPath();
                 ctx.arc(px, py, 9, 0, Math.PI * 2);
-                ctx.fillStyle = '#38bdf8';
+                ctx.fillStyle = '#ea580c';
                 ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 2;
+                ctx.lineWidth = 2.5;
                 ctx.fill();
                 ctx.stroke();
 
-                ctx.fillStyle = '#ffffff';
+                ctx.fillStyle = '#7c2d12';
                 ctx.font = 'bold 9px monospace';
                 ctx.textAlign = 'center';
                 ctx.fillText(`k${idx+1}`, px, py - 13);
@@ -325,15 +324,15 @@ class Sim25LocalSearchArena {
             // Glow
             ctx.beginPath();
             ctx.arc(px, py, 14, 0, Math.PI * 2);
-            ctx.fillStyle = this.selectedAgent === 'sa' ? 'rgba(192, 132, 252, 0.35)' : 'rgba(239, 68, 68, 0.35)';
+            ctx.fillStyle = 'rgba(245, 158, 11, 0.4)';
             ctx.fill();
 
             // Core
             ctx.beginPath();
             ctx.arc(px, py, 8, 0, Math.PI * 2);
-            ctx.fillStyle = this.selectedAgent === 'sa' ? '#c084fc' : (this.selectedAgent === 'sideways' ? '#10b981' : '#ef4444');
+            ctx.fillStyle = this.selectedAgent === 'sa' ? '#ea580c' : (this.selectedAgent === 'sideways' ? '#059669' : '#dc2626');
             ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = 2;
+            ctx.lineWidth = 2.5;
             ctx.fill();
             ctx.stroke();
         }
@@ -422,19 +421,19 @@ class Sim25LocalSearchArena {
             if (this.temp > 40) {
                 if (currState) {
                     currState.textContent = 'חוקר חופשי (High T)';
-                    currState.className = 'text-purple-400 font-bold';
+                    currState.className = 'text-amber-800 font-bold';
                 }
                 if (descEl) descEl.textContent = 'טמפרטורה גבוהה: הסוכן קופץ חופשית מעל רכסים ואינו חושש מצעדים נחותים, מה שמבטיח יציאה מקיצון מקומי.';
             } else if (this.temp > 5) {
                 if (currState) {
                     currState.textContent = 'מתכנס ומתקרר (Cooling)';
-                    currState.className = 'text-amber-400 font-bold';
+                    currState.className = 'text-amber-700 font-bold';
                 }
                 if (descEl) descEl.textContent = 'טמפרטורה בינונית: הסיכוי לירידות פוחת בצורה חדה. הסוכן מתביית על האזור המבטיח ביותר במרחב.';
             } else {
                 if (currState) {
                     currState.textContent = 'חמדן מלא (T ≈ 0)';
-                    currState.className = 'text-emerald-400 font-bold';
+                    currState.className = 'text-emerald-700 font-bold';
                 }
                 if (descEl) descEl.textContent = 'קירור סופי: ההסתברות לנסיגה שואפת לאפס. האלגוריתם הופך לטיפוס הרים חמדן ומגיע לפסגה הגלובלית המושלמת!';
             }
@@ -445,7 +444,7 @@ class Sim25LocalSearchArena {
             if (this.currentSaPos > 130 && this.currentSaPos < 155) {
                 if (currState) {
                     currState.textContent = 'תקוע במקסימום מקומי!';
-                    currState.className = 'text-rose-400 font-bold animate-pulse';
+                    currState.className = 'text-rose-700 font-bold animate-pulse';
                 }
                 if (descEl) descEl.textContent = 'חמדנות קצרת-רואי: הסוכן טיפס לפסגה המקומית הראשונה שפגש (גובה 125m) ונלכד לחלוטין, מבלי לראות את הפסגה הגלובלית האדירה (230m)!';
             }

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 6: לוגיקה וסוכנים לוגיים
  * סימולציה 6.2: מעבדת הרזולוציה ומפלי השרשור (Resolution & Chaining Lab)
  * ----------------------------------------------------------------------
@@ -102,25 +102,25 @@ window.initSim6_2 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚡</span>
-                            <h3 class="text-xl font-black text-white">מעבדת הרזולוציה ומפלי השרשור</h3>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת הרזולוציה ומפלי השרשור</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">פרק 6.2</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             הדמיית שרשור קדימה ואחורה בזמן לינארי על פסוקיות הורן, והמרת פסוקים ל-CNF לקראת רזולוציה מלאה.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim62-tab-chain" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSubTab === 'chaining' ? 'bg-indigo-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim62-tab-chain" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSubTab === 'chaining' ? 'bg-indigo-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🌊 שרשור קדימה/אחורה (Horn)
                         </button>
-                        <button id="sim62-tab-cnf" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSubTab === 'cnf_res' ? 'bg-purple-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim62-tab-cnf" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSubTab === 'cnf_res' ? 'bg-purple-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             📐 המרה ל-CNF ורזולוציה
                         </button>
                     </div>
@@ -130,12 +130,12 @@ window.initSim6_2 = function (containerId) {
                 <div id="sim62-content"></div>
 
                 <!-- Live Tutor Explanation Footer -->
-                <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
+                <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-300/80 text-stone-800 space-y-2 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-950 font-bold">
                         <span>💡</span>
                         <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
-                    <p id="sim62-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
+                    <p id="sim62-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed"></p>
                 </div>
             </div>
         `;
@@ -167,17 +167,17 @@ window.initSim6_2 = function (containerId) {
                 <!-- Left Panel: Controls & Status (4 cols) -->
                 <div class="lg:col-span-4 space-y-4">
                     <!-- Method Selector -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <h4 class="text-xs font-black text-indigo-300 uppercase tracking-wider">בחר שיטת שרשור</h4>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="sim62-btn-fc" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all ${chainingMethod === 'FC' ? 'bg-indigo-600 border-indigo-400 text-white shadow' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
+                            <button id="sim62-btn-fc" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all ${chainingMethod === 'FC' ? 'bg-indigo-600 border-indigo-400 text-white shadow' : 'bg-amber-50/90 border-amber-200/80 text-stone-600 hover:text-stone-900 font-bold'}">
                                 🌊 שרשור קדימה (Data-driven)
                             </button>
-                            <button id="sim62-btn-bc" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all ${chainingMethod === 'BC' ? 'bg-amber-600 border-amber-400 text-white shadow' : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'}">
+                            <button id="sim62-btn-bc" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all ${chainingMethod === 'BC' ? 'bg-amber-600 border-amber-400 text-white shadow' : 'bg-amber-50/90 border-amber-200/80 text-stone-600 hover:text-stone-900 font-bold'}">
                                 🎯 שרשור לאחור (Goal-driven)
                             </button>
                         </div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                        <p class="text-[11px] text-stone-600 leading-relaxed">
                             ${chainingMethod === 'FC' 
                                 ? 'מתחיל מן העובדות הידועות (A, B) ומתקדם בגילוי עובדות חדשות עד להגעה למטרה E.' 
                                 : 'מתחיל מהמטרה E ומחפש לאחור רק את הכללים והעובדות הנחוצים להוכחתה, מתעלם מענפים לא רלוונטיים!'}
@@ -189,40 +189,40 @@ window.initSim6_2 = function (containerId) {
                         <button id="sim62-step-btn" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black shadow transition-all">
                             צעד הבא ➔
                         </button>
-                        <button id="sim62-autorun-btn" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                        <button id="sim62-autorun-btn" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                             ▶ הרצה רציפה
                         </button>
-                        <button id="sim62-reset-btn" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                        <button id="sim62-reset-btn" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                             איפוס
                         </button>
                     </div>
 
                     <!-- Agenda / Stack State -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-2 font-mono text-xs">
-                        <div class="flex items-center justify-between text-slate-400 border-b border-slate-700/60 pb-1.5">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2 font-mono text-xs">
+                        <div class="flex items-center justify-between text-stone-600 border-b border-amber-200/80 pb-1.5">
                             <span>${chainingMethod === 'FC' ? 'תור האג\'נדה (Agenda):' : 'מחסנית מטרות (Goal Stack):'}</span>
                             <span class="text-white font-bold">${chainingMethod === 'FC' ? `[${fcState.agenda.join(', ')}]` : `[${bcState.stack.join(', ')}]`}</span>
                         </div>
-                        <div class="flex items-center justify-between text-slate-400 pt-1">
+                        <div class="flex items-center justify-between text-stone-600 pt-1">
                             <span>עובדות שהוכחו:</span>
-                            <span class="text-emerald-400 font-bold">
+                            <span class="text-emerald-950 font-bold font-bold">
                                 ${chainingMethod === 'FC' ? Object.keys(fcState.inferred).join(', ') || 'אין' : bcState.proven.join(', ') || 'אין'}
                             </span>
                         </div>
                     </div>
 
                     <!-- Execution Trace Logs -->
-                    <div class="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 space-y-1.5 text-[11px] font-mono text-slate-300 max-h-36 overflow-y-auto">
+                    <div class="bg-white/90 p-3 rounded-2xl border border-amber-200/80 space-y-1.5 text-[11px] font-mono text-stone-700 max-h-36 overflow-y-auto">
                         <div class="text-[10px] uppercase font-sans font-black text-slate-500 pb-1">יומן היסק (Inference Trace):</div>
                         ${(chainingMethod === 'FC' ? fcState.logs : bcState.logs).map(log => `
-                            <div class="p-1 rounded bg-slate-900/60 border border-slate-800/50">${log}</div>
+                            <div class="p-1 rounded bg-amber-50/80 border border-amber-200/80">${log}</div>
                         `).join('') || '<div class="text-slate-600">לחצו על "צעד הבא" לתחילת ההיסק...</div>'}
                     </div>
                 </div>
 
                 <!-- Right Panel: Interactive DAG Graph (8 cols) -->
-                <div class="lg:col-span-8 bg-slate-950/60 p-5 rounded-3xl border border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                <div class="lg:col-span-8 bg-white/90 p-5 rounded-3xl border border-amber-200/80 space-y-4">
+                    <div class="flex items-center justify-between text-xs text-stone-600 px-1">
                         <span>גרף תלויות פסוקיות הורן (Horn Clauses DAG):</span>
                         <div class="flex items-center gap-3 text-[11px]">
                             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span> עובדה מאומתת</span>
@@ -232,7 +232,7 @@ window.initSim6_2 = function (containerId) {
                     </div>
 
                     <!-- SVG DAG Rendering -->
-                    <div class="relative w-full aspect-[16/9] max-h-[320px] bg-slate-900/80 rounded-2xl border border-slate-800 overflow-hidden flex items-center justify-center p-2">
+                    <div class="relative w-full aspect-[16/9] max-h-[320px] bg-amber-50/80 rounded-2xl border border-amber-200/80 overflow-hidden flex items-center justify-center p-2">
                         <svg viewBox="0 0 700 350" class="w-full h-full">
                             <!-- Definitions: Arrow Markers -->
                             <defs>
@@ -325,12 +325,12 @@ window.initSim6_2 = function (containerId) {
                     </div>
 
                     <!-- Complexity & Insight Box -->
-                    <div class="p-3 bg-slate-800/60 rounded-2xl border border-slate-700/60 text-xs text-slate-300 flex items-center justify-between">
+                    <div class="p-3 bg-white/90 rounded-2xl border border-amber-200/80 shadow-xs text-xs text-stone-700 flex items-center justify-between">
                         <div>
                             <span class="font-bold text-indigo-300">סיבוכיות זמן:</span>
                             <span class="font-mono text-white font-bold mr-1">O(n) - לינארי ביחס לגודל בסיס הידע!</span>
                         </div>
-                        <div class="text-[11px] text-slate-400">
+                        <div class="text-[11px] text-stone-600">
                             ${chainingMethod === 'FC' 
                                 ? 'מונה הנחות (Count) מונע סריקה חוזרת של כללים שכבר נבדקו.' 
                                 : 'שרשור לאחור אינו סורק כלל את ענף G ו-H ומציג יעילות גבוהה עוד יותר!'}
@@ -558,9 +558,9 @@ window.initSim6_2 = function (containerId) {
                 <!-- Left Panel: Steps & Controls (5 cols) -->
                 <div class="lg:col-span-5 space-y-4">
                     <!-- Example Picker -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-2">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
                         <h4 class="text-xs font-black text-purple-300 uppercase tracking-wider">בחר פסוק מקורי להמרה</h4>
-                        <select id="sim62-cnf-picker" class="w-full bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl p-2.5 font-bold focus:outline-none focus:border-purple-500">
+                        <select id="sim62-cnf-picker" class="w-full bg-amber-50/90 border border-amber-200/80 text-stone-800 text-xs rounded-xl p-2.5 font-bold focus:outline-none focus:border-purple-500">
                             ${CNF_EXAMPLES.map((item, idx) => `
                                 <option value="${idx}" ${idx === selectedCnfIdx ? 'selected' : ''}>${item.name}</option>
                             `).join('')}
@@ -570,15 +570,15 @@ window.initSim6_2 = function (containerId) {
                     <!-- 4 Steps Stepper -->
                     <div class="space-y-2">
                         ${ex.steps.map((st, idx) => `
-                            <div class="p-3 rounded-2xl border transition-all cursor-pointer ${idx === activeCnfStep ? 'bg-purple-950/60 border-purple-500 ring-1 ring-purple-400 text-purple-200' : 'bg-slate-800/70 border-slate-700/80 text-slate-400 hover:bg-slate-800'}" onclick="window.sim62SetCnfStep(${idx})">
+                            <div class="p-3 rounded-2xl border transition-all cursor-pointer ${idx === activeCnfStep ? 'bg-purple-950/60 border-purple-500 ring-1 ring-purple-400 text-purple-200' : 'bg-slate-800/70 border-amber-200/80 text-stone-600 hover:bg-slate-800'}" onclick="window.sim62SetCnfStep(${idx})">
                                 <div class="flex items-center justify-between text-xs font-bold">
                                     <span>שלב ${st.step}: ${st.title}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded ${idx <= activeCnfStep ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-slate-500'}">
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded ${idx <= activeCnfStep ? 'bg-emerald-500/20 text-emerald-950 font-bold' : 'bg-slate-700 text-slate-500'}">
                                         ${idx <= activeCnfStep ? 'בוצע ✓' : 'ממתין'}
                                     </span>
                                 </div>
                                 <div class="font-mono text-xs text-white mt-1 dir-ltr text-right">${st.expr}</div>
-                                <div class="text-[11px] text-slate-400 mt-1">${st.desc}</div>
+                                <div class="text-[11px] text-stone-600 mt-1">${st.desc}</div>
                             </div>
                         `).join('')}
                     </div>
@@ -591,39 +591,39 @@ window.initSim6_2 = function (containerId) {
                 <!-- Right Panel: Resulting Clauses & Resolution Preview (7 cols) -->
                 <div class="lg:col-span-7 space-y-4">
                     <!-- Final Clauses List -->
-                    <div class="bg-slate-800/90 p-5 rounded-3xl border border-slate-700 space-y-3">
-                        <h4 class="text-xs font-black text-emerald-400 uppercase tracking-wider">פסוקיות ה-CNF שהתקבלו (Clauses):</h4>
+                    <div class="bg-slate-800/90 p-5 rounded-3xl border border-amber-200/80 space-y-3">
+                        <h4 class="text-xs font-black text-emerald-950 font-bold uppercase tracking-wider">פסוקיות ה-CNF שהתקבלו (Clauses):</h4>
                         <div class="space-y-2">
                             ${ex.clauses.map((c, i) => `
-                                <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 flex items-center justify-between font-mono text-sm">
+                                <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between font-mono text-sm">
                                     <span class="text-purple-400 font-bold">C${i+1}:</span>
                                     <span class="text-white font-bold">${c}</span>
-                                    <span class="text-[11px] text-slate-400 font-sans">פסוקית דיסיונקטיבית</span>
+                                    <span class="text-[11px] text-stone-600 font-sans">פסוקית דיסיונקטיבית</span>
                                 </div>
                             `).join('')}
                         </div>
                     </div>
 
                     <!-- Resolution Refutation Walkthrough Box -->
-                    <div class="bg-slate-950/80 p-5 rounded-3xl border border-slate-800 space-y-3">
+                    <div class="bg-white/90 p-5 rounded-3xl border border-amber-200/80 space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">הוכחה על דרך השלילה (PL-Resolution)</h4>
-                            <span class="text-[11px] text-slate-400 font-mono">KB ∧ ¬α ⊢ □</span>
+                            <h4 class="text-xs font-black text-amber-950 font-bold uppercase tracking-wider">הוכחה על דרך השלילה (PL-Resolution)</h4>
+                            <span class="text-[11px] text-stone-600 font-mono">KB ∧ ¬α ⊢ □</span>
                         </div>
-                        <p class="text-xs text-slate-300 leading-relaxed">
+                        <p class="text-xs text-stone-700 leading-relaxed">
                             כדי להוכיח שאילתה \\(\\alpha\\) (למשל \\(P_{1,2}\\)), נוסיף את שלילתה \\(\\neg P_{1,2}\\) לקבוצת הפסוקיות, ונבצע קיזוז ליטרלים משלימים (כגון \\(B_{1,1}\\) מול \\(\\neg B_{1,1}\\)):
                         </p>
-                        <div class="p-3 rounded-2xl bg-slate-900 border border-slate-700 font-mono text-xs space-y-2">
-                            <div class="flex items-center justify-between text-slate-400">
+                        <div class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200/80 font-mono text-xs space-y-2">
+                            <div class="flex items-center justify-between text-stone-600">
                                 <span>C1: ¬B₁‚₁ ∨ P₁‚₂</span>
                                 <span class="text-indigo-400">קיזוז B₁‚₁ מול עובדה B₁‚₁</span>
                             </div>
-                            <div class="text-center text-cyan-400 font-bold">⬇ נגזרת הפסוקית (Resolvent): P₁‚₂</div>
-                            <div class="flex items-center justify-between text-slate-400 border-t border-slate-800 pt-1.5">
+                            <div class="text-center text-sky-950 font-bold font-bold">⬇ נגזרת הפסוקית (Resolvent): P₁‚₂</div>
+                            <div class="flex items-center justify-between text-stone-600 border-t border-amber-200/80 pt-1.5">
                                 <span>שאילתה בשלילה: ¬P₁‚₂</span>
-                                <span class="text-rose-400 font-bold">קיזוז P₁‚₂ מול ¬P₁‚₂</span>
+                                <span class="text-rose-950 font-bold font-bold">קיזוז P₁‚₂ מול ¬P₁‚₂</span>
                             </div>
-                            <div class="p-2 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-center text-emerald-300 font-bold">
+                            <div class="p-2 rounded-xl bg-emerald-950/80 border border-emerald-500/60 text-center text-emerald-950 font-bold font-bold">
                                 🎯 התקבלה הפסוקית הריקה (Empty Clause) □ ➔ סתירה מוחלטת! השאילתה תקפה.
                             </div>
                         </div>

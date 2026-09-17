@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.5: מעבדת גיזום אלפא-בטא (Alpha-Beta Pruning Laboratory)
  * -------------------------------------------------------------
@@ -14,15 +14,15 @@ window.initSim3_5 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-6">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
-                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
                         <span class="text-xl">✂️</span> מעבדת גיזום אלפא-בטא (Alpha-Beta Pruning)
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">
-                        עקבו אחר חסמי <span class="text-emerald-400 font-mono">[α, β]</span> וראו כיצד ענפים שלמים נגזמים ללא שום פגיעה באופטימליות ההחלטה.
+                    <p class="text-xs text-stone-600 mt-1 font-medium">
+                        עקבו אחר חסמי <span class="text-emerald-800 font-mono font-bold">[α, β]</span> וראו כיצד ענפים שלמים נגזמים ללא שום פגיעה באופטימליות ההחלטה.
                     </p>
                 </div>
                 <div class="flex items-center gap-3">
@@ -34,33 +34,33 @@ window.initSim3_5 = function (containerId) {
 
             <!-- Dashboard Stats Row -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">סה"כ עלים שנבדקו</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">סה"כ עלים שנבדקו</span>
                     <span id="sim35-stat-evaluated" class="text-xl font-black text-sky-400 font-mono">0 / 16</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">ענפים שנגזמו (נחסכו)</span>
-                    <span id="sim35-stat-pruned" class="text-xl font-black text-emerald-400 font-mono">0</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">ענפים שנגזמו (נחסכו)</span>
+                    <span id="sim35-stat-pruned" class="text-xl font-black text-emerald-800 font-mono font-bold">0</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">אחוז חיסכון במעבד</span>
-                    <span id="sim35-stat-saving" class="text-xl font-black text-amber-300 font-mono">0%</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">אחוז חיסכון במעבד</span>
+                    <span id="sim35-stat-saving" class="text-xl font-black text-amber-900 font-mono font-bold">0%</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">ערך שורש סופי (MAX)</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">ערך שורש סופי (MAX)</span>
                     <span id="sim35-stat-root" class="text-xl font-black text-purple-300 font-mono">-</span>
                 </div>
             </div>
 
             <!-- SVG Tree Visualizer -->
-            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto relative">
+            <div class="bg-white p-4 rounded-xl border border-slate-800 overflow-x-auto relative">
                 <div class="min-w-[760px] h-[360px] relative">
                     <svg id="sim35-tree-svg" class="w-full h-full block select-none"></svg>
                 </div>
             </div>
 
             <!-- Controls & Mode Toggles -->
-            <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 space-y-4">
+            <div class="bg-white/85 p-4 rounded-xl border border-amber-200/80 shadow-xs space-y-4">
                 <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
                     <!-- Ordering Modes -->
                     <div class="flex items-center gap-2">
@@ -88,9 +88,9 @@ window.initSim3_5 = function (containerId) {
                 </div>
 
                 <!-- Explanation Banner -->
-                <div class="text-xs text-slate-300 bg-slate-900/60 p-3 rounded-lg border border-slate-700/60 flex items-center justify-between">
+                <div class="text-xs text-slate-300 bg-amber-50/90 p-3 rounded-lg border border-amber-200/80 shadow-xs text-stone-800 flex items-center justify-between">
                     <span>
-                        💡 <strong>חוק הגיזום:</strong> בצומת MIN גוזמים כאשר <code class="text-rose-400 font-mono font-bold">v ≤ α</code> (כי שחקן MAX שמעליו לעולם לא יאפשר זאת). בצומת MAX גוזמים כאשר <code class="text-emerald-400 font-mono font-bold">v ≥ β</code>.
+                        💡 <strong>חוק הגיזום:</strong> בצומת MIN גוזמים כאשר <code class="text-rose-400 font-mono font-bold">v ≤ α</code> (כי שחקן MAX שמעליו לעולם לא יאפשר זאת). בצומת MAX גוזמים כאשר <code class="text-emerald-800 font-mono font-bold font-bold">v ≥ β</code>.
                     </span>
                 </div>
             </div>

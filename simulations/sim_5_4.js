@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 5: בעיות סיפוק אילוצים (CSPs)
  * סימולציה 5.4: מעבדת החיפוש המקומי ומעברי הפאזה (Local Search & Phase Transitions Lab)
  * --------------------------------------------------------------------------------------
@@ -31,25 +31,25 @@ window.initSim5_4 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚡</span>
-                            <h3 class="text-xl font-black text-white">מעבדת חיפוש מקומי, Min-Conflicts ומעברי פאזה</h3>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת חיפוש מקומי, Min-Conflicts ומעברי פאזה</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">פרק 5.4</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             חקרו תיקון עצמי חמדן ב-Min-Conflicts והבינו את הקושי הקיצוני באזור מעבר הפאזה (4.26).
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim54-tab-mc" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'minconflicts' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-white/85 p-1.5 rounded-2xl border border-amber-200/80 shadow-xs">
+                        <button id="sim54-tab-mc" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'minconflicts' ? 'bg-emerald-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             👑 Min-Conflicts (8-מלכות)
                         </button>
-                        <button id="sim54-tab-pt" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'phasetransition' ? 'bg-emerald-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim54-tab-pt" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'phasetransition' ? 'bg-emerald-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             🌋 מעבר פאזה ו-WalkSAT
                         </button>
                     </div>
@@ -64,7 +64,7 @@ window.initSim5_4 = function (containerId) {
                         <span>💡</span>
                         <span>תובנה פדגוגית מרכזית:</span>
                     </div>
-                    <p id="sim54-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    <p id="sim54-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed">
                         בניגוד ל-Backtracking שמתחיל מעץ ריק, חיפוש מקומי מנחש מיד השמה שלמה לכל המשתנים ומתקן אותה בהדרגה.
                     </p>
                 </div>
@@ -98,8 +98,8 @@ window.initSim5_4 = function (containerId) {
         view.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Board Canvas (Col 7) -->
-                <div class="lg:col-span-7 bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col items-center">
-                    <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-3 px-1">
+                <div class="lg:col-span-7 bg-[#fffefb] p-4 rounded-2xl border border-amber-200/80 flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between text-xs text-stone-600 font-medium mb-3 px-1">
                         <span class="font-bold">לוח שחמט 8x8 (לחצו על משבצת להזזה ידנית של מלכה)</span>
                         <span id="sim54-conflicts-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold ${totalConflicts === 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 animate-pulse' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'}">
                             קונפליקטים: ${totalConflicts}
@@ -107,7 +107,7 @@ window.initSim5_4 = function (containerId) {
                     </div>
 
                     <!-- 8x8 Grid -->
-                    <div class="grid grid-cols-8 gap-1 w-full max-w-[340px] aspect-square bg-slate-900 p-2 rounded-xl border border-slate-800">
+                    <div class="grid grid-cols-8 gap-1 w-full max-w-[340px] aspect-square bg-white/85 p-2 rounded-xl border border-amber-200/80 shadow-xs">
                         ${renderChessBoard()}
                     </div>
                 </div>
@@ -118,7 +118,7 @@ window.initSim5_4 = function (containerId) {
                     <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60 space-y-3">
                         <h4 class="text-xs font-black text-slate-200 uppercase tracking-wider">בקרת אלגוריתם Min-Conflicts</h4>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="sim54-mc-play" class="py-2 px-3 rounded-xl text-xs font-black transition-all ${isPlaying ? 'bg-amber-600 hover:bg-amber-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white shadow flex items-center justify-center gap-1">
+                            <button id="sim54-mc-play" class="py-2 px-3 rounded-xl text-xs font-black transition-all ${isPlaying ? 'bg-amber-600 hover:bg-amber-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-stone-900 shadow flex items-center justify-center gap-1">
                                 <span>${isPlaying ? '⏸️ השהה' : '▶️ פתור אוטומטית'}</span>
                             </button>
                             <button id="sim54-mc-step" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-all flex items-center justify-center gap-1">
@@ -126,10 +126,10 @@ window.initSim5_4 = function (containerId) {
                             </button>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="sim54-mc-shuffle" class="py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600/80 hover:bg-indigo-600 text-white transition-all flex items-center justify-center gap-1">
+                            <button id="sim54-mc-shuffle" class="py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600/80 hover:bg-indigo-600 text-stone-900 transition-all flex items-center justify-center gap-1">
                                 <span>🎲 ערבב לוח אקראי</span>
                             </button>
-                            <button id="sim54-mc-reset" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700">
+                            <button id="sim54-mc-reset" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-stone-600 hover:text-stone-900 border border-slate-700">
                                 🔄 איפוס לוח
                             </button>
                         </div>
@@ -141,14 +141,14 @@ window.initSim5_4 = function (containerId) {
                             <span class="text-emerald-400 font-mono">1.</span>
                             <span>בחירת משתנה פגום באקראי</span>
                         </h4>
-                        <p class="text-slate-400 leading-relaxed">
+                        <p class="text-stone-600 leading-relaxed">
                             מזהים את כל המלכות שמאוימות בשורה או באלכסון. בוחרים באקראי את אחת מהן.
                         </p>
                         <h4 class="font-bold text-slate-200 flex items-center gap-1.5 pt-1">
                             <span class="text-emerald-400 font-mono">2.</span>
                             <span>מזעור קונפליקטים חמדן</span>
                         </h4>
-                        <p class="text-slate-400 leading-relaxed">
+                        <p class="text-stone-600 leading-relaxed">
                             בודקים עבור אותה עמודה את כל 8 השורות האפשריות, ומעבירים את המלכה לשורה שמניבה את מספר האיומים המינימלי ביותר ברשת!
                         </p>
                     </div>
@@ -334,11 +334,11 @@ window.initSim5_4 = function (containerId) {
         view.innerHTML = `
             <div class="space-y-6">
                 <!-- Sliders Dashboard -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-950 p-4 rounded-2xl border border-slate-800">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-[#fffefb] p-4 rounded-2xl border border-amber-200/80">
                     <!-- Ratio Alpha Slider -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">יחס אילוצים למשתנים (m/n = α):</span>
+                            <span class="font-bold text-stone-700">יחס אילוצים למשתנים (m/n = α):</span>
                             <span id="sim54-alpha-val" class="font-mono font-black text-amber-400 text-sm">${alphaRatio.toFixed(2)}</span>
                         </div>
                         <input type="range" id="sim54-alpha-slider" min="1.0" max="6.5" step="0.05" value="${alphaRatio}" class="w-full accent-amber-500 cursor-pointer">
@@ -352,7 +352,7 @@ window.initSim5_4 = function (containerId) {
                     <!-- WalkSAT Noise Slider -->
                     <div class="space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">הסתברות רעש אקראי ב-WalkSAT (p):</span>
+                            <span class="font-bold text-stone-700">הסתברות רעש אקראי ב-WalkSAT (p):</span>
                             <span id="sim54-noise-val" class="font-mono font-black text-indigo-400 text-sm">${Math.round(walkSatNoise * 100)}%</span>
                         </div>
                         <input type="range" id="sim54-noise-slider" min="0.0" max="0.8" step="0.05" value="${walkSatNoise}" class="w-full accent-indigo-500 cursor-pointer">
@@ -365,17 +365,17 @@ window.initSim5_4 = function (containerId) {
                 </div>
 
                 <!-- Phase Transition & Energy Landscape Canvas -->
-                <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 flex flex-col items-center">
-                    <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-2 px-1">
+                <div class="bg-[#fffefb] p-4 rounded-2xl border border-amber-200/80 flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between text-xs text-stone-600 font-medium mb-2 px-1">
                         <span class="font-bold">עקומת זמן הריצה ונוף האנרגיה (Peak Difficulty at α ≈ 4.26)</span>
                         <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isNearCritical ? 'bg-rose-500/20 text-rose-400 border border-rose-500/40 animate-pulse' : 'bg-emerald-500/20 text-emerald-400'}">
                             עומס חישובי יחסי: ${difficultyPercent}%
                         </span>
                     </div>
 
-                    <canvas id="sim54-landscape-canvas" width="600" height="220" class="w-full max-w-[600px] h-auto bg-slate-900 rounded-xl border border-slate-800"></canvas>
+                    <canvas id="sim54-landscape-canvas" width="600" height="220" class="w-full max-w-[600px] h-auto bg-amber-50 rounded-xl border border-amber-200/80"></canvas>
 
-                    <div class="w-full flex items-center justify-center gap-6 mt-3 text-xs text-slate-400">
+                    <div class="w-full flex items-center justify-center gap-6 mt-3 text-xs text-stone-600 font-medium">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-amber-400"></span> זמן ריצה חציוני</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-1 bg-blue-400"></span> הסתברות ספיקות (SAT Prob)</span>
                         <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> נקודת הסף הקריטית</span>
@@ -386,19 +386,19 @@ window.initSim5_4 = function (containerId) {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                     <div class="p-4 rounded-xl bg-slate-800/80 border ${alphaRatio < 4.0 ? 'border-blue-500 ring-1 ring-blue-500/30' : 'border-slate-700/60'} space-y-1.5">
                         <span class="font-bold text-blue-400">1. אזור תת-אילוץ (α &lt; 4.0)</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             האילוצים מעטים מאוד. יש שפע עצום של פתרונות אפשריים במרחב. חיפוש מקומי מנחש פתרון כמעט מיד, וזמן הריצה קצר וזניח.
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-800/80 border ${isNearCritical ? 'border-rose-500 ring-2 ring-rose-500/40 animate-pulse' : 'border-slate-700/60'} space-y-1.5">
                         <span class="font-bold text-rose-400">2. סף מעבר הפאזה (α ≈ 4.26)</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             האזור הקשה ביותר למחשב! ההסתברות לספיקות צונחת בחדות מ-1 ל-0. מרחב המצבים מלא בפלטו (Plateau) ובמינימום מקומי. זמן הריצה מזנק אקספוננציאלית!
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-800/80 border ${alphaRatio > 4.5 ? 'border-purple-500 ring-1 ring-purple-500/30' : 'border-slate-700/60'} space-y-1.5">
                         <span class="font-bold text-purple-400">3. אזור עודף אילוצים (α &gt; 4.5)</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             הבעיה חסומה בעודף אילוצים (Over-constrained) וכמעט בוודאות אינה ספיקה. מנגנוני סינון מוכיחים סתירה במהירות, ולכן זמן הריצה יורד שוב.
                         </p>
                     </div>

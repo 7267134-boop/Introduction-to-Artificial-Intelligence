@@ -759,39 +759,39 @@
             <!-- TAB 7.1: תחשיב הפסוקים: שקילויות, טאוטולוגיות והמרת CNF          -->
             <!-- ============================================================== -->
             <section id="tab-1" class="tab-content active space-y-8">
-<div id="ch7-svg-tab1" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+<div id="ch7-svg-tab1" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
     <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
         <span>תרשים המחשה וקטורי 7.1: שרשור קדימה ורזולוציה של פסוקיות הורן (Horn Forward Chaining DAG)</span>
-        <span class="text-blue-400">Vector SVG</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
     </div>
     <div class="flex justify-center">
         <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
             <defs>
                 <marker id="arrHorn" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">
-                    <path d="M0,0 L0,6 L8,3 z" fill="#38bdf8" />
+                    <path d="M0,0 L0,6 L8,3 z" fill="#b45309" />
                 </marker>
             </defs>
             <!-- Fact Nodes -->
-            <circle cx="80" cy="70" r="28" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
-            <text x="80" y="75" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">P</text>
-            <text x="80" y="115" fill="#94a3b8" font-size="11" text-anchor="middle">עובדה נתונה</text>
+            <circle cx="80" cy="70" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="80" y="75" fill="#065f46" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">P</text>
+            <text x="80" y="115" fill="#78350f" font-weight="bold" font-size="11" text-anchor="middle">עובדה נתונה</text>
 
-            <circle cx="80" cy="160" r="28" fill="#1e293b" stroke="#10b981" stroke-width="2.5" />
-            <text x="80" y="165" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">Q</text>
-            <text x="80" y="205" fill="#94a3b8" font-size="11" text-anchor="middle">עובדה נתונה</text>
+            <circle cx="80" cy="160" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="80" y="165" fill="#065f46" font-size="14" font-weight="bold" text-anchor="middle" font-family="monospace">Q</text>
+            <text x="80" y="205" fill="#78350f" font-weight="bold" font-size="11" text-anchor="middle">עובדה נתונה</text>
 
             <!-- Rule 1 Node -->
-            <rect x="220" y="95" width="130" height="45" rx="10" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
-            <text x="285" y="122" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">P ∧ Q ⇒ R</text>
+            <rect x="220" y="95" width="130" height="45" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="285" y="122" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">P ∧ Q ⇒ R</text>
 
             <!-- Derived R Node -->
-            <circle cx="430" cy="117" r="30" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
-            <text x="430" y="122" fill="#fbbf24" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">R</text>
-            <text x="430" y="162" fill="#cbd5e1" font-size="11" text-anchor="middle">עובדה נגזרת</text>
+            <circle cx="430" cy="117" r="30" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+            <text x="430" y="122" fill="#78350f" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">R</text>
+            <text x="430" y="162" fill="#92400e" font-weight="bold" font-size="11" text-anchor="middle">עובדה נגזרת</text>
 
             <!-- Rule 2 & Goal S Node -->
-            <rect x="490" y="97" width="80" height="40" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2" />
-            <text x="530" y="122" fill="#e0e7ff" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">R ⇒ S</text>
+            <rect x="490" y="97" width="80" height="40" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2" />
+            <text x="530" y="122" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">R ⇒ S</text>
 
             <circle cx="620" cy="117" r="32" fill="#065f46" stroke="#34d399" stroke-width="3" />
             <text x="620" y="122" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle" font-family="monospace">S</text>
@@ -900,9 +900,9 @@
 
                     <!-- Equivalence breakdown steps -->
                     <div class="space-y-4">
-                        <div class="bg-slate-900 text-slate-100 p-5 rounded-2xl border border-slate-800 space-y-3 font-mono text-xs md:text-sm" dir="ltr">
-                            <div class="text-amber-400 font-sans font-bold text-xs" dir="rtl">א. פישוט אגף שמאל:</div>
-                            <div class="text-slate-300">
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 space-y-3 font-mono text-xs md:text-sm shadow-md" dir="ltr">
+                            <div class="text-amber-950 font-sans font-black text-xs" dir="rtl">א. פישוט אגף שמאל:</div>
+                            <div class="text-stone-800">
                                 (Food \Rightarrow Party) \lor (Drinks \Rightarrow Party)
                             </div>
                             <div class="text-slate-400 text-xs">
@@ -913,9 +913,9 @@
                             </div>
                         </div>
 
-                        <div class="bg-slate-900 text-slate-100 p-5 rounded-2xl border border-slate-800 space-y-3 font-mono text-xs md:text-sm" dir="ltr">
-                            <div class="text-amber-400 font-sans font-bold text-xs" dir="rtl">ב. פישוט אגף ימין:</div>
-                            <div class="text-slate-300">
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 space-y-3 font-mono text-xs md:text-sm shadow-md" dir="ltr">
+                            <div class="text-amber-950 font-sans font-black text-xs" dir="rtl">ב. פישוט אגף ימין:</div>
+                            <div class="text-stone-800">
                                 (Food \land Drinks) \Rightarrow Party
                             </div>
                             <div class="text-slate-400 text-xs">
@@ -954,36 +954,36 @@
                     </p>
 
                     <div class="space-y-3 font-mono text-xs md:text-sm">
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">1. שלילת המשפט כולו:</span>
-                            <div class="text-cyan-300 font-bold" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">1. שלילת המשפט כולו:</span>
+                            <div class="text-sky-950 font-black" dir="ltr">
                                 \neg [ [(Food \Rightarrow Party) \lor (Drinks \Rightarrow Party)] \Rightarrow [(Food \land Drinks) \Rightarrow Party] ]
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">2. סילוק הגרירה המרכזית ($A \Rightarrow B \equiv \neg A \lor B$):</span>
-                            <div class="text-slate-300" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">2. סילוק הגרירה המרכזית ($A \Rightarrow B \equiv \neg A \lor B$):</span>
+                            <div class="text-stone-800" dir="ltr">
                                 \neg [ \neg [(Food \Rightarrow Party) \lor (Drinks \Rightarrow Party)] \lor [(Food \land Drinks) \Rightarrow Party] ]
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">3. הפעלת דה-מורגן על השלילה החיצונית וביטול שלילה כפולה:</span>
-                            <div class="text-slate-300" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">3. הפעלת דה-מורגן על השלילה החיצונית וביטול שלילה כפולה:</span>
+                            <div class="text-stone-800" dir="ltr">
                                 [(Food \Rightarrow Party) \lor (Drinks \Rightarrow Party)] \land \neg [(Food \land Drinks) \Rightarrow Party]
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">4. הצבת צורת ה-CNF של שני האגפים שחושבו בסעיף ב':</span>
-                            <div class="text-slate-300" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">4. הצבת צורת ה-CNF של שני האגפים שחושבו בסעיף ב':</span>
+                            <div class="text-stone-800" dir="ltr">
                                 (\neg Food \lor Party \lor \neg Drinks) \land \neg (\neg Food \lor \neg Drinks \lor Party)
                             </div>
                         </div>
 
-                        <div class="p-4 rounded-xl bg-slate-900 text-slate-200 border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">5. דה-מורגן על האיבר הימני ושיטוח לקוניונקציה של 4 פסוקיות:</span>
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">5. דה-מורגן על האיבר הימני ושיטוח לקוניונקציה של 4 פסוקיות:</span>
                             <div class="text-emerald-400 font-bold" dir="ltr">
                                 (\neg Food \lor Party \lor \neg Drinks) \land Food \land Drinks \land \neg Party
                             </div>
@@ -1088,7 +1088,7 @@
                         </div>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 text-xs md:text-sm flex items-center justify-between">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 text-xs md:text-sm flex items-center justify-between shadow-xs">
                         <span>🎯 <strong>מסקנה פדגוגית סופית:</strong> כיוון ששלילת המשפט חסרת ספיקות (Unsatisfiable), המשפט המקורי תקף (Valid) תמיד!</span>
                     </div>
                 </div>
@@ -1121,60 +1121,60 @@
             <!-- TAB 7.2: מידול עולמות וסוכנים: חידת המתקן הגרעיני והמרק         -->
             <!-- ============================================================== -->
             <section id="tab-2" class="tab-content space-y-8">
-<div id="ch7-svg-tab2" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+<div id="ch7-svg-tab2" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
     <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
         <span>תרשים המחשה וקטורי 7.2: עולם הוומפוס (Wumpus World 4×4) והסקה לוגית</span>
-        <span class="text-amber-400">Vector SVG</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
     </div>
     <div class="flex justify-center">
         <svg viewBox="0 0 680 280" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
             <!-- 4x4 Grid Cells -->
-            <g stroke="#334155" stroke-width="2" fill="#1e293b">
+            <g stroke="#cbd5e1" stroke-width="2" fill="#fffefb">
                 <!-- Row 4 -->
                 <rect x="80" y="20" width="55" height="55" rx="6" />
                 <rect x="140" y="20" width="55" height="55" rx="6" />
                 <rect x="200" y="20" width="55" height="55" rx="6" />
                 <rect x="260" y="20" width="55" height="55" rx="6" />
                 <!-- Row 3 -->
-                <rect x="80" y="80" width="55" height="55" rx="6" fill="#450a0a" stroke="#dc2626" /> <!-- Wumpus -->
+                <rect x="80" y="80" width="55" height="55" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2" /> <!-- Wumpus -->
                 <rect x="140" y="80" width="55" height="55" rx="6" />
-                <rect x="200" y="80" width="55" height="55" rx="6" fill="#78350f" stroke="#f59e0b" /> <!-- Gold -->
+                <rect x="200" y="80" width="55" height="55" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" /> <!-- Gold -->
                 <rect x="260" y="80" width="55" height="55" rx="6" />
                 <!-- Row 2 -->
                 <rect x="80" y="140" width="55" height="55" rx="6" /> <!-- Stench -->
-                <rect x="140" y="140" width="55" height="55" rx="6" fill="#1e1b4b" stroke="#6366f1" /> <!-- Breeze -->
+                <rect x="140" y="140" width="55" height="55" rx="6" fill="#e0e7ff" stroke="#6366f1" stroke-width="2" /> <!-- Breeze -->
                 <rect x="200" y="140" width="55" height="55" rx="6" />
                 <rect x="260" y="140" width="55" height="55" rx="6" />
                 <!-- Row 1 -->
-                <rect x="80" y="200" width="55" height="55" rx="6" fill="#064e3b" stroke="#10b981" stroke-width="2.5" /> <!-- Agent Start -->
+                <rect x="80" y="200" width="55" height="55" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="2.5" /> <!-- Agent Start -->
                 <rect x="140" y="200" width="55" height="55" rx="6" /> <!-- Breeze -->
-                <rect x="200" y="200" width="55" height="55" rx="6" fill="#020617" stroke="#94a3b8" /> <!-- Pit -->
+                <rect x="200" y="200" width="55" height="55" rx="6" fill="#f1f5f9" stroke="#78716c" stroke-width="2" /> <!-- Pit -->
                 <rect x="260" y="200" width="55" height="55" rx="6" />
             </g>
             <!-- Cell Labels & Icons -->
             <text x="107" y="235" fill="#34d399" font-size="18" text-anchor="middle">🤖</text>
-            <text x="107" y="248" fill="#a7f3d0" font-size="8" font-weight="bold" text-anchor="middle">[1,1] בטוח</text>
+            <text x="107" y="248" fill="#065f46" font-size="8" font-weight="bold" text-anchor="middle">[1,1] בטוח</text>
 
-            <text x="107" y="172" fill="#f87171" font-size="14" font-weight="bold" text-anchor="middle">ריח (S)</text>
+            <text x="107" y="172" fill="#991b1b" font-size="14" font-weight="bold" text-anchor="middle">ריח (S)</text>
             <text x="107" y="112" fill="#ef4444" font-size="18" text-anchor="middle">👾</text>
-            <text x="107" y="128" fill="#fca5a5" font-size="8" font-weight="bold" text-anchor="middle">וומפוס!</text>
+            <text x="107" y="128" fill="#991b1b" font-size="8" font-weight="bold" text-anchor="middle">וומפוס!</text>
 
-            <text x="167" y="232" fill="#60a5fa" font-size="14" font-weight="bold" text-anchor="middle">רוח (B)</text>
+            <text x="167" y="232" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle">רוח (B)</text>
             <text x="227" y="232" fill="#94a3b8" font-size="18" text-anchor="middle">🕳️</text>
-            <text x="227" y="248" fill="#cbd5e1" font-size="8" font-weight="bold" text-anchor="middle">בור (Pit)</text>
+            <text x="227" y="248" fill="#334155" font-size="8" font-weight="bold" text-anchor="middle">בור (Pit)</text>
 
             <text x="227" y="112" fill="#fbbf24" font-size="18" text-anchor="middle">🏆</text>
-            <text x="227" y="128" fill="#fde68a" font-size="8" font-weight="bold" text-anchor="middle">זהב (Gold)</text>
+            <text x="227" y="128" fill="#92400e" font-size="8" font-weight="bold" text-anchor="middle">זהב (Gold)</text>
 
             <!-- Explanation Callout Box -->
-            <rect x="340" y="30" width="310" height="210" rx="14" fill="#0f172a" stroke="#475569" stroke-width="1.5" />
-            <text x="360" y="65" fill="#38bdf8" font-size="14" font-weight="black" font-family="sans-serif">היסק לוגי בעולם הוומפוס:</text>
-            <text x="360" y="95" fill="#cbd5e1" font-size="11" font-family="monospace">B[1,1] ⇔ (P[1,2] ∨ P[2,1])</text>
-            <text x="360" y="120" fill="#94a3b8" font-size="11" font-family="sans-serif">• ב-[1,1] אין רוח (¬B[1,1])</text>
-            <text x="360" y="140" fill="#34d399" font-size="11" font-weight="bold" font-family="sans-serif">⇒ [1,2] ו-[2,1] בטוחים מבורות!</text>
-            <text x="360" y="170" fill="#cbd5e1" font-size="11" font-family="monospace">S[1,2] ⇔ (W[1,1] ∨ W[2,2] ∨ W[1,3])</text>
-            <text x="360" y="195" fill="#f87171" font-size="11" font-family="sans-serif">• הצלבת תפיסות מבודדת את הוומפוס ל-[1,3].</text>
-            <text x="360" y="220" fill="#fbbf24" font-size="11" font-weight="bold" font-family="sans-serif">סוכן שולף חץ ויורה בבטחה!</text>
+            <rect x="340" y="30" width="310" height="210" rx="14" fill="#fffdfa" stroke="#fcd34d" stroke-width="1.5" />
+            <text x="360" y="65" fill="#78350f" font-size="14" font-weight="black" font-family="sans-serif">היסק לוגי בעולם הוומפוס:</text>
+            <text x="360" y="95" fill="#1c1917" font-weight="bold" font-size="11" font-family="monospace">B[1,1] ⇔ (P[1,2] ∨ P[2,1])</text>
+            <text x="360" y="120" fill="#451a03" font-size="11" font-family="sans-serif">• ב-[1,1] אין רוח (¬B[1,1])</text>
+            <text x="360" y="140" fill="#065f46" font-size="11" font-weight="bold" font-family="sans-serif">⇒ [1,2] ו-[2,1] בטוחים מבורות!</text>
+            <text x="360" y="170" fill="#1c1917" font-weight="bold" font-size="11" font-family="monospace">S[1,2] ⇔ (W[1,1] ∨ W[2,2] ∨ W[1,3])</text>
+            <text x="360" y="195" fill="#991b1b" font-size="11" font-family="sans-serif">• הצלבת תפיסות מבודדת את הוומפוס ל-[1,3].</text>
+            <text x="360" y="220" fill="#92400e" font-size="11" font-weight="bold" font-family="sans-serif">סוכן שולף חץ ויורה בבטחה!</text>
         </svg>
     </div>
 </div>
@@ -1283,8 +1283,8 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 space-y-3">
-                            <span class="text-xs text-blue-400 font-bold uppercase tracking-wider block font-sans">פסוקי בסיס הידע המקוריים</span>
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-3 shadow-md">
+                            <span class="text-xs text-blue-950 font-black uppercase tracking-wider block font-sans">פסוקי בסיס הידע המקוריים</span>
                             <div class="font-mono text-xs md:text-sm space-y-2">
                                 <div><span class="text-emerald-400 font-bold">1. ¬A</span> <span class="text-slate-400 text-xs font-sans">(הקיר העליון לא זוהר)</span></div>
                                 <div><span class="text-emerald-400 font-bold">2. ¬B</span> <span class="text-slate-400 text-xs font-sans">(הקיר הימני לא זוהר)</span></div>
@@ -1293,13 +1293,13 @@
                             </div>
                         </div>
 
-                        <div class="p-5 rounded-2xl bg-slate-900 text-slate-200 border border-slate-800 space-y-3">
-                            <span class="text-xs text-emerald-400 font-bold uppercase tracking-wider block font-sans">בסיס הידע המומר ל-CNF</span>
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-3 shadow-md">
+                            <span class="text-xs text-emerald-950 font-black uppercase tracking-wider block font-sans">בסיס הידע המומר ל-CNF</span>
                             <div class="font-mono text-xs md:text-sm space-y-2">
-                                <div><span class="text-cyan-300 font-bold">(1) ¬A</span></div>
-                                <div><span class="text-cyan-300 font-bold">(2) ¬B</span></div>
-                                <div><span class="text-cyan-300 font-bold">(3) ¬X ∨ B</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ B]</span></div>
-                                <div><span class="text-cyan-300 font-bold">(4) ¬X ∨ C</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ C]</span></div>
+                                <div><span class="text-sky-950 font-black">(1) ¬A</span></div>
+                                <div><span class="text-sky-950 font-black">(2) ¬B</span></div>
+                                <div><span class="text-sky-950 font-black">(3) ¬X ∨ B</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ B]</span></div>
+                                <div><span class="text-sky-950 font-black">(4) ¬X ∨ C</span> <span class="text-slate-400 text-xs font-sans">[סילוק גרירה: ¬X ∨ C]</span></div>
                             </div>
                         </div>
                     </div>
@@ -1391,7 +1391,7 @@
                             <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
                                 כאשר סוכן נע בין חדרים, עובדות רבות אינן משתנות (קירות נשארים באותו מקום).
                             </p>
-                            <div class="bg-slate-900 text-slate-200 p-3 rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                            <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 text-xs font-mono space-y-1 shadow-xs">
                                 <span class="text-amber-400 font-sans font-bold">אקסיומות מצב ממשיך (Successor State Axioms):</span>
                                 <div class="text-cyan-300">
                                     Holding(item, Result(a, s)) \iff
@@ -1439,10 +1439,10 @@
             <!-- TAB 7.3: פתרון תעלומות: תעלומת הרצח של דן ויוריסטיקות רזולוציה   -->
             <!-- ============================================================== -->
             <section id="tab-3" class="tab-content space-y-8">
-<div id="ch7-svg-tab3" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+<div id="ch7-svg-tab3" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
     <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
         <span>תרשים המחשה וקטורי 7.3: עץ החיפוש של אלגוריתם DPLL עם Unit Propagation</span>
-        <span class="text-indigo-400">Vector SVG</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
     </div>
     <div class="flex justify-center">
         <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -1451,35 +1451,35 @@
             <text x="340" y="40" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">Root</text>
 
             <!-- Level 1 Branches -->
-            <line x1="322" y1="48" x2="200" y2="90" stroke="#64748b" stroke-width="2" />
-            <line x1="358" y1="48" x2="480" y2="90" stroke="#64748b" stroke-width="2" />
-            <text x="245" y="65" fill="#93c5fd" font-size="11" font-family="monospace">P = True</text>
-            <text x="435" y="65" fill="#fca5a5" font-size="11" font-family="monospace">P = False</text>
+            <line x1="322" y1="48" x2="200" y2="90" stroke="#78716c" stroke-width="2" />
+            <line x1="358" y1="48" x2="480" y2="90" stroke="#78716c" stroke-width="2" />
+            <text x="245" y="65" fill="#1e40af" font-weight="bold" font-size="11" font-family="monospace">P = True</text>
+            <text x="435" y="65" fill="#991b1b" font-weight="bold" font-size="11" font-family="monospace">P = False</text>
 
             <!-- Node Left: Unit Clause Propagation -->
-            <rect x="130" y="90" width="140" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="200" y="112" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Unit Prop: Q=True</text>
+            <rect x="130" y="90" width="140" height="36" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="200" y="112" fill="#0369a1" font-size="11" font-weight="bold" text-anchor="middle">Unit Prop: Q=True</text>
 
             <!-- Node Right: Conflict -->
-            <rect x="420" y="90" width="120" height="36" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
-            <text x="480" y="112" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">פסוקית ריקה ⊥</text>
+            <rect x="420" y="90" width="120" height="36" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="480" y="112" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">פסוקית ריקה ⊥</text>
 
             <!-- Level 2 Branch from Left -->
-            <line x1="200" y1="126" x2="130" y2="175" stroke="#64748b" stroke-width="2" />
-            <line x1="200" y1="126" x2="270" y2="175" stroke="#64748b" stroke-width="2" />
-            <text x="145" y="150" fill="#cbd5e1" font-size="10" font-family="monospace">R = True</text>
-            <text x="250" y="150" fill="#cbd5e1" font-size="10" font-family="monospace">R = False</text>
+            <line x1="200" y1="126" x2="130" y2="175" stroke="#78716c" stroke-width="2" />
+            <line x1="200" y1="126" x2="270" y2="175" stroke="#78716c" stroke-width="2" />
+            <text x="145" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = True</text>
+            <text x="250" y="150" fill="#44403c" font-weight="bold" font-size="10" font-family="monospace">R = False</text>
 
             <!-- Leaves -->
-            <rect x="75" y="175" width="110" height="35" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="2.5" />
-            <text x="130" y="197" fill="#34d399" font-size="12" font-weight="900" text-anchor="middle">מודל מספק! ✓</text>
+            <rect x="75" y="175" width="110" height="35" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2.5" />
+            <text x="130" y="197" fill="#065f46" font-size="12" font-weight="900" text-anchor="middle">מודל מספק! ✓</text>
 
-            <rect x="230" y="175" width="80" height="35" rx="8" fill="#1e293b" stroke="#475569" />
-            <text x="270" y="197" fill="#94a3b8" font-size="11" text-anchor="middle">חסימה ⊥</text>
+            <rect x="230" y="175" width="80" height="35" rx="8" fill="#f5f5f4" stroke="#78716c" stroke-width="1.5" />
+            <text x="270" y="197" fill="#57534e" font-weight="bold" font-size="11" text-anchor="middle">חסימה ⊥</text>
 
             <!-- Backtracking Arc -->
             <path d="M 480 128 Q 480 170 365 170" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4 4" />
-            <text x="430" y="175" fill="#f87171" font-size="10" font-weight="bold">Backtrack (נסיגה אחורה)</text>
+            <text x="430" y="175" fill="#e11d48" font-size="10" font-weight="bold">Backtrack (נסיגה אחורה)</text>
         </svg>
     </div>
 </div>
@@ -1571,15 +1571,15 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs font-mono">
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
-                            <span class="text-amber-400 font-bold font-sans block">פרדיקט רוצח:</span>
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
+                            <span class="text-amber-950 font-black font-sans block">פרדיקט רוצח:</span>
                             Killer(x) - האדם x הוא הרוצח
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             <span class="text-cyan-400 font-bold font-sans block">פרדיקט חברות:</span>
                             Friend(x, y) - x חבר של y או מכירו
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             <span class="text-emerald-400 font-bold font-sans block">פרדיקט נוכחות:</span>
                             With(x) - x היה עם דן ביום הרצח
                         </div>
@@ -1783,30 +1783,30 @@
             <!-- TAB 7.4: לוגיקה מסדר ראשון (FOL): כמתים וחידת האנשים בחדר       -->
             <!-- ============================================================== -->
             <section id="tab-4" class="tab-content space-y-8">
-<div id="ch7-svg-tab4" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+<div id="ch7-svg-tab4" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
     <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
         <span>תרשים המחשה וקטורי 7.4: סמנטיקה של כמתים בלוגיקה מסדר ראשון ודואליות דה-מורגן</span>
-        <span class="text-purple-400">Vector SVG</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
     </div>
     <div class="flex justify-center">
         <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
             <!-- Universal Quantifier Domain -->
-            <rect x="30" y="25" width="290" height="180" rx="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
-            <text x="175" y="55" fill="#93c5fd" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">כמת כולל: ∀x P(x)</text>
+            <rect x="30" y="25" width="290" height="180" rx="14" fill="#f8fafc" stroke="#3b82f6" stroke-width="2" />
+            <text x="175" y="55" fill="#1e40af" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">כמת כולל: ∀x P(x)</text>
             <circle cx="90" cy="110" r="16" fill="#1d4ed8" /><text x="90" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
             <circle cx="175" cy="100" r="16" fill="#1d4ed8" /><text x="175" y="105" fill="#fff" font-size="10" text-anchor="middle">P(b)</text>
             <circle cx="260" cy="110" r="16" fill="#1d4ed8" /><text x="260" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
-            <text x="175" y="155" fill="#a7f3d0" font-size="11" text-anchor="middle">כל האיברים בעולם מקיימים את P</text>
-            <text x="175" y="180" fill="#38bdf8" font-size="11" font-weight="bold" font-family="monospace">P(a) ∧ P(b) ∧ P(c) ∧ ...</text>
+            <text x="175" y="155" fill="#065f46" font-weight="bold" font-size="11" text-anchor="middle">כל האיברים בעולם מקיימים את P</text>
+            <text x="175" y="180" fill="#1e40af" font-size="11" font-weight="bold" font-family="monospace">P(a) ∧ P(b) ∧ P(c) ∧ ...</text>
 
             <!-- Existential Quantifier Domain with Counterexample -->
-            <rect x="360" y="25" width="290" height="180" rx="14" fill="#1e293b" stroke="#ec4899" stroke-width="2" />
-            <text x="505" y="55" fill="#fbcfe8" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">דואליות דה-מורגן: ¬∀x P(x) ≡ ∃x ¬P(x)</text>
+            <rect x="360" y="25" width="290" height="180" rx="14" fill="#fdf2f8" stroke="#db2777" stroke-width="2" />
+            <text x="505" y="55" fill="#9d174d" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">דואליות דה-מורגן: ¬∀x P(x) ≡ ∃x ¬P(x)</text>
             <circle cx="420" cy="110" r="16" fill="#1d4ed8" /><text x="420" y="115" fill="#fff" font-size="10" text-anchor="middle">P(a)</text>
             <circle cx="505" cy="100" r="18" fill="#be185d" stroke="#f43f5e" stroke-width="2" /><text x="505" y="105" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">¬P(b)</text>
             <circle cx="590" cy="110" r="16" fill="#1d4ed8" /><text x="590" y="115" fill="#fff" font-size="10" text-anchor="middle">P(c)</text>
-            <text x="505" y="155" fill="#fca5a5" font-size="11" font-weight="bold" text-anchor="middle">דוגמה נגדית אחת (b) שוברת את הכולל!</text>
-            <text x="505" y="180" fill="#f472b6" font-size="11" font-weight="bold" font-family="monospace">קיום של אי-קיום: ∃x ¬P(x)</text>
+            <text x="505" y="155" fill="#991b1b" font-size="11" font-weight="bold" text-anchor="middle">דוגמה נגדית אחת (b) שוברת את הכולל!</text>
+            <text x="505" y="180" fill="#9d174d" font-size="11" font-weight="bold" font-family="monospace">קיום של אי-קיום: ∃x ¬P(x)</text>
         </svg>
     </div>
 </div>
@@ -1873,9 +1873,9 @@
                         </p>
                     </div>
 
-                    <div class="p-4 rounded-2xl bg-slate-900 text-slate-200 font-mono text-xs md:text-sm space-y-1" dir="ltr">
-                        <span class="text-amber-400 font-sans font-bold text-xs" dir="rtl">השאילתה הפורמלית (Query):</span>
-                        <div class="text-cyan-300 font-bold">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 font-mono text-xs md:text-sm space-y-1 shadow-xs" dir="ltr">
+                        <span class="text-amber-950 font-sans font-black text-xs" dir="rtl">השאילתה הפורמלית (Query):</span>
+                        <div class="text-sky-950 font-black">
                             \exists x \exists y (looks\_at(x, y) \land married(x) \land \neg married(y))
                         </div>
                     </div>
@@ -1914,9 +1914,9 @@
                     </div>
 
                     <!-- CNF Derivation of Negated Query -->
-                    <div class="p-4 bg-slate-900 text-slate-200 rounded-2xl font-mono text-xs md:text-sm space-y-2" dir="ltr">
-                        <span class="text-amber-400 font-sans font-bold text-xs" dir="rtl">שלילת השאילתה והמרה ל-CNF:</span>
-                        <div class="text-slate-300">
+                    <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 font-mono text-xs md:text-sm space-y-2 shadow-xs" dir="ltr">
+                        <span class="text-amber-950 font-sans font-black text-xs" dir="rtl">שלילת השאילתה והמרה ל-CNF:</span>
+                        <div class="text-stone-800">
                             \neg [\exists x \exists y (looks\_at(x, y) \land married(x) \land \neg married(y))]
                         </div>
                         <div class="text-slate-400 text-xs">
@@ -2003,14 +2003,14 @@
                     </div>
 
                     <!-- Quantifier Order Table -->
-                    <div class="p-4 bg-slate-900 text-slate-200 rounded-2xl space-y-2 text-xs">
-                        <span class="font-bold text-amber-400 font-sans block">השלכות החלפת סדר כמתים:</span>
+                    <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-2 text-xs shadow-md">
+                        <span class="font-black text-amber-950 font-sans block">השלכות החלפת סדר כמתים:</span>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono">
-                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <div class="p-3.5 bg-amber-100/80 rounded-2xl border border-amber-300/80 text-stone-900 shadow-xs">
                                 <span class="text-cyan-300 font-bold block mb-1">∀x ∃y Loves(x, y)</span>
                                 <span class="text-slate-400 font-sans">לכל אדם x בעולם, קיים מישהו y שהוא אוהב אותו (לכל אחד מושא אהבה שונה).</span>
                             </div>
-                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
+                            <div class="p-3.5 bg-amber-100/80 rounded-2xl border border-amber-300/80 text-stone-900 shadow-xs">
                                 <span class="text-purple-300 font-bold block mb-1">∃y ∀x Loves(x, y)</span>
                                 <span class="text-slate-400 font-sans">קיים אדם ספציפי אחד ויחיד y, שכולם ביקום אוהבים אותו!</span>
                             </div>
@@ -2050,43 +2050,43 @@
             <!-- TAB 7.5: רזולוציה מתקדמת ב-FOL: סקולמיזציה, האחדה והדר המאושרת -->
             <!-- ============================================================== -->
             <section id="tab-5" class="tab-content space-y-8">
-<div id="ch7-svg-tab5" class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 my-6">
+<div id="ch7-svg-tab5" class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
     <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
         <span>תרשים המחשה וקטורי 7.5: עץ סתירה ברזולוציה מסדר ראשון (FOL Resolution Refutation Tree)</span>
-        <span class="text-cyan-400">Vector SVG</span>
+        <span class="text-amber-900 font-bold">Vector SVG</span>
     </div>
     <div class="flex justify-center">
         <svg viewBox="0 0 680 230" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
             <!-- Parent Clauses 1 & 2 -->
-            <rect x="60" y="25" width="220" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="170" y="50" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Pass(x, y) ∨ Happy(x)</text>
+            <rect x="60" y="25" width="220" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="170" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Pass(x, y) ∨ Happy(x)</text>
 
-            <rect x="400" y="25" width="200" height="40" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2" />
-            <text x="500" y="50" fill="#e0f2fe" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Pass(Hadar, Math)</text>
+            <rect x="400" y="25" width="200" height="40" rx="8" fill="#f0f9ff" stroke="#0284c7" stroke-width="2" />
+            <text x="500" y="50" fill="#0c4a6e" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Pass(Hadar, Math)</text>
 
             <!-- Unification Connector Lines -->
-            <line x1="170" y1="65" x2="340" y2="105" stroke="#94a3b8" stroke-width="2" />
-            <line x1="500" y1="65" x2="340" y2="105" stroke="#94a3b8" stroke-width="2" />
+            <line x1="170" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
+            <line x1="500" y1="65" x2="340" y2="105" stroke="#78716c" stroke-width="2" />
 
             <!-- MGU Box -->
-            <rect x="250" y="90" width="180" height="30" rx="6" fill="#1e1b4b" stroke="#818cf8" />
-            <text x="340" y="110" fill="#c7d2fe" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">θ = {x/Hadar, y/Math}</text>
+            <rect x="250" y="90" width="180" height="30" rx="6" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5" />
+            <text x="340" y="110" fill="#4c1d95" font-size="11" font-weight="bold" text-anchor="middle" font-family="monospace">θ = {x/Hadar, y/Math}</text>
 
             <!-- Resolvent Clause -->
-            <rect x="230" y="130" width="220" height="35" rx="8" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2" />
-            <text x="340" y="152" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Happy(Hadar)</text>
+            <rect x="230" y="130" width="220" height="35" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+            <text x="340" y="152" fill="#1e3a8a" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">Happy(Hadar)</text>
 
             <!-- Negated Goal Connection -->
-            <rect x="500" y="130" width="160" height="35" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2" />
-            <text x="580" y="152" fill="#fca5a5" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Happy(Hadar)</text>
+            <rect x="500" y="130" width="160" height="35" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2" />
+            <text x="580" y="152" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle" font-family="monospace">¬Happy(Hadar)</text>
 
-            <line x1="340" y1="165" x2="440" y2="190" stroke="#94a3b8" stroke-width="2" />
-            <line x1="580" y1="165" x2="440" y2="190" stroke="#94a3b8" stroke-width="2" />
+            <line x1="340" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
+            <line x1="580" y1="165" x2="440" y2="190" stroke="#78716c" stroke-width="2" />
 
             <!-- Contradiction Box -->
-            <circle cx="440" cy="195" r="20" fill="#020617" stroke="#f43f5e" stroke-width="3" />
-            <text x="440" y="202" fill="#f43f5e" font-size="18" font-weight="900" text-anchor="middle">□</text>
-            <text x="515" y="200" fill="#34d399" font-size="12" font-weight="bold">סתירה הושגה! מ.ש.ל</text>
+            <circle cx="440" cy="195" r="20" fill="#fef2f2" stroke="#dc2626" stroke-width="3" />
+            <text x="440" y="202" fill="#dc2626" font-size="18" font-weight="900" text-anchor="middle">□</text>
+            <text x="515" y="200" fill="#065f46" font-size="12" font-weight="bold">סתירה הושגה! מ.ש.ל</text>
         </svg>
     </div>
 </div>
@@ -2248,9 +2248,9 @@
                     </p>
 
                     <div class="space-y-3 font-mono text-xs">
-                        <div class="p-3.5 bg-slate-900 text-slate-200 rounded-xl border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">משפט 4 (בסיס הידע המרכזי):</span>
-                            <div class="text-cyan-300 font-bold" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">משפט 4 (בסיס הידע המרכזי):</span>
+                            <div class="text-sky-950 font-black" dir="ltr">
                                 \forall x \forall y (Student(x) \land Building(y) \Rightarrow \exists z (Room(z, y) \land Visited(x, z)))
                             </div>
                             <span class="text-slate-400 font-sans text-[11px] block">
@@ -2260,9 +2260,9 @@
                             </span>
                         </div>
 
-                        <div class="p-3.5 bg-slate-900 text-slate-200 rounded-xl border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">משפט 5 (טרנזיטיביות ביקור):</span>
-                            <div class="text-cyan-300 font-bold" dir="ltr">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">משפט 5 (טרנזיטיביות ביקור):</span>
+                            <div class="text-sky-950 font-black" dir="ltr">
                                 \forall x \forall y \forall z (Room(z, y) \land Visited(x, z) \Rightarrow Visited(x, y))
                             </div>
                             <span class="text-slate-400 font-sans text-[11px] block">
@@ -2270,8 +2270,8 @@
                             </span>
                         </div>
 
-                        <div class="p-3.5 bg-slate-900 text-slate-200 rounded-xl border border-slate-800 space-y-1">
-                            <span class="text-amber-400 font-sans font-bold text-xs">שלילת המטרה ("כל סטודנט ביקר בכל בניין"):</span>
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 space-y-1 shadow-xs">
+                            <span class="text-amber-950 font-sans font-black text-xs">שלילת המטרה ("כל סטודנט ביקר בכל בניין"):</span>
                             <div class="text-rose-300 font-bold" dir="ltr">
                                 \neg \forall x \forall y (Student(x) \land Building(y) \Rightarrow Visited(x, y))
                             </div>
@@ -2316,19 +2316,19 @@
 
                     <!-- Hadar Clauses -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             (1) ¬Pass(x, Math) ∨ ¬Win(x) ∨ Happy(x)
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             (2b) ¬Lucky(x) ∨ Pass(x, y)
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             (3) ¬Studies(Hadar)
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             (4) Lucky(Hadar)
                         </div>
-                        <div class="p-3 bg-slate-900 text-slate-200 rounded-xl border border-slate-800">
+                        <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 rounded-2xl border border-amber-200/90 shadow-xs">
                             (5) ¬Lucky(x) ∨ Win(x)
                         </div>
                         <div class="p-3 bg-rose-950 text-rose-200 rounded-xl border border-rose-800 font-bold">
@@ -2439,13 +2439,13 @@
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-right text-xs border-collapse border border-slate-200 rounded-2xl overflow-hidden font-sans">
-                            <thead class="bg-slate-900 text-white font-bold">
+                            <thead class="bg-stone-800 text-amber-100 font-bold">
                                 <tr>
-                                    <th class="p-3.5 border-b border-slate-800">אלגוריתם / גישה</th>
-                                    <th class="p-3.5 border-b border-slate-800">פורמט ידע נדרש</th>
-                                    <th class="p-3.5 border-b border-slate-800">שלמות (Completeness)</th>
-                                    <th class="p-3.5 border-b border-slate-800">סיבוכיות זמן</th>
-                                    <th class="p-3.5 border-b border-slate-800">יתרונות מרכזיים ומגבלות</th>
+                                    <th class="p-3.5 border-b border-stone-700">אלגוריתם / גישה</th>
+                                    <th class="p-3.5 border-b border-stone-700">פורמט ידע נדרש</th>
+                                    <th class="p-3.5 border-b border-stone-700">שלמות (Completeness)</th>
+                                    <th class="p-3.5 border-b border-stone-700">סיבוכיות זמן</th>
+                                    <th class="p-3.5 border-b border-stone-700">יתרונות מרכזיים ומגבלות</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-100">
@@ -2646,21 +2646,21 @@
                     </p>
 
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
-                        <div class="p-4 rounded-xl bg-slate-950/60 border border-indigo-900/50 space-y-1.5">
-                            <span class="font-black text-cyan-300 block">שפות תכנון: STRIPS ו-PDDL</span>
-                            <p class="text-slate-400 text-[11px]">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1.5 shadow-xs">
+                            <span class="font-black text-sky-950 block">שפות תכנון: STRIPS ו-PDDL</span>
+                            <p class="text-stone-600 font-medium text-[11px]">
                                 ייצוג פעולות בעזרת תנאי קדם (Preconditions), תוצאות הוספה (Add List) ותוצאות מחיקה (Delete List).
                             </p>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-950/60 border border-indigo-900/50 space-y-1.5">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1.5 shadow-xs">
                             <span class="font-black text-amber-300 block">חיפוש במרחב המצבים</span>
-                            <p class="text-slate-400 text-[11px]">
+                            <p class="text-stone-600 font-medium text-[11px]">
                                 שרשור קדימה מונחה יוריסטיקות (Forward State Search) מול רגרסיה לאחור ממצב המטרה (Goal Regression).
                             </p>
                         </div>
-                        <div class="p-4 rounded-xl bg-slate-950/60 border border-indigo-900/50 space-y-1.5">
+                        <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-1.5 shadow-xs">
                             <span class="font-black text-emerald-300 block">גרפי תכנון (GraphPlan)</span>
-                            <p class="text-slate-400 text-[11px]">
+                            <p class="text-stone-600 font-medium text-[11px]">
                                 אלגוריתם פורץ דרך המשתמש בגרף רמות מתחלף ובקשרי שלילה הדדית (Mutex) לחילוץ תוכניות אופטימליות במהירות.
                             </p>
                         </div>

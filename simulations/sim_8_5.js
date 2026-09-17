@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 8: אי-ודאות ורשתות בייסיאניות
  * סימולציה 8.5: אלגוריתמי הסקה, עץ הקליקות וסולם הסיבתיות של פרל
  * (Inference Algorithms, Junction Tree & Pearl's Causal Ladder)
@@ -22,25 +22,25 @@ window.initSim8_5 = function (containerId) {
 
     function render() {
         container.innerHTML = `
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-7 text-white space-y-6 shadow-2xl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header & Mode Tabs -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-5">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
                             <span class="p-1.5 rounded-lg bg-purple-600/20 text-purple-400 font-mono text-xs font-black">SIM 8.5</span>
-                            <h3 class="text-base md:text-lg font-black text-white">מנועי הסקה מתקדמים, עץ קליקות וסולם הסיבתיות של פרל</h3>
+                            <h3 class="text-base md:text-lg font-black text-stone-900">מנועי הסקה מתקדמים, עץ קליקות וסולם הסיבתיות של פרל</h3>
                         </div>
-                        <p class="text-xs text-slate-400">הסקה מדויקת, עצי קליקות (Junction Tree), ניטרול Backdoor ואופרטור ההתערבות do(x)</p>
+                        <p class="text-xs text-stone-600">הסקה מדויקת, עצי קליקות (Junction Tree), ניטרול Backdoor ואופרטור ההתערבות do(x)</p>
                     </div>
 
-                    <div class="flex p-1 bg-slate-950 rounded-2xl border border-slate-800 self-start md:self-auto text-xs font-bold">
-                        <button onclick="window.sim85_setTab('causal_ladder')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'causal_ladder' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex p-1 bg-stone-200/70 rounded-2xl border border-stone-300 self-start md:self-auto text-xs font-bold">
+                        <button onclick="window.sim85_setTab('causal_ladder')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'causal_ladder' ? 'bg-purple-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🪜 סולם הסיבתיות ואופרטור do
                         </button>
-                        <button onclick="window.sim85_setTab('junction_tree')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'junction_tree' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                        <button onclick="window.sim85_setTab('junction_tree')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'junction_tree' ? 'bg-indigo-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🌳 עץ הקליקות (Junction Tree)
                         </button>
-                        <button onclick="window.sim85_setTab('var_elim')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'var_elim' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                        <button onclick="window.sim85_setTab('var_elim')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'var_elim' ? 'bg-blue-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             ⚡ העלמת משתנים (Variable Elimination)
                         </button>
                     </div>
@@ -72,40 +72,40 @@ window.initSim8_5 = function (containerId) {
                 <!-- Level Selector (1, 2, 3) -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                     <button onclick="window.sim85_setCausalLevel(1)" class="p-4 rounded-2xl border text-right transition-all ${
-                        causalLevel === 1 ? 'bg-blue-950/60 border-blue-500 shadow-lg text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                        causalLevel === 1 ? 'bg-blue-950/60 border-blue-500 shadow-lg text-stone-900' : 'bg-amber-50/80 border-amber-200/80 text-stone-600 hover:bg-white/90'
                     }">
                         <div class="flex items-center justify-between mb-1">
                             <span class="font-bold text-xs">רמה 1: התבוננות (Association)</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 1 ? 'bg-blue-600 text-white' : 'bg-slate-800'}">P(Y | X)</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 1 ? 'bg-blue-600 text-stone-900' : 'bg-stone-100'}">P(Y | X)</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">"מה קורה כשאני רואה את X?" (קורלציה פסיבית, סובלת מהטיות Backdoor).</p>
+                        <p class="text-[11px] text-stone-600">"מה קורה כשאני רואה את X?" (קורלציה פסיבית, סובלת מהטיות Backdoor).</p>
                     </button>
 
                     <button onclick="window.sim85_setCausalLevel(2)" class="p-4 rounded-2xl border text-right transition-all ${
-                        causalLevel === 2 ? 'bg-purple-950/60 border-purple-500 shadow-lg text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                        causalLevel === 2 ? 'bg-purple-950/60 border-purple-500 shadow-lg text-stone-900' : 'bg-amber-50/80 border-amber-200/80 text-stone-600 hover:bg-white/90'
                     }">
                         <div class="flex items-center justify-between mb-1">
                             <span class="font-bold text-xs">רמה 2: התערבות (Intervention)</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 2 ? 'bg-purple-600 text-white' : 'bg-slate-800'}">P(Y | do(X))</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 2 ? 'bg-purple-600 text-stone-900' : 'bg-stone-100'}">P(Y | do(X))</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">"מה יקרה אם אכפה פיזית את X?" (קטיעת חצי הורים, ניטרול מסלולים עוקפים).</p>
+                        <p class="text-[11px] text-stone-600">"מה יקרה אם אכפה פיזית את X?" (קטיעת חצי הורים, ניטרול מסלולים עוקפים).</p>
                     </button>
 
                     <button onclick="window.sim85_setCausalLevel(3)" class="p-4 rounded-2xl border text-right transition-all ${
-                        causalLevel === 3 ? 'bg-amber-950/60 border-amber-500 shadow-lg text-white' : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                        causalLevel === 3 ? 'bg-amber-950/60 border-amber-500 shadow-lg text-stone-900' : 'bg-amber-50/80 border-amber-200/80 text-stone-600 hover:bg-white/90'
                     }">
                         <div class="flex items-center justify-between mb-1">
                             <span class="font-bold text-xs">רמה 3: מנוגד-עובדות (Counterfactuals)</span>
-                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 3 ? 'bg-amber-600 text-white' : 'bg-slate-800'}">P(Y_x | x', y')</span>
+                            <span class="px-2 py-0.5 rounded text-[10px] font-mono ${causalLevel === 3 ? 'bg-amber-600 text-stone-900' : 'bg-stone-100'}">P(Y_x | x', y')</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">"מה היה קורה אילו פעלתי אחרת?" (דמיון, חרטה ואבחון עבר פרטני).</p>
+                        <p class="text-[11px] text-stone-600">"מה היה קורה אילו פעלתי אחרת?" (דמיון, חרטה ואבחון עבר פרטני).</p>
                     </button>
                 </div>
 
                 <!-- Visual Graph of Backdoor Path Neutralization -->
-                <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-                        <span class="font-bold text-sm text-white">
+                <div class="p-6 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-4">
+                    <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+                        <span class="font-bold text-sm text-stone-900">
                             הדגמת ניטרול Backdoor: [מצב כלכלי Z] ⟹ [טיפול תרופתי X] ⟹ [החלמה Y]
                         </span>
                         <span class="text-xs font-mono text-purple-400">
@@ -116,7 +116,7 @@ window.initSim8_5 = function (containerId) {
                     <div class="relative py-8 flex items-center justify-around text-xs font-mono">
                         <!-- Confounder Node Z -->
                         <div class="absolute top-2 left-1/2 -translate-x-1/2 flex flex-col items-center">
-                            <div class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-600 text-amber-300 font-bold">
+                            <div class="px-3 py-1.5 rounded-xl bg-stone-100 border border-slate-600 text-amber-300 font-bold">
                                 מצב סוציו-אקונומי (Z - Confounder)
                             </div>
                             <span class="text-[10px] text-slate-500 mt-1">משתנה מבלבל ברקע</span>
@@ -125,16 +125,16 @@ window.initSim8_5 = function (containerId) {
                         <!-- Left Node X (Treatment) -->
                         <div class="flex flex-col items-center mt-12">
                             <div class="px-4 py-2.5 rounded-2xl font-bold border-2 ${
-                                causalLevel >= 2 ? 'bg-purple-600 border-purple-400 text-white shadow-xl shadow-purple-950/60' : 'bg-slate-800 border-slate-600 text-slate-200'
+                                causalLevel >= 2 ? 'bg-purple-600 border-purple-400 text-stone-900 shadow-xl shadow-purple-950/60' : 'bg-stone-100 border-slate-600 text-stone-800'
                             }">
                                 ${causalLevel >= 2 ? 'do(X = טיפול)' : 'X (נטילת טיפול)'}
                             </div>
-                            <span class="text-[10px] text-slate-400 mt-1">משתנה ההתערבות</span>
+                            <span class="text-[10px] text-stone-600 mt-1">משתנה ההתערבות</span>
                         </div>
 
                         <!-- Broken / Active Edge Indicator -->
                         <div class="mt-12 text-center">
-                            <div class="text-base font-bold ${causalLevel >= 2 ? 'text-rose-500 line-through' : 'text-amber-400'}">
+                            <div class="text-base font-bold ${causalLevel >= 2 ? 'text-rose-500 line-through' : 'text-amber-950 font-bold'}">
                                 ${causalLevel >= 2 ? '⚡ הקשת Z → X נותקה!' : '⟸ ערוץ Backdoor זורם'}
                             </div>
                             <div class="text-xs text-slate-500 font-bold mt-1">⟹ השפעה סיבתית ישירה ⟹</div>
@@ -142,14 +142,14 @@ window.initSim8_5 = function (containerId) {
 
                         <!-- Right Node Y (Outcome) -->
                         <div class="flex flex-col items-center mt-12">
-                            <div class="px-4 py-2.5 rounded-2xl bg-slate-800 border border-slate-600 text-emerald-400 font-bold">
+                            <div class="px-4 py-2.5 rounded-2xl bg-stone-100 border border-slate-600 text-emerald-950 font-bold font-bold">
                                 Y (החלמה)
                             </div>
-                            <span class="text-[10px] text-slate-400 mt-1">תוצאת הבריאות</span>
+                            <span class="text-[10px] text-stone-600 mt-1">תוצאת הבריאות</span>
                         </div>
                     </div>
 
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed font-mono">
+                    <div class="p-3.5 rounded-xl bg-white/90 border border-amber-200/80 text-xs text-stone-700 leading-relaxed font-mono">
                         ${getCausalExplanation(causalLevel)}
                     </div>
                 </div>
@@ -177,9 +177,9 @@ window.initSim8_5 = function (containerId) {
 
         return `
             <div class="space-y-6">
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2">
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-indigo-300 block text-sm">🌳 אלגוריתם עץ הקליקות (Junction Tree Algorithm):</span>
-                    <p class="text-slate-300">
+                    <p class="text-stone-700">
                         הסקה מדויקת מתקדמת המאפשרת לענות על אינסוף שאילתות בזמן אפסי לאחר התכנסות ראשונית של הפצת מסרים.
                     </p>
                 </div>
@@ -188,19 +188,19 @@ window.initSim8_5 = function (containerId) {
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
                     ${steps.map((s, idx) => `
                         <button onclick="window.sim85_setJtStep(${idx})" class="p-3 rounded-xl border text-right transition-all text-xs ${
-                            jtStep === idx ? 'bg-indigo-600 border-indigo-400 text-white shadow-md font-bold' : 'bg-slate-950 border-slate-800 text-slate-400 hover:bg-slate-900'
+                            jtStep === idx ? 'bg-indigo-600 border-indigo-400 text-stone-900 shadow-md font-bold' : 'bg-amber-50/80 border-amber-200/80 text-stone-600 hover:bg-white/90'
                         }">
                             <div class="font-bold mb-1">${s.name}</div>
-                            <div class="text-[10px] text-slate-400 opacity-80">${s.desc.substring(0, 45)}...</div>
+                            <div class="text-[10px] text-stone-600 opacity-80">${s.desc.substring(0, 45)}...</div>
                         </button>
                     `).join('')}
                 </div>
 
                 <!-- Step Detail Box -->
-                <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 font-mono text-xs">
+                <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-3 font-mono text-xs">
                     <span class="text-xs font-bold text-indigo-400 block">${steps[jtStep].name}:</span>
-                    <p class="text-slate-300 leading-relaxed">${steps[jtStep].desc}</p>
-                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 text-emerald-400 text-xs">
+                    <p class="text-stone-700 leading-relaxed">${steps[jtStep].desc}</p>
+                    <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 text-emerald-950 font-bold text-xs">
                         ✓ יתרון על פני Variable Elimination: אין צורך לחשב מחדש מאפס עבור כל שאילתה שמשנה מטרה!
                     </div>
                 </div>
@@ -211,16 +211,16 @@ window.initSim8_5 = function (containerId) {
     function renderVarElim() {
         return `
             <div class="space-y-6">
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2">
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-blue-300 block text-sm">⚡ העלמת משתנים (Variable Elimination):</span>
-                    <p class="text-slate-300">
+                    <p class="text-stone-700">
                         אלגוריתם תכנות דינמי הדוחף את פעולת הסכימה ($\sum$) אל עומק הביטויים ושומר טבלאות ביניים (Factors):
                     </p>
                 </div>
 
-                <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-3 font-mono text-xs">
-                    <span class="text-xs font-bold text-blue-400 block">דוגמת שאילתה: P(B | j, m) ברשת הפריצה:</span>
-                    <div class="p-3.5 rounded-xl bg-slate-900 border border-slate-800 space-y-2 text-slate-300">
+                <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-3 font-mono text-xs">
+                    <span class="text-xs font-bold text-sky-950 font-bold block">דוגמת שאילתה: P(B | j, m) ברשת הפריצה:</span>
+                    <div class="p-3.5 rounded-xl bg-white/90 border border-amber-200/80 space-y-2 text-stone-700">
                         <div>1. פריסת הביטוי המלא: $\mathbf{P}(B, j, m) = \alpha \sum_e \sum_a P(B) P(e) P(a \mid B, e) P(j \mid a) P(m \mid a)$</div>
                         <div>2. הוצאת גורמים משותפים שאינם תלויים במשתנה הנסכם:</div>
                         <div class="text-indigo-300">$$= \alpha P(B) \sum_e P(e) \sum_a P(a \mid B, e) P(j \mid a) P(m \mid a)$$</div>
@@ -228,7 +228,7 @@ window.initSim8_5 = function (containerId) {
                         <div class="text-emerald-300">$$f_1(B, e) = \sum_a P(a \mid B, e) P(j \mid a) P(m \mid a)$$</div>
                         <div>4. סכימה על $E$ באמצעות הגורם החדש:</div>
                         <div class="text-amber-300">$$f_2(B) = \sum_e P(e) f_1(B, e)$$</div>
-                        <div class="pt-2 text-white font-bold">תוצאה: חיסכון של מאות פעולות כפל עודפות בהשוואה למנייה ישירה!</div>
+                        <div class="pt-2 text-stone-900 font-bold">תוצאה: חיסכון של מאות פעולות כפל עודפות בהשוואה למנייה ישירה!</div>
                     </div>
                 </div>
             </div>

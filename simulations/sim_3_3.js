@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.3: מעבדת הצבת פרשים בלוח שחמט (Knights on Chessboard Solver)
  * -------------------------------------------------------------
@@ -13,14 +13,14 @@ window.initSim3_3 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-6">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
-                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
                         <span class="text-xl">♟️</span> מעבדת הצבת פרשים ומקסימום מקומי (Knights on Board)
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">
+                    <p class="text-xs text-stone-600 mt-1 font-medium">
                         הציבו מקסימום פרשים ללא איומים הדדיים, בחנו את הוכחת צביעת השחמט והתנסו במלכודות מקסימום מקומי.
                     </p>
                 </div>
@@ -33,32 +33,32 @@ window.initSim3_3 = function (containerId) {
 
             <!-- Metrics Row -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">מספר פרשים על הלוח</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">מספר פרשים על הלוח</span>
                     <span id="sim33-knight-count" class="text-xl font-black text-sky-400 font-mono">0</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">זוגות מאיימים (Conflicts)</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">זוגות מאיימים (Conflicts)</span>
                     <span id="sim33-conflict-count" class="text-xl font-black text-rose-400 font-mono">0</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">פונקציית תועלת f(s) [α=2]</span>
-                    <span id="sim33-utility-score" class="text-xl font-black text-amber-300 font-mono">0</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">פונקציית תועלת f(s) [α=2]</span>
+                    <span id="sim33-utility-score" class="text-xl font-black text-amber-900 font-mono font-bold">0</span>
                 </div>
-                <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 text-center">
-                    <span class="text-[11px] text-slate-400 block mb-1">מקסימום תיאורטי ⌈n²/2⌉</span>
-                    <span id="sim33-theory-max" class="text-xl font-black text-emerald-400 font-mono">13</span>
+                <div class="bg-white/85 p-3 rounded-xl border border-amber-200/80 shadow-xs text-center">
+                    <span class="text-[11px] text-stone-600 block font-medium mb-1">מקסימום תיאורטי ⌈n²/2⌉</span>
+                    <span id="sim33-theory-max" class="text-xl font-black text-emerald-800 font-mono font-bold">13</span>
                 </div>
             </div>
 
             <!-- Main Interactive Board & Controls -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <!-- Chessboard Container (Cols 7) -->
-                <div class="lg:col-span-7 bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-center">
-                    <div id="sim33-board-grid" class="grid gap-1 border-2 border-slate-700/80 p-2 rounded-xl bg-slate-900 shadow-inner">
+                <div class="lg:col-span-7 bg-white p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-center">
+                    <div id="sim33-board-grid" class="grid gap-1 border-2 border-slate-700/80 p-2 rounded-xl bg-white/90 shadow-inner border-amber-200/80">
                         <!-- Dynamic squares -->
                     </div>
-                    <div class="flex items-center gap-4 text-xs text-slate-400 mt-3">
+                    <div class="flex items-center gap-4 text-xs text-stone-600 mt-3">
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500/40 border border-emerald-500 rounded"></span> משבצת מוגנת</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-rose-500/40 border border-rose-500 rounded"></span> פרש בקונפליקט</span>
                         <span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-500/20 border border-amber-500/40 rounded"></span> משבצת מאוימת</span>
@@ -68,7 +68,7 @@ window.initSim3_3 = function (containerId) {
                 <!-- Side Control Cards (Cols 5) -->
                 <div class="lg:col-span-5 space-y-4">
                     <!-- Presets & Magic Buttons -->
-                    <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60 space-y-3">
+                    <div class="bg-white/85 p-4 rounded-xl border border-amber-200/80 shadow-xs space-y-3">
                         <span class="text-xs font-bold text-slate-200 block">מצבי הדגמה והוכחות מתמטיות</span>
 
                         <button id="sim33-btn-proof" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-between group">

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 8: אי-ודאות ורשתות בייסיאניות
  * סימולציה 8.2: מעבדת חוק בייס, אבחון רפואי ומודל Naive Bayes
  * (Bayes Diagnostic Lab & Naive Bayes Simulator)
@@ -39,25 +39,25 @@ window.initSim8_2 = function (containerId) {
 
     function render() {
         container.innerHTML = `
-            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-7 text-white space-y-6 shadow-2xl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header & Navigation -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-5">
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
                             <span class="p-1.5 rounded-lg bg-indigo-600/20 text-indigo-400 font-mono text-xs font-black">SIM 8.2</span>
-                            <h3 class="text-base md:text-lg font-black text-white">מעבדת חוק בייס ומודל Naive Bayes (Bayes Diagnostic Engine)</h3>
+                            <h3 class="text-base md:text-lg font-black text-stone-900">מעבדת חוק בייס ומודל Naive Bayes (Bayes Diagnostic Engine)</h3>
                         </div>
-                        <p class="text-xs text-slate-400">היפוך הסתברויות מסיבתי לאבחנתי, התגברות על מלכודת שכיחות הבסיס ומודל בייס הנאיבי</p>
+                        <p class="text-xs text-stone-600">היפוך הסתברויות מסיבתי לאבחנתי, התגברות על מלכודת שכיחות הבסיס ומודל בייס הנאיבי</p>
                     </div>
 
-                    <div class="flex p-1 bg-slate-950 rounded-2xl border border-slate-800 self-start md:self-auto text-xs font-bold">
-                        <button onclick="window.sim82_setTab('bayes_calc')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'bayes_calc' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex p-1 bg-stone-200/70 rounded-2xl border border-stone-300 self-start md:self-auto text-xs font-bold">
+                        <button onclick="window.sim82_setTab('bayes_calc')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'bayes_calc' ? 'bg-indigo-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             ⚖️ חוק בייס ומלכודת הבסיס
                         </button>
-                        <button onclick="window.sim82_setTab('naive_bayes')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'naive_bayes' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                        <button onclick="window.sim82_setTab('naive_bayes')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'naive_bayes' ? 'bg-blue-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🧬 מודל Naive Bayes רב-מאפייני
                         </button>
-                        <button onclick="window.sim82_setTab('mle_laplace')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'mle_laplace' ? 'bg-purple-600 text-white shadow-md' : 'text-slate-400 hover:text-white'}">
+                        <button onclick="window.sim82_setTab('mle_laplace')" class="px-3 py-1.5 rounded-xl transition-all ${activeTab === 'mle_laplace' ? 'bg-purple-600 text-stone-900 shadow-md' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🛡️ MLE מול החלקת לפלס (Dirichlet)
                         </button>
                     </div>
@@ -94,10 +94,10 @@ window.initSim8_2 = function (containerId) {
         return `
             <div class="space-y-6">
                 <!-- Sliders & Inputs -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs">
                     <div class="space-y-2">
                         <div class="flex justify-between">
-                            <span class="font-bold text-slate-300">שכיחות המחלה P(M) [פריור]:</span>
+                            <span class="font-bold text-stone-700">שכיחות המחלה P(M) [פריור]:</span>
                             <span class="font-mono font-bold text-indigo-400">${pDisease} (${(pDisease * 100).toFixed(3)}%)</span>
                         </div>
                         <input type="range" min="0.0001" max="0.01" step="0.0001" value="${pDisease}"
@@ -108,8 +108,8 @@ window.initSim8_2 = function (containerId) {
 
                     <div class="space-y-2">
                         <div class="flex justify-between">
-                            <span class="font-bold text-slate-300">רגישות P(S|M) [סיבתי]:</span>
-                            <span class="font-mono font-bold text-emerald-400">${(pSymptomGivenDisease * 100).toFixed(0)}%</span>
+                            <span class="font-bold text-stone-700">רגישות P(S|M) [סיבתי]:</span>
+                            <span class="font-mono font-bold text-emerald-950 font-bold">${(pSymptomGivenDisease * 100).toFixed(0)}%</span>
                         </div>
                         <input type="range" min="0.1" max="0.99" step="0.05" value="${pSymptomGivenDisease}"
                             oninput="window.sim82_updateParams('pSymptomGivenDisease', parseFloat(this.value))"
@@ -119,8 +119,8 @@ window.initSim8_2 = function (containerId) {
 
                     <div class="space-y-2">
                         <div class="flex justify-between">
-                            <span class="font-bold text-slate-300">שכיחות הסימפטום P(S) [כללי]:</span>
-                            <span class="font-mono font-bold text-amber-400">${(pSymptomOverall * 100).toFixed(0)}%</span>
+                            <span class="font-bold text-stone-700">שכיחות הסימפטום P(S) [כללי]:</span>
+                            <span class="font-mono font-bold text-amber-950 font-bold">${(pSymptomOverall * 100).toFixed(0)}%</span>
                         </div>
                         <input type="range" min="0.01" max="0.25" step="0.01" value="${pSymptomOverall}"
                             oninput="window.sim82_updateParams('pSymptomOverall', parseFloat(this.value))"
@@ -132,34 +132,34 @@ window.initSim8_2 = function (containerId) {
                 <!-- Result Cards & Formula -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- The Formal Calculation Card -->
-                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
-                        <span class="text-xs font-bold text-blue-400 block">נוסחת חוק בייס (Bayes' Rule):</span>
-                        <div class="text-sm font-mono text-white">
+                    <div class="p-5 rounded-2xl bg-white/90 border border-amber-200/80 space-y-3">
+                        <span class="text-xs font-bold text-sky-950 font-bold block">נוסחת חוק בייס (Bayes' Rule):</span>
+                        <div class="text-sm font-mono text-stone-900">
                             $$P(M \\mid S) = \\frac{P(S \\mid M) \\cdot P(M)}{P(S)}$$
                         </div>
-                        <div class="text-xs font-mono text-slate-300 bg-slate-900 p-3 rounded-xl border border-slate-800 space-y-1">
+                        <div class="text-xs font-mono text-stone-700 bg-white/90 p-3 rounded-xl border border-amber-200/80 space-y-1">
                             <div>$$P(M \\mid S) = \\frac{${pSymptomGivenDisease} \\times ${pDisease}}{${pSymptomOverall}} = ${(pPosterior).toFixed(6)}$$</div>
-                            <div class="text-emerald-400 font-bold text-sm pt-1">
+                            <div class="text-emerald-950 font-bold font-bold text-sm pt-1">
                                 סיכוי סופי לאבחון: ${(pPosterior * 100).toFixed(3)}% (פחות מ-0.1%!)
                             </div>
                         </div>
                     </div>
 
                     <!-- The 100,000 People Frequency Tree (Mental Model) -->
-                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
-                        <span class="text-xs font-bold text-amber-400 block">המחשה אינטואיטיבית: מתוך 100,000 נבדקים</span>
+                    <div class="p-5 rounded-2xl bg-white/90 border border-amber-200/80 space-y-3">
+                        <span class="text-xs font-bold text-amber-950 font-bold block">המחשה אינטואיטיבית: מתוך 100,000 נבדקים</span>
                         <div class="space-y-2 text-xs font-mono">
-                            <div class="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800">
-                                <span class="text-slate-400">כלל האנשים עם צוואר קשיח:</span>
+                            <div class="flex justify-between p-2 rounded-lg bg-white/90 border border-amber-200/80">
+                                <span class="text-stone-600">כלל האנשים עם צוואר קשיח:</span>
                                 <span class="text-amber-300 font-bold">${totalWithSymptom.toLocaleString()} איש</span>
                             </div>
                             <div class="flex justify-between p-2 rounded-lg bg-emerald-950/40 border border-emerald-800/40 text-emerald-300">
                                 <span>מתוכם חולים אמיתיים במחלה:</span>
                                 <span class="font-bold">${diseasedWithSymptom.toFixed(1)} איש</span>
                             </div>
-                            <div class="flex justify-between p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400">
+                            <div class="flex justify-between p-2 rounded-lg bg-white/90 border border-amber-200/80 text-stone-600">
                                 <span>מתוכם בריאים (רק שריר תפוס):</span>
-                                <span class="text-slate-300">${healthyWithSymptom.toFixed(0)} איש</span>
+                                <span class="text-stone-700">${healthyWithSymptom.toFixed(0)} איש</span>
                             </div>
                         </div>
                     </div>
@@ -202,9 +202,9 @@ window.initSim8_2 = function (containerId) {
 
         return `
             <div class="space-y-6">
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2">
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-blue-300 block text-sm">🧬 מודל Naive Bayes (בייס נאיבי רב-סימפטומי):</span>
-                    <p class="text-slate-300">
+                    <p class="text-stone-700">
                         הנחת היסוד של Naive Bayes: בהינתן הגורם (Cause = מחלה), כל הסימפטומים (Effects) הם <strong>בלתי תלויים מותנית</strong> זה בזה:
                         $$P(\\text{Disease}, E_1, \\dots, E_n) = P(\\text{Disease}) \\prod_{i=1}^n P(E_i \\mid \\text{Disease})$$
                     </p>
@@ -212,17 +212,17 @@ window.initSim8_2 = function (containerId) {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Symptoms Toggle Checklist -->
-                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
-                        <span class="text-xs font-bold text-slate-300 block">בחר סימפטומים שנצפו בחולה:</span>
+                    <div class="p-5 rounded-2xl bg-white/90 border border-amber-200/80 space-y-3">
+                        <span class="text-xs font-bold text-stone-700 block">בחר סימפטומים שנצפו בחולה:</span>
                         <div class="space-y-2">
                             ${Object.entries(symptomProbs).map(([key, data]) => {
                                 const isChecked = symptomsState[key];
                                 return `
                                     <button onclick="window.sim82_toggleSymptom('${key}')" class="w-full p-3 rounded-xl border text-xs font-bold flex items-center justify-between transition-all ${
-                                        isChecked ? 'bg-blue-600/20 border-blue-500 text-white' : 'bg-slate-900 border-slate-800 text-slate-400 hover:bg-slate-800'
+                                        isChecked ? 'bg-blue-600/20 border-blue-500 text-stone-900' : 'bg-white/90 border-amber-200/80 text-stone-600 hover:bg-stone-100'
                                     }">
                                         <span>${data.label}</span>
-                                        <span class="px-2 py-0.5 rounded font-mono text-[10px] ${isChecked ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-500'}">
+                                        <span class="px-2 py-0.5 rounded font-mono text-[10px] ${isChecked ? 'bg-blue-600 text-stone-900' : 'bg-stone-100 text-slate-500'}">
                                             ${isChecked ? 'נצפה ✓' : 'לא נצפה ✗'}
                                         </span>
                                     </button>
@@ -232,27 +232,27 @@ window.initSim8_2 = function (containerId) {
                     </div>
 
                     <!-- Live Posterior Gauge -->
-                    <div class="p-5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4 flex flex-col justify-between">
+                    <div class="p-5 rounded-2xl bg-white/90 border border-amber-200/80 space-y-4 flex flex-col justify-between">
                         <div class="space-y-2">
-                            <span class="text-xs font-bold text-slate-300 block">תוצאת ההסקה המנורמלת של Naive Bayes:</span>
-                            <div class="text-2xl font-black text-white font-mono">
+                            <span class="text-xs font-bold text-stone-700 block">תוצאת ההסקה המנורמלת של Naive Bayes:</span>
+                            <div class="text-2xl font-black text-stone-900 font-mono">
                                 ${(normProbM * 100).toFixed(2)}% סיכוי לדלקת
                             </div>
-                            <div class="h-3 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+                            <div class="h-3 rounded-full bg-white/90 border border-amber-200/80 overflow-hidden">
                                 <div class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style="width: ${normProbM * 100}%;"></div>
                             </div>
                         </div>
 
-                        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-1 text-xs font-mono">
-                            <div class="flex justify-between text-slate-400">
+                        <div class="p-3 rounded-xl bg-white/90 border border-amber-200/80 space-y-1 text-xs font-mono">
+                            <div class="flex justify-between text-stone-600">
                                 <span>מכפלת מונה חולה (True):</span>
                                 <span class="text-blue-300 font-bold">${prodM.toExponential(3)}</span>
                             </div>
-                            <div class="flex justify-between text-slate-400">
+                            <div class="flex justify-between text-stone-600">
                                 <span>מכפלת מונה בריא (False):</span>
-                                <span class="text-slate-300 font-bold">${prodNotM.toExponential(3)}</span>
+                                <span class="text-stone-700 font-bold">${prodNotM.toExponential(3)}</span>
                             </div>
-                            <div class="flex justify-between text-emerald-400 pt-1 border-t border-slate-800 font-bold">
+                            <div class="flex justify-between text-emerald-950 font-bold pt-1 border-t border-amber-200/80 font-bold">
                                 <span>פקטור נרמול אלפא (α):</span>
                                 <span>${alpha.toExponential(3)}</span>
                             </div>
@@ -270,9 +270,9 @@ window.initSim8_2 = function (containerId) {
 
         return `
             <div class="space-y-6">
-                <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 text-xs space-y-2">
+                <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                     <span class="font-bold text-purple-300 block text-sm">🛡️ אמידת פרמטרים: MLE מול פריור Dirichlet והחלקת לפלס:</span>
-                    <p class="text-slate-300">
+                    <p class="text-stone-700">
                         באמידת נראות מרבית (MLE), אם מאורע לא נצפה במדגם הקטן ($count = 0$), הוא מקבל הסתברות $P = 0$.
                         התוצאה: במכפלת Naive Bayes, הכפל באפס <strong>משמיד ומאפס את כל שרשרת ההסתברות</strong>!
                         הפתרון: החלקת לפלס (Laplace Smoothing) המוסיפה פסאודו-ספירה (Pseudo-Count) חיובית.
@@ -281,26 +281,26 @@ window.initSim8_2 = function (containerId) {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Controls -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
-                        <span class="text-xs font-bold text-slate-300 block">נתוני מדגם קליני קטן:</span>
+                    <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-4">
+                        <span class="text-xs font-bold text-stone-700 block">נתוני מדגם קליני קטן:</span>
                         <div class="space-y-2 text-xs">
                             <div class="flex justify-between">
-                                <span class="text-slate-400">גודל המדגם הכולל ($N$):</span>
-                                <span class="font-bold font-mono text-white">${sampleSize} חולים</span>
+                                <span class="text-stone-600">גודל המדגם הכולל ($N$):</span>
+                                <span class="font-bold font-mono text-stone-900">${sampleSize} חולים</span>
                             </div>
                             <input type="range" min="5" max="50" step="5" value="${sampleSize}"
                                 oninput="window.sim82_setMleParams(parseInt(this.value), ${observedCount})"
                                 class="w-full accent-purple-500 cursor-pointer">
 
                             <div class="flex justify-between pt-2">
-                                <span class="text-slate-400">מספר המופעים שנצפו ($c$):</span>
-                                <span class="font-bold font-mono text-amber-400">${observedCount} מופעים</span>
+                                <span class="text-stone-600">מספר המופעים שנצפו ($c$):</span>
+                                <span class="font-bold font-mono text-amber-950 font-bold">${observedCount} מופעים</span>
                             </div>
                             <div class="flex gap-2">
-                                <button onclick="window.sim82_setMleParams(${sampleSize}, 0)" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ${observedCount === 0 ? 'bg-rose-600 text-white' : 'bg-slate-900 text-slate-400'}">
+                                <button onclick="window.sim82_setMleParams(${sampleSize}, 0)" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ${observedCount === 0 ? 'bg-rose-600 text-stone-900' : 'bg-white/90 text-stone-600'}">
                                     0 מופעים (תופעה נדירה!)
                                 </button>
-                                <button onclick="window.sim82_setMleParams(${sampleSize}, 1)" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ${observedCount === 1 ? 'bg-purple-600 text-white' : 'bg-slate-900 text-slate-400'}">
+                                <button onclick="window.sim82_setMleParams(${sampleSize}, 1)" class="flex-1 py-1.5 rounded-lg border text-xs font-bold ${observedCount === 1 ? 'bg-purple-600 text-stone-900' : 'bg-white/90 text-stone-600'}">
                                     מופע 1
                                 </button>
                             </div>
@@ -308,10 +308,10 @@ window.initSim8_2 = function (containerId) {
                     </div>
 
                     <!-- Comparison Result -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
-                        <span class="text-xs font-bold text-slate-300 block">השוואת תוצאות:</span>
+                    <div class="p-5 rounded-2xl bg-amber-50/80 border border-amber-200/80 space-y-4">
+                        <span class="text-xs font-bold text-stone-700 block">השוואת תוצאות:</span>
                         <div class="space-y-3">
-                            <div class="p-3 rounded-xl ${observedCount === 0 ? 'bg-rose-950/40 border border-rose-600 text-rose-200' : 'bg-slate-900 text-slate-300'} text-xs font-mono space-y-1">
+                            <div class="p-3 rounded-xl ${observedCount === 0 ? 'bg-rose-950/40 border border-rose-600 text-rose-200' : 'bg-white/90 text-stone-700'} text-xs font-mono space-y-1">
                                 <div class="font-bold">1. אמידת נראות מרבית (MLE):</div>
                                 <div>$$P_{MLE} = \\frac{c}{N} = \\frac{${observedCount}}{${sampleSize}} = ${rawMleProb.toFixed(3)}$$</div>
                                 ${observedCount === 0 ? '<div class="text-[11px] text-rose-400 font-bold">⚠️ סכנה: הסתברות 0 תאפס כל מכפלת בייס!</div>' : ''}
@@ -320,7 +320,7 @@ window.initSim8_2 = function (containerId) {
                             <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-600 text-emerald-200 text-xs font-mono space-y-1">
                                 <div class="font-bold">2. החלקת לפלס / פריור Dirichlet (Laplace):</div>
                                 <div>$$P_{\\text{Laplace}} = \\frac{c + 1}{N + 2} = \\frac{${observedCount} + 1}{${sampleSize} + 2} = ${laplaceProb.toFixed(3)}$$</div>
-                                <div class="text-[11px] text-emerald-400 font-bold">✓ בטוח: מעניק ${(laplaceProb * 100).toFixed(1)}% ומגן מפני קריסת המכפלה!</div>
+                                <div class="text-[11px] text-emerald-950 font-bold font-bold">✓ בטוח: מעניק ${(laplaceProb * 100).toFixed(1)}% ומגן מפני קריסת המכפלה!</div>
                             </div>
                         </div>
                     </div>

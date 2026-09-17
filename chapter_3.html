@@ -1037,7 +1037,7 @@
                             </div>
 
                             <!-- Problem Statement Card -->
-                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 my-4 space-y-3">
+                            <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 my-4 space-y-3 shadow-md">
                                 <h4 class="text-sm font-bold text-cyan-400 font-mono tracking-wide">הגדרת הבעיה:</h4>
                                 <p class="text-xs md:text-sm text-slate-200 leading-relaxed">
                                     נתונים 10 קלפים ממוספרים: $1, 2, 3, 4, 5, 6, 7, 8, 9, 10$.
@@ -1049,13 +1049,13 @@
                                     <div class="p-3 bg-slate-800/90 rounded-xl border border-slate-700">
                                         <span class="text-emerald-400 font-bold block mb-1">🎯 יעד קבוצה 1: סכום =
                                             36</span>
-                                        <span class="text-slate-300">סכום הקלפים בקבוצה הראשונה יהיה קרוב ככל האפשר
+                                        <span class="text-stone-700">סכום הקלפים בקבוצה הראשונה יהיה קרוב ככל האפשר
                                             ל-36.</span>
                                     </div>
                                     <div class="p-3 bg-slate-800/90 rounded-xl border border-slate-700">
                                         <span class="text-blue-400 font-bold block mb-1">🎯 יעד קבוצה 2: מכפלה =
                                             360</span>
-                                        <span class="text-slate-300">מכפלת הקלפים בקבוצה השנייה תהיה קרובה ככל האפשר
+                                        <span class="text-stone-700">מכפלת הקלפים בקבוצה השנייה תהיה קרובה ככל האפשר
                                             ל-360.</span>
                                     </div>
                                 </div>
@@ -1080,7 +1080,7 @@
                                     <div
                                         class="p-3 bg-white rounded-lg border border-slate-200 text-xs font-mono text-slate-800 flex items-center justify-around">
                                         <span>$c_i = 0 \implies \text{קלף } i \text{ שייך לקבוצה 1 (סכום)}$</span>
-                                        <span class="text-slate-300">|</span>
+                                        <span class="text-stone-700">|</span>
                                         <span>$c_i = 1 \implies \text{קלף } i \text{ שייך לקבוצה 2 (מכפלה)}$</span>
                                     </div>
                                 </div>
@@ -1324,7 +1324,7 @@
                                         <strong>מהות האלגוריתם:</strong> סורק את כל מרחב המצבים בצורה עיוורת, סדרתית
                                         ושיטתית, ללא שום שימוש בהערכות שיפור מקומיות.
                                     </p>
-                                    <div class="p-3.5 bg-slate-900 text-white rounded-xl font-mono text-xs md:text-sm">
+                                    <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 rounded-xl font-mono text-xs md:text-sm border border-amber-200/90 shadow-xs">
                                         $$u(s) = \begin{cases} 1 & s = G \\ 0 & s \neq G \end{cases}$$
                                     </div>
                                     <div class="insight-box p-4 rounded-xl text-xs md:text-sm text-slate-700 space-y-1">
@@ -1355,7 +1355,7 @@
                                         <strong>מהות האלגוריתם:</strong> טיפוס גבעות המסוגל לצעוד על מישורים שטוחים שבהם
                                         ערך התועלת אינו משתנה ($u(s') = u(s)$), עד לרף צעדים מוגדר.
                                     </p>
-                                    <div class="p-3.5 bg-slate-900 text-white rounded-xl font-mono text-xs md:text-sm">
+                                    <div class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 rounded-xl font-mono text-xs md:text-sm border border-amber-200/90 shadow-xs">
                                         $$u(s) = \begin{cases} 2 & |G \oplus s| < \frac{N}{2} \\ 1 & \text{אחרת}
                                             \end{cases}$$ </div>
                                             <div
@@ -1388,7 +1388,7 @@
                                             הוא נתקע במקסימום מקומי – הוא נוטש אותו ומאתחל מנקודה אקראית חדשה.
                                         </p>
                                         <div
-                                            class="p-3.5 bg-slate-900 text-white rounded-xl font-mono text-xs md:text-sm">
+                                            class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 rounded-xl font-mono text-xs md:text-sm border border-amber-200/90 shadow-xs">
                                             $$u(s) = N - \min_k |G_k \oplus s| \quad \text{כאשר } G_1 \dots G_k \text{
                                             הן מטרות דמה, ו-} G_{real}=G_1$$
                                         </div>
@@ -1421,7 +1421,7 @@
                                             בהסתברות יורדת התלויה בטמפרטורה $T$, וכך מחלץ את עצמו ממלכודות.
                                         </p>
                                         <div
-                                            class="p-3.5 bg-slate-900 text-white rounded-xl font-mono text-xs md:text-sm text-center">
+                                            class="p-3.5 bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 rounded-xl font-mono text-xs md:text-sm text-center border border-amber-200/90 shadow-xs">
                                             יצירת "חפיר" (Moat) – עמק עמוק בעל ערך נמוך במיוחד המקיף את המטרה $G$ מכל
                                             עבריה.
                                         </div>
@@ -2071,11 +2071,11 @@
                                 <table
                                     class="w-full text-xs md:text-sm text-right border-collapse rounded-2xl overflow-hidden shadow-sm">
                                     <thead>
-                                        <tr class="bg-slate-900 text-white font-bold">
-                                            <th class="p-4 border border-slate-800 w-1/4">סוג המשחק</th>
-                                            <th class="p-4 border border-slate-800 w-3/8 text-sky-400">דטרמיניסטי
+                                        <tr class="bg-amber-100/90 text-stone-900 font-bold border-b border-amber-300">
+                                            <th class="p-4 border border-amber-200/80 w-1/4 text-stone-900">סוג המשחק</th>
+                                            <th class="p-4 border border-amber-200/80 w-3/8 text-sky-950 font-black">דטרמיניסטי
                                                 (Deterministic)</th>
-                                            <th class="p-4 border border-slate-800 w-3/8 text-amber-400">אי-דטרמיניסטי /
+                                            <th class="p-4 border border-amber-200/80 w-3/8 text-amber-950 font-black">אי-דטרמיניסטי /
                                                 אקראי (Chance)</th>
                                         </tr>
                                     </thead>
@@ -2191,11 +2191,11 @@
                             </div>
 
                             <!-- Custom HTML/CSS Tree Structure Component (NO MERMAID) -->
-                            <div class="p-6 rounded-3xl bg-slate-900 text-white border border-slate-800 my-6 shadow-md">
+                            <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 my-6 shadow-md">
                                 <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
-                                    <span class="font-bold text-sm text-cyan-400">המחשה ויזואלית: עץ אסטרטגיה של שחקן
+                                    <span class="font-extrabold text-sm text-amber-950">המחשה ויזואלית: עץ אסטרטגיה של שחקן
                                         MAX</span>
-                                    <span class="text-xs bg-slate-800 px-2.5 py-1 rounded text-slate-400 font-mono">OR
+                                    <span class="text-xs bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded font-mono font-bold">OR
                                         Nodes vs AND Nodes</span>
                                 </div>
 
@@ -2203,22 +2203,22 @@
                                     <!-- Level 1: Root MAX (OR) -->
                                     <div class="flex justify-center">
                                         <div
-                                            class="p-3 rounded-xl bg-emerald-950/80 border-2 border-emerald-500 text-center space-y-0.5 shadow-lg w-64">
-                                            <span class="text-emerald-400 font-bold block">שורש: צומת MAX (צומת
+                                            class="p-3 rounded-xl bg-emerald-50/90 border-2 border-emerald-600 text-center space-y-0.5 shadow-sm w-64 text-stone-800">
+                                            <span class="text-emerald-900 font-black block">שורש: צומת MAX (צומת
                                                 OR)</span>
-                                            <span class="text-[11px] text-slate-300">MAX בוחר בענף שמאל בלבד!</span>
+                                            <span class="text-[11px] text-stone-700">MAX בוחר בענף שמאל בלבד!</span>
                                         </div>
                                     </div>
 
                                     <!-- Connector line -->
-                                    <div class="text-center text-slate-500 text-sm">│ (מהלך נבחר: שמאלה)</div>
+                                    <div class="text-center text-stone-600 font-bold text-sm">│ (מהלך נבחר: שמאלה)</div>
 
                                     <!-- Level 2: Children MIN (AND) -->
                                     <div class="flex justify-center gap-6">
                                         <div
-                                            class="p-3 rounded-xl bg-blue-950/80 border-2 border-blue-500 text-center space-y-0.5 shadow-md w-72">
-                                            <span class="text-blue-400 font-bold block">צומת MIN (צומת AND)</span>
-                                            <span class="text-[11px] text-slate-300">שומרים את <strong>כל</strong>
+                                            class="p-3 rounded-xl bg-sky-50/90 border-2 border-sky-600 text-center space-y-0.5 shadow-sm w-72 text-stone-800">
+                                            <span class="text-sky-900 font-black block">צומת MIN (צומת AND)</span>
+                                            <span class="text-[11px] text-stone-700">שומרים את <strong>כל</strong>
                                                 תגובות MIN האפשריות!</span>
                                             <div class="pt-2 flex justify-around text-[10px] text-slate-400">
                                                 <span>תגובה 1 (שמאל)</span>
@@ -2316,7 +2316,7 @@
 
                             <!-- Piecewise Formula Box -->
                             <div
-                                class="p-6 rounded-2xl bg-slate-900 text-white font-mono text-xs md:text-sm shadow-xl my-4 leading-relaxed overflow-x-auto">
+                                class="p-6 rounded-2xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 border border-amber-200/90 font-mono text-xs md:text-sm shadow-md my-4 leading-relaxed overflow-x-auto">
                                 $$Minimax(s, k) = \begin{cases}
                                 U(s, k) & \text{אם } G(s) \text{ (מצב סופי / עלה בעץ)} \\
                                 \max_{c \in \text{Succ}(s)} Minimax(c, k) & \text{אם } \text{Turn}(s) = k \text{ (תור
@@ -2362,12 +2362,12 @@
                             </div>
 
                             <!-- Visual Tree Diagram Component (HTML/CSS, NO MERMAID) -->
-                            <div class="p-6 rounded-3xl bg-slate-900 text-white border border-slate-800 my-6 shadow-md">
+                            <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 my-6 shadow-md">
                                 <div class="flex items-center justify-between mb-6 border-b border-slate-800 pb-3">
-                                    <span class="font-bold text-sm text-cyan-400">תרשים פריסת עץ המשחק וזרימת
+                                    <span class="font-extrabold text-sm text-amber-950">תרשים פריסת עץ המשחק וזרימת
                                         התועלות</span>
                                     <span
-                                        class="text-xs bg-slate-800 px-2.5 py-1 rounded text-slate-400 font-mono">Minimax
+                                        class="text-xs bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1 rounded font-mono font-bold">Minimax
                                         Flow Trace</span>
                                 </div>
 
@@ -2375,10 +2375,10 @@
                                     <!-- Level 0: Root MAX -->
                                     <div class="flex justify-center">
                                         <div
-                                            class="p-3 rounded-2xl bg-emerald-950 border-2 border-emerald-500 text-center shadow-lg w-56">
+                                            class="p-3 rounded-2xl bg-amber-100/90 border-2 border-amber-500 text-center shadow-sm w-56 text-stone-900">
                                             <span class="text-slate-400 block text-[10px]">רמה 0: שורש MAX</span>
-                                            <span class="text-xl font-black text-emerald-400">ערך: +2</span>
-                                            <span class="text-[10px] text-emerald-300 block">max(+2, -2, -1)</span>
+                                            <span class="text-xl font-black text-amber-950">ערך: +2</span>
+                                            <span class="text-[10px] text-amber-900 font-bold block">max(+2, -2, -1)</span>
                                         </div>
                                     </div>
 
@@ -2391,48 +2391,48 @@
 
                                     <!-- Level 1: 3 MIN Nodes -->
                                     <div class="grid grid-cols-3 gap-4 text-center">
-                                        <div class="p-2.5 rounded-xl bg-blue-950 border-2 border-blue-500 shadow-md">
+                                        <div class="p-2.5 rounded-xl bg-sky-50/90 border-2 border-sky-400 shadow-xs text-stone-900">
                                             <span class="text-slate-400 block text-[10px]">MIN ענף שמאל</span>
-                                            <span class="text-base font-black text-blue-300">+2</span>
+                                            <span class="text-base font-black text-sky-950">+2</span>
                                             <span class="text-[10px] text-blue-400 block">min(+5, +2)</span>
                                         </div>
-                                        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                                        <div class="p-2.5 rounded-xl bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-slate-400 block text-[10px]">MIN ענף אמצע</span>
-                                            <span class="text-base font-black text-slate-300">-2</span>
+                                            <span class="text-base font-black text-stone-700">-2</span>
                                             <span class="text-[10px] text-slate-400 block">min(-2, +1)</span>
                                         </div>
-                                        <div class="p-2.5 rounded-xl bg-slate-800 border border-slate-700">
+                                        <div class="p-2.5 rounded-xl bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-slate-400 block text-[10px]">MIN ענף ימין</span>
-                                            <span class="text-base font-black text-slate-300">-1</span>
+                                            <span class="text-base font-black text-stone-700">-1</span>
                                             <span class="text-[10px] text-slate-400 block">min(-1, +5)</span>
                                         </div>
                                     </div>
 
                                     <!-- Level 2: 6 MAX Nodes -->
                                     <div class="grid grid-cols-6 gap-2 text-center text-[11px]">
-                                        <div class="p-2 rounded-lg bg-emerald-950/60 border border-emerald-500/50">
+                                        <div class="p-2 rounded-lg bg-amber-50 border border-amber-300/80 text-stone-900">
                                             <span class="text-[9px] text-slate-400 block">MAX 1</span>
-                                            <span class="font-bold text-emerald-400">+5</span>
+                                            <span class="font-bold text-amber-900 font-bold">+5</span>
                                         </div>
-                                        <div class="p-2 rounded-lg bg-emerald-950/60 border border-emerald-500/50">
+                                        <div class="p-2 rounded-lg bg-amber-50 border border-amber-300/80 text-stone-900">
                                             <span class="text-[9px] text-slate-400 block">MAX 2</span>
-                                            <span class="font-bold text-emerald-400">+2</span>
+                                            <span class="font-bold text-amber-900 font-bold">+2</span>
                                         </div>
-                                        <div class="p-2 rounded-lg bg-slate-800 border border-slate-700">
+                                        <div class="p-2 rounded-lg bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-[9px] text-slate-400 block">MAX 3</span>
-                                            <span class="font-bold text-slate-300">-2</span>
+                                            <span class="font-bold text-stone-700">-2</span>
                                         </div>
-                                        <div class="p-2 rounded-lg bg-slate-800 border border-slate-700">
+                                        <div class="p-2 rounded-lg bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-[9px] text-slate-400 block">MAX 4</span>
-                                            <span class="font-bold text-slate-300">+1</span>
+                                            <span class="font-bold text-stone-700">+1</span>
                                         </div>
-                                        <div class="p-2 rounded-lg bg-slate-800 border border-slate-700">
+                                        <div class="p-2 rounded-lg bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-[9px] text-slate-400 block">MAX 5</span>
-                                            <span class="font-bold text-slate-300">-1</span>
+                                            <span class="font-bold text-stone-700">-1</span>
                                         </div>
-                                        <div class="p-2 rounded-lg bg-slate-800 border border-slate-700">
+                                        <div class="p-2 rounded-lg bg-white/90 border border-amber-200/80 text-stone-800 shadow-xs">
                                             <span class="text-[9px] text-slate-400 block">MAX 6</span>
-                                            <span class="font-bold text-slate-300">+5</span>
+                                            <span class="font-bold text-stone-700">+5</span>
                                         </div>
                                     </div>
 
@@ -3083,13 +3083,13 @@
                                 <table
                                     class="w-full text-xs md:text-sm text-right border-collapse rounded-2xl overflow-hidden shadow-sm">
                                     <thead>
-                                        <tr class="bg-slate-900 text-white font-bold">
-                                            <th class="p-3 border border-slate-800">אלגוריתם</th>
-                                            <th class="p-3 border border-slate-800">סוג הבעיה</th>
-                                            <th class="p-3 border border-slate-800">זמן</th>
-                                            <th class="p-3 border border-slate-800">מקום</th>
-                                            <th class="p-3 border border-slate-800">שלם?</th>
-                                            <th class="p-3 border border-slate-800">אופטימלי?</th>
+                                        <tr class="bg-amber-100/90 text-stone-900 font-bold border-b border-amber-300">
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">אלגוריתם</th>
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">סוג הבעיה</th>
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">זמן</th>
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">מקום</th>
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">שלם?</th>
+                                            <th class="p-3 border border-amber-200/80 text-stone-900 font-bold">אופטימלי?</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-200">

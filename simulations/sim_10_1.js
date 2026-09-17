@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_10_1.js
  * מעבדת האקראיות של מרקוב (Markov Randomness Lab)
  * פרק 10 - תהליכי החלטה מרקוביים (MDP) | מבוא לבינה מלאכותית 20551
@@ -38,14 +38,14 @@ class MarkovRandomnessLab {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Status Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-blue-500/20 text-blue-400 border border-blue-500/30 text-lg">🚀</span>
                         <div>
-                            <h4 class="text-base font-black text-white">מעבדת האקראיות של מרקוב וטווח ההיוון</h4>
-                            <p class="text-xs text-slate-400">המחשת סטוכסטיות, פיצול חלליות רפאים ואפקט מקדם ההיוון $\\gamma$</p>
+                            <h4 class="text-base font-black text-stone-900">מעבדת האקראיות של מרקוב וטווח ההיוון</h4>
+                            <p class="text-xs text-stone-600">המחשת סטוכסטיות, פיצול חלליות רפאים ואפקט מקדם ההיוון $\\gamma$</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -61,12 +61,12 @@ class MarkovRandomnessLab {
                 <!-- Simulation Canvas & Controls Area -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Left: Interactive Canvas Viewport (7 cols) -->
-                    <div class="lg:col-span-7 flex flex-col items-center justify-center bg-slate-950 p-4 rounded-2xl border border-slate-800/80 relative overflow-hidden min-h-[380px]">
+                    <div class="lg:col-span-7 flex flex-col items-center justify-center bg-white/90 p-4 rounded-2xl border border-amber-200/80 relative overflow-hidden min-h-[380px]">
                         <!-- Canvas for particles & animations -->
                         <canvas id="sim10-1-canvas" width="400" height="380" class="max-w-full block"></canvas>
 
                         <!-- Floating Live Insights Pill -->
-                        <div id="sim10-1-insight" class="absolute bottom-3 left-4 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 p-2.5 rounded-xl text-center text-xs text-slate-300 shadow-lg">
+                        <div id="sim10-1-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-stone-700 shadow-lg">
                             בחר פעולה במקשי החצים או שחק עם סליידר האקראיות וסליידר $\\gamma$.
                         </div>
                     </div>
@@ -74,26 +74,26 @@ class MarkovRandomnessLab {
                     <!-- Right: Controls & Theoretical Dashboard (5 cols) -->
                     <div class="lg:col-span-5 space-y-4 text-xs">
                         <!-- Sliders Panel -->
-                        <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-3">
-                            <div class="font-bold text-slate-200 flex items-center justify-between">
+                        <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                            <div class="font-bold text-stone-800 flex items-center justify-between">
                                 <span>מדד האקראיות (הסתברות הצלחה P):</span>
                                 <span id="sim10-1-p-val" class="font-mono text-blue-400 font-black">80%</span>
                             </div>
                             <input type="range" id="sim10-1-stoch-slider" min="0.5" max="1.0" step="0.05" value="0.8"
-                                class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
-                            <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                                class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                            <div class="flex justify-between text-[10px] text-stone-600 font-mono">
                                 <span>50% (אקראיות גבוהה)</span>
                                 <span>100% (דטרמיניסטי מלא)</span>
                             </div>
 
-                            <div class="pt-2 border-t border-slate-700/50">
-                                <div class="font-bold text-slate-200 flex items-center justify-between">
+                            <div class="pt-2 border-t border-amber-200/60">
+                                <div class="font-bold text-stone-800 flex items-center justify-between">
                                     <span>מקדם היוון ($\\gamma$ - Discount Factor):</span>
                                     <span id="sim10-1-gamma-val" class="font-mono text-amber-400 font-black">0.85</span>
                                 </div>
                                 <input type="range" id="sim10-1-gamma-slider" min="0.0" max="1.0" step="0.05" value="0.85"
-                                    class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                                <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                                    class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                                <div class="flex justify-between text-[10px] text-stone-600 font-mono">
                                     <span>0.0 (קוצר רואי קיצוני)</span>
                                     <span>1.0 (אופק אינסופי מלא)</span>
                                 </div>
@@ -101,24 +101,24 @@ class MarkovRandomnessLab {
                         </div>
 
                         <!-- Directional Buttons Grid -->
-                        <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-2">
-                            <div class="font-bold text-slate-200 text-center mb-1">פעולת הסוכן (חצים דטרמיניסטיים מול רוח):</div>
+                        <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-2">
+                            <div class="font-bold text-stone-800 text-center mb-1">פעולת הסוכן (חצים דטרמיניסטיים מול רוח):</div>
                             <div class="grid grid-cols-3 gap-2 max-w-[180px] mx-auto">
                                 <div></div>
-                                <button id="sim10-1-btn-up" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-white font-black text-sm shadow transition-all flex items-center justify-center">▲</button>
+                                <button id="sim10-1-btn-up" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-stone-900 font-black text-sm shadow transition-all flex items-center justify-center">▲</button>
                                 <div></div>
-                                <button id="sim10-1-btn-left" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-white font-black text-sm shadow transition-all flex items-center justify-center">◀</button>
-                                <button id="sim10-1-btn-down" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-white font-black text-sm shadow transition-all flex items-center justify-center">▼</button>
-                                <button id="sim10-1-btn-right" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-white font-black text-sm shadow transition-all flex items-center justify-center">▶</button>
+                                <button id="sim10-1-btn-left" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-stone-900 font-black text-sm shadow transition-all flex items-center justify-center">◀</button>
+                                <button id="sim10-1-btn-down" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-stone-900 font-black text-sm shadow transition-all flex items-center justify-center">▼</button>
+                                <button id="sim10-1-btn-right" class="p-2.5 rounded-xl bg-blue-600/80 hover:bg-blue-500 text-stone-900 font-black text-sm shadow transition-all flex items-center justify-center">▶</button>
                             </div>
                         </div>
 
                         <!-- Control Buttons: Auto-Run, Reset -->
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="sim10-1-btn-autorun" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <button id="sim10-1-btn-autorun" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-900 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                                 <span>▶ סיור אוטומטי מודרך</span>
                             </button>
-                            <button id="sim10-1-btn-reset" class="py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                            <button id="sim10-1-btn-reset" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 text-stone-800 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5 cursor-pointer">
                                 <span>🔄 איפוס סוכן ומבוך</span>
                             </button>
                         </div>
@@ -361,12 +361,12 @@ class MarkovRandomnessLab {
                 const isAgent = (r === this.agentPos.r && c === this.agentPos.c);
 
                 // Base Fill
-                ctx.fillStyle = '#1e293b'; // slate-800
-                ctx.strokeStyle = '#334155'; // slate-700
+                ctx.fillStyle = '#fffefb'; // slate-800
+                ctx.strokeStyle = '#cbd5e1'; // slate-700
                 ctx.lineWidth = 2;
 
                 if (isObstacle) {
-                    ctx.fillStyle = '#0f172a'; // dark wall
+                    ctx.fillStyle = '#e2e8f0'; // dark wall
                 } else if (isGoal) {
                     // Goal illumination scaled by gamma
                     const alpha = 0.2 + (0.8 * this.gamma);

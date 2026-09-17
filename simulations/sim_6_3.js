@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 6: לוגיקה וסוכנים לוגיים
  * סימולציה 6.3: מעבדת DPLL ו-WalkSAT - קרב פותרי ה-SAT (DPLL vs WalkSAT Arena)
  * -----------------------------------------------------------------------------
@@ -75,25 +75,25 @@ window.initSim6_3 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚔️</span>
-                            <h3 class="text-xl font-black text-white">מעבדת DPLL ו-WalkSAT: קרב פותרי ה-SAT</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">פרק 6.3</span>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת DPLL ו-WalkSAT: קרב פותרי ה-SAT</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-950 font-bold border border-rose-500/30">פרק 6.3</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             השוואה חזותית בין אלגוריתם החיפוש השלם DPLL (נסיגה לאחור והפצת יחידה) לבין החיפוש המקומי ההוריסטי WalkSAT.
                         </p>
                     </div>
                     <!-- Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim63-tab-dpll" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSolver === 'dpll' ? 'bg-rose-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim63-tab-dpll" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSolver === 'dpll' ? 'bg-rose-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🌲 DPLL (חיפוש עץ שלם)
                         </button>
-                        <button id="sim63-tab-walksat" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSolver === 'walksat' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim63-tab-walksat" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeSolver === 'walksat' ? 'bg-emerald-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🎲 WalkSAT (חיפוש מקומי הוריסטי)
                         </button>
                     </div>
@@ -103,12 +103,12 @@ window.initSim6_3 = function (containerId) {
                 <div id="sim63-content"></div>
 
                 <!-- Live Tutor Explanation Footer -->
-                <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
+                <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-300/80 text-stone-800 space-y-2 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-950 font-bold">
                         <span>💡</span>
                         <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
-                    <p id="sim63-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
+                    <p id="sim63-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed"></p>
                 </div>
             </div>
         `;
@@ -172,42 +172,42 @@ window.initSim6_3 = function (containerId) {
                 <!-- Left Panel: Controls & Assignment (5 cols) -->
                 <div class="lg:col-span-5 space-y-4">
                     <!-- Actions -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-rose-300 uppercase tracking-wider">בקרת חיפוש DPLL</h4>
-                            <span class="text-xs text-slate-400">פסוקיות מסופקות: ${satisfiedCount}/${DPLL_PROBLEM.clauses.length}</span>
+                            <h4 class="text-xs font-black text-rose-950 font-bold uppercase tracking-wider">בקרת חיפוש DPLL</h4>
+                            <span class="text-xs text-stone-600">פסוקיות מסופקות: ${satisfiedCount}/${DPLL_PROBLEM.clauses.length}</span>
                         </div>
                         <div class="flex gap-2">
                             <button id="sim63-dpll-step" class="flex-1 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-black shadow transition-all" ${isAllSatisfied ? 'disabled' : ''}>
                                 צעד חיפוש הבא ➔
                             </button>
-                            <button id="sim63-dpll-reset" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                            <button id="sim63-dpll-reset" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                                 איפוס
                             </button>
                         </div>
-                        <p class="text-[11px] text-slate-400">
+                        <p class="text-[11px] text-stone-600">
                             האלגוריתם בודק תחילה האם כל הפסוקיות סופקו, לאחר מכן מזהה <strong>פסוקיות יחידה</strong> ו<strong>סימבולים טהורים</strong>, ורק אם אין ברירה מבצע <strong>פיצול ענף (Split)</strong>.
                         </p>
                     </div>
 
                     <!-- Current Partial Model Assignment -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
-                        <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">השמת המשתנים הנוכחית (Model):</h4>
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
+                        <h4 class="text-xs font-black text-amber-950 font-bold uppercase tracking-wider">השמת המשתנים הנוכחית (Model):</h4>
                         <div class="grid grid-cols-5 gap-1.5 text-center font-mono">
                             ${DPLL_PROBLEM.vars.map(v => {
                                 const val = dpllState.assignment[v];
-                                let badge = "bg-slate-900 border-slate-800 text-slate-500";
+                                let badge = "bg-stone-100 border-stone-300 text-stone-500";
                                 let valText = "?";
                                 if (val === true) {
-                                    badge = "bg-emerald-950 border-emerald-500/60 text-emerald-300 ring-1 ring-emerald-500 font-bold";
+                                    badge = "bg-emerald-950 border-emerald-500/60 text-emerald-950 font-bold ring-1 ring-emerald-500 font-bold";
                                     valText = "T";
                                 } else if (val === false) {
-                                    badge = "bg-rose-950 border-rose-500/60 text-rose-300 ring-1 ring-rose-500 font-bold";
+                                    badge = "bg-rose-950 border-rose-500/60 text-rose-950 font-bold ring-1 ring-rose-500 font-bold";
                                     valText = "F";
                                 }
                                 return `
                                     <div class="p-2 rounded-xl border ${badge}">
-                                        <div class="text-[11px] text-slate-400">${v}</div>
+                                        <div class="text-[11px] text-stone-600">${v}</div>
                                         <div class="text-sm mt-0.5">${valText}</div>
                                     </div>
                                 `;
@@ -216,7 +216,7 @@ window.initSim6_3 = function (containerId) {
                     </div>
 
                     <!-- Status Result Box -->
-                    <div class="p-3.5 rounded-2xl border ${isAllSatisfied ? 'bg-emerald-950/40 border-emerald-500 text-emerald-300' : (conflictClause ? 'bg-rose-950/40 border-rose-500 text-rose-300' : 'bg-slate-800/60 border-slate-700 text-slate-300')}">
+                    <div class="p-3.5 rounded-2xl border ${isAllSatisfied ? 'bg-emerald-950/40 border-emerald-500 text-emerald-950 font-bold' : (conflictClause ? 'bg-rose-950/40 border-rose-500 text-rose-950 font-bold' : 'bg-slate-800/60 border-amber-200/80 text-stone-700')}">
                         <div class="font-bold text-xs flex items-center justify-between">
                             <span>סטטוס חיפוש:</span>
                             <span class="font-mono text-sm">${isAllSatisfied ? 'ספיק! (SATISFIABLE ✓)' : (conflictClause ? 'סתירה! מבצע Backtrack ↺' : 'בתהליך חיפוש...')}</span>
@@ -224,17 +224,17 @@ window.initSim6_3 = function (containerId) {
                     </div>
 
                     <!-- Trail Logs -->
-                    <div class="bg-slate-950/80 p-3 rounded-2xl border border-slate-800 space-y-1.5 text-[11px] font-mono text-slate-300 max-h-32 overflow-y-auto">
+                    <div class="bg-white/90 p-3 rounded-2xl border border-amber-200/80 space-y-1.5 text-[11px] font-mono text-stone-700 max-h-32 overflow-y-auto">
                         <div class="text-[10px] uppercase font-sans font-black text-slate-500 pb-1">יומן עקבות (DPLL Trail):</div>
                         ${dpllState.logs.map(log => `
-                            <div class="p-1 rounded bg-slate-900/60 border border-slate-800/50">${log}</div>
+                            <div class="p-1 rounded bg-amber-50/80 border border-amber-200/80">${log}</div>
                         `).join('') || '<div class="text-slate-600">לחצו על "צעד חיפוש הבא" להתחלה...</div>'}
                     </div>
                 </div>
 
                 <!-- Right Panel: Clauses Matrix & Domino Effect (7 cols) -->
                 <div class="lg:col-span-7 space-y-3">
-                    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                    <div class="flex items-center justify-between text-xs text-stone-600 px-1">
                         <span>פסוקיות ה-CNF והשפעת ההשמות (Domino Effect):</span>
                         <div class="flex items-center gap-3 text-[11px]">
                             <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></span> מסופקת</span>
@@ -246,7 +246,7 @@ window.initSim6_3 = function (containerId) {
                     <!-- Clauses List -->
                     <div class="space-y-2">
                         ${clauseStatuses.map(cs => {
-                            let cardStyle = "bg-slate-800/70 border-slate-700/80 text-slate-400";
+                            let cardStyle = "bg-slate-800/70 border-amber-200/80 text-stone-600";
                             if (cs.satisfied) {
                                 cardStyle = "bg-emerald-950/30 border-emerald-500/50 text-emerald-200";
                             } else if (conflictClause === cs.id) {
@@ -262,30 +262,30 @@ window.initSim6_3 = function (containerId) {
                                         <div class="flex items-center gap-1.5">
                                             ${cs.literals.map(l => {
                                                 const assignedVal = dpllState.assignment[l.sym];
-                                                let litStyle = "text-slate-300";
+                                                let litStyle = "text-stone-700";
                                                 if (assignedVal !== undefined) {
-                                                    litStyle = (assignedVal === l.val) ? "text-emerald-400 font-bold underline" : "text-rose-500 line-through opacity-60";
+                                                    litStyle = (assignedVal === l.val) ? "text-emerald-950 font-bold font-bold underline" : "text-rose-500 line-through opacity-60";
                                                 }
                                                 return `<span class="${litStyle}">${l.val ? '' : '¬'}${l.sym}</span>`;
                                             }).join(' <span class="text-slate-600">∨</span> ')}
                                         </div>
                                     </div>
                                     <div>
-                                        ${cs.satisfied ? '<span class="text-[10px] text-emerald-400 font-sans font-bold">מסופקת ✓</span>' : ''}
-                                        ${cs.isUnit ? `<span class="text-[10px] text-amber-400 font-sans font-bold animate-bounce">יחידה: דורש ${cs.unitLit.val ? '' : '¬'}${cs.unitLit.sym}=T</span>` : ''}
-                                        ${conflictClause === cs.id ? '<span class="text-[10px] text-rose-400 font-sans font-bold">סתירה!</span>' : ''}
+                                        ${cs.satisfied ? '<span class="text-[10px] text-emerald-950 font-bold font-sans font-bold">מסופקת ✓</span>' : ''}
+                                        ${cs.isUnit ? `<span class="text-[10px] text-amber-950 font-bold font-sans font-bold animate-bounce">יחידה: דורש ${cs.unitLit.val ? '' : '¬'}${cs.unitLit.sym}=T</span>` : ''}
+                                        ${conflictClause === cs.id ? '<span class="text-[10px] text-rose-950 font-bold font-sans font-bold">סתירה!</span>' : ''}
                                     </div>
                                 </div>
                             `;
                         }).join('')}
                     </div>
 
-                    <div class="p-3 bg-slate-800/60 rounded-2xl border border-slate-700/60 text-xs text-slate-300 flex items-center justify-between">
+                    <div class="p-3 bg-white/90 rounded-2xl border border-amber-200/80 shadow-xs text-xs text-stone-700 flex items-center justify-between">
                         <div>
-                            <span class="font-bold text-rose-300">תכונת השלמות:</span>
+                            <span class="font-bold text-rose-950 font-bold">תכונת השלמות:</span>
                             <span class="font-mono text-white font-bold mr-1">Complete & Sound</span>
                         </div>
-                        <div class="text-[11px] text-slate-400">
+                        <div class="text-[11px] text-stone-600">
                             אם קיים מודל מספק, DPLL מובטח למצוא אותו; אם אין — יודיע שהפסוק אינו ספיק.
                         </div>
                     </div>
@@ -394,28 +394,28 @@ window.initSim6_3 = function (containerId) {
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Left Panel: Controls & Parameter p (5 cols) -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-emerald-300 uppercase tracking-wider">בקרת חיפוש מקומי WalkSAT</h4>
-                            <span class="text-xs text-slate-400">היפוכים: ${walksatState.flips}</span>
+                            <h4 class="text-xs font-black text-emerald-950 font-bold uppercase tracking-wider">בקרת חיפוש מקומי WalkSAT</h4>
+                            <span class="text-xs text-stone-600">היפוכים: ${walksatState.flips}</span>
                         </div>
                         <div class="flex gap-2">
                             <button id="sim63-walksat-flip" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow transition-all" ${walksatState.solved ? 'disabled' : ''}>
                                 צעד היפוך בודד (Flip) ➔
                             </button>
-                            <button id="sim63-walksat-auto" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                            <button id="sim63-walksat-auto" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                                 ▶ רוץ לפתרון
                             </button>
-                            <button id="sim63-walksat-random" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                            <button id="sim63-walksat-random" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                                 ערבוב אקראי
                             </button>
                         </div>
 
                         <!-- Probability Slider p -->
-                        <div class="space-y-1.5 pt-2 border-t border-slate-700">
+                        <div class="space-y-1.5 pt-2 border-t border-amber-200/80">
                             <div class="flex items-center justify-between text-xs">
-                                <span class="text-slate-300 font-bold">הסתברות צעד אקראי (p):</span>
-                                <span id="sim63-p-label" class="font-mono text-emerald-400 font-bold">${Math.round(walksatState.p * 100)}%</span>
+                                <span class="text-stone-700 font-bold">הסתברות צעד אקראי (p):</span>
+                                <span id="sim63-p-label" class="font-mono text-emerald-950 font-bold font-bold">${Math.round(walksatState.p * 100)}%</span>
                             </div>
                             <input type="range" id="sim63-p-slider" min="0" max="100" value="${walksatState.p * 100}" class="w-full accent-emerald-500 cursor-pointer">
                             <div class="flex justify-between text-[10px] text-slate-500">
@@ -426,26 +426,26 @@ window.initSim6_3 = function (containerId) {
                     </div>
 
                     <!-- Energy Meter (Satisfied Clauses) -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-2">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-slate-300">פסוקיות מסופקות (ציון אנרגיה):</span>
-                            <span class="font-mono font-bold ${walksatState.solved ? 'text-emerald-400' : 'text-amber-400'}">${satisfiedClauses} / ${WALKSAT_CLAUSES.length}</span>
+                            <span class="font-bold text-stone-700">פסוקיות מסופקות (ציון אנרגיה):</span>
+                            <span class="font-mono font-bold ${walksatState.solved ? 'text-emerald-950 font-bold' : 'text-amber-950 font-bold'}">${satisfiedClauses} / ${WALKSAT_CLAUSES.length}</span>
                         </div>
-                        <div class="w-full bg-slate-900 h-3 rounded-full overflow-hidden border border-slate-700">
+                        <div class="w-full bg-amber-50/90 h-3 rounded-full overflow-hidden border border-amber-200/80">
                             <div class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full transition-all duration-300" style="width: ${(satisfiedClauses / WALKSAT_CLAUSES.length) * 100}%"></div>
                         </div>
                     </div>
 
                     <!-- Variable Toggles -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-2">
-                        <h4 class="text-xs font-black text-slate-400 uppercase tracking-wider">השמת המשתנים (ניתן להקליק ידנית):</h4>
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-2">
+                        <h4 class="text-xs font-black text-stone-600 uppercase tracking-wider">השמת המשתנים (ניתן להקליק ידנית):</h4>
                         <div class="grid grid-cols-6 gap-1.5 font-mono text-center">
                             ${WALKSAT_VARS.map(v => {
                                 const val = walksatState.model[v];
                                 const wasFlipped = (walksatState.lastFlipped === v);
                                 return `
-                                    <button class="walksat-var-btn p-2 rounded-xl border transition-all cursor-pointer ${val ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-300' : 'bg-rose-950/80 border-rose-500/80 text-rose-300'} ${wasFlipped ? 'ring-2 ring-amber-400 animate-pulse' : ''}" data-var="${v}">
-                                        <div class="text-[10px] text-slate-400">${v}</div>
+                                    <button class="walksat-var-btn p-2 rounded-xl border transition-all cursor-pointer ${val ? 'bg-emerald-950/80 border-emerald-500/80 text-emerald-950 font-bold' : 'bg-rose-950/80 border-rose-500/80 text-rose-950 font-bold'} ${wasFlipped ? 'ring-2 ring-amber-400 animate-pulse' : ''}" data-var="${v}">
+                                        <div class="text-[10px] text-stone-600">${v}</div>
                                         <div class="text-sm font-bold">${val ? 'T' : 'F'}</div>
                                     </button>
                                 `;
@@ -456,7 +456,7 @@ window.initSim6_3 = function (containerId) {
 
                 <!-- Right Panel: Clauses Grid & Trace (7 cols) -->
                 <div class="lg:col-span-7 space-y-3">
-                    <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+                    <div class="flex items-center justify-between text-xs text-stone-600 px-1">
                         <span>8 פסוקיות ה-3-CNF של המערכת:</span>
                         <span class="text-[11px] text-slate-500">פסוקיות לא מסופקות באדום</span>
                     </div>
@@ -472,28 +472,28 @@ window.initSim6_3 = function (containerId) {
                                 }
                             }
                             return `
-                                <div class="p-2.5 rounded-xl border font-mono text-xs flex items-center justify-between transition-all ${sat ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-rose-950/60 border-rose-500 text-rose-200 shadow-md shadow-rose-950/40'}">
+                                <div class="p-2.5 rounded-xl border font-mono text-xs flex items-center justify-between transition-all ${sat ? 'bg-amber-50/70 border-amber-200/80 text-stone-600' : 'bg-rose-950/60 border-rose-500 text-rose-200 shadow-md shadow-rose-950/40'}">
                                     <span class="text-slate-500 text-[10px]">C${idx+1}:</span>
                                     <div class="flex items-center gap-1 text-[11px]">
                                         ${clause.map(l => {
                                             const val = walksatState.model[l.sym];
                                             const litSat = ((l.pos && val) || (!l.pos && !val));
-                                            return `<span class="${litSat ? 'text-emerald-400 font-bold underline' : 'text-slate-400'}">${l.pos ? '' : '¬'}${l.sym}</span>`;
+                                            return `<span class="${litSat ? 'text-emerald-950 font-bold font-bold underline' : 'text-stone-600'}">${l.pos ? '' : '¬'}${l.sym}</span>`;
                                         }).join(' ∨ ')}
                                     </div>
-                                    <span class="text-[10px] font-sans font-bold ${sat ? 'text-emerald-500' : 'text-rose-400'}">${sat ? '✓' : 'שבורה'}</span>
+                                    <span class="text-[10px] font-sans font-bold ${sat ? 'text-emerald-500' : 'text-rose-950 font-bold'}">${sat ? '✓' : 'שבורה'}</span>
                                 </div>
                             `;
                         }).join('')}
                     </div>
 
                     <!-- Comparison Table Summary -->
-                    <div class="p-3 bg-slate-800/60 rounded-2xl border border-slate-700/60 text-xs text-slate-300 flex items-center justify-between">
+                    <div class="p-3 bg-white/90 rounded-2xl border border-amber-200/80 shadow-xs text-xs text-stone-700 flex items-center justify-between">
                         <div>
-                            <span class="font-bold text-emerald-300">תכונת האלגוריתם:</span>
+                            <span class="font-bold text-emerald-950 font-bold">תכונת האלגוריתם:</span>
                             <span class="font-mono text-white font-bold mr-1">Sound but Incomplete</span>
                         </div>
-                        <div class="text-[11px] text-slate-400">
+                        <div class="text-[11px] text-stone-600">
                             WalkSAT מהיר פי עשרות מונים מ-DPLL בבעיות ענק, אך אינו יכול להוכיח חוסר ספיקות.
                         </div>
                     </div>

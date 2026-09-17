@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 6: לוגיקה וסוכנים לוגיים
  * סימולציה 6.1: מעבדת מרחב המודלים ועולם הוומפוס (Model Space & Wumpus World Visualizer)
  * ---------------------------------------------------------------------------------
@@ -73,25 +73,25 @@ window.initSim6_1 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🌌</span>
-                            <h3 class="text-xl font-black text-white">מעבדת מרחב המודלים ועולם הוומפוס</h3>
-                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">פרק 6.1</span>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת מרחב המודלים ועולם הוומפוס</h3>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-sky-950 font-bold border border-cyan-500/30">פרק 6.1</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             המחשה אינטראקטיבית של נביעה לוגית (M(KB) ⊆ M(α)), צמצום מרחב המודלים, וקבלת החלטות בטוחות בעולם הוומפוס.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim61-tab-models" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeMode === 'model_space' ? 'bg-cyan-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim61-tab-models" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeMode === 'model_space' ? 'bg-cyan-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🪐 דיאגרמת מרחב המודלים M(α)
                         </button>
-                        <button id="sim61-tab-wumpus" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeMode === 'wumpus' ? 'bg-amber-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim61-tab-wumpus" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeMode === 'wumpus' ? 'bg-amber-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🏹 עולם הוומפוס וחיפוש בטוח
                         </button>
                     </div>
@@ -101,12 +101,12 @@ window.initSim6_1 = function (containerId) {
                 <div id="sim61-content"></div>
 
                 <!-- Live Tutor Explanation Footer -->
-                <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
+                <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-300/80 text-stone-800 space-y-2 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-950 font-bold">
                         <span>💡</span>
                         <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
-                    <p id="sim61-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
+                    <p id="sim61-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed"></p>
                 </div>
             </div>
         `;
@@ -167,19 +167,19 @@ window.initSim6_1 = function (containerId) {
                 <!-- Controls & KB Editor (Left 4 cols) -->
                 <div class="lg:col-span-4 space-y-4">
                     <!-- KB Rules Box -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-cyan-300 uppercase tracking-wider">בסיס הידע (TELL to KB)</h4>
-                            <span class="text-xs text-slate-400">חוקים פעילים: ${kbRules.filter(r=>r.active).length}</span>
+                            <h4 class="text-xs font-black text-sky-950 font-bold uppercase tracking-wider">בסיס הידע (TELL to KB)</h4>
+                            <span class="text-xs text-stone-600">חוקים פעילים: ${kbRules.filter(r=>r.active).length}</span>
                         </div>
-                        <p class="text-[11px] text-slate-400">
+                        <p class="text-[11px] text-stone-600">
                             כל חוק פעיל מחשיך עולמות שלא מקיימים אותו ומצמצם את קבוצת המודלים \\(M(KB)\\).
                         </p>
                         <div class="space-y-2">
                             ${kbRules.map((rule, idx) => `
-                                <div class="flex items-center justify-between p-2.5 rounded-xl border transition-all ${rule.active ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-200' : 'bg-slate-900/60 border-slate-800 text-slate-500'}">
+                                <div class="flex items-center justify-between p-2.5 rounded-xl border transition-all ${rule.active ? 'bg-cyan-950/40 border-cyan-500/40 text-cyan-200' : 'bg-amber-50/70 border-amber-200/80 text-slate-500'}">
                                     <span class="font-mono text-sm font-bold">${rule.text}</span>
-                                    <button class="rule-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${rule.active ? 'bg-cyan-600 hover:bg-cyan-500 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-300'}" data-idx="${idx}">
+                                    <button class="rule-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${rule.active ? 'bg-cyan-600 hover:bg-cyan-500 text-white' : 'bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold'}" data-idx="${idx}">
                                         ${rule.active ? 'פעיל ✓' : 'כבוי ✕'}
                                     </button>
                                 </div>
@@ -188,11 +188,11 @@ window.initSim6_1 = function (containerId) {
                     </div>
 
                     <!-- Query Box (ASK α) -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
-                        <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">שאילתה לבדיקה (ASK α)</h4>
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
+                        <h4 class="text-xs font-black text-amber-950 font-bold uppercase tracking-wider">שאילתה לבדיקה (ASK α)</h4>
                         <div class="grid grid-cols-3 gap-1.5">
                             ${Object.keys(QUERIES).map(qKey => `
-                                <button class="query-select-btn py-1.5 rounded-xl text-xs font-bold transition-all ${currentQuery === qKey ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-slate-900/80 hover:bg-slate-700 text-slate-300 border border-slate-700'}" data-query="${qKey}">
+                                <button class="query-select-btn py-1.5 rounded-xl text-xs font-bold transition-all ${currentQuery === qKey ? 'bg-amber-500 text-slate-950 shadow-md font-black' : 'bg-amber-50/80 hover:bg-amber-200 text-stone-700 border border-amber-200/80'}" data-query="${qKey}">
                                     ${qKey}
                                 </button>
                             `).join('')}
@@ -204,13 +204,13 @@ window.initSim6_1 = function (containerId) {
                         <button id="sim61-tour-btn" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-black shadow transition-all">
                             ▶ סיור מודרך בנביעה
                         </button>
-                        <button id="sim61-reset-btn" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                        <button id="sim61-reset-btn" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                             איפוס
                         </button>
                     </div>
 
                     <!-- Status Result Pill -->
-                    <div class="p-3.5 rounded-2xl border ${isEntailed ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-300' : 'bg-rose-950/40 border-rose-500/50 text-rose-300'} space-y-1">
+                    <div class="p-3.5 rounded-2xl border ${isEntailed ? 'bg-emerald-950/40 border-emerald-500/50 text-emerald-950 font-bold' : 'bg-rose-950/40 border-rose-500/50 text-rose-950 font-bold'} space-y-1">
                         <div class="flex items-center gap-2 font-black text-sm">
                             <span>${isEntailed ? '✓ מתקיימת נביעה לוגית!' : '✗ אין נביעה לוגית!'}</span>
                             <span class="font-mono text-xs opacity-80">KB ⊨ ${currentQuery}</span>
@@ -226,7 +226,7 @@ window.initSim6_1 = function (containerId) {
 
                 <!-- Model Grid (Right 8 cols) -->
                 <div class="lg:col-span-8 space-y-3">
-                    <div class="flex items-center justify-between text-xs px-1 text-slate-400">
+                    <div class="flex items-center justify-between text-xs px-1 text-stone-600">
                         <span>מרחב 16 העולמות האפשריים (מודלים m₀ עד m₁₅):</span>
                         <div class="flex items-center gap-4 text-[11px]">
                             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-500/30 border border-cyan-400 inline-block"></span> מודל של KB</span>
@@ -236,16 +236,16 @@ window.initSim6_1 = function (containerId) {
                     </div>
 
                     <!-- 4x4 Grid of Models -->
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-950/60 p-4 rounded-3xl border border-slate-800">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-white/90 p-4 rounded-3xl border border-amber-200/80">
                         ${models.map(m => {
                             const isCounter = m.inKB && !m.inQuery;
-                            let cardStyle = "bg-slate-900/60 border-slate-800/80 text-slate-500 opacity-40"; // dead model
+                            let cardStyle = "bg-amber-50/70 border-amber-200/80 text-slate-500 opacity-40"; // dead model
                             if (m.inKB && m.inQuery) {
                                 cardStyle = "bg-cyan-950/60 border-cyan-500/80 ring-2 ring-amber-400 text-cyan-200 shadow-lg shadow-cyan-900/20";
                             } else if (isCounter) {
                                 cardStyle = "bg-rose-950/80 border-rose-500 ring-2 ring-rose-400 text-rose-200 animate-pulse shadow-lg shadow-rose-900/30";
                             } else if (m.inKB) {
-                                cardStyle = "bg-cyan-950/50 border-cyan-500/60 text-cyan-300";
+                                cardStyle = "bg-cyan-950/50 border-cyan-500/60 text-sky-950 font-bold";
                             } else if (m.inQuery) {
                                 cardStyle = "bg-slate-800/80 border-amber-500/60 ring-1 ring-amber-400/80 text-amber-200 opacity-80";
                             }
@@ -254,33 +254,33 @@ window.initSim6_1 = function (containerId) {
                                 <div class="p-3 rounded-2xl border transition-all duration-300 ${cardStyle} relative flex flex-col justify-between h-24">
                                     <div class="flex items-center justify-between text-[11px] font-mono">
                                         <span class="font-bold">m${m.id}</span>
-                                        ${m.inKB ? '<span class="text-[9px] px-1 rounded bg-cyan-500/30 text-cyan-300 font-sans">KB</span>' : ''}
-                                        ${m.inQuery ? '<span class="text-[9px] px-1 rounded bg-amber-500/30 text-amber-300 font-sans">α</span>' : ''}
+                                        ${m.inKB ? '<span class="text-[9px] px-1 rounded bg-cyan-500/30 text-sky-950 font-bold font-sans">KB</span>' : ''}
+                                        ${m.inQuery ? '<span class="text-[9px] px-1 rounded bg-amber-500/30 text-amber-950 font-bold font-sans">α</span>' : ''}
                                     </div>
                                     <div class="grid grid-cols-2 gap-x-2 gap-y-0.5 text-[11px] font-mono mt-1">
-                                        <span class="${m.P ? 'text-emerald-400 font-bold' : 'opacity-40'}">P:${m.P ? 'T' : 'F'}</span>
-                                        <span class="${m.Q ? 'text-emerald-400 font-bold' : 'opacity-40'}">Q:${m.Q ? 'T' : 'F'}</span>
-                                        <span class="${m.R ? 'text-emerald-400 font-bold' : 'opacity-40'}">R:${m.R ? 'T' : 'F'}</span>
-                                        <span class="${m.S ? 'text-emerald-400 font-bold' : 'opacity-40'}">S:${m.S ? 'T' : 'F'}</span>
+                                        <span class="${m.P ? 'text-emerald-950 font-bold font-bold' : 'opacity-40'}">P:${m.P ? 'T' : 'F'}</span>
+                                        <span class="${m.Q ? 'text-emerald-950 font-bold font-bold' : 'opacity-40'}">Q:${m.Q ? 'T' : 'F'}</span>
+                                        <span class="${m.R ? 'text-emerald-950 font-bold font-bold' : 'opacity-40'}">R:${m.R ? 'T' : 'F'}</span>
+                                        <span class="${m.S ? 'text-emerald-950 font-bold font-bold' : 'opacity-40'}">S:${m.S ? 'T' : 'F'}</span>
                                     </div>
-                                    ${isCounter ? '<div class="text-[10px] font-bold text-rose-400 text-center">דוגמה נגדית!</div>' : ''}
+                                    ${isCounter ? '<div class="text-[10px] font-bold text-rose-950 font-bold text-center">דוגמה נגדית!</div>' : ''}
                                 </div>
                             `;
                         }).join('')}
                     </div>
 
                     <!-- Mathematical Formula Summary -->
-                    <div class="p-3 bg-slate-800/60 rounded-2xl border border-slate-700/60 text-xs text-slate-300 flex flex-wrap items-center justify-between gap-2">
+                    <div class="p-3 bg-white/90 rounded-2xl border border-amber-200/80 shadow-xs text-xs text-stone-700 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <span class="font-bold text-cyan-300">גודל מרחב המודלים של KB:</span>
+                            <span class="font-bold text-sky-950 font-bold">גודל מרחב המודלים של KB:</span>
                             <span class="font-mono font-bold text-white mr-1">|M(KB)| = ${kbCount} / 16</span>
                         </div>
                         <div>
-                            <span class="font-bold text-amber-300">גודל מרחב השאילתה:</span>
+                            <span class="font-bold text-amber-950 font-bold">גודל מרחב השאילתה:</span>
                             <span class="font-mono font-bold text-white mr-1">|M(${currentQuery})| = ${queryCount} / 16</span>
                         </div>
-                        <div class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 border border-slate-700">
-                            M(KB) ⊆ M(α): <span class="font-bold ${isEntailed ? 'text-emerald-400' : 'text-rose-400'}">${isEntailed ? 'TRUE' : 'FALSE'}</span>
+                        <div class="font-mono text-xs px-2 py-0.5 rounded bg-amber-50/90 border border-amber-200/80">
+                            M(KB) ⊆ M(α): <span class="font-bold ${isEntailed ? 'text-emerald-950 font-bold' : 'text-rose-950 font-bold'}">${isEntailed ? 'TRUE' : 'FALSE'}</span>
                         </div>
                     </div>
                 </div>
@@ -421,24 +421,24 @@ window.initSim6_1 = function (containerId) {
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Left: Knowledge Base & Percepts (4 cols) -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">עובדות בסיס הידע (KB Facts)</h4>
-                            <span class="text-xs text-slate-400">מיקום סוכן: ${getCoordName(wumpusGrid.agent.r, wumpusGrid.agent.c)}</span>
+                            <h4 class="text-xs font-black text-amber-950 font-bold uppercase tracking-wider">עובדות בסיס הידע (KB Facts)</h4>
+                            <span class="text-xs text-stone-600">מיקום סוכן: ${getCoordName(wumpusGrid.agent.r, wumpusGrid.agent.c)}</span>
                         </div>
-                        <div class="max-h-40 overflow-y-auto space-y-1 font-mono text-xs text-slate-300 pr-1">
+                        <div class="max-h-40 overflow-y-auto space-y-1 font-mono text-xs text-stone-700 pr-1">
                             ${wumpusGrid.kbFacts.map(f => `
-                                <div class="p-1.5 rounded bg-slate-900/80 border border-slate-800 flex items-center justify-between">
+                                <div class="p-1.5 rounded bg-amber-50/80 border border-amber-200/80 flex items-center justify-between">
                                     <span>${f}</span>
-                                    <span class="text-[10px] text-emerald-400 font-sans">מאומת ✓</span>
+                                    <span class="text-[10px] text-emerald-950 font-bold font-sans">מאומת ✓</span>
                                 </div>
                             `).join('')}
                         </div>
                     </div>
 
                     <!-- Neighbor Inference Status -->
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
-                        <h4 class="text-xs font-black text-cyan-300 uppercase tracking-wider">היסק על משבצות סמוכות (ASK Safe?)</h4>
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
+                        <h4 class="text-xs font-black text-sky-950 font-bold uppercase tracking-wider">היסק על משבצות סמוכות (ASK Safe?)</h4>
                         <div class="space-y-2">
                             ${neighbors.map(n => {
                                 const name = getCoordName(n.r, n.c);
@@ -447,13 +447,13 @@ window.initSim6_1 = function (containerId) {
                                 const isWumpus = (wumpusGrid.wumpus.r === n.r && wumpusGrid.wumpus.c === n.c);
                                 
                                 let statusText = "בטוח לחלוטין (Safe) ✓";
-                                let statusClass = "text-emerald-400 bg-emerald-950/40 border-emerald-500/40";
+                                let statusClass = "text-emerald-950 font-bold bg-emerald-950/40 border-emerald-500/40";
                                 if (isPit) {
                                     statusText = "סכנת בור ודאית (Pit) ☠️";
-                                    statusClass = "text-rose-400 bg-rose-950/40 border-rose-500/40";
+                                    statusClass = "text-rose-950 font-bold bg-rose-950/40 border-rose-500/40";
                                 } else if (isWumpus) {
                                     statusText = "וומפוס עוין (Wumpus) 👹";
-                                    statusClass = "text-amber-400 bg-amber-950/40 border-amber-500/40";
+                                    statusClass = "text-amber-950 font-bold bg-amber-950/40 border-amber-500/40";
                                 }
 
                                 return `
@@ -462,7 +462,7 @@ window.initSim6_1 = function (containerId) {
                                             <span class="font-mono font-bold text-white">${name}</span>
                                             <span class="text-xs mr-2 font-sans">${statusText}</span>
                                         </div>
-                                        <button class="wumpus-move-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 transition-all" data-r="${n.r}" data-c="${n.c}">
+                                        <button class="wumpus-move-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-800 hover:bg-stone-900 text-amber-100 font-bold border border-slate-600 transition-all" data-r="${n.r}" data-c="${n.c}">
                                             צעד לשם ➔
                                         </button>
                                     </div>
@@ -472,13 +472,13 @@ window.initSim6_1 = function (containerId) {
                     </div>
 
                     <!-- Reset Button -->
-                    <button id="sim61-wumpus-reset" class="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                    <button id="sim61-wumpus-reset" class="w-full py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                         🔄 איפוס עולם הוומפוס
                     </button>
                 </div>
 
                 <!-- Right: Wumpus 4x4 Grid Board (7 cols) -->
-                <div class="lg:col-span-7 flex flex-col items-center justify-center bg-slate-950/60 p-6 rounded-3xl border border-slate-800">
+                <div class="lg:col-span-7 flex flex-col items-center justify-center bg-white/90 p-6 rounded-3xl border border-amber-200/80">
                     <div class="grid grid-cols-4 gap-2.5 w-full max-w-[420px] aspect-square">
                         ${[0, 1, 2, 3].map(r => [0, 1, 2, 3].map(c => {
                             const isAgent = (wumpusGrid.agent.r === r && wumpusGrid.agent.c === c);
@@ -496,9 +496,9 @@ window.initSim6_1 = function (containerId) {
                                 {r: r-1, c}, {r: r+1, c}, {r, c: c-1}, {r, c: c+1}
                             ].some(n => wumpusGrid.wumpus.r === n.r && wumpusGrid.wumpus.c === n.c);
 
-                            let cellBg = "bg-slate-900/60 border-slate-800 text-slate-600";
+                            let cellBg = "bg-amber-50/70 border-amber-200/80 text-slate-600";
                             if (isVisited) {
-                                cellBg = "bg-slate-800/90 border-slate-600 text-slate-200 shadow-inner";
+                                cellBg = "bg-slate-800/90 border-slate-600 text-stone-800 shadow-inner";
                             }
                             if (isAgent) {
                                 cellBg = "bg-cyan-950 border-cyan-400 ring-2 ring-cyan-400 shadow-lg shadow-cyan-500/30 text-white";
@@ -508,7 +508,7 @@ window.initSim6_1 = function (containerId) {
                                 <div class="rounded-2xl border flex flex-col justify-between p-2 relative transition-all duration-300 ${cellBg}">
                                     <div class="flex items-center justify-between text-[10px] font-mono opacity-70">
                                         <span>${getCoordName(r, c)}</span>
-                                        ${isVisited ? '<span class="text-emerald-400">✓</span>' : ''}
+                                        ${isVisited ? '<span class="text-emerald-950 font-bold">✓</span>' : ''}
                                     </div>
                                     <div class="flex items-center justify-center text-2xl my-auto">
                                         ${isAgent ? '🧙‍♂️' : (isVisited ? (isGold ? '🏆' : (isPit ? '🕳️' : (isWumpus ? '👹' : ''))) : '❓')}
@@ -516,13 +516,13 @@ window.initSim6_1 = function (containerId) {
                                     <div class="flex items-center justify-center gap-1 text-[10px]">
                                         ${isVisited && hasBreeze ? '<span title="Breeze">💨</span>' : ''}
                                         ${isVisited && hasStench ? '<span title="Stench">🦨</span>' : ''}
-                                        ${isVisited && !hasBreeze && !hasStench ? '<span class="text-[9px] text-slate-400">שקט</span>' : ''}
+                                        ${isVisited && !hasBreeze && !hasStench ? '<span class="text-[9px] text-stone-600">שקט</span>' : ''}
                                     </div>
                                 </div>
                             `;
                         }).join('')).join('')}
                     </div>
-                    <div class="mt-4 text-xs text-slate-400 text-center">
+                    <div class="mt-4 text-xs text-stone-600 text-center">
                         מקרא: 🧙‍♂️ סוכן | 🕳️ בור | 👹 וומפוס | 🏆 זהב | 💨 רוח (Breeze) | 🦨 סירחון (Stench)
                     </div>
                 </div>

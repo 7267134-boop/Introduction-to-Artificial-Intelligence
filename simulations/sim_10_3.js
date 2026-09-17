@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_10_3.js
  * מרוץ האלגוריתמים: Value Iteration מול Policy Iteration
  * פרק 10 - תהליכי החלטה מרקוביים (MDP) | מבוא לבינה מלאכותית 20551
@@ -60,14 +60,14 @@ class AlgorithmRaceSimulator {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Status Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/30 text-lg">🏁</span>
                         <div>
-                            <h4 class="text-base font-black text-white">מרוץ האלגוריתמים: Value Iteration מול Policy Iteration</h4>
-                            <p class="text-xs text-slate-400">השוואה מקבילה על אותו עולם: מפת חום אסימפטוטית מול חיצי מדיניות מתכנסים</p>
+                            <h4 class="text-base font-black text-stone-900">מרוץ האלגוריתמים: Value Iteration מול Policy Iteration</h4>
+                            <p class="text-xs text-stone-600">השוואה מקבילה על אותו עולם: מפת חום אסימפטוטית מול חיצי מדיניות מתכנסים</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -83,59 +83,59 @@ class AlgorithmRaceSimulator {
                 <!-- Dual Viewports (Side-by-Side) -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                     <!-- Left: Value Iteration Viewport -->
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-blue-900/40 space-y-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-blue-900/40 space-y-3">
+                        <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
                             <span class="font-bold text-xs text-blue-400 flex items-center gap-1.5">
                                 <span>🌊</span> Value Iteration (מפת חום תועלות)
                             </span>
-                            <span id="sim10-3-vi-norm" class="text-[11px] font-mono text-slate-400">
+                            <span id="sim10-3-vi-norm" class="text-[11px] font-mono text-stone-600">
                                 ||ΔU||: ∞
                             </span>
                         </div>
                         <div class="flex justify-center">
                             <canvas id="sim10-3-canvas-vi" width="220" height="220" class="rounded-xl"></canvas>
                         </div>
-                        <div class="text-[11px] text-slate-400 text-center font-mono" id="sim10-3-vi-status">
+                        <div class="text-[11px] text-stone-600 text-center font-mono" id="sim10-3-vi-status">
                             ערכים מאותחלים ל-0. מחכה להרצה...
                         </div>
                     </div>
 
                     <!-- Right: Policy Iteration Viewport -->
-                    <div class="bg-slate-950 p-4 rounded-2xl border border-purple-900/40 space-y-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-purple-900/40 space-y-3">
+                        <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
                             <span class="font-bold text-xs text-purple-400 flex items-center gap-1.5">
                                 <span>🎯</span> Policy Iteration (חיצי מדיניות)
                             </span>
-                            <span id="sim10-3-pi-status-badge" class="text-[11px] font-mono text-slate-400">
+                            <span id="sim10-3-pi-status-badge" class="text-[11px] font-mono text-stone-600">
                                 יציבות: מתחיל
                             </span>
                         </div>
                         <div class="flex justify-center">
                             <canvas id="sim10-3-canvas-pi" width="220" height="220" class="rounded-xl"></canvas>
                         </div>
-                        <div class="text-[11px] text-slate-400 text-center font-mono" id="sim10-3-pi-status">
+                        <div class="text-[11px] text-stone-600 text-center font-mono" id="sim10-3-pi-status">
                             מדיניות שרירותית (ימינה). מחכה להערכה ושיפור...
                         </div>
                     </div>
                 </div>
 
                 <!-- Interactive Controls Bar -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80">
                     <div class="lg:col-span-4 flex items-center gap-3">
-                        <span class="text-xs font-bold text-slate-300">מקדם היוון ($\\gamma$):</span>
+                        <span class="text-xs font-bold text-stone-700">מקדם היוון ($\\gamma$):</span>
                         <input type="range" id="sim10-3-gamma" min="0.5" max="0.95" step="0.05" value="0.85"
-                            class="flex-1 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                            class="flex-1 h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
                         <span id="sim10-3-gamma-val" class="text-xs font-mono font-bold text-amber-400">0.85</span>
                     </div>
 
                     <div class="lg:col-span-8 flex flex-wrap items-center justify-end gap-2.5">
-                        <button id="sim10-3-btn-step" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow transition-all cursor-pointer">
+                        <button id="sim10-3-btn-step" class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-stone-900 font-bold text-xs shadow transition-all cursor-pointer">
                             <span>👣 צעד איטרציה יחיד</span>
                         </button>
-                        <button id="sim10-3-btn-run" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition-all cursor-pointer">
+                        <button id="sim10-3-btn-run" class="py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-900 font-bold text-xs shadow transition-all cursor-pointer">
                             <span>▶ הרץ מרוץ מלא</span>
                         </button>
-                        <button id="sim10-3-btn-reset" class="py-2.5 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs shadow transition-all cursor-pointer">
+                        <button id="sim10-3-btn-reset" class="py-2.5 px-4 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 text-stone-800 font-bold text-xs shadow transition-all cursor-pointer">
                             <span>🔄 איפוס מרוץ</span>
                         </button>
                     </div>
@@ -413,7 +413,7 @@ class AlgorithmRaceSimulator {
                 ctx.lineWidth = 2;
 
                 if (this.isBlocked(r, c)) {
-                    ctx.fillStyle = '#090d16';
+                    ctx.fillStyle = '#fffefb';
                 } else if (r === this.goal.r && c === this.goal.c) {
                     ctx.fillStyle = '#059669';
                 } else if (r === this.trap.r && c === this.trap.c) {
@@ -459,7 +459,7 @@ class AlgorithmRaceSimulator {
                 ctx.lineWidth = 2;
 
                 if (this.isBlocked(r, c)) {
-                    ctx.fillStyle = '#090d16';
+                    ctx.fillStyle = '#fffefb';
                 } else if (r === this.goal.r && c === this.goal.c) {
                     ctx.fillStyle = '#059669';
                 } else if (r === this.trap.r && c === this.trap.c) {

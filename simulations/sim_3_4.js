@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.4: חוקר ומפעפע עצי מינימקס (Interactive Minimax Tree Explorer)
  * -------------------------------------------------------------
@@ -14,14 +14,14 @@ window.initSim3_4 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-6">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
-                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
                         <span class="text-xl">👑</span> חוקר עץ מינימקס (Minimax Game Tree Explorer)
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">
+                    <p class="text-xs text-stone-600 mt-1 font-medium">
                         צפו בחלחול הרקורסיבי של ערכי התועלת מעלי העץ ועד לשורש. שנו ערכים בעלים כדי לראות כיצד ההחלטה האופטימלית משתנה.
                     </p>
                 </div>
@@ -33,7 +33,7 @@ window.initSim3_4 = function (containerId) {
             </div>
 
             <!-- SVG Tree Visualizer -->
-            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 overflow-x-auto relative">
+            <div class="bg-white p-4 rounded-xl border border-slate-800 overflow-x-auto relative">
                 <div class="min-w-[700px] h-[340px] relative">
                     <svg id="sim34-tree-svg" class="w-full h-full block select-none"></svg>
                 </div>
@@ -47,7 +47,7 @@ window.initSim3_4 = function (containerId) {
                     </span>
                     <p class="text-[11px] text-slate-300">
                         בוחרת מקסימום מכל זוג עלים: <br>
-                        <code class="text-emerald-400 font-mono text-[10px]">[+5, +2, -2, +1, -1, +5]</code>
+                        <code class="text-emerald-800 font-mono font-bold text-[10px]">[+5, +2, -2, +1, -1, +5]</code>
                     </p>
                 </div>
 
@@ -57,7 +57,7 @@ window.initSim3_4 = function (containerId) {
                     </span>
                     <p class="text-[11px] text-slate-300">
                         היריב בוחר מינימום מכל זוג תוצאות MAX: <br>
-                        <code class="text-blue-400 font-mono text-[10px]">[min(5,2)=+2, min(-2,1)=-2, min(-1,5)=-1]</code>
+                        <code class="text-amber-800 font-mono font-bold text-[10px]">[min(5,2)=+2, min(-2,1)=-2, min(-1,5)=-1]</code>
                     </p>
                 </div>
 
@@ -67,7 +67,7 @@ window.initSim3_4 = function (containerId) {
                     </span>
                     <p class="text-[11px] text-slate-300">
                         ממקסם מבין תוצאות MIN: <br>
-                        <code class="text-amber-400 font-mono text-[10px]">max(+2, -2, -1) = +2</code>
+                        <code class="text-amber-900 font-mono font-bold text-[10px]">max(+2, -2, -1) = +2</code>
                     </p>
                 </div>
             </div>
@@ -75,10 +75,10 @@ window.initSim3_4 = function (containerId) {
             <!-- Controls & Preset Buttons -->
             <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
                 <div class="flex items-center gap-2">
-                    <button id="sim34-btn-reset-original" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700">
+                    <button id="sim34-btn-reset-original" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 hover:text-white font-bold text-xs transition-all border border-slate-700">
                         אפס לעץ ברירת המחדל המודגם
                     </button>
-                    <button id="sim34-btn-randomize" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold text-xs transition-all border border-slate-700">
+                    <button id="sim34-btn-randomize" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 hover:text-white font-bold text-xs transition-all border border-slate-700">
                         הגרל ערכי עלים אקראיים (-9 עד +9)
                     </button>
                 </div>

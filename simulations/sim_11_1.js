@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_11_1.js
  * מגרש המשחקים של מרחב ההשערות (The Hypothesis Playground)
  * פרק 11 - למידה מונחית ועצי החלטה | מבוא לבינה מלאכותית 20551
@@ -27,18 +27,18 @@ class HypothesisPlayground {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900/95 p-6 rounded-3xl border border-blue-500/30 text-white font-sans shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-blue-500/20 text-blue-400 text-xl font-black">🎯</span>
                         <div>
-                            <h3 class="text-lg md:text-xl font-black text-white">מגרש המשחקים של מרחב ההשערות</h3>
-                            <p class="text-xs text-slate-400">המחשת התאמת-יתר (Overfitting) ועקרון התער של אוקאם בזמן אמת</p>
+                            <h3 class="text-lg md:text-xl font-black text-stone-900">מגרש המשחקים של מרחב ההשערות</h3>
+                            <p class="text-xs text-stone-600">המחשת התאמת-יתר (Overfitting) ועקרון התער של אוקאם בזמן אמת</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-400 font-mono">משטר למידה:</span>
+                        <span class="text-xs text-stone-600 font-mono">משטר למידה:</span>
                         <span class="px-2.5 py-1 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                             Supervised Binary Classification
                         </span>
@@ -49,7 +49,7 @@ class HypothesisPlayground {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Left Column: Canvas Viewport (7 cols) -->
                     <div class="lg:col-span-7 space-y-3">
-                        <div class="relative bg-slate-950 rounded-2xl border border-slate-800 overflow-hidden shadow-inner flex items-center justify-center">
+                        <div class="relative bg-amber-50/80 rounded-2xl border border-amber-200/80 overflow-hidden shadow-inner flex items-center justify-center">
                             <canvas id="hypo-canvas" width="560" height="380" class="cursor-crosshair block w-full max-w-full h-auto"></canvas>
                             <div class="absolute top-3 left-3 flex gap-2">
                                 <span id="hypo-model-badge" class="px-2.5 py-1 rounded-lg text-xs font-black bg-purple-500/30 text-purple-300 border border-purple-500/40">
@@ -59,7 +59,7 @@ class HypothesisPlayground {
                         </div>
 
                         <!-- Canvas Legend and User Action -->
-                        <div class="flex flex-wrap items-center justify-between text-xs text-slate-400 gap-2 px-1">
+                        <div class="flex flex-wrap items-center justify-between text-xs text-stone-600 gap-2 px-1">
                             <div class="flex items-center gap-4">
                                 <div class="flex items-center gap-1.5">
                                     <span class="w-3 h-3 rounded-full bg-cyan-400 inline-block shadow-[0_0_8px_rgba(34,211,238,0.8)]"></span>
@@ -81,16 +81,16 @@ class HypothesisPlayground {
                     <!-- Right Column: Controls & Metrics (5 cols) -->
                     <div class="lg:col-span-5 space-y-4">
                         <!-- Model Selection Buttons -->
-                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-2">
-                            <label class="text-xs font-bold text-slate-300 block">בחר פונקציית השערה ממרחב ההשערות:</label>
+                        <div class="p-4 rounded-2xl bg-stone-100/60 border border-amber-200/80/80 space-y-2">
+                            <label class="text-xs font-bold text-stone-700 block">בחר פונקציית השערה ממרחב ההשערות:</label>
                             <div class="grid grid-cols-3 gap-2">
-                                <button id="btn-model-linear" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-slate-700/60 hover:bg-slate-600 border-slate-600 text-slate-300">
-                                    קו ליניארי<br><span class="text-[10px] text-slate-400 font-mono">(d=1)</span>
+                                <button id="btn-model-linear" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-slate-700/60 hover:bg-slate-600 border-slate-600 text-stone-700">
+                                    קו ליניארי<br><span class="text-[10px] text-stone-600 font-mono">(d=1)</span>
                                 </button>
-                                <button id="btn-model-quad" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-slate-700/60 hover:bg-slate-600 border-slate-600 text-slate-300">
-                                    ריבועי<br><span class="text-[10px] text-slate-400 font-mono">(d=2)</span>
+                                <button id="btn-model-quad" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-slate-700/60 hover:bg-slate-600 border-slate-600 text-stone-700">
+                                    ריבועי<br><span class="text-[10px] text-stone-600 font-mono">(d=2)</span>
                                 </button>
-                                <button id="btn-model-overfit" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-purple-600 hover:bg-purple-500 border-purple-400 text-white shadow-lg shadow-purple-500/20">
+                                <button id="btn-model-overfit" class="py-2 px-2 rounded-xl text-xs font-bold border transition-all cursor-pointer bg-purple-600 hover:bg-purple-500 border-purple-400 text-stone-900 shadow-lg shadow-purple-500/20">
                                     פולינום 15<br><span class="text-[10px] text-purple-200 font-mono">(Overfit)</span>
                                 </button>
                             </div>
@@ -98,34 +98,34 @@ class HypothesisPlayground {
 
                         <!-- Scoreboard: Train Error vs Test Error -->
                         <div class="grid grid-cols-2 gap-3">
-                            <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-1">
-                                <span class="text-[11px] text-slate-400 block font-bold">שגיאת אימון (Train Error)</span>
+                            <div class="p-3.5 rounded-2xl bg-stone-100/80 border border-amber-200/80 space-y-1">
+                                <span class="text-[11px] text-stone-600 block font-bold">שגיאת אימון (Train Error)</span>
                                 <div id="metric-train-err" class="text-xl font-black text-emerald-400 font-mono">0.0%</div>
                                 <span class="text-[10px] text-slate-500 block">התאמה לדוגמאות הנתונות</span>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700 space-y-1">
-                                <span class="text-[11px] text-slate-400 block font-bold">שגיאת מבחן (Test Error)</span>
+                            <div class="p-3.5 rounded-2xl bg-stone-100/80 border border-amber-200/80 space-y-1">
+                                <span class="text-[11px] text-stone-600 block font-bold">שגיאת מבחן (Test Error)</span>
                                 <div id="metric-test-err" class="text-xl font-black text-rose-400 font-mono">-</div>
                                 <span class="text-[10px] text-slate-500 block">הכללה לדוגמאות עתידיות</span>
                             </div>
                         </div>
 
                         <!-- Test Injection and Presets -->
-                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-3">
+                        <div class="p-4 rounded-2xl bg-stone-100/60 border border-amber-200/80/80 space-y-3">
                             <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-slate-300">הזרקת נתוני מבחן (Test Set):</span>
+                                <span class="text-xs font-bold text-stone-700">הזרקת נתוני מבחן (Test Set):</span>
                                 <button id="btn-toggle-test" class="py-1.5 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold transition-all cursor-pointer">
                                     הזרק נתוני מבחן ⚡
                                 </button>
                             </div>
 
-                            <div class="border-t border-slate-700/60 pt-3">
-                                <label class="text-xs font-bold text-slate-300 block mb-2">תבניות נתונים מוכנות:</label>
+                            <div class="border-t border-amber-200/80/60 pt-3">
+                                <label class="text-xs font-bold text-stone-700 block mb-2">תבניות נתונים מוכנות:</label>
                                 <div class="grid grid-cols-3 gap-2">
-                                    <button id="btn-preset-noisy" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-slate-700/70 hover:bg-slate-600 text-slate-200 border border-slate-600 transition-all cursor-pointer">
+                                    <button id="btn-preset-noisy" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-slate-700/70 hover:bg-slate-600 text-stone-800 border border-slate-600 transition-all cursor-pointer">
                                         קו רועש
                                     </button>
-                                    <button id="btn-preset-circles" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-slate-700/70 hover:bg-slate-600 text-slate-200 border border-slate-600 transition-all cursor-pointer">
+                                    <button id="btn-preset-circles" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-slate-700/70 hover:bg-slate-600 text-stone-800 border border-slate-600 transition-all cursor-pointer">
                                         מעגלים
                                     </button>
                                     <button id="btn-preset-clear" class="py-1.5 px-2 rounded-xl text-[11px] font-bold bg-rose-900/30 hover:bg-rose-900/50 text-rose-300 border border-rose-800 transition-all cursor-pointer">
@@ -207,21 +207,21 @@ class HypothesisPlayground {
         const badge = document.getElementById('hypo-model-badge');
 
         [btnLinear, btnQuad, btnOverfit].forEach(b => {
-            b?.classList.remove('bg-purple-600', 'hover:bg-purple-500', 'border-purple-400', 'text-white', 'bg-blue-600', 'text-white');
-            b?.classList.add('bg-slate-700/60', 'hover:bg-slate-600', 'border-slate-600', 'text-slate-300');
+            b?.classList.remove('bg-purple-600', 'hover:bg-purple-500', 'border-purple-400', 'text-stone-900', 'bg-blue-600', 'text-stone-900');
+            b?.classList.add('bg-slate-700/60', 'hover:bg-slate-600', 'border-slate-600', 'text-stone-700');
         });
 
         if (type === 'linear') {
-            btnLinear?.classList.add('bg-blue-600', 'hover:bg-blue-500', 'text-white');
-            btnLinear?.classList.remove('bg-slate-700/60', 'text-slate-300');
+            btnLinear?.classList.add('bg-blue-600', 'hover:bg-blue-500', 'text-stone-900');
+            btnLinear?.classList.remove('bg-slate-700/60', 'text-stone-700');
             if (badge) badge.textContent = 'קו ליניארי (Simple d=1)';
         } else if (type === 'quadratic') {
-            btnQuad?.classList.add('bg-blue-600', 'hover:bg-blue-500', 'text-white');
-            btnQuad?.classList.remove('bg-slate-700/60', 'text-slate-300');
+            btnQuad?.classList.add('bg-blue-600', 'hover:bg-blue-500', 'text-stone-900');
+            btnQuad?.classList.remove('bg-slate-700/60', 'text-stone-700');
             if (badge) badge.textContent = 'ריבועי (Quadratic d=2)';
         } else {
-            btnOverfit?.classList.add('bg-purple-600', 'hover:bg-purple-500', 'border-purple-400', 'text-white');
-            btnOverfit?.classList.remove('bg-slate-700/60', 'text-slate-300');
+            btnOverfit?.classList.add('bg-purple-600', 'hover:bg-purple-500', 'border-purple-400', 'text-stone-900');
+            btnOverfit?.classList.remove('bg-slate-700/60', 'text-stone-700');
             if (badge) badge.textContent = 'פולינום דרגה 15 (Overfitting)';
         }
 

@@ -48,13 +48,13 @@ class Sim14SearchArenaLab {
 
     renderHTML() {
         return `
-            <div class="sim-wrapper bg-slate-900/95 text-slate-200 rounded-3xl p-5 md:p-7 border border-slate-800 shadow-xl overflow-hidden" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl overflow-hidden" dir="rtl">
                 <!-- Top Toolbar & Modes -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-amber-200/80">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h4 class="text-lg md:text-xl font-black text-white">סימולטור 1.4: זירת הקרב של אלגוריתמי החיפוש העיוור</h4>
+                            <h4 class="text-lg md:text-xl font-black text-stone-900">סימולטור 1.4: זירת הקרב של אלגוריתמי החיפוש העיוור</h4>
                             <span class="text-[10px] bg-indigo-950 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-750">5 Blind Search Engines</span>
                         </div>
                         <p class="text-xs text-slate-400">הריצו BFS, UCS, DFS, DLS ו-IDS, והיווכחו בעצמכם מדוע IDS הוא הפתרון האלגנטי ביותר המנצח בצריכת זיכרון!</p>
@@ -102,7 +102,7 @@ class Sim14SearchArenaLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
                     <!-- Left: Search Tree & Memory Gauge Visualizer (7 Cols) -->
                     <div class="lg:col-span-7 flex flex-col gap-4">
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4 shadow-inner">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4 shadow-inner">
                             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                                 <span>עץ החיפוש הפעיל (Active Search Tree)</span>
                                 <span id="sim14-status-badge" class="text-amber-300 font-bold">מוכן להרצה</span>
@@ -136,7 +136,7 @@ class Sim14SearchArenaLab {
                     <!-- Right: Hardware Telemetry, Fringe Inspector & Tutor Insight (5 Cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <!-- RAM Memory Catastrophe Gauge -->
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4">
                             <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                                 <span class="flex items-center gap-1.5">
                                     <span>💾</span>
@@ -156,7 +156,7 @@ class Sim14SearchArenaLab {
                         </div>
 
                         <!-- Fringe / Queue Inspector -->
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4">
                             <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                                 <span class="flex items-center gap-1.5">
                                     <span>📥</span>
@@ -164,13 +164,13 @@ class Sim14SearchArenaLab {
                                 </span>
                                 <span id="sim14-ds-name" class="text-[10px] font-mono text-sky-300 font-bold">Queue (FIFO)</span>
                             </h5>
-                            <div id="sim14-fringe-display" class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-750 font-mono text-xs text-slate-300 min-h-[44px] flex items-center gap-2 overflow-x-auto">
+                            <div id="sim14-fringe-display" class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 font-mono text-xs text-stone-800 shadow-xs min-h-[44px] flex items-center gap-2 overflow-x-auto">
                                 [טוען חזית חיפוש...]
                             </div>
                         </div>
 
                         <!-- Tutor Pedagogical Analysis Card -->
-                        <div class="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 flex-1">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 p-4 flex-1 shadow-xs">
                             <h5 class="text-xs font-bold text-amber-300 mb-1 flex items-center gap-1.5">
                                 <span>💡</span>
                                 <span>ניתוח פדגוגי מעמיק על האלגוריתם הנבחר:</span>
@@ -183,7 +183,7 @@ class Sim14SearchArenaLab {
                 </div>
 
                 <!-- Bottom Telemetry Bar -->
-                <div class="mt-5 pt-4 border-t border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-slate-400">
+                <div class="mt-5 pt-4 border-t border-amber-200/80 grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-mono text-stone-600">
                     <div>
                         <span>סך צמתים שנוצרו (Time):</span>
                         <b id="sim14-stat-generated" class="text-cyan-400 block text-base font-black">0</b>
@@ -251,9 +251,9 @@ class Sim14SearchArenaLab {
         this.currentAlgo = algo;
         document.querySelectorAll('.sim14-tab-btn').forEach(btn => {
             if (btn.getAttribute('data-algo') === algo) {
-                btn.className = 'sim14-tab-btn p-2.5 rounded-xl border border-amber-500 bg-amber-950/40 text-xs font-bold text-white shadow-lg transition-all text-center';
+                btn.className = 'sim14-tab-btn p-2.5 rounded-xl border border-amber-500 bg-gradient-to-r from-amber-500 to-orange-500 text-xs font-bold text-white shadow-xs transition-all text-center';
             } else {
-                btn.className = 'sim14-tab-btn p-2.5 rounded-xl border border-slate-800 bg-slate-900 text-xs font-bold text-slate-400 hover:text-white transition-all text-center';
+                btn.className = 'sim14-tab-btn p-2.5 rounded-xl border border-amber-200/80 bg-white/85 text-xs font-bold text-stone-600 hover:text-amber-900 transition-all text-center';
             }
         });
         this.reset();
@@ -431,7 +431,7 @@ class Sim14SearchArenaLab {
         clearInterval(this.animationTimer);
         const btn = document.getElementById('sim14-btn-autorun');
         if (btn) {
-            btn.className = 'px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5';
+            btn.className = 'px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5';
             btn.innerHTML = '<span>▶ הרצה רציפה (Auto Run)</span>';
         }
     }
@@ -506,7 +506,7 @@ class Sim14SearchArenaLab {
             } else {
                 fringeEl.innerHTML = this.currentFrontier.map(id => {
                     const n = this.treeNodes.find(node => node.id === id);
-                    return `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-[11px] text-cyan-300 font-bold">${n ? n.name : id}</span>`;
+                    return `<span class="px-2 py-0.5 rounded bg-amber-100 border border-amber-300 text-[11px] text-amber-900 font-bold">${n ? n.name : id}</span>`;
                 }).join(' ');
             }
         }
@@ -561,7 +561,7 @@ class Sim14SearchArenaLab {
         const h = canvas.height;
 
         // Soft dark navy background fill
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fffefb';
         ctx.fillRect(0, 0, w, h);
 
         // Position nodes hierarchically
@@ -609,23 +609,23 @@ class Sim14SearchArenaLab {
             ctx.arc(node.x, node.y, 11, 0, Math.PI * 2);
 
             if (node.status === 'goal') {
-                ctx.fillStyle = '#065f46'; // soft emerald
-                ctx.strokeStyle = '#6ee7b7';
+                ctx.fillStyle = '#d1fae5';
+                ctx.strokeStyle = '#059669';
                 ctx.shadowColor = 'rgba(110, 231, 183, 0.4)';
                 ctx.shadowBlur = 8;
             } else if (node.status === 'expanded') {
-                ctx.fillStyle = '#1e3a8a'; // soft blue
-                ctx.strokeStyle = '#93c5fd';
+                ctx.fillStyle = '#fef3c7';
+                ctx.strokeStyle = '#d97706';
                 ctx.shadowColor = 'rgba(147, 197, 253, 0.3)';
                 ctx.shadowBlur = 6;
             } else if (node.status === 'frontier') {
-                ctx.fillStyle = '#854d0e'; // soft warm amber
-                ctx.strokeStyle = '#fde68a';
+                ctx.fillStyle = '#fed7aa';
+                ctx.strokeStyle = '#ea580c';
                 ctx.shadowColor = 'rgba(253, 230, 138, 0.4)';
                 ctx.shadowBlur = 6;
             } else {
-                ctx.fillStyle = '#1e293b'; // soft slate
-                ctx.strokeStyle = '#475569';
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#fcd34d';
                 ctx.shadowBlur = 0;
             }
 
@@ -636,7 +636,7 @@ class Sim14SearchArenaLab {
 
             // Label text
             ctx.font = 'bold 9px Heebo, sans-serif';
-            ctx.fillStyle = node.status === 'unvisited' ? '#94a3b8' : '#f8fafc';
+            ctx.fillStyle = '#1c1917';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(node.name, node.x, node.y);

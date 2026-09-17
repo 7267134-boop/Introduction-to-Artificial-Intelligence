@@ -1,4 +1,4 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 1: יסודות הבינה המלאכותית
  * סימולציה 1.1: מעבדת חקר מטריצת ארבע הגישות לבינה מלאכותית
@@ -112,13 +112,13 @@ class Sim11MatrixLab {
 
     renderHTML() {
         return `
-            <div class="sim-wrapper bg-slate-900/95 text-slate-200 rounded-3xl p-5 md:p-7 border border-slate-800 shadow-xl overflow-hidden" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl overflow-hidden" dir="rtl">
                 <!-- Top Toolbar & Mode Switcher -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-amber-200/80">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h4 class="text-lg md:text-xl font-black text-white">סימולטור 1.1: מטריצת ארבע הגישות ל-AI</h4>
+                            <h4 class="text-lg md:text-xl font-black text-stone-900">סימולטור 1.1: מטריצת ארבע הגישות ל-AI</h4>
                             <span class="text-[10px] bg-indigo-950 text-indigo-300 px-2.5 py-0.5 rounded-full border border-indigo-750">3Blue1Brown Standard</span>
                         </div>
                         <p class="text-xs text-slate-400">חקרו בזמן אמת כיצד מוגדרת מערכת חכמה לאורך צירי האנושיות והרציונליות, וכיצד מגבלות זמן משנות את אופי הסוכן.</p>
@@ -142,7 +142,7 @@ class Sim11MatrixLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
                     <!-- Left (Canvas & Live Plane): 7 Cols -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="relative bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4 shadow-inner">
+                        <div class="relative bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4 shadow-inner">
                             <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                                 <span>מישור הגישות הדו-ממדי (AI Definition Plane)</span>
                                 <span id="sim11-coords-indicator" class="text-sky-300 font-semibold">X: אנושי ⟵ רציונלי | Y: פעולה ⟵ חשיבה</span>
@@ -181,35 +181,35 @@ class Sim11MatrixLab {
                     <!-- Right (Systems Inspector & Pedagogical Insights): 5 Cols -->
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <!-- Selectable Systems List -->
-                        <div class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4">
+                        <div class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4">
                             <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
                                 <span>🎯</span>
                                 <span>בחרו מערכת לסיווג וחקר מעמיק:</span>
                             </h5>
                             <div class="grid grid-cols-2 gap-2" id="sim11-systems-grid">
                                 ${this.systems.map(s => `
-                                    <button data-id="${s.id}" class="sim11-system-btn text-right p-2.5 rounded-xl border border-slate-800 bg-slate-900/80 hover:bg-slate-800 hover:border-slate-700 transition-all group">
-                                        <div class="text-xs font-bold text-slate-200 group-hover:text-sky-300 transition-colors">${s.name}</div>
-                                        <div class="text-[10px] text-slate-400 truncate">${s.domain}</div>
+                                    <button data-id="${s.id}" class="sim11-system-btn text-right p-2.5 rounded-xl border border-amber-200/80 bg-white/90 hover:bg-amber-50 hover:border-amber-300 shadow-xs transition-all group">
+                                        <div class="text-xs font-bold text-stone-800 group-hover:text-amber-900 transition-colors">${s.name}</div>
+                                        <div class="text-[10px] text-stone-600 truncate font-medium">${s.domain}</div>
                                     </button>
                                 `).join('')}
                             </div>
                         </div>
 
                         <!-- System Detail & Tutor Deep Insight Card -->
-                        <div id="sim11-detail-card" class="bg-slate-850/80 rounded-2xl border border-slate-800/90 p-4 flex-1 flex flex-col justify-between">
+                        <div id="sim11-detail-card" class="bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs p-4 flex-1 flex flex-col justify-between">
                             <div>
-                                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-slate-800/80">
-                                    <span id="sim11-card-badge" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-indigo-950 text-indigo-300 border border-indigo-800/50">בחרו מערכת מעלה</span>
+                                <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-amber-200/80">
+                                    <span id="sim11-card-badge" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 font-bold">בחרו מערכת מעלה</span>
                                     <span id="sim11-card-status" class="text-[11px] font-mono text-slate-400">ממתין לבחירה...</span>
                                 </div>
-                                <h4 id="sim11-card-title" class="text-sm font-black text-white mb-1">לחצו על אחת המערכות ברשימה</h4>
-                                <p id="sim11-card-desc" class="text-xs text-slate-300 leading-relaxed mb-3">
+                                <h4 id="sim11-card-title" class="text-sm font-black text-stone-900 mb-1">לחצו על אחת המערכות ברשימה</h4>
+                                <p id="sim11-card-desc" class="text-xs text-stone-700 leading-relaxed mb-3 font-medium">
                                     כל מערכת בבינה מלאכותית פותחה תחת אסכולה פילוסופית והנדסית שונה. נתחו לאיזה רביע היא שייכת ומדוע!
                                 </p>
 
                                 <!-- Tutor "Why" Box -->
-                                <div id="sim11-tutor-box" class="p-3 rounded-xl bg-indigo-950/40 border border-indigo-800/50 text-xs text-indigo-200 leading-relaxed hidden">
+                                <div id="sim11-tutor-box" class="p-3 rounded-xl bg-amber-50/90 border border-amber-300/80 text-xs text-stone-800 leading-relaxed font-medium hidden">
                                     <div class="font-bold text-amber-300 mb-1 flex items-center gap-1">
                                         <span>💡</span> <span>ניתוח פדגוגי מעמיק:</span>
                                     </div>
@@ -237,7 +237,7 @@ class Sim11MatrixLab {
                 </div>
 
                 <!-- Bottom Telemetry Bar -->
-                <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-3 font-mono">
+                <div class="mt-5 pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between text-xs text-stone-600 gap-3 font-mono font-medium">
                     <div class="flex items-center gap-4">
                         <span>סווגו בהצלחה: <b id="sim11-classified-count" class="text-emerald-300 font-bold">0</b> מתוך 6</span>
                         <span>דיוק פדגוגי: <b id="sim11-accuracy" class="text-sky-300 font-bold">0%</b></span>
@@ -424,7 +424,7 @@ class Sim11MatrixLab {
         const cy = h / 2;
 
         // Soft dark-slate background fill (not stark pitch black)
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fffefb';
         ctx.fillRect(0, 0, w, h);
 
         // Soft quadrant background fills with delicate pastel tint
@@ -445,7 +445,7 @@ class Sim11MatrixLab {
         ctx.fillRect(cx, cy, cx, cy);
 
         // Gentle grid lines (soft and low eye strain)
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.12)';
         ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
 
@@ -464,7 +464,7 @@ class Sim11MatrixLab {
         ctx.setLineDash([]);
 
         // Main Axes (Soft slate)
-        ctx.strokeStyle = '#475569';
+        ctx.strokeStyle = '#78350f';
         ctx.lineWidth = 2;
 
         // X Axis (Horizontal)
@@ -480,14 +480,14 @@ class Sim11MatrixLab {
         ctx.stroke();
 
         // Arrow heads
-        this.drawArrowhead(ctx, w - 25, cy, 0, '#64748b');
-        this.drawArrowhead(ctx, 25, cy, Math.PI, '#64748b');
-        this.drawArrowhead(ctx, cx, 20, -Math.PI / 2, '#64748b');
-        this.drawArrowhead(ctx, cx, h - 20, Math.PI / 2, '#64748b');
+        this.drawArrowhead(ctx, w - 25, cy, 0, '#d97706');
+        this.drawArrowhead(ctx, 25, cy, Math.PI, '#d97706');
+        this.drawArrowhead(ctx, cx, 20, -Math.PI / 2, '#d97706');
+        this.drawArrowhead(ctx, cx, h - 20, Math.PI / 2, '#d97706');
 
         // Axis Labels (Hebrew, soft muted slate)
         ctx.font = 'bold 12px Heebo, sans-serif';
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#1c1917';
         ctx.textAlign = 'center';
 
         // Top: Thinking
@@ -503,19 +503,19 @@ class Sim11MatrixLab {
 
         // Soft Pastel Quadrant Titles
         ctx.font = 'bold 11px Heebo, sans-serif';
-        ctx.fillStyle = 'rgba(196, 181, 253, 0.45)';
+        ctx.fillStyle = 'rgba(107, 33, 168, 0.85)';
         ctx.textAlign = 'left';
         ctx.fillText('חושבות כמו בני אדם', 45, 45);
 
-        ctx.fillStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.fillStyle = 'rgba(3, 105, 161, 0.85)';
         ctx.textAlign = 'right';
         ctx.fillText('חושבות רציונלית', w - 45, 45);
 
-        ctx.fillStyle = 'rgba(253, 230, 138, 0.45)';
+        ctx.fillStyle = 'rgba(180, 83, 9, 0.85)';
         ctx.textAlign = 'left';
         ctx.fillText('פועלות כמו בני אדם (טיורינג)', 45, h - 45);
 
-        ctx.fillStyle = 'rgba(167, 243, 208, 0.45)';
+        ctx.fillStyle = 'rgba(4, 120, 87, 0.85)';
         ctx.textAlign = 'right';
         ctx.fillText('פועלות רציונלית (סוכנים חכמים)', w - 45, h - 45);
 
@@ -548,7 +548,7 @@ class Sim11MatrixLab {
 
         ctx.beginPath();
         ctx.arc(x, y, isSelected ? 7.5 : 6, 0, Math.PI * 2);
-        ctx.fillStyle = isSelected ? '#fcd34d' : '#93c5fd';
+        ctx.fillStyle = isSelected ? '#d97706' : '#2563eb';
         ctx.fill();
 
         ctx.lineWidth = 1.8;
@@ -558,7 +558,7 @@ class Sim11MatrixLab {
 
         // Label tag (soft light slate)
         ctx.font = 'bold 10px Heebo, sans-serif';
-        ctx.fillStyle = isSelected ? '#fef08a' : '#cbd5e1';
+        ctx.fillStyle = '#1c1917';
         ctx.textAlign = 'center';
         ctx.fillText(name.split(' ')[0], x, y - 10);
     }

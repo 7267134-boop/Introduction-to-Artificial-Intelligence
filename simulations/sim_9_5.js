@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Simulation 9.5: מעבדת הנדסה לאחור וזרימת כדורי Bayes-Ball
  * Reverse Engineering & Bayes-Ball Active Simulation
  */
@@ -7,27 +7,27 @@ window.initSim9_5 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-    <div class="flex flex-col h-full bg-slate-950 text-slate-100 rounded-2xl overflow-hidden font-sans border border-slate-800 select-none" dir="rtl">
+    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl overflow-hidden font-sans border-2 border-stone-700/80 shadow-2xl select-none" dir="rtl">
         <!-- Header Bar -->
-        <div class="flex flex-wrap items-center justify-between p-4 border-b border-slate-800 bg-slate-900/90 gap-3">
+        <div class="flex flex-wrap items-center justify-between p-4 border-b border-amber-200/80 bg-amber-50/90 gap-3">
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-xl bg-purple-600/20 border border-purple-500/40 text-purple-400 flex items-center justify-center font-bold text-sm">
                     9.5
                 </div>
                 <div>
-                    <h4 class="font-black text-sm text-white flex items-center gap-2">
+                    <h4 class="font-black text-sm text-stone-900 flex items-center gap-2">
                         <span>מעבדת הנדסה לאחור וזרימת כדורי Bayes-Ball</span>
                         <span class="text-[10px] px-2 py-0.5 rounded-md bg-purple-900/60 text-purple-300 font-mono">Reverse Engineering & Bayes-Ball</span>
                     </h4>
-                    <p class="text-[11px] text-slate-400">חילוץ מבנה רשת מטבלת 8 שורות וסימולציית כדורי בייס לבדיקת אי-תלות מותנית</p>
+                    <p class="text-[11px] text-stone-600">חילוץ מבנה רשת מטבלת 8 שורות וסימולציית כדורי בייס לבדיקת אי-תלות מותנית</p>
                 </div>
             </div>
             <!-- Sub-Mode Switcher -->
-            <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-                <button id="btn-sub-reverse" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-white shadow-sm cursor-pointer">
+            <div class="flex items-center gap-1.5 bg-stone-200/70 p-1 rounded-xl border border-stone-300 text-xs">
+                <button id="btn-sub-reverse" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-stone-900 shadow-sm cursor-pointer">
                     חלק 1: הנדסה לאחור (6 רשתות)
                 </button>
-                <button id="btn-sub-ball" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
+                <button id="btn-sub-ball" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
                     חלק 2: סימולטור Bayes-Ball
                 </button>
             </div>
@@ -39,14 +39,14 @@ window.initSim9_5 = function (containerId) {
             <div id="section-reverse" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <!-- 8-Row Joint Table & Candidate Buttons (6 cols) -->
                 <div class="lg:col-span-6 flex flex-col gap-3">
-                    <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3">
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 space-y-3">
                         <span class="text-xs font-bold text-slate-200 block">טבלת ההתפלגות המשותפת P(A, B, C) הנתונה בבחינה</span>
-                        <div class="overflow-x-auto rounded-lg border border-slate-800 text-[11px] font-mono">
+                        <div class="overflow-x-auto rounded-lg border border-amber-200/80 text-[11px] font-mono">
                             <table class="w-full text-center border-collapse">
-                                <thead class="bg-slate-950 text-slate-400 border-b border-slate-800">
+                                <thead class="bg-amber-50/80 text-stone-600 border-b border-amber-200/80">
                                     <tr><th class="p-1.5">A</th><th class="p-1.5">B</th><th class="p-1.5">C</th><th class="p-1.5 text-cyan-300">P(A,B,C)</th></tr>
                                 </thead>
-                                <tbody class="divide-y divide-slate-800/60 text-slate-300">
+                                <tbody class="divide-y divide-slate-800/60 text-stone-700">
                                     <tr><td>0</td><td>0</td><td>0</td><td>0.15</td></tr>
                                     <tr><td>0</td><td>0</td><td>1</td><td>0.10</td></tr>
                                     <tr class="bg-rose-950/20 text-rose-300"><td>0</td><td>1</td><td>0</td><td>0.00</td></tr>
@@ -58,44 +58,44 @@ window.initSim9_5 = function (containerId) {
                                 </tbody>
                             </table>
                         </div>
-                        <div class="text-[11px] font-mono text-slate-400">
+                        <div class="text-[11px] font-mono text-stone-600">
                             Marginals: P(A=0)=0.5, P(B=0)=0.5, P(C=0)=0.3 | <strong>A ⊥ {B, C}</strong>
                         </div>
                     </div>
 
                     <!-- 6 Candidate Graph Selector -->
-                    <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3 flex flex-col gap-2">
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3 flex flex-col gap-2">
                         <span class="text-xs font-bold text-purple-300 block">בחרו רשת מועמדת לבדיקה:</span>
                         <div class="grid grid-cols-3 gap-1.5 text-xs">
-                            <button class="btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer" data-cand="1">רשת 1: ללא קשתות</button>
-                            <button class="btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer" data-cand="2">רשת 2: A-B קשר</button>
+                            <button class="btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer" data-cand="1">רשת 1: ללא קשתות</button>
+                            <button class="btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer" data-cand="2">רשת 2: A-B קשר</button>
                             <button class="btn-cand p-2 rounded-lg bg-emerald-950 border border-emerald-600 font-black transition-all text-emerald-300 cursor-pointer shadow-sm" data-cand="3">רשת 3: A מבודד, C→B ★</button>
-                            <button class="btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer" data-cand="4">רשת 4: מזלג A</button>
-                            <button class="btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer" data-cand="5">רשת 5: שרשרת A</button>
-                            <button class="btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer" data-cand="6">רשת 6: B→A←C</button>
+                            <button class="btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer" data-cand="4">רשת 4: מזלג A</button>
+                            <button class="btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer" data-cand="5">רשת 5: שרשרת A</button>
+                            <button class="btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer" data-cand="6">רשת 6: B→A←C</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Analysis & Verdict (6 cols) -->
                 <div class="lg:col-span-6 flex flex-col gap-3">
-                    <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <span id="title-cand-name" class="text-xs font-bold text-emerald-400">רשת 3: A מבודד לחלוטין וקשת C → B</span>
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-3">
+                        <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
+                            <span id="title-cand-name" class="text-xs font-bold text-emerald-950 font-bold">רשת 3: A מבודד לחלוטין וקשת C → B</span>
                             <span id="badge-cand-status" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-900/80 text-emerald-300 font-bold">
                                 הרשת הנכונה והיחידה!
                             </span>
                         </div>
 
                         <!-- Graph Visual Canvas -->
-                        <div class="w-full h-36 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center p-2">
+                        <div class="w-full h-36 bg-amber-50/80 rounded-xl border border-amber-200/80 flex items-center justify-center p-2">
                             <svg id="svg-reverse-cand" class="w-full h-full" viewBox="0 0 320 120">
                                 <!-- Drawn by JS -->
                             </svg>
                         </div>
 
                         <!-- Verdict Text -->
-                        <div id="text-cand-verdict" class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs text-slate-300 leading-relaxed font-sans space-y-1">
+                        <div id="text-cand-verdict" class="p-3 bg-amber-50/80 rounded-xl border border-amber-200/80 text-xs text-stone-700 leading-relaxed font-sans space-y-1">
                             <!-- Populated by JS -->
                         </div>
                     </div>
@@ -106,18 +106,18 @@ window.initSim9_5 = function (containerId) {
             <div id="section-ball" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4">
                 <!-- SVG Ball Court & Controls (8 cols) -->
                 <div class="lg:col-span-8 flex flex-col gap-3">
-                    <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-3">
+                        <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
                             <span class="text-xs font-bold text-slate-200">מגרש זרימת הכדורים של Bayes (רשת סדום עם מחקר S)</span>
                             <div class="flex items-center gap-2">
-                                <button id="btn-fire-ball" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-xs transition-all shadow-md cursor-pointer flex items-center gap-1.5">
+                                <button id="btn-fire-ball" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-stone-900 font-black text-xs transition-all shadow-md cursor-pointer flex items-center gap-1.5">
                                     <span>🎾 שגר כדור מ-S ל-G!</span>
                                 </button>
                             </div>
                         </div>
 
                         <!-- Bayes Ball SVG Court -->
-                        <div class="relative w-full h-64 bg-slate-950 rounded-xl border border-slate-800 flex items-center justify-center overflow-hidden">
+                        <div class="relative w-full h-64 bg-amber-50/80 rounded-xl border border-amber-200/80 flex items-center justify-center overflow-hidden">
                             <svg id="svg-bayes-court" class="w-full h-full" viewBox="0 0 460 220">
                                 <defs>
                                     <marker id="ball-arrow" viewBox="0 0 10 10" refX="17" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -170,16 +170,16 @@ window.initSim9_5 = function (containerId) {
 
                 <!-- Ball Flow Log & Rule Card (4 cols) -->
                 <div class="lg:col-span-4 flex flex-col gap-3">
-                    <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-2.5">
-                        <span class="text-xs font-bold text-amber-400 border-b border-slate-800 pb-1.5">חוקי ניתוב כדור ב-Collider</span>
-                        <p class="text-xs text-slate-300 leading-relaxed">
+                    <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-2.5">
+                        <span class="text-xs font-bold text-amber-950 font-bold border-b border-amber-200/80 pb-1.5">חוקי ניתוב כדור ב-Collider</span>
+                        <p class="text-xs text-stone-700 leading-relaxed">
                             מבנה $S \to M \leftarrow G$ הוא <strong>מסעף התכנסות (V-Structure)</strong>.
                         </p>
-                        <div class="p-2.5 bg-slate-950 rounded-lg text-[11px] space-y-1 text-slate-300 font-mono">
+                        <div class="p-2.5 bg-amber-50/80 rounded-lg text-[11px] space-y-1 text-stone-700 font-mono">
                             <div>• <strong>אם M נסתר:</strong> הכדור נופל לבור ונחסם! ($S \perp G$).</div>
                             <div>• <strong>אם M נצפה (Observed):</strong> הגשר נפתח והכדור עובר! ($S \not\perp G \mid M$).</div>
                         </div>
-                        <div id="ball-run-log" class="p-2.5 bg-slate-950 border border-slate-800 rounded-lg text-xs font-bold text-cyan-300 min-h-[50px] flex items-center justify-center text-center">
+                        <div id="ball-run-log" class="p-2.5 bg-amber-50/80 border border-amber-200/80 rounded-lg text-xs font-bold text-cyan-300 min-h-[50px] flex items-center justify-center text-center">
                             לחצו על "שגר כדור!" לצפייה במסלול.
                         </div>
                     </div>
@@ -196,15 +196,15 @@ window.initSim9_5 = function (containerId) {
     const secBall = document.getElementById('section-ball');
 
     btnSubReverse.addEventListener('click', () => {
-        btnSubReverse.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-white shadow-sm cursor-pointer';
-        btnSubBall.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+        btnSubReverse.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-stone-900 shadow-sm cursor-pointer';
+        btnSubBall.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
         secReverse.classList.remove('hidden');
         secBall.classList.add('hidden');
     });
 
     btnSubBall.addEventListener('click', () => {
-        btnSubBall.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-white shadow-sm cursor-pointer';
-        btnSubReverse.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+        btnSubBall.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-stone-900 shadow-sm cursor-pointer';
+        btnSubReverse.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
         secBall.classList.remove('hidden');
         secReverse.classList.add('hidden');
     });
@@ -250,7 +250,7 @@ window.initSim9_5 = function (containerId) {
                 <line x1="204" y1="60" x2="256" y2="60" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-cyan)" />
                 <g transform="translate(280, 60)"><circle r="22" fill="#0f172a" stroke="#10b981" stroke-width="2.5" /><text y="4" fill="#fff" font-weight="bold" text-anchor="middle">B</text></g>
             `,
-            verdict: '<strong class="text-emerald-400">הוכחת נכונות:</strong> $P(A, B, C) = P(A) \\cdot P(B \\mid C) \\cdot P(C) = P(A) \\cdot P(B, C)$. זהו הפירוק המדויק והמינימלי ביותר המשקף ש-$A$ מנותק לחלוטין בעוד ש-$B$ ו-$C$ תלויים זה בזה!'
+            verdict: '<strong class="text-emerald-950 font-bold">הוכחת נכונות:</strong> $P(A, B, C) = P(A) \\cdot P(B \\mid C) \\cdot P(C) = P(A) \\cdot P(B, C)$. זהו הפירוק המדויק והמינימלי ביותר המשקף ש-$A$ מנותק לחלוטין בעוד ש-$B$ ו-$C$ תלויים זה בזה!'
         },
         '4': {
             title: 'רשת 4: מבנה מזלג B ← A → C',
@@ -296,9 +296,9 @@ window.initSim9_5 = function (containerId) {
     candButtons.forEach(btn => {
         btn.addEventListener('click', () => {
             candButtons.forEach(b => {
-                b.className = 'btn-cand p-2 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 font-bold transition-all text-slate-300 cursor-pointer';
+                b.className = 'btn-cand p-2 rounded-lg bg-amber-50/80 hover:bg-stone-100 border border-amber-200/80 font-bold transition-all text-stone-700 cursor-pointer';
             });
-            btn.className = 'btn-cand p-2 rounded-lg bg-purple-900/60 border border-purple-500 font-bold transition-all text-white cursor-pointer';
+            btn.className = 'btn-cand p-2 rounded-lg bg-purple-900/60 border border-purple-500 font-bold transition-all text-stone-900 cursor-pointer';
 
             const c = candData[btn.dataset.cand];
             candTitle.textContent = c.title;
@@ -363,7 +363,7 @@ window.initSim9_5 = function (containerId) {
 
                 if (progress >= 1.0) {
                     clearInterval(interval);
-                    ballLog.innerHTML = '<span class="text-emerald-400">✓ הכדור עבר דרך M ל-G! (M נצפה פותח את ה-Collider). תופעת Explaining Away: S ו-G תלויים מותנית בהינתן M!</span>';
+                    ballLog.innerHTML = '<span class="text-emerald-950 font-bold">✓ הכדור עבר דרך M ל-G! (M נצפה פותח את ה-Collider). תופעת Explaining Away: S ו-G תלויים מותנית בהינתן M!</span>';
                     setTimeout(() => { tennisBall.style.display = 'none'; }, 2500);
                 }
             }

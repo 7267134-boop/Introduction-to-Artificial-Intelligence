@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 5: בעיות סיפוק אילוצים (CSPs)
  * סימולציה 5.5: מעבדת התשבץ והמספרים הזרים (Interactive Crossword & Coprime Solver Lab)
  * ---------------------------------------------------------------------------------------
@@ -73,25 +73,25 @@ window.initSim5_5 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🧩</span>
-                            <h3 class="text-xl font-black text-white">סדנת פתרון מקרים מעשיים: תשבץ 3x3 ומספרים זרים</h3>
+                            <h3 class="text-xl font-black text-stone-900">סדנת פתרון מקרים מעשיים: תשבץ 3x3 ומספרים זרים</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">פרק 5.5</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             פתרון מודרך של שני תרגילי העוגן מהמבחנים: תשבץ מילים עם AC-3 ו-FC, ומודל בוליאני למספרים זרים.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim55-tab-cw" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'crossword' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-white/85 p-1.5 rounded-2xl border border-amber-200/80 shadow-xs">
+                        <button id="sim55-tab-cw" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'crossword' ? 'bg-purple-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             📝 תשבץ מילים 3x3
                         </button>
-                        <button id="sim55-tab-cp" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'coprime' ? 'bg-purple-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim55-tab-cp" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'coprime' ? 'bg-purple-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             🔢 מספרים זרים (Boolean CSP)
                         </button>
                     </div>
@@ -106,7 +106,7 @@ window.initSim5_5 = function (containerId) {
                         <span>💡</span>
                         <span>תובנה פדגוגית מרכזית:</span>
                     </div>
-                    <p id="sim55-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    <p id="sim55-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed">
                         בתרגילים אלו נבחנת ההבנה העמוקה של בחירת הייצוג: משתני מילים מול משתני אותיות, והתנהגות היוריסטיקות בשורש לעומת המשך החיפוש.
                     </p>
                 </div>
@@ -138,16 +138,16 @@ window.initSim5_5 = function (containerId) {
         view.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Board & Visual Grid (Col 6) -->
-                <div class="lg:col-span-6 bg-slate-950 p-5 rounded-2xl border border-slate-800 flex flex-col items-center">
-                    <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-4 px-1">
+                <div class="lg:col-span-6 bg-[#fffefb] p-5 rounded-2xl border border-amber-200/80 flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between text-xs text-stone-600 font-medium mb-4 px-1">
                         <span class="font-bold">לוח תשבץ 3x3 (A1..A3 אופקי, D1..D3 אנכי)</span>
-                        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${cwFiltered ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-slate-400'}">
+                        <span class="px-2 py-0.5 rounded-full text-xs font-bold ${cwFiltered ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-slate-800 text-stone-600'}">
                             ${cwFiltered ? 'עקביות קשת AC-3: פעילה (2 מילים למשתנה)' : 'מאגר מלא: 40 מילים'}
                         </span>
                     </div>
 
                     <!-- 3x3 Grid with Slot Labels -->
-                    <div class="relative p-6 bg-slate-900 rounded-2xl border border-slate-800">
+                    <div class="relative p-6 bg-white/85 rounded-2xl border border-amber-200/80 shadow-xs">
                         <!-- Top Column Headers (D1, D2, D3) -->
                         <div class="flex justify-between w-[210px] mb-2 px-3 text-xs font-mono font-bold text-blue-400">
                             <span>D1 ↓</span>
@@ -166,7 +166,7 @@ window.initSim5_5 = function (containerId) {
                             <!-- 3x3 Letters Grid -->
                             <div class="grid grid-cols-3 gap-2 w-[210px] h-[210px]">
                                 ${[0, 1, 2].map(r => [0, 1, 2].map(c => `
-                                    <div class="flex items-center justify-center rounded-xl font-mono text-2xl font-black transition-all ${cwGrid[r][c] ? 'bg-blue-600/30 text-white border-2 border-blue-400 shadow-lg scale-105' : 'bg-slate-800/80 text-slate-600 border border-slate-700/60'}">
+                                    <div class="flex items-center justify-center rounded-xl font-mono text-2xl font-black transition-all ${cwGrid[r][c] ? 'bg-blue-600/30 text-stone-900 border-2 border-blue-400 shadow-lg scale-105' : 'bg-slate-800/80 text-slate-600 border border-slate-700/60'}">
                                         ${cwGrid[r][c] ? cwGrid[r][c].toUpperCase() : '·'}
                                     </div>
                                 `).join('')).join('')}
@@ -176,13 +176,13 @@ window.initSim5_5 = function (containerId) {
 
                     <!-- Active Placements Badges -->
                     <div class="grid grid-cols-2 gap-3 w-full mt-5 text-xs font-mono">
-                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                        <div class="p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs space-y-1">
                             <span class="text-amber-400 font-bold">שורות (Horizontal):</span>
-                            <div class="text-[11px] text-slate-300">A1: <span class="font-bold text-white">${cwVars.A1.word || '-'}</span> | A2: <span class="font-bold text-white">${cwVars.A2.word || '-'}</span> | A3: <span class="font-bold text-white">${cwVars.A3.word || '-'}</span></div>
+                            <div class="text-[11px] text-stone-700">A1: <span class="font-bold text-stone-900">${cwVars.A1.word || '-'}</span> | A2: <span class="font-bold text-stone-900">${cwVars.A2.word || '-'}</span> | A3: <span class="font-bold text-stone-900">${cwVars.A3.word || '-'}</span></div>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-800 space-y-1">
+                        <div class="p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs space-y-1">
                             <span class="text-blue-400 font-bold">עמודות (Vertical):</span>
-                            <div class="text-[11px] text-slate-300">D1: <span class="font-bold text-white">${cwVars.D1.word || '-'}</span> | D2: <span class="font-bold text-white">${cwVars.D2.word || '-'}</span> | D3: <span class="font-bold text-white">${cwVars.D3.word || '-'}</span></div>
+                            <div class="text-[11px] text-stone-700">D1: <span class="font-bold text-stone-900">${cwVars.D1.word || '-'}</span> | D2: <span class="font-bold text-stone-900">${cwVars.D2.word || '-'}</span> | D3: <span class="font-bold text-stone-900">${cwVars.D3.word || '-'}</span></div>
                         </div>
                     </div>
                 </div>
@@ -193,18 +193,18 @@ window.initSim5_5 = function (containerId) {
                     <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60 space-y-3">
                         <h4 class="text-xs font-black text-slate-200 uppercase tracking-wider">שלבי פתרון מודרכים</h4>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="sim55-cw-ac3" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-emerald-600 hover:bg-emerald-500 text-white shadow flex items-center justify-center gap-1.5">
+                            <button id="sim55-cw-ac3" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-emerald-600 hover:bg-emerald-500 text-stone-900 shadow flex items-center justify-center gap-1.5">
                                 <span>⚡ הפעל סינון AC-3</span>
                             </button>
-                            <button id="sim55-cw-step" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-blue-600 hover:bg-blue-500 text-white shadow flex items-center justify-center gap-1.5">
+                            <button id="sim55-cw-step" class="py-2.5 px-3 rounded-xl text-xs font-black transition-all bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-stone-900 shadow flex items-center justify-center gap-1.5">
                                 <span>⏭️ צעד Backtracking</span>
                             </button>
                         </div>
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="sim55-cw-autorun" class="py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-all flex items-center justify-center gap-1">
+                            <button id="sim55-cw-autorun" class="py-2 px-3 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-stone-900 transition-all flex items-center justify-center gap-1">
                                 <span>▶️ פתרון אוטומטי מלא</span>
                             </button>
-                            <button id="sim55-cw-reset" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white transition-all">
+                            <button id="sim55-cw-reset" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-600 text-stone-700 hover:text-stone-900 transition-all">
                                 🔄 איפוס לוח
                             </button>
                         </div>
@@ -214,13 +214,13 @@ window.initSim5_5 = function (containerId) {
                     <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60 space-y-2 text-xs">
                         <h4 class="font-bold text-slate-200 flex items-center justify-between">
                             <span>תחומי מילים (Domains):</span>
-                            <span class="text-[10px] text-slate-400 font-mono">הגודל הנוכחי: ${cwVars.A1.domain.length} מילים</span>
+                            <span class="text-[10px] text-stone-600 font-mono">הגודל הנוכחי: ${cwVars.A1.domain.length} מילים</span>
                         </h4>
                         <div class="grid grid-cols-2 gap-2 font-mono text-[11px] max-h-[140px] overflow-y-auto pr-1">
                             ${['A1', 'A2', 'A3', 'D1', 'D2', 'D3'].map(v => `
-                                <div class="p-2 rounded-lg bg-slate-900 border border-slate-800">
+                                <div class="p-2 rounded-lg bg-white/85 border border-amber-200/80 shadow-xs">
                                     <span class="font-bold text-indigo-400">${v}:</span>
-                                    <span class="text-slate-300">{${cwVars[v].domain.slice(0, 3).join(', ')}${cwVars[v].domain.length > 3 ? '...' : ''}}</span>
+                                    <span class="text-stone-700">{${cwVars[v].domain.slice(0, 3).join(', ')}${cwVars[v].domain.length > 3 ? '...' : ''}}</span>
                                 </div>
                             `).join('')}
                         </div>
@@ -379,15 +379,15 @@ window.initSim5_5 = function (containerId) {
                         <h4 class="text-sm font-black text-indigo-200 flex items-center gap-2">
                             <span>🔢</span> מודל CSP בוליאני למספרים זרים: S = {4, 6, 10, 12, 25, 32, 40, 57}, p = 3
                         </h4>
-                        <p class="text-xs text-slate-300 mt-1">
+                        <p class="text-xs text-stone-700 mt-1">
                             אילוץ קיבולת גלובלי: בדיוק 3 מספרים מקבלים True. אילוצי זרות בינאריים: לכל שני מספרים שאינם זרים (gcd &gt; 1), אסור ששניהם יהיו True!
                         </p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <span class="px-3 py-1 rounded-xl text-xs font-mono font-bold ${trueCount === 3 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-slate-400'}">
+                        <span class="px-3 py-1 rounded-xl text-xs font-mono font-bold ${trueCount === 3 ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40' : 'bg-slate-800 text-stone-600'}">
                             נבחרו (True): ${trueCount} / 3
                         </span>
-                        <button id="sim55-cp-reset" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+                        <button id="sim55-cp-reset" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 border border-slate-700">
                             🔄 איפוס
                         </button>
                     </div>
@@ -401,24 +401,24 @@ window.initSim5_5 = function (containerId) {
                         const isHighDeg = deg === 6;
 
                         return `
-                            <div class="p-4 rounded-2xl bg-slate-950 border ${val === true ? 'border-emerald-500 ring-2 ring-emerald-500/40' : (val === false ? 'border-slate-800 opacity-60' : 'border-slate-800')} flex flex-col justify-between transition-all">
+                            <div class="p-4 rounded-2xl bg-[#fffefb] border ${val === true ? 'border-emerald-500 ring-2 ring-emerald-500/40' : (val === false ? 'border-amber-200/80 opacity-60' : 'border-amber-200/80')} flex flex-col justify-between transition-all">
                                 <div class="flex items-center justify-between mb-2">
-                                    <span class="text-2xl font-black font-mono text-white">${num}</span>
-                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono ${isHighDeg ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' : 'bg-slate-800 text-slate-400'}">
+                                    <span class="text-2xl font-black font-mono text-stone-900">${num}</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono ${isHighDeg ? 'bg-rose-500/20 text-rose-400 border border-rose-500/30' : 'bg-slate-800 text-stone-600'}">
                                         דרגה: ${deg}
                                     </span>
                                 </div>
 
-                                <div class="text-[11px] text-slate-400 mb-3">
+                                <div class="text-[11px] text-stone-600 mb-3">
                                     ${num === 25 ? 'מתחלק ב-5 (קונפליקט עם 10, 40)' : (num === 57 ? 'מתחלק ב-3 (קונפליקט עם 6, 12)' : 'מספר זוגי עתיר מחלקים')}
                                 </div>
 
                                 <!-- Toggle True/False Buttons -->
-                                <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-800">
-                                    <button class="sim55-btn-set-true py-1 px-2 rounded-lg text-xs font-bold font-mono transition-all ${val === true ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}" data-num="${num}">
+                                <div class="grid grid-cols-2 gap-1.5 pt-2 border-t border-amber-200/80">
+                                    <button class="sim55-btn-set-true py-1 px-2 rounded-lg text-xs font-bold font-mono transition-all ${val === true ? 'bg-emerald-600 text-stone-900' : 'bg-slate-800 text-stone-600 hover:text-stone-900'}" data-num="${num}">
                                         True
                                     </button>
-                                    <button class="sim55-btn-set-false py-1 px-2 rounded-lg text-xs font-bold font-mono transition-all ${val === false ? 'bg-rose-600/80 text-white' : 'bg-slate-800 text-slate-400 hover:text-white'}" data-num="${num}">
+                                    <button class="sim55-btn-set-false py-1 px-2 rounded-lg text-xs font-bold font-mono transition-all ${val === false ? 'bg-rose-600/80 text-stone-900' : 'bg-slate-800 text-stone-600 hover:text-stone-900'}" data-num="${num}">
                                         False
                                     </button>
                                 </div>
@@ -433,7 +433,7 @@ window.initSim5_5 = function (containerId) {
                         <span>🔬</span>
                         <span>הוכחה מתמטית: מדוע Arc Consistency מיותרת לחלוטין לאחר Forward Checking?</span>
                     </div>
-                    <p class="text-slate-300 leading-relaxed">
+                    <p class="text-stone-700 leading-relaxed">
                         האילוץ הבינארי בין שני מספרים שאינם זרים הוא: $\neg(x_i \land x_j)$, שמשמעותו: "לא ייתכן ששניהם מקבלים True".
                         ברגע שמשתנה $x_i$ קיבל ערך <strong>False</strong> כתוצאה מ-Forward Checking, נבחן את הקשת $(x_j \to x_i)$:
                         לכל ערך ש-$x_j$ יבחר (בין אם True ובין אם False), קיים בתחום של $x_i$ הערך False, והאילוץ מתקיים באופן ריק:

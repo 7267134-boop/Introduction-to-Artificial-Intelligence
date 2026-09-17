@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_10_2.js
  * רשת המים הרקורסיבית של בלמן (Bellman's Recursive Water Network)
  * פרק 10 - תהליכי החלטה מרקוביים (MDP) | מבוא לבינה מלאכותית 20551
@@ -56,14 +56,14 @@ class BellmanWaterNetwork {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Status Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-lg">🚰</span>
                         <div>
-                            <h4 class="text-base font-black text-white">רשת המים הרקורסיבית של בלמן</h4>
-                            <p class="text-xs text-slate-400">השוואת זרימת תוחלת (Expectation) מול שסתומי מקסימום חכמים (Optimality)</p>
+                            <h4 class="text-base font-black text-stone-900">רשת המים הרקורסיבית של בלמן</h4>
+                            <p class="text-xs text-stone-600">השוואת זרימת תוחלת (Expectation) מול שסתומי מקסימום חכמים (Optimality)</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -79,11 +79,11 @@ class BellmanWaterNetwork {
                 <!-- Simulation Canvas & Controls Area -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Left: Fluid Network Canvas (8 cols) -->
-                    <div class="lg:col-span-8 flex flex-col items-center justify-center bg-slate-950 p-4 rounded-2xl border border-slate-800/80 relative overflow-hidden min-h-[380px]">
+                    <div class="lg:col-span-8 flex flex-col items-center justify-center bg-white/90 p-4 rounded-2xl border border-amber-200/80 relative overflow-hidden min-h-[380px]">
                         <canvas id="sim10-2-canvas" width="460" height="360" class="max-w-full block"></canvas>
 
                         <!-- Live Insight Bar -->
-                        <div id="sim10-2-insight" class="absolute bottom-3 left-4 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 p-2.5 rounded-xl text-center text-xs text-slate-300 shadow-lg">
+                        <div id="sim10-2-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-stone-700 shadow-lg">
                             במצב Bellman Expectation: נוזל התועלת מחלחל לאחור ומשוקלל ליניארית לפי הסתברויות המדיניות.
                         </div>
                     </div>
@@ -91,39 +91,39 @@ class BellmanWaterNetwork {
                     <!-- Right: Theoretical Controls & Valves (4 cols) -->
                     <div class="lg:col-span-4 space-y-4 text-xs">
                         <!-- Mode Selector Pill -->
-                        <div class="bg-slate-800/60 p-3 rounded-2xl border border-slate-700/60 space-y-2">
-                            <div class="font-bold text-slate-200">סוג משוואת בלמן:</div>
-                            <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-700">
-                                <button id="sim10-2-btn-expect" class="py-2 px-2 rounded-lg font-bold text-xs bg-blue-600 text-white transition-all">
+                        <div class="bg-white/90 shadow-xs p-3 rounded-2xl border border-amber-200/80 space-y-2">
+                            <div class="font-bold text-stone-800">סוג משוואת בלמן:</div>
+                            <div class="grid grid-cols-2 gap-1.5 bg-amber-50/80 p-1 rounded-xl border border-amber-200/80">
+                                <button id="sim10-2-btn-expect" class="py-2 px-2 rounded-lg font-bold text-xs bg-blue-600 text-stone-900 transition-all">
                                     Expectation (תוחלת)
                                 </button>
-                                <button id="sim10-2-btn-optim" class="py-2 px-2 rounded-lg font-bold text-xs text-slate-400 hover:text-white transition-all">
+                                <button id="sim10-2-btn-optim" class="py-2 px-2 rounded-lg font-bold text-xs text-stone-600 hover:text-stone-900 transition-all">
                                     Optimality (אופטימום)
                                 </button>
                             </div>
                         </div>
 
                         <!-- Gamma Slider (Pipe Attenuation) -->
-                        <div class="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
-                            <div class="font-bold text-slate-200 flex items-center justify-between">
+                        <div class="bg-white/90 shadow-xs p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
+                            <div class="font-bold text-stone-800 flex items-center justify-between">
                                 <span>פקטור ההיוון ($\\gamma$ - רוחב הצינורות):</span>
                                 <span id="sim10-2-gamma-label" class="font-mono text-amber-400 font-bold">0.80</span>
                             </div>
                             <input type="range" id="sim10-2-gamma-slider" min="0.1" max="0.99" step="0.05" value="0.8"
-                                class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                            <p class="text-[10px] text-slate-400">
+                                class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                            <p class="text-[10px] text-stone-600">
                                 ככל ש-$\\gamma$ קטן יותר, הצינורות "צרים" יותר ופחות נוזל מצליח לחלחל לאחור אל S0.
                             </p>
                         </div>
 
                         <!-- Interactive Valve Switches for S0 -->
-                        <div class="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60 space-y-2">
-                            <div class="font-bold text-slate-200">שסתום פעולה במצב S0:</div>
+                        <div class="bg-white/90 shadow-xs p-3.5 rounded-2xl border border-amber-200/80 space-y-2">
+                            <div class="font-bold text-stone-800">שסתום פעולה במצב S0:</div>
                             <div class="flex gap-2">
                                 <button id="sim10-2-valve-up" class="flex-1 py-2 px-2 rounded-xl bg-blue-500/20 border border-blue-500 text-blue-300 font-bold text-xs">
                                     צינור עליון (אל S1) [פתוח]
                                 </button>
-                                <button id="sim10-2-valve-down" class="flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-slate-300 font-bold text-xs">
+                                <button id="sim10-2-valve-down" class="flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-stone-700 font-bold text-xs">
                                     צינור תחתון (אל S2) [סגור]
                                 </button>
                             </div>
@@ -131,10 +131,10 @@ class BellmanWaterNetwork {
 
                         <!-- Action Buttons -->
                         <div class="grid grid-cols-2 gap-2 pt-1">
-                            <button id="sim10-2-btn-autorun" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <button id="sim10-2-btn-autorun" class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-stone-900 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <span>▶ הדגמה מודרכת</span>
                             </button>
-                            <button id="sim10-2-btn-reset" class="py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
+                            <button id="sim10-2-btn-reset" class="py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 text-stone-800 font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1 cursor-pointer">
                                 <span>🔄 איפוס רשת</span>
                             </button>
                         </div>
@@ -215,20 +215,20 @@ class BellmanWaterNetwork {
         const modeBadge = document.getElementById('sim10-2-mode-badge');
 
         if (newMode === 'expectation') {
-            btnExpect?.classList.add('bg-blue-600', 'text-white');
-            btnExpect?.classList.remove('text-slate-400');
-            btnOptim?.classList.remove('bg-blue-600', 'text-white');
-            btnOptim?.classList.add('text-slate-400');
+            btnExpect?.classList.add('bg-blue-600', 'text-stone-900');
+            btnExpect?.classList.remove('text-stone-600');
+            btnOptim?.classList.remove('bg-blue-600', 'text-stone-900');
+            btnOptim?.classList.add('text-stone-600');
             if (modeBadge) {
                 modeBadge.textContent = 'מצב: Bellman Expectation';
                 modeBadge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30';
             }
             this.updateInsight('עברת למצב Bellman Expectation: זרימה ליניארית לפי מדיניות קבועה.');
         } else {
-            btnOptim?.classList.add('bg-blue-600', 'text-white');
-            btnOptim?.classList.remove('text-slate-400');
-            btnExpect?.classList.remove('bg-blue-600', 'text-white');
-            btnExpect?.classList.add('text-slate-400');
+            btnOptim?.classList.add('bg-blue-600', 'text-stone-900');
+            btnOptim?.classList.remove('text-stone-600');
+            btnExpect?.classList.remove('bg-blue-600', 'text-stone-900');
+            btnExpect?.classList.add('text-stone-600');
             if (modeBadge) {
                 modeBadge.textContent = 'מצב: Bellman Optimality (Max)';
                 modeBadge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30';
@@ -247,11 +247,11 @@ class BellmanWaterNetwork {
         const vDown = document.getElementById('sim10-2-valve-down');
 
         if (vUp) {
-            vUp.className = upOpen ? 'flex-1 py-2 px-2 rounded-xl bg-blue-500/20 border border-blue-500 text-blue-300 font-bold text-xs' : 'flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-slate-400 font-bold text-xs';
+            vUp.className = upOpen ? 'flex-1 py-2 px-2 rounded-xl bg-blue-500/20 border border-blue-500 text-blue-300 font-bold text-xs' : 'flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-stone-600 font-bold text-xs';
             vUp.textContent = `צינור עליון (אל S1) [${upOpen ? 'פתוח' : 'סגור'}]`;
         }
         if (vDown) {
-            vDown.className = downOpen ? 'flex-1 py-2 px-2 rounded-xl bg-blue-500/20 border border-blue-500 text-blue-300 font-bold text-xs' : 'flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-slate-400 font-bold text-xs';
+            vDown.className = downOpen ? 'flex-1 py-2 px-2 rounded-xl bg-blue-500/20 border border-blue-500 text-blue-300 font-bold text-xs' : 'flex-1 py-2 px-2 rounded-xl bg-slate-700 border border-slate-600 text-stone-600 font-bold text-xs';
             vDown.textContent = `צינור תחתון (אל S2) [${downOpen ? 'פתוח' : 'סגור'}]`;
         }
 
@@ -452,7 +452,7 @@ class BellmanWaterNetwork {
             ctx.shadowBlur = 12;
 
             // Base Circle
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#e2e8f0';
             ctx.strokeStyle = node.color;
             ctx.lineWidth = 3;
             ctx.beginPath();

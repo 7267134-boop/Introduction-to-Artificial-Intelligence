@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 5: בעיות סיפוק אילוצים (CSPs)
  * סימולציה 5.1: מעבדת האילוצים השקופה (Transparent Constraints Lab)
  * -------------------------------------------------------------
@@ -61,25 +61,25 @@ window.initSim5_1 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🔬</span>
-                            <h3 class="text-xl font-black text-white">מעבדת האילוצים השקופה (Transparent Constraints Lab)</h3>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת האילוצים השקופה (Transparent Constraints Lab)</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">פרק 5.1</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             חקירת המצב המפורק (Factored Representation), אילוצים אונאריים ובינאריים, ואלגוריתם Régin ל-AllDifferent.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim51-tab-map" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'map' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-white/85 p-1.5 rounded-2xl border border-amber-200/80 shadow-xs">
+                        <button id="sim51-tab-map" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'map' ? 'bg-blue-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             🗺️ גרף אילוצים (מפה)
                         </button>
-                        <button id="sim51-tab-regin" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'regin' ? 'bg-blue-600 text-white shadow' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim51-tab-regin" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'regin' ? 'bg-blue-600 text-stone-900 shadow' : 'text-stone-600 hover:text-stone-900'}">
                             ⚡ אילוץ AllDiff ו-Régin
                         </button>
                     </div>
@@ -94,7 +94,7 @@ window.initSim5_1 = function (containerId) {
                         <span>💡</span>
                         <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
-                    <p id="sim51-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                    <p id="sim51-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed">
                         ברוכים הבאים למעבדת ה-CSP! כאן תוכלו לראות במו עיניכם איך מודל פורמלי של משתנים, תחומים ואילוצים מחליף את ה"קופסה השחורה" של חיפוש עיוור. נסו להקצות צבעים למחוזות או עברו להמחשת Régin.
                     </p>
                 </div>
@@ -128,8 +128,8 @@ window.initSim5_1 = function (containerId) {
         view.innerHTML = `
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Left/Center: Visual SVG Graph (Col 8) -->
-                <div class="lg:col-span-8 bg-slate-950 rounded-2xl p-4 border border-slate-800 relative overflow-hidden flex flex-col items-center">
-                    <div class="w-full flex items-center justify-between text-xs text-slate-400 mb-2 px-2">
+                <div class="lg:col-span-8 bg-[#fffefb] rounded-2xl p-4 border border-amber-200/80 relative overflow-hidden flex flex-col items-center">
+                    <div class="w-full flex items-center justify-between text-xs text-stone-600 font-medium mb-2 px-2">
                         <span class="font-bold">גרף אילוצים (צמתים = משתנים, קשתות = אילוצי שונות)</span>
                         <span id="sim51-conflicts-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold ${totalConflicts === 0 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'}">
                             קונפליקטים פעילים: ${totalConflicts}
@@ -145,15 +145,15 @@ window.initSim5_1 = function (containerId) {
                     </svg>
 
                     <!-- Pallet Bar for user color selection -->
-                    <div class="mt-4 flex items-center gap-3 bg-slate-900/90 p-2.5 rounded-xl border border-slate-800">
-                        <span class="text-xs font-bold text-slate-300">בחר צבע להשמה ידנית:</span>
+                    <div class="mt-4 flex items-center gap-3 bg-white/85 p-2.5 rounded-xl border border-amber-200/80 shadow-xs">
+                        <span class="text-xs font-bold text-stone-700">בחר צבע להשמה ידנית:</span>
                         ${['R', 'G', 'B'].map(c => `
-                            <button class="sim51-color-picker px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 ${selectedColor === c ? 'ring-2 ring-white scale-105 shadow-md' : 'opacity-70 hover:opacity-100'} ${COLORS[c].bg} text-white" data-color="${c}">
+                            <button class="sim51-color-picker px-3 py-1 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 ${selectedColor === c ? 'ring-2 ring-white scale-105 shadow-md' : 'opacity-70 hover:opacity-100'} ${COLORS[c].bg} text-stone-900" data-color="${c}">
                                 <span>●</span>
                                 <span>${c === 'R' ? 'אדום' : c === 'G' ? 'ירוק' : 'כחול'}</span>
                             </button>
                         `).join('')}
-                        <button id="sim51-clear-node" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700">
+                        <button id="sim51-clear-node" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 hover:bg-slate-700 text-stone-600 hover:text-stone-900 border border-slate-700">
                             מחק צבע (Clear)
                         </button>
                     </div>
@@ -165,7 +165,7 @@ window.initSim5_1 = function (containerId) {
                     <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700/60 space-y-3">
                         <h4 class="text-xs font-black text-slate-200 uppercase tracking-wider">בקרת ניסוי ומנגנונים</h4>
                         <div class="grid grid-cols-2 gap-2">
-                            <button id="sim51-autorun-btn" class="py-2 px-3 rounded-xl text-xs font-black transition-all ${isPlaying ? 'bg-amber-600 hover:bg-amber-500' : 'bg-blue-600 hover:bg-blue-500'} text-white shadow flex items-center justify-center gap-1.5">
+                            <button id="sim51-autorun-btn" class="py-2 px-3 rounded-xl text-xs font-black transition-all ${isPlaying ? 'bg-amber-600 hover:bg-amber-500' : 'bg-blue-600 hover:bg-blue-500'} text-stone-900 shadow flex items-center justify-center gap-1.5">
                                 <span>${isPlaying ? '⏸️ השהה' : '▶️ הדגמה מודרכת'}</span>
                             </button>
                             <button id="sim51-reset-btn" class="py-2 px-3 rounded-xl text-xs font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 transition-all flex items-center justify-center gap-1">
@@ -175,11 +175,11 @@ window.initSim5_1 = function (containerId) {
 
                         <!-- Unary & Global Constraint Toggles -->
                         <div class="space-y-2 pt-2 border-t border-slate-700/60">
-                            <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer p-2 rounded-lg bg-slate-900/60 hover:bg-slate-900">
+                            <label class="flex items-center justify-between text-xs text-stone-700 cursor-pointer p-2 rounded-lg bg-amber-50/60 hover:bg-amber-50">
                                 <span>אילוץ אונארי: פסילת אדום מ-WA</span>
                                 <input type="checkbox" id="sim51-unary-wa" class="accent-blue-500 rounded" ${unaryWA_NoRed ? 'checked' : ''}>
                             </label>
-                            <label class="flex items-center justify-between text-xs text-slate-300 cursor-pointer p-2 rounded-lg bg-slate-900/60 hover:bg-slate-900">
+                            <label class="flex items-center justify-between text-xs text-stone-700 cursor-pointer p-2 rounded-lg bg-amber-50/60 hover:bg-amber-50">
                                 <span>אילוץ גלובלי: AllDiff (WA, NT, SA)</span>
                                 <input type="checkbox" id="sim51-global-alldiff" class="accent-blue-500 rounded" ${allDiffActive ? 'checked' : ''}>
                             </label>
@@ -194,11 +194,11 @@ window.initSim5_1 = function (containerId) {
                         </h4>
                         <div class="space-y-1.5 max-h-[170px] overflow-y-auto pr-1">
                             ${Object.keys(REGIONS).map(r => `
-                                <div class="flex items-center justify-between p-1.5 rounded-lg bg-slate-900/80 text-xs border border-slate-800">
-                                    <span class="font-bold font-mono ${REGIONS[r].color ? COLORS[REGIONS[r].color].text : 'text-slate-300'}">${r} (${REGIONS[r].name})</span>
+                                <div class="flex items-center justify-between p-1.5 rounded-lg bg-amber-50/80 text-xs border border-amber-200/80">
+                                    <span class="font-bold font-mono ${REGIONS[r].color ? COLORS[REGIONS[r].color].text : 'text-stone-700'}">${r} (${REGIONS[r].name})</span>
                                     <div class="flex items-center gap-1">
                                         ${REGIONS[r].domain.map(c => `
-                                            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white ${COLORS[c].bg} ${REGIONS[r].color === c ? 'ring-2 ring-white scale-110' : 'opacity-40'}">
+                                            <span class="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-stone-900 ${COLORS[c].bg} ${REGIONS[r].color === c ? 'ring-2 ring-white scale-110' : 'opacity-40'}">
                                                 ${c}
                                             </span>
                                         `).join('')}
@@ -455,23 +455,23 @@ window.initSim5_1 = function (containerId) {
                         <h4 class="text-sm font-black text-blue-200 flex items-center gap-2">
                             <span>⚡</span> אלגוריתם Régin (1994) לסינון אילוץ AllDifferent
                         </h4>
-                        <p class="text-xs text-slate-300 mt-1">
+                        <p class="text-xs text-stone-700 mt-1">
                             אילוץ גלובלי AllDifferent מיוצג כגרף דו-צדדי (משתנים בצד ימין, ערכים בצד שמאל).
                             באמצעות זיווג מקסימלי (Bipartite Matching) ואיתור רכיבים קשירים היטב (SCC), מסננים קשתות שלא יכולות להשתתף בשום זיווג חוקי בסיבוכיות מרשימה של <strong>O(√n·|E|)</strong>.
                         </p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
-                        <button id="sim51-regin-run" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg transition-all flex items-center gap-1.5">
+                        <button id="sim51-regin-run" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-stone-900 shadow-lg transition-all flex items-center gap-1.5">
                             <span>🚀</span> הרץ סינון Régin
                         </button>
-                        <button id="sim51-regin-reset" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">
+                        <button id="sim51-regin-reset" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 border border-slate-700">
                             🔄 איפוס
                         </button>
                     </div>
                 </div>
 
                 <!-- Interactive Bipartite Canvas -->
-                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col items-center">
+                <div class="bg-[#fffefb] p-6 rounded-2xl border border-amber-200/80 flex flex-col items-center">
                     <svg id="sim51-regin-svg" viewBox="0 0 600 280" class="w-full h-auto max-h-[320px]">
                         <!-- Edges -->
                         <g id="sim51-regin-edges"></g>
@@ -483,7 +483,7 @@ window.initSim5_1 = function (containerId) {
 
                     <!-- Legend -->
                     <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs">
-                        <span class="flex items-center gap-1.5 text-slate-400">
+                        <span class="flex items-center gap-1.5 text-stone-600">
                             <span class="w-3 h-3 rounded-full bg-slate-700"></span> קשת תמיכה זמינה
                         </span>
                         <span class="flex items-center gap-1.5 text-emerald-400 font-bold">
@@ -499,19 +499,19 @@ window.initSim5_1 = function (containerId) {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
                     <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/60 space-y-1.5">
                         <span class="font-bold text-blue-400">שלב 1: זיווג מקסימלי</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             מציאת התאמה חד-חד-ערכית שלכל משתנה יש ערך ייחודי. אם גודל הזיווג קטן מ-n, הבעיה חסרת פתרון באופן מיידי!
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/60 space-y-1.5">
                         <span class="font-bold text-amber-400">שלב 2: בניית גרף מכוון ו-SCC</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             מכוונים את קשתות הזיווג מימין לשמאל ואת שאר הקשתות משמאל לימין. מפעילים את אלגוריתם Tarjan לאיתור רכיבים קשירים היטב.
                         </p>
                     </div>
                     <div class="p-4 rounded-xl bg-slate-800/80 border border-slate-700/60 space-y-1.5">
                         <span class="font-bold text-emerald-400">שלב 3: סינון קשתות חסרות תמיכה</span>
-                        <p class="text-slate-300">
+                        <p class="text-stone-700">
                             קשת שאינה בזיווג ואינה מחברת צמתים באותו SCC – לעולם לא תוכל להשתתף בזיווג חוקי ונמחקת מיד מהדומיין!
                         </p>
                     </div>

@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 4: חיפוש יריבותי ו-CSP
  * סימולציה 4.2: מעבדת אפקט האופק (Horizon Effect), חיפוש שקט וגיבוב Zobrist
  * ------------------------------------------------------------------------
@@ -53,9 +53,9 @@ window.initSim4_2 = function (containerId) {
     transTable.set(currentHash, { depth: 4, eval: "+1.2", bestMove: "Qd2" });
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
                     <h3 class="text-xl font-black text-white flex items-center gap-2">
                         <span class="text-2xl">🔭</span> מעבדת אפקט האופק (Horizon Effect) וגיבוב Zobrist
@@ -96,15 +96,15 @@ window.initSim4_2 = function (containerId) {
                 <!-- Comparison Split Screen -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <!-- Screen A: The Horizon Illusion -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-800 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                             <span class="text-xs font-black text-rose-400">עצירה בעומק 3 (עיוורון אופק)</span>
                             <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono">Horizon Trap</span>
                         </div>
-                        <div class="h-44 flex flex-col justify-center items-center text-center p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="h-44 flex flex-col justify-center items-center text-center p-3 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                             <div class="text-4xl mb-2">👑 ⚔️ 🏰</div>
                             <div class="text-sm font-bold text-slate-200">צעד 3: המלכה אוכלת את הצריח!</div>
-                            <div class="text-xs text-slate-400 mt-1">פונקציית ההערכה הסטטית רואה יתרון כלי מוחץ:</div>
+                            <div class="text-xs text-stone-600 font-medium mt-1">פונקציית ההערכה הסטטית רואה יתרון כלי מוחץ:</div>
                             <div class="text-2xl font-black text-emerald-400 font-mono mt-1">+5.2 (אשליה!)</div>
                         </div>
                         <div class="text-xs text-rose-300 bg-rose-950/40 p-3 rounded-xl border border-rose-900/40 leading-relaxed">
@@ -113,15 +113,15 @@ window.initSim4_2 = function (containerId) {
                     </div>
 
                     <!-- Screen B: Quiescence Search Reality -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-800 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                             <span class="text-xs font-black text-emerald-400">עם Quiescence Search (מצב שקט)</span>
                             <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">Tactical Deep Search</span>
                         </div>
-                        <div class="h-44 flex flex-col justify-center items-center text-center p-3 rounded-xl bg-slate-900/60 border border-slate-800">
+                        <div class="h-44 flex flex-col justify-center items-center text-center p-3 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                             <div class="text-4xl mb-2">🛡️ 🔍 ♟️</div>
                             <div class="text-sm font-bold text-slate-200">צעד 4: הרחבה טקטית ללכידות ושח</div>
-                            <div class="text-xs text-slate-400 mt-1">החיפוש מסרב לעצור כשהעמדה "סוערת" ומגלה מט כפוי:</div>
+                            <div class="text-xs text-stone-600 font-medium mt-1">החיפוש מסרב לעצור כשהעמדה "סוערת" ומגלה מט כפוי:</div>
                             <div class="text-2xl font-black text-rose-500 font-mono mt-1">-999 (מט נגד הלבן!)</div>
                         </div>
                         <div class="text-xs text-emerald-300 bg-emerald-950/40 p-3 rounded-xl border border-emerald-900/40 leading-relaxed">
@@ -137,7 +137,7 @@ window.initSim4_2 = function (containerId) {
                         <span id="sim42-depth-val" class="text-cyan-400 font-mono text-sm">עומק: 3 חצאי-תורות (Plies)</span>
                     </div>
                     <input type="range" id="sim42-depth-slider" min="1" max="5" value="3" class="w-full accent-blue-500 cursor-pointer">
-                    <div id="sim42-depth-feedback" class="text-xs text-slate-400 bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                    <div id="sim42-depth-feedback" class="text-xs text-stone-600 font-medium bg-amber-50/80 p-3 rounded-xl border border-slate-800">
                         בעומק 3, המחשב עדיין שבוי באפקט האופק ומעריך את העמדה ב-+5.2.
                     </div>
                 </div>
@@ -152,7 +152,7 @@ window.initSim4_2 = function (containerId) {
                             לחצו על משבצות הלוח כדי להזיז כלי וראו כיצד מפתח הגיבוב מתעדכן מיידית באמצעות 2 פעולות XOR בזמן <span class="text-emerald-400 font-mono font-bold">O(1)</span> בלבד!
                         </p>
                     </div>
-                    <div class="bg-slate-900 px-4 py-2 rounded-xl border border-slate-700 font-mono text-center">
+                    <div class="bg-amber-50 px-4 py-2 rounded-xl border border-slate-700 font-mono text-center">
                         <span class="text-[10px] text-slate-400 block">Zobrist Hash Key (32-bit):</span>
                         <span id="sim42-hash-display" class="text-lg font-black text-amber-300 tracking-wider">0x${currentHash}</span>
                     </div>
@@ -160,7 +160,7 @@ window.initSim4_2 = function (containerId) {
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
                     <!-- Interactive 3x3 Board -->
-                    <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center">
+                    <div class="p-6 rounded-2xl bg-white border border-slate-800 flex flex-col items-center">
                         <span class="text-xs font-bold text-slate-400 mb-3">לוח אינטראקטיבי 3×3 (לחץ על כלי ואז על יעד ריק)</span>
                         <div id="sim42-chess-grid" class="grid grid-cols-3 gap-2 w-64 h-64">
                             <!-- Injected by JS -->
@@ -171,26 +171,26 @@ window.initSim4_2 = function (containerId) {
                     </div>
 
                     <!-- Bitwise XOR Explanation Card -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-800 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                             <span class="text-xs font-black text-indigo-400">חישוב ה-XOR ההדרגתי</span>
                             <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">O(1) Constant Time</span>
                         </div>
                         <div class="space-y-2 text-xs font-mono">
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-white/85 border border-amber-200/80 shadow-xs text-slate-300">
                                 1. מפתח מקורי: <span class="text-amber-300 font-bold" id="sim42-calc-old">0x${currentHash}</span>
                             </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-white/85 border border-amber-200/80 shadow-xs text-slate-300">
                                 2. הסרת כלי ממשבצת מקור: <span class="text-rose-400 font-bold" id="sim42-calc-from">XOR 0x00000000</span>
                             </div>
-                            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-300">
+                            <div class="p-2.5 rounded-lg bg-white/85 border border-amber-200/80 shadow-xs text-slate-300">
                                 3. הצבת כלי במשבצת יעד: <span class="text-emerald-400 font-bold" id="sim42-calc-to">XOR 0x00000000</span>
                             </div>
                             <div class="p-2.5 rounded-lg bg-blue-950/60 border border-blue-800/60 text-cyan-300 font-bold">
                                 = מפתח מעודכן: <span id="sim42-calc-res">0x${currentHash}</span>
                             </div>
                         </div>
-                        <div id="sim42-tt-status" class="p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                        <div id="sim42-tt-status" class="p-3 rounded-xl bg-amber-50/90 border border-slate-800 text-xs text-slate-300 leading-relaxed">
                             🔍 <strong>סטטוס טבלת התמרה (Transposition Table):</strong><br>
                             <span class="text-emerald-400">Cache Hit! עמדה זו נותחה בעבר (עומק 4, הערכה: +1.2). אין צורך לחשב שוב!</span>
                         </div>

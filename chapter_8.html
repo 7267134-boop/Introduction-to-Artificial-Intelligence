@@ -838,17 +838,17 @@
                     </div>
 
                     <!-- INLINE SVG DIAGRAM 1: Probability Space, Atomic Worlds and Overlap -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.1: מרחב המדגם וחוק החיבור</span>
-                            <span class="text-blue-400">Vector SVG</span>
+                            <span class="text-amber-900 font-bold">Vector SVG</span>
                         </div>
                         <div class="flex justify-center">
                             <svg viewBox="0 0 680 300" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
                                 <defs>
                                     <linearGradient id="gradSample" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#0f172a" />
-                                        <stop offset="100%" stop-color="#1e293b" />
+                                        <stop offset="0%" stop-color="#fffdf8" />
+                                        <stop offset="100%" stop-color="#fefaf0" />
                                     </linearGradient>
                                     <linearGradient id="gradCircleA" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35" />
@@ -860,22 +860,22 @@
                                     </linearGradient>
                                 </defs>
                                 <!-- Sample Space Box -->
-                                <rect x="20" y="20" width="640" height="260" rx="16" fill="url(#gradSample)" stroke="#334155" stroke-width="2" />
-                                <text x="45" y="55" fill="#94a3b8" font-size="16" font-weight="bold" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
+                                <rect x="20" y="20" width="640" height="260" rx="16" fill="url(#gradSample)" stroke="#d97706" stroke-width="2" />
+                                <text x="45" y="55" fill="#78350f" font-size="16" font-weight="bold" font-family="sans-serif">מרחב המדגם הכולל: Ω (הסתברות כוללת = 1.0)</text>
 
                                 <!-- Circle A -->
                                 <circle cx="260" cy="155" r="95" fill="url(#gradCircleA)" stroke="#60a5fa" stroke-width="2.5" />
-                                <text x="205" y="145" fill="#93c5fd" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
+                                <text x="205" y="145" fill="#1e40af" font-size="18" font-weight="900" font-family="sans-serif">A \ B</text>
                                 <text x="180" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע A</text>
 
                                 <!-- Circle B -->
                                 <circle cx="410" cy="155" r="95" fill="url(#gradCircleB)" stroke="#34d399" stroke-width="2.5" />
-                                <text x="445" y="145" fill="#a7f3d0" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
+                                <text x="445" y="145" fill="#065f46" font-size="18" font-weight="900" font-family="sans-serif">B \ A</text>
                                 <text x="430" y="170" fill="#cbd5e1" font-size="12" font-family="sans-serif">רק מאורע B</text>
 
                                 <!-- Intersection A and B -->
-                                <text x="315" y="145" fill="#fef08a" font-size="16" font-weight="bold" font-family="sans-serif">A ∩ B</text>
-                                <text x="298" y="170" fill="#fef9c3" font-size="11" font-family="sans-serif">החיתוך המשותף</text>
+                                <text x="315" y="145" fill="#78350f" font-size="16" font-weight="bold" font-family="sans-serif">A ∩ B</text>
+                                <text x="298" y="170" fill="#92400e" font-size="11" font-family="sans-serif">החיתוך המשותף</text>
 
                                 <!-- Outside Complement -->
                                 <text x="50" y="250" fill="#64748b" font-size="13" font-family="sans-serif">העולם המשלים: ¬(A ∨ B) = (¬A ∧ ¬B)</text>
@@ -1000,7 +1000,7 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         הסימולציה שלהלן מאפשרת לכם לשנות את ערכי ההסתברויות, לבצע התניות על מאורעות שונים, ולראות בעיניים כיצד מתבצע חיתוך מרחב המדגם וכיצד קבוע הנרמול $\alpha$ מחזיר את סכום ההסתברויות ל-1.
                     </p>
-                    <div id="sim-8-1-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                    <div id="sim-8-1-container" class="min-h-[500px]"></div>
                 </div>
 
                 <!-- Navigation Footer -->
@@ -1128,36 +1128,36 @@
                     </div>
 
                     <!-- INLINE SVG DIAGRAM 2: Dentist Slice & Normalization -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.2: חיתוך פרוסת הראיה (Evidence Slice) ונרמול</span>
-                            <span class="text-indigo-400">Vector SVG</span>
+                            <span class="text-amber-900 font-bold">Vector SVG</span>
                         </div>
                         <div class="flex justify-center">
                             <svg viewBox="0 0 680 240" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
                                 <!-- Full Table Background -->
-                                <rect x="30" y="30" width="280" height="180" rx="12" fill="#1e293b" stroke="#334155" stroke-width="2" />
-                                <text x="50" y="55" fill="#94a3b8" font-size="13" font-weight="bold" font-family="sans-serif">כל 8 תאי הטבלה המשותפת</text>
+                                <rect x="30" y="30" width="280" height="180" rx="12" fill="#fffdfa" stroke="#cbd5e1" stroke-width="2" />
+                                <text x="50" y="55" fill="#1c1917" font-size="13" font-weight="bold" font-family="sans-serif">כל 8 תאי הטבלה המשותפת</text>
 
                                 <!-- Toothache Row Highlighted -->
-                                <rect x="40" y="70" width="260" height="60" rx="8" fill="#3b82f6" fill-opacity="0.25" stroke="#60a5fa" stroke-width="1.5" />
-                                <text x="55" y="95" fill="#93c5fd" font-size="12" font-weight="bold" font-family="sans-serif">פרוסת הראיה: toothache = true (סכום = 0.20)</text>
-                                <text x="55" y="115" fill="#cbd5e1" font-size="11" font-family="monospace">cavity: 0.120 | ¬cavity: 0.080</text>
+                                <rect x="40" y="70" width="260" height="60" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+                                <text x="55" y="95" fill="#1e40af" font-size="12" font-weight="bold" font-family="sans-serif">פרוסת הראיה: toothache = true (סכום = 0.20)</text>
+                                <text x="55" y="115" fill="#1e293b" font-weight="bold" font-size="11" font-family="monospace">cavity: 0.120 | ¬cavity: 0.080</text>
 
                                 <!-- Ignored Row -->
-                                <rect x="40" y="140" width="260" height="60" rx="8" fill="#0f172a" stroke="#1e293b" stroke-dasharray="4 4" />
-                                <text x="55" y="175" fill="#475569" font-size="12" font-family="sans-serif">נמחק בהתניה: ¬toothache (סכום = 0.80)</text>
+                                <rect x="40" y="140" width="260" height="60" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="4 4" />
+                                <text x="55" y="175" fill="#64748b" font-size="12" font-family="sans-serif">נמחק בהתניה: ¬toothache (סכום = 0.80)</text>
 
                                 <!-- Arrow & Alpha Normalization -->
                                 <path d="M 330 100 L 410 100" stroke="#f59e0b" stroke-width="3" fill="none" marker-end="url(#arrowAmber)" />
                                 <text x="345" y="85" fill="#fbbf24" font-size="14" font-weight="bold" font-family="monospace">× α (5.0)</text>
 
                                 <!-- Normalized Result Box -->
-                                <rect x="430" y="45" width="220" height="150" rx="12" fill="#064e3b" fill-opacity="0.3" stroke="#10b981" stroke-width="2" />
-                                <text x="450" y="75" fill="#34d399" font-size="14" font-weight="bold" font-family="sans-serif">התפלגות מנורמלת סופית:</text>
-                                <text x="450" y="110" fill="#ffffff" font-size="16" font-weight="bold" font-family="monospace">P(cavity | e) = 0.60</text>
-                                <text x="450" y="140" fill="#94a3b8" font-size="16" font-weight="bold" font-family="monospace">P(¬cavity | e) = 0.40</text>
-                                <text x="450" y="175" fill="#a7f3d0" font-size="12" font-family="sans-serif">סה"כ הסתברות = 1.000 ✓</text>
+                                <rect x="430" y="45" width="220" height="150" rx="12" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
+                                <text x="450" y="75" fill="#065f46" font-size="14" font-weight="bold" font-family="sans-serif">התפלגות מנורמלת סופית:</text>
+                                <text x="450" y="110" fill="#065f46" font-size="16" font-weight="bold" font-family="monospace">P(cavity | e) = 0.60</text>
+                                <text x="450" y="140" fill="#1e293b" font-size="16" font-weight="bold" font-family="monospace">P(¬cavity | e) = 0.40</text>
+                                <text x="450" y="175" fill="#065f46" font-weight="bold" font-size="12" font-family="sans-serif">סה"כ הסתברות = 1.000 ✓</text>
                             </svg>
                         </div>
                     </div>
@@ -1265,7 +1265,7 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         חקרו את השפעת שיעור הבסיס (Base Rate), הוסיפו תסמינים עצמאיים מותנית, ובחנו כיצד החלקת לפלס מונעת קריסת מכפלות של אפסים במסווג בייסיאני.
                     </p>
-                    <div id="sim-8-2-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                    <div id="sim-8-2-container" class="min-h-[500px]"></div>
                 </div>
 
                 <!-- Navigation Footer -->
@@ -1383,10 +1383,10 @@
                     </p>
 
                     <!-- INLINE SVG DIAGRAM 3: Pearl's Network Topology with Markov Blanket -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.3: רשת פרל ושריון מרקוב (Markov Blanket) סביב האזעקה</span>
-                            <span class="text-blue-400">Vector SVG</span>
+                            <span class="text-amber-900 font-bold">Vector SVG</span>
                         </div>
                         <div class="flex justify-center">
                             <svg viewBox="0 0 680 340" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -1397,27 +1397,27 @@
                                 </defs>
 
                                 <!-- Markov Blanket Outer Glowing Area around Alarm -->
-                                <rect x="90" y="20" width="500" height="290" rx="30" fill="#1e3a8a" fill-opacity="0.15" stroke="#3b82f6" stroke-dasharray="6 6" stroke-width="2" />
-                                <text x="110" y="50" fill="#60a5fa" font-size="12" font-weight="bold" font-family="sans-serif">שריון מרקוב (Markov Blanket) סביב צומת האזעקה A:</text>
+                                <rect x="90" y="20" width="500" height="290" rx="30" fill="#fffbeb" stroke="#f59e0b" stroke-dasharray="6 6" stroke-width="2" />
+                                <text x="110" y="50" fill="#78350f" font-size="12" font-weight="bold" font-family="sans-serif">שריון מרקוב (Markov Blanket) סביב צומת האזעקה A:</text>
                                 <text x="110" y="70" fill="#94a3b8" font-size="10" font-family="sans-serif">הורים (B, E) + ילדים (J, M) - צומת A מבודד לחלוטין מכל שאר הגרף!</text>
 
                                 <!-- Burglary Node -->
-                                <circle cx="200" cy="110" r="36" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
-                                <text x="200" y="115" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">B</text>
-                                <text x="200" y="130" fill="#fcd34d" font-size="10" text-anchor="middle" font-family="sans-serif">פריצה</text>
+                                <circle cx="200" cy="110" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                                <text x="200" y="115" fill="#78350f" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">B</text>
+                                <text x="200" y="130" fill="#92400e" font-weight="bold" font-size="10" text-anchor="middle" font-family="sans-serif">פריצה</text>
 
                                 <!-- Earthquake Node -->
-                                <circle cx="480" cy="110" r="36" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5" />
-                                <text x="480" y="115" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">E</text>
-                                <text x="480" y="130" fill="#fcd34d" font-size="10" text-anchor="middle" font-family="sans-serif">רעידת אדמה</text>
+                                <circle cx="480" cy="110" r="36" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                                <text x="480" y="115" fill="#78350f" font-size="14" font-weight="bold" text-anchor="middle" font-family="sans-serif">E</text>
+                                <text x="480" y="130" fill="#92400e" font-weight="bold" font-size="10" text-anchor="middle" font-family="sans-serif">רעידת אדמה</text>
 
                                 <!-- Alarm Node -->
-                                <circle cx="340" cy="200" r="42" fill="#2563eb" stroke="#60a5fa" stroke-width="3" />
-                                <text x="340" y="205" fill="#ffffff" font-size="16" font-weight="900" text-anchor="middle" font-family="sans-serif">A</text>
-                                <text x="340" y="222" fill="#bfdbfe" font-size="10" text-anchor="middle" font-family="sans-serif">אזעקה</text>
+                                <circle cx="340" cy="200" r="42" fill="#eff6ff" stroke="#2563eb" stroke-width="3" />
+                                <text x="340" y="205" fill="#1e40af" font-size="16" font-weight="900" text-anchor="middle" font-family="sans-serif">A</text>
+                                <text x="340" y="222" fill="#1e3a8a" font-weight="bold" font-size="10" text-anchor="middle" font-family="sans-serif">אזעקה</text>
 
                                 <!-- JohnCalls Node -->
-                                <circle cx="220" cy="275" r="32" fill="#1e293b" stroke="#10b981" stroke-width="2" />
+                                <circle cx="220" cy="275" r="32" fill="#ecfdf5" stroke="#059669" stroke-width="2" />
                                 <text x="220" y="278" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">J</text>
                                 <text x="220" y="292" fill="#a7f3d0" font-size="9" text-anchor="middle" font-family="sans-serif">ג'ון מתקשר</text>
 
@@ -1482,7 +1482,7 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         בצעו התניות שונות ברשת האזעקה, צפו בזרימת הסתברויות בצינורות המונפשים, ובחנו כיצד עדות על רעידת אדמה "מסבירה ומבטלת" (Explaining Away) את החשד לפריצה.
                     </p>
-                    <div id="sim-8-3-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                    <div id="sim-8-3-container" class="min-h-[500px]"></div>
                 </div>
 
                 <!-- Navigation Footer -->
@@ -1578,10 +1578,10 @@
                     </div>
 
                     <!-- INLINE SVG DIAGRAM 4: The 3 Canonical Triplets Visual Matrix -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.4: מטריצת d-separation המלאה – פעיל מול חסום</span>
-                            <span class="text-indigo-400">Vector SVG</span>
+                            <span class="text-amber-900 font-bold">Vector SVG</span>
                         </div>
                         <div class="flex justify-center">
                             <svg viewBox="0 0 680 270" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -1595,8 +1595,8 @@
                                 </defs>
 
                                 <!-- Column 1: Chain -->
-                                <rect x="20" y="20" width="200" height="230" rx="12" fill="#1e293b" stroke="#334155" />
-                                <text x="120" y="45" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">שרשרת: X → Y → Z</text>
+                                <rect x="20" y="20" width="200" height="230" rx="12" fill="#fffdfa" stroke="#cbd5e1" />
+                                <text x="120" y="45" fill="#1c1917" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">שרשרת: X → Y → Z</text>
                                 <!-- Chain Unconditioned -->
                                 <circle cx="50" cy="90" r="14" fill="#334155" /><text x="50" y="94" fill="#fff" font-size="10" text-anchor="middle">X</text>
                                 <circle cx="120" cy="90" r="14" fill="#334155" /><text x="120" y="94" fill="#fff" font-size="10" text-anchor="middle">Y</text>
@@ -1614,8 +1614,8 @@
                                 <text x="120" y="220" fill="#f87171" font-size="11" font-weight="bold" text-anchor="middle">חסום! (Y ידוע)</text>
 
                                 <!-- Column 2: Fork -->
-                                <rect x="240" y="20" width="200" height="230" rx="12" fill="#1e293b" stroke="#334155" />
-                                <text x="340" y="45" fill="#e2e8f0" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">מזלג: X ← Y → Z</text>
+                                <rect x="240" y="20" width="200" height="230" rx="12" fill="#fffdfa" stroke="#cbd5e1" />
+                                <text x="340" y="45" fill="#1c1917" font-size="13" font-weight="bold" text-anchor="middle" font-family="sans-serif">מזלג: X ← Y → Z</text>
                                 <!-- Fork Unconditioned -->
                                 <circle cx="270" cy="90" r="14" fill="#334155" /><text x="270" y="94" fill="#fff" font-size="10" text-anchor="middle">X</text>
                                 <circle cx="340" cy="75" r="14" fill="#334155" /><text x="340" y="79" fill="#fff" font-size="10" text-anchor="middle">Y</text>
@@ -1724,7 +1724,7 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         בחרו מתוך 7 תרחישי רשת מורכבים, הצלילו צמתים (הוסיפו ראיות), ושגרו כדורי בייס כדי לבחון בזמן אמת האם הם מצליחים לעבור או נחסמים בקוליידרים ושרשראות.
                     </p>
-                    <div id="sim-8-4-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                    <div id="sim-8-4-container" class="min-h-[500px]"></div>
                 </div>
 
                 <!-- Navigation Footer -->
@@ -1804,10 +1804,10 @@
                     </div>
 
                     <!-- INLINE SVG DIAGRAM 5: Factor Elimination Flow & Sampling -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.5: זרימת פקטורים ב-VE מול שקלול נראות בדגימה</span>
-                            <span class="text-blue-400">Vector SVG</span>
+                            <span class="text-amber-900 font-bold">Vector SVG</span>
                         </div>
                         <div class="flex justify-center">
                             <svg viewBox="0 0 680 240" class="w-full max-w-2xl h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -1910,7 +1910,7 @@
                     <p class="text-slate-600 text-sm leading-relaxed">
                         הריצו את מנוע ה-Variable Elimination צעד-אחר-צעד, צפו בטבלאות הפקטורים הנוצרות בזיכרון, והשוו את מהירות ההתכנסות מול אלגוריתמי דגימת שקלול נראות וגיבס.
                     </p>
-                    <div id="sim-8-5-container" class="rounded-2xl border border-slate-800 bg-slate-950 p-4 min-h-[500px]"></div>
+                    <div id="sim-8-5-container" class="min-h-[500px]"></div>
                 </div>
 
                 <!-- Navigation Footer -->
@@ -1992,7 +1992,7 @@
                     </p>
 
                     <!-- INLINE SVG DIAGRAM 6: The Ladder of Causation -->
-                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+                    <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 my-6 shadow-md">
                         <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
                             <span>תרשים המחשה וקטורי 8.6: שלושת שלבי סולם הסיבתיות ומחיקת קשתות</span>
                             <span class="text-purple-400">Vector SVG</span>
@@ -2085,7 +2085,7 @@
         <div onclick="event.stopPropagation()"
             class="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden transform scale-95 transition-all duration-300">
             <!-- Modal Header -->
-            <div class="p-5 md:p-6 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
+            <div class="p-5 md:p-6 bg-gradient-to-r from-amber-800 via-stone-800 to-amber-900 text-amber-50 flex items-center justify-between border-b border-amber-900/40">
                 <div class="space-y-1">
                     <span class="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider block">
                         מאגר שאלות מנחות ותרגול אינטראקטיבי • פרק 8

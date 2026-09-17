@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 3: חיפוש מקומי מתקדם ומשחקים יריבותיים
  * סימולציה 3.2: מרוץ טופולוגיות החיפוש המקומי (Topological Search Arena)
  * -------------------------------------------------------------
@@ -15,14 +15,14 @@ window.initSim3_2 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 border border-slate-800 shadow-2xl space-y-6">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
-                    <h3 class="text-lg font-black text-white flex items-center gap-2">
+                    <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">
                         <span class="text-xl">🏔️</span> זירת מרוץ הטופולוגיות: משפט No Free Lunch
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">
+                    <p class="text-xs text-stone-600 mt-1 font-medium">
                         השוו כיצד 4 אלגוריתמים מתמודדים עם 4 פני שטח מאתגרים, וראו מדוע כל טופולוגיה מעניקה ניצחון לאלגוריתם הייעודי שלה.
                     </p>
                 </div>
@@ -40,7 +40,7 @@ window.initSim3_2 = function (containerId) {
                         <span>🏰 חפיר עמוק (Moat)</span>
                         <span class="text-[10px] bg-amber-500/20 px-1.5 py-0.5 rounded text-amber-300">Simulated Annealing</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 block mt-1">עמק עמוק המקיף את המטרה</span>
+                    <span class="text-[10px] text-stone-600 block font-medium mt-1">עמק עמוק המקיף את המטרה</span>
                 </button>
 
                 <button id="sim32-terrain-plateau" class="sim32-terrain-btn p-2.5 rounded-xl border text-right transition-all bg-slate-800/60 border-slate-700/60 text-slate-300 hover:border-slate-600">
@@ -48,7 +48,7 @@ window.initSim3_2 = function (containerId) {
                         <span>🏞️ מישור שטוח (Plateau)</span>
                         <span class="text-[10px] bg-sky-500/20 px-1.5 py-0.5 rounded text-sky-300">Sideways Moves</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 block mt-1">רמה רחבה ללא גרדיאנט שיפור</span>
+                    <span class="text-[10px] text-stone-600 block font-medium mt-1">רמה רחבה ללא גרדיאנט שיפור</span>
                 </button>
 
                 <button id="sim32-terrain-peaks" class="sim32-terrain-btn p-2.5 rounded-xl border text-right transition-all bg-slate-800/60 border-slate-700/60 text-slate-300 hover:border-slate-600">
@@ -56,7 +56,7 @@ window.initSim3_2 = function (containerId) {
                         <span>⛰️ גבעות דמה (Peaks)</span>
                         <span class="text-[10px] bg-rose-500/20 px-1.5 py-0.5 rounded text-rose-300">Random Restarts</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 block mt-1">ריבוי מקסימומים מקומיים שגויים</span>
+                    <span class="text-[10px] text-stone-600 block font-medium mt-1">ריבוי מקסימומים מקומיים שגויים</span>
                 </button>
 
                 <button id="sim32-terrain-needle" class="sim32-terrain-btn p-2.5 rounded-xl border text-right transition-all bg-slate-800/60 border-slate-700/60 text-slate-300 hover:border-slate-600">
@@ -64,17 +64,17 @@ window.initSim3_2 = function (containerId) {
                         <span>🎯 מחט בערימה (Needle)</span>
                         <span class="text-[10px] bg-purple-500/20 px-1.5 py-0.5 rounded text-purple-300">Exhaustive</span>
                     </div>
-                    <span class="text-[10px] text-slate-400 block mt-1">אפס רמזים, סינגולריות בודדת</span>
+                    <span class="text-[10px] text-stone-600 block font-medium mt-1">אפס רמזים, סינגולריות בודדת</span>
                 </button>
             </div>
 
             <!-- Canvas Visualization -->
-            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 relative">
+            <div class="bg-white p-4 rounded-xl border border-slate-800 relative">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs font-bold text-slate-300 flex items-center gap-2">
                         <span>פרופיל טופוגרפי ומיקומי הסוכנים בזמן אמת</span>
                     </span>
-                    <span class="text-[11px] text-emerald-400 font-mono">🌟 יעד גלובלי (פסגה): X = 85</span>
+                    <span class="text-[11px] text-emerald-800 font-mono font-bold">🌟 יעד גלובלי (פסגה): X = 85</span>
                 </div>
                 <div class="h-56 relative w-full">
                     <canvas id="sim32-terrain-canvas" class="w-full h-full block rounded-lg"></canvas>
@@ -146,7 +146,7 @@ window.initSim3_2 = function (containerId) {
                     <button id="sim32-btn-race" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg transition-all flex items-center gap-2">
                         <span>🏁 הזנק מרוץ מתחרים!</span>
                     </button>
-                    <button id="sim32-btn-reset" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-medium text-xs transition-all">
+                    <button id="sim32-btn-reset" class="px-4 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 hover:text-white font-medium text-xs transition-all">
                         איפוס
                     </button>
                 </div>

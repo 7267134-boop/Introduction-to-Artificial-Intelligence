@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_11_3.js
  * שולחן המיון והאנטרופיה הדינמי (Entropy & IG Interactive Scale)
  * פרק 11 - למידה מונחית ועצי החלטה | מבוא לבינה מלאכותית 20551
@@ -40,21 +40,21 @@ class EntropyScaleLab {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900/95 p-6 rounded-3xl border border-amber-500/30 text-white font-sans shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-amber-500/20 text-amber-400 text-xl font-black">📊</span>
                         <div>
-                            <h3 class="text-lg md:text-xl font-black text-white">מעבדת האנטרופיה ומדד רווח המידע (IG)</h3>
-                            <p class="text-xs text-slate-400">חקר מתמטי וחזותי של אנטרופיית שאנון, שארית האנטרופיה ורווח המידע</p>
+                            <h3 class="text-lg md:text-xl font-black text-stone-900">מעבדת האנטרופיה ומדד רווח המידע (IG)</h3>
+                            <p class="text-xs text-stone-600">חקר מתמטי וחזותי של אנטרופיית שאנון, שארית האנטרופיה ורווח המידע</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
                         <button id="btn-entropy-preset-restaurant" class="py-1.5 px-3 rounded-xl bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/40 text-xs font-bold transition-all cursor-pointer">
                             דוגמת המסעדה (Patrons)
                         </button>
-                        <button id="btn-entropy-preset-useless" class="py-1.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold transition-all cursor-pointer">
+                        <button id="btn-entropy-preset-useless" class="py-1.5 px-3 rounded-xl bg-stone-100 hover:bg-slate-700 text-stone-700 border border-amber-200/80 text-xs font-bold transition-all cursor-pointer">
                             פיצול חסר תועלת (IG=0)
                         </button>
                     </div>
@@ -65,14 +65,14 @@ class EntropyScaleLab {
                     <!-- Left: Gauges & Visual Canvas (5 cols) -->
                     <div class="lg:col-span-5 space-y-4">
                         <!-- Analog Chaos Gauge & Curve Canvas -->
-                        <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner flex flex-col items-center">
+                        <div class="bg-amber-50/80 p-4 rounded-2xl border border-amber-200/80 shadow-inner flex flex-col items-center">
                             <canvas id="entropy-canvas" width="360" height="270" class="block max-w-full h-auto"></canvas>
                         </div>
 
                         <!-- Parent Ratio Slider -->
-                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-3">
+                        <div class="p-4 rounded-2xl bg-stone-100/60 border border-amber-200/80 space-y-3">
                             <div class="flex justify-between items-center text-xs">
-                                <span class="font-bold text-slate-300">דוגמאות בצומת האב:</span>
+                                <span class="font-bold text-stone-700">דוגמאות בצומת האב:</span>
                                 <span id="label-parent-counts" class="font-mono font-bold text-amber-300">6 חיוביות (+), 6 שליליות (–)</span>
                             </div>
                             <input id="slider-parent-p" type="range" min="0" max="12" value="6" class="w-full accent-amber-400 cursor-pointer">
@@ -91,21 +91,21 @@ class EntropyScaleLab {
                             <span class="font-black text-blue-400 block text-xs md:text-sm">פירוט חישוב מתמטי בזמן אמת:</span>
                             
                             <div class="grid grid-cols-3 gap-3 text-center">
-                                <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                    <span class="text-[10px] text-slate-400 block">אנטרופיית שורש H(Y)</span>
+                                <div class="p-2.5 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                    <span class="text-[10px] text-stone-600 block">אנטרופיית שורש H(Y)</span>
                                     <span id="math-h-parent" class="text-base font-black text-amber-400 font-mono">1.000 bit</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                    <span class="text-[10px] text-slate-400 block">שארית (Remainder)</span>
+                                <div class="p-2.5 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                    <span class="text-[10px] text-stone-600 block">שארית (Remainder)</span>
                                     <span id="math-remainder" class="text-base font-black text-purple-400 font-mono">0.459 bit</span>
                                 </div>
-                                <div class="p-2.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                                    <span class="text-[10px] text-slate-400 block">רווח מידע (IG)</span>
+                                <div class="p-2.5 rounded-xl bg-stone-100/80 border border-amber-200/80">
+                                    <span class="text-[10px] text-stone-600 block">רווח מידע (IG)</span>
                                     <span id="math-ig" class="text-base font-black text-emerald-400 font-mono">+0.541 bit</span>
                                 </div>
                             </div>
 
-                            <div class="p-3 rounded-xl bg-slate-900/90 text-xs text-slate-300 font-mono space-y-1 border border-slate-800">
+                            <div class="p-3 rounded-xl bg-amber-50/80 text-xs text-stone-700 font-mono space-y-1 border border-amber-200/80">
                                 <div id="math-formula-detail">
                                     $$IG(X) = H(Y) - \sum \frac{|S_i|}{|S|} H(S_i) = 1.000 - 0.459 = 0.541$$
                                 </div>
@@ -113,8 +113,8 @@ class EntropyScaleLab {
                         </div>
 
                         <!-- Branches Controls -->
-                        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700 space-y-3">
-                            <span class="text-xs font-bold text-slate-300 block">הגדרת ענפי הפיצול (תתי-הקבוצות):</span>
+                        <div class="p-4 rounded-2xl bg-stone-100/60 border border-amber-200/80 space-y-3">
+                            <span class="text-xs font-bold text-stone-700 block">הגדרת ענפי הפיצול (תתי-הקבוצות):</span>
                             
                             <div class="space-y-2.5" id="branches-container">
                                 <!-- Generated dynamically -->
@@ -210,14 +210,14 @@ class EntropyScaleLab {
         const branchesContainer = document.getElementById('branches-container');
         if (branchesContainer) {
             branchesContainer.innerHTML = branchCalculations.map((b, idx) => `
-                <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 flex items-center justify-between text-xs">
+                <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 flex items-center justify-between text-xs">
                     <div class="flex items-center gap-2">
                         <span class="w-2.5 h-2.5 rounded-full ${b.h === 0 ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
-                        <span class="font-bold text-slate-200">${b.name}</span>
-                        <span class="text-[10px] text-slate-400 font-mono">(${b.p}+, ${b.n}–)</span>
+                        <span class="font-bold text-stone-800">${b.name}</span>
+                        <span class="text-[10px] text-stone-600 font-mono">(${b.p}+, ${b.n}–)</span>
                     </div>
                     <div class="flex items-center gap-3 font-mono text-[11px]">
-                        <span class="text-slate-400">משקל: ${(b.weight * 100).toFixed(0)}%</span>
+                        <span class="text-stone-600">משקל: ${(b.weight * 100).toFixed(0)}%</span>
                         <span class="text-amber-300 font-bold">H = ${b.h.toFixed(3)}</span>
                     </div>
                 </div>

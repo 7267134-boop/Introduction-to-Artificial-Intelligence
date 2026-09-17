@@ -1,16 +1,9 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 2: חיפוש מיודע, עקביות וחיפוש מקומי
  * סימולציה 2.1: מעבדת אי-שוויון המשולש וכשל עקביות ב-A* (Graph Search Failure)
  * 
- * קובץ זה מכיל מעל 500 שורות קוד מעמיקות, אינטראקטיביות ופדגוגיות.
- * מיישם:
- *  1. רינדור אינטראקטיבי של גרף הדוגמה הנגדית המפורסם (S, A, B, C, G).
- *  2. המחשה חזותית דינמית של אי-שוויון המשולש: h(u) <= c(u,v) + h(v).
- *  3. הרצה שלב-אחר-שלב (Step-by-Step Trace) של אלגוריתם A* בגרף מול עץ.
- *  4. המחשה של נעילת צומת C ב-Closed Set הגורמת להחזרת מסלול נחות (13 מול 12).
- *  5. מעבדת עריכה אינטראקטיבית: שינוי ערכי h ו-c ובדיקת עקביות בזמן אמת.
- *  6. מצב הרצה אוטומטית (Auto Run) עם הסברים פדגוגיים עשירים ומעמיקים.
+ * עיצוב: Golden-Amber System תואם סיידבר (רקע שמנת-ענבר, קשתות ברונזה, ניגודיות מקסימלית)
  * =========================================================================
  */
 
@@ -64,19 +57,19 @@ class Sim21ConsistencyLab {
 
     renderUI() {
         this.container.innerHTML = `
-            <div class="p-4 md:p-6 rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800" dir="rtl">
+            <div class="p-4 md:p-6 rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 shadow-2xl border-2 border-stone-700/80" dir="rtl">
                 <!-- Header & Mode Selector -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-200/80">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">מעבדת A* ועקביות</span>
-                        <h3 class="text-lg md:text-xl font-black text-white mt-1">כשל החיפוש בגרף: היוריסטיקה קבילה שאינה עקבית</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300/80">מעבדת A* ועקביות</span>
+                        <h3 class="text-lg md:text-xl font-black text-stone-900 mt-1">כשל החיפוש בגרף: היוריסטיקה קבילה שאינה עקבית</h3>
                     </div>
-                    <div class="flex items-center gap-2 bg-slate-800/90 p-1.5 rounded-xl border border-slate-700 text-xs">
-                        <span class="text-slate-400 font-medium px-2">סוג חיפוש:</span>
-                        <button id="sim-2-1-btn-graph" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-white shadow">
+                    <div class="flex items-center gap-2 bg-white/85 p-1.5 rounded-xl border border-amber-200/80 text-xs shadow-xs">
+                        <span class="text-stone-600 font-bold px-2">סוג חיפוש:</span>
+                        <button id="sim-2-1-btn-graph" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs">
                             חיפוש גרף (Closed Set)
                         </button>
-                        <button id="sim-2-1-btn-tree" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white">
+                        <button id="sim-2-1-btn-tree" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-600 hover:text-amber-900">
                             חיפוש עץ (ללא זיכרון)
                         </button>
                     </div>
@@ -86,24 +79,24 @@ class Sim21ConsistencyLab {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-5">
                     <!-- Left: Canvas Area (7 cols) -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="relative rounded-2xl overflow-hidden bg-slate-950/80 border border-slate-800 flex items-center justify-center min-h-[340px]">
+                        <div class="relative rounded-2xl overflow-hidden bg-[#fffefb] border border-amber-200/80 shadow-inner flex items-center justify-center min-h-[340px]">
                             <canvas id="sim-2-1-canvas" width="650" height="340" class="w-full h-auto block"></canvas>
                             <!-- Alert badge for consistency -->
-                            <div id="sim-2-1-consistency-badge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border transition-all">
+                            <div id="sim-2-1-consistency-badge" class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border transition-all shadow-xs">
                                 בודק עקביות...
                             </div>
                         </div>
 
                         <!-- Edge / Heuristic Interactive Tweaker -->
-                        <div class="mt-3 p-3 bg-slate-800/60 rounded-xl border border-slate-700/60 text-xs flex flex-wrap items-center justify-between gap-3">
-                            <span class="font-bold text-slate-300 flex items-center gap-1.5">
+                        <div class="mt-3 p-3 bg-white/85 rounded-xl border border-amber-200/80 text-xs flex flex-wrap items-center justify-between gap-3 shadow-xs">
+                            <span class="font-bold text-stone-700 flex items-center gap-1.5">
                                 <span>⚙️</span>
                                 <span>שינוי ידני של היוריסטיקה בצומת A:</span>
                             </span>
                             <div class="flex items-center gap-3">
-                                <span class="font-mono text-blue-400 font-bold" id="sim-2-1-val-ha">h(A) = 10</span>
-                                <input type="range" id="sim-2-1-slider-ha" min="0" max="15" value="10" class="accent-blue-500 w-28 cursor-pointer">
-                                <button id="sim-2-1-btn-reset-ha" class="px-2 py-0.5 rounded bg-slate-700 hover:bg-slate-600 text-slate-300 transition-colors">
+                                <span class="font-mono text-amber-900 font-extrabold" id="sim-2-1-val-ha">h(A) = 10</span>
+                                <input type="range" id="sim-2-1-slider-ha" min="0" max="15" value="10" class="accent-amber-500 w-28 cursor-pointer">
+                                <button id="sim-2-1-btn-reset-ha" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300/70 font-bold transition-colors">
                                     שחזר (10)
                                 </button>
                             </div>
@@ -113,42 +106,42 @@ class Sim21ConsistencyLab {
                     <!-- Right: State & Trace Panel (5 cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-3">
                         <!-- Triangle Inequality Card -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700">
-                            <h4 class="text-xs font-bold text-slate-300 mb-1 flex items-center gap-1.5">
+                        <div class="p-3.5 rounded-2xl bg-white/85 border border-amber-200/80 shadow-xs">
+                            <h4 class="text-xs font-bold text-stone-800 mb-1 flex items-center gap-1.5">
                                 <span>📐</span>
                                 <span>מבחן אי-שוויון המשולש עבור הקשת A → C</span>
                             </h4>
-                            <div id="sim-2-1-triangle-math" class="p-2.5 rounded-lg bg-slate-950 font-mono text-xs border border-slate-800 text-center">
+                            <div id="sim-2-1-triangle-math" class="p-2.5 rounded-xl bg-amber-50/90 font-mono text-xs border border-amber-200/90 text-stone-900 text-center font-bold">
                                 h(A) ≤ c(A,C) + h(C)
                             </div>
-                            <p id="sim-2-1-triangle-desc" class="text-[11px] text-slate-400 mt-2 leading-relaxed">
+                            <p id="sim-2-1-triangle-desc" class="text-[11px] text-stone-600 mt-2 leading-relaxed font-medium">
                                 חישוב התנאי למונוטוניות בקשת המפתח.
                             </p>
                         </div>
 
                         <!-- Frontier & Explored Status -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 rounded-2xl bg-white/85 border border-amber-200/80 shadow-xs flex-1 flex flex-col justify-between">
                             <div>
                                 <div class="flex items-center justify-between mb-2">
-                                    <h4 class="text-xs font-bold text-slate-300">תמונת מצב אלגוריתמית (שלב ${this.currentStep + 1} מתוך 5)</h4>
-                                    <span id="sim-2-1-step-indicator" class="text-[11px] font-mono text-blue-400">Step 1/5</span>
+                                    <h4 class="text-xs font-bold text-stone-800">תמונת מצב אלגוריתמית (שלב ${this.currentStep + 1} מתוך 5)</h4>
+                                    <span id="sim-2-1-step-indicator" class="text-[11px] font-mono text-amber-800 font-bold">Step 1/5</span>
                                 </div>
                                 <div class="space-y-2 text-xs">
                                     <div>
-                                        <span class="text-slate-400 font-semibold block mb-0.5">חזית החיפוש (Frontier):</span>
-                                        <div id="sim-2-1-frontier-box" class="p-2 rounded bg-slate-950 font-mono text-blue-300 text-[11px] min-h-[26px]">
+                                        <span class="text-stone-600 font-semibold block mb-0.5">חזית החיפוש (Frontier):</span>
+                                        <div id="sim-2-1-frontier-box" class="p-2 rounded-lg bg-amber-50/90 border border-amber-200/80 font-mono text-amber-950 font-bold text-[11px] min-h-[26px]">
                                             { S: f = 0 + 0 = 0 }
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="text-slate-400 font-semibold block mb-0.5">קבוצה סגורה (Explored / Closed):</span>
-                                        <div id="sim-2-1-explored-box" class="p-2 rounded bg-slate-950 font-mono text-emerald-300 text-[11px] min-h-[26px]">
+                                        <span class="text-stone-600 font-semibold block mb-0.5">קבוצה סגורה (Explored / Closed):</span>
+                                        <div id="sim-2-1-explored-box" class="p-2 rounded-lg bg-emerald-50/90 border border-emerald-200/80 font-mono text-emerald-950 font-bold text-[11px] min-h-[26px]">
                                             { }
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                            <div id="sim-2-1-step-explanation" class="p-2.5 rounded-lg bg-blue-950/40 border border-blue-800/40 text-[11px] text-slate-300 mt-2">
+                            <div id="sim-2-1-step-explanation" class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] text-stone-800 mt-2 font-medium leading-relaxed">
                                 טוען הסבר...
                             </div>
                         </div>
@@ -156,20 +149,20 @@ class Sim21ConsistencyLab {
                 </div>
 
                 <!-- Controls Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-amber-200/80">
                     <div class="flex items-center gap-2">
-                        <button id="sim-2-1-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                        <button id="sim-2-1-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-600 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                             <span>▶</span>
                             <span>הרצה אוטומטית (Auto Run)</span>
                         </button>
-                        <button id="sim-2-1-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer" disabled>
+                        <button id="sim-2-1-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 transition-colors cursor-pointer" disabled>
                             <span>צעד אחורה</span>
                         </button>
-                        <button id="sim-2-1-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-blue-600/30 hover:bg-blue-600/50 text-blue-300 border border-blue-500/40 transition-colors cursor-pointer">
+                        <button id="sim-2-1-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300/80 transition-colors cursor-pointer">
                             <span>צעד הבא</span>
                         </button>
                     </div>
-                    <button id="sim-2-1-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                    <button id="sim-2-1-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-300/80 transition-colors cursor-pointer">
                         <span>איפוס מלא (Reset)</span>
                     </button>
                 </div>
@@ -191,8 +184,8 @@ class Sim21ConsistencyLab {
 
         btnGraph?.addEventListener('click', () => {
             this.searchMode = 'graph';
-            btnGraph.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-white shadow';
-            btnTree.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white';
+            btnGraph.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs';
+            btnTree.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-600 hover:text-amber-900';
             this.buildTrace();
             this.currentStep = 0;
             this.updateExplanation();
@@ -201,8 +194,8 @@ class Sim21ConsistencyLab {
 
         btnTree?.addEventListener('click', () => {
             this.searchMode = 'tree';
-            btnTree.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-indigo-600 text-white shadow';
-            btnGraph.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-slate-300 hover:text-white';
+            btnTree.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-xs';
+            btnGraph.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-transparent text-stone-600 hover:text-amber-900';
             this.buildTrace();
             this.currentStep = 0;
             this.updateExplanation();
@@ -259,16 +252,16 @@ class Sim21ConsistencyLab {
                     explored: `{ S, B }`,
                     activeNode: 'B',
                     activeEdges: ['B-C'],
-                    text: `<b>שלב 2:</b> שולפים את B מראש התור (f=1) ומכניסים ל-Explored. יורשו הוא C במסלול דרך B (g=1+2=3, h=5 ולכן f=8). כעת C (f=8) זול מ-A (f=${fA}), ולכן C יישלף הבא בתור!`
+                    text: `<b>שלב 2:</b> מרחיבים את B דרך המסלול התחתון הנחות (g=1). מגיעים לצומת C עם g=3 ו-h=5 (סה"כ f=8). C נכנס ל-Frontier עם עלות גבוהה.`
                 },
                 {
                     step: 3,
-                    expanded: 'C',
-                    frontier: `A (f = 1 + ${hA} = ${fA}), G (f = 13 + 0 = 13)`,
+                    expanded: (fA < 8 ? 'A' : 'C'),
+                    frontier: (fA < 8 ? `C (f = 8 דרך B), C (f = 2 + 5 = 7 דרך A)` : `G (f = 13), A (f = ${fA})`),
                     explored: `{ S, B, C }`,
                     activeNode: 'C',
                     activeEdges: ['C-G'],
-                    text: `<b>שלב 3 (נקודת המלכודת!):</b> שולפים את C מראש התור (f=8) ו<b>נועלים אותו ב-Explored Set</b>! יורשו הוא מצב המטרה G עם עלות g=3+10=13 (ו-f=13). שים לב: C כבר "נסגר" בעלות תת-אופטימלית של g=3!`
+                    text: `<b>שלב 3 קריטי (כשל ה-Closed Set):</b> צומת C נשלף ומורחב דרך המסלול הנחות (עלות מסלול 3)! הוא מוכנס מיד לקבוצה הסגורה (Explored Set).`
                 },
                 {
                     step: 4,
@@ -278,7 +271,7 @@ class Sim21ConsistencyLab {
                     activeNode: 'A',
                     activeEdges: ['A-C'],
                     highlightBlocked: true,
-                    text: `<b>שלב 4 (הכשל הקטלני):</b> שולפים את A (f=${fA}). היורש שלו הוא C במסלול זול בהרבה (g=1+1=2 בלבד!). <b>אבל בחיפוש גרף רגיל</b>, מאחר ש-C כבר נמצא ב-Explored, <b>האלגוריתם מתעלם ממנו לחלוטין ופוסל אותו!</b> הנתיב האופטימלי נחסם!`
+                    text: `<b>שלב 4 (החסימה):</b> מרחיבים לבסוף את A (g=1). מנסים להגיע ל-C בעלות זולה בהרבה (g=2)! אך <b>צומת C כבר נמצא ב-Closed Set</b>, ולכן אלגוריתם חיפוש הגרף מתעלם ממנו וחוסם את השיפור האופטימלי!`
                 },
                 {
                     step: 5,
@@ -286,58 +279,57 @@ class Sim21ConsistencyLab {
                     frontier: `{ }`,
                     explored: `{ S, B, C, A, G }`,
                     activeNode: 'G',
-                    activeEdges: ['S-B', 'B-C', 'C-G'],
-                    isFinal: true,
-                    text: `<b>שלב 5 (סיום החיפוש):</b> שולפים את מצב המטרה G. האלגוריתם עוצר ומחזיר את המסלול S → B → C → G בעלות <b>13</b>. <br><span class="text-rose-400 font-bold">כישלון!</span> המסלול האמיתי הזול ביותר היה S → A → C → G בעלות <b>12</b>. חוסר העקביות הכשיל את החיפוש!`
+                    activeEdges: [],
+                    text: `<b>שלב 5 (סיום סאב-אופטימלי):</b> שולפים את צומת המטרה G בעלות מסלול כוללת של <b>13</b> במקום <b>12</b>! חוסר עקביות של h הכשיל את חיפוש הגרף.`
                 }
             ];
         } else {
+            // Tree Search (Can reopen nodes)
             this.traceSteps = [
                 {
                     step: 1,
                     expanded: 'S',
-                    frontier: `B (f=1), A (f=${fA})`,
-                    explored: `(אין רשימה סגורה בעץ)`,
+                    frontier: `B (f = 1), A (f = ${fA})`,
+                    explored: `(ללא Explored Set בחיפוש עץ)`,
                     activeNode: 'S',
                     activeEdges: ['S-A', 'S-B'],
-                    text: `<b>שלב 1 (חיפוש עץ):</b> מרחיבים את S. נוצרים B (f=1) ו-A (f=${fA}). בחיפוש עץ אין Explored Set, ולכן מותר לפתח צמתים זהים מספר פעמים.`
+                    text: `<b>שלב 1 (חיפוש עץ):</b> מרחיבים את S. נוצרים שני ענפים: B ו-A.`
                 },
                 {
                     step: 2,
                     expanded: 'B',
-                    frontier: `C_1 (f=8), A (f=${fA})`,
-                    explored: `(אין רשימה סגורה בעץ)`,
+                    frontier: `C (f = 8), A (f = ${fA})`,
+                    explored: `(ללא Explored Set)`,
                     activeNode: 'B',
                     activeEdges: ['B-C'],
-                    text: `<b>שלב 2:</b> שולפים את B (f=1). נוצר העותק הראשון של C (נסמנו C_1) עם g=3, f=8.`
+                    text: `<b>שלב 2:</b> מרחיבים את B, נוצר מופע ראשון של C בעץ (g=3).`
                 },
                 {
                     step: 3,
-                    expanded: 'C_1',
-                    frontier: `A (f=${fA}), G_1 (f=13)`,
-                    explored: `(אין רשימה סגורה בעץ)`,
-                    activeNode: 'C',
-                    activeEdges: ['C-G'],
-                    text: `<b>שלב 3:</b> מרחיבים את C_1 (f=8). נוצר עותק יעד G_1 בעלות g=13 (f=13). כעת בתור: A (f=${fA}) ו-G_1 (f=13). אם h(A) ≤ 12, A יישלף לפני G_1!`
+                    expanded: 'A',
+                    frontier: `C (f = 7 דרך A), C (f = 8 דרך B)`,
+                    explored: `(ללא Explored Set)`,
+                    activeNode: 'A',
+                    activeEdges: ['A-C'],
+                    text: `<b>שלב 3:</b> מרחיבים את A. נוצר מופע שני וזול יותר של C (g=2)! בעץ אין נעילה של C, ולכן שני המסלולים מתקיימים במקביל.`
                 },
                 {
                     step: 4,
-                    expanded: 'A',
-                    frontier: `C_2 (f = 2 + 5 = 7), G_1 (f=13)`,
-                    explored: `(אין רשימה סגורה בעץ)`,
-                    activeNode: 'A',
-                    activeEdges: ['A-C'],
-                    text: `<b>שלב 4 (חיפוש עץ מתקן את השגיאה!):</b> מרחיבים את A (f=${fA}). נוצר עותק חדש C_2 עם g=2, f=7! מכיוון שאין רשימה סגורה שחוסמת אותו, C_2 נכנס ל-Frontier ומייד מוביל את התור בראש עם f=7!`
+                    expanded: 'C (הטוב)',
+                    frontier: `G (f = 12), C (f = 8)`,
+                    explored: `(ללא Explored Set)`,
+                    activeNode: 'C',
+                    activeEdges: ['C-G'],
+                    text: `<b>שלב 4:</b> מרחיבים את מופע C הזול (g=2). מגיעים ליעד G בעלות אופטימלית 12.`
                 },
                 {
                     step: 5,
-                    expanded: 'C_2 / G_2',
+                    expanded: 'G',
                     frontier: `{ }`,
-                    explored: `(נמצא פתרון אופטימלי)`,
+                    explored: `(ללא Explored Set)`,
                     activeNode: 'G',
-                    activeEdges: ['S-A', 'A-C', 'C-G'],
-                    isFinal: true,
-                    text: `<b>שלב 5 (סיום בחיפוש עץ):</b> C_2 מתפתח ומייצר את G_2 בעלות g=12 (f=12). G_2 נשלף לפני G_1 ומחזיר את המסלול האופטימלי <b>S → A → C → G בעלות 12</b>! <br><span class="text-emerald-400 font-bold">מסקנה:</span> קבילות לבדה מספיקה לחיפוש עץ, אך לא לחיפוש גרף!`
+                    activeEdges: [],
+                    text: `<b>שלב 5 (אופטימלי בעץ!):</b> שולפים את היעד G בעלות <b>12</b>. היוריסטיקה קבילה תמיד מבטיחה אופטימליות בחיפוש עץ!`
                 }
             ];
         }
@@ -346,14 +338,17 @@ class Sim21ConsistencyLab {
     drawGraph() {
         if (!this.ctx || !this.canvas) return;
         const ctx = this.ctx;
-        ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        
+        // 1. Fill clean warm ivory canvas background
+        ctx.fillStyle = '#fffefb';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
         const current = this.traceSteps[this.currentStep] || this.traceSteps[0];
         const hA = this.nodes['A'].h;
         const isConsistent = (hA <= 1 + this.nodes['C'].h);
 
-        // 1. Draw grid background
-        ctx.strokeStyle = '#1e293b';
+        // 2. Draw delicate warm golden grid
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.12)';
         ctx.lineWidth = 1;
         for (let x = 0; x < this.canvas.width; x += 30) {
             ctx.beginPath();
@@ -368,7 +363,7 @@ class Sim21ConsistencyLab {
             ctx.stroke();
         }
 
-        // 2. Draw Edges
+        // 3. Draw Edges
         this.edges.forEach(edge => {
             const u = this.nodes[edge.from];
             const v = this.nodes[edge.to];
@@ -381,16 +376,16 @@ class Sim21ConsistencyLab {
             ctx.lineTo(v.x, v.y);
 
             if (isBlocked) {
-                ctx.strokeStyle = '#ef4444';
+                ctx.strokeStyle = '#dc2626';
                 ctx.lineWidth = 3.5;
                 ctx.setLineDash([6, 4]);
             } else if (isActive) {
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 3.5;
+                ctx.strokeStyle = '#ea580c';
+                ctx.lineWidth = 3.8;
                 ctx.setLineDash([]);
             } else {
-                ctx.strokeStyle = '#475569';
-                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#92400e';
+                ctx.lineWidth = 2.4;
                 ctx.setLineDash([]);
             }
             ctx.stroke();
@@ -399,13 +394,13 @@ class Sim21ConsistencyLab {
             // Draw Edge Cost Label
             const midX = (u.x + v.x) / 2;
             const midY = (u.y + v.y) / 2;
-            ctx.fillStyle = '#0f172a';
-            ctx.fillRect(midX - 12, midY - 10, 24, 20);
-            ctx.strokeStyle = isActive ? '#38bdf8' : '#334155';
-            ctx.lineWidth = 1;
-            ctx.strokeRect(midX - 12, midY - 10, 24, 20);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(midX - 14, midY - 11, 28, 22);
+            ctx.strokeStyle = isActive ? '#ea580c' : '#f59e0b';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(midX - 14, midY - 11, 28, 22);
 
-            ctx.fillStyle = isBlocked ? '#f87171' : (isActive ? '#38bdf8' : '#94a3b8');
+            ctx.fillStyle = isBlocked ? '#dc2626' : (isActive ? '#ea580c' : '#78350f');
             ctx.font = 'bold 11px monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -418,13 +413,13 @@ class Sim21ConsistencyLab {
             const arrowY = v.y - Math.sin(angle) * arrowDist;
             ctx.beginPath();
             ctx.moveTo(arrowX, arrowY);
-            ctx.lineTo(arrowX - 8 * Math.cos(angle - Math.PI / 6), arrowY - 8 * Math.sin(angle - Math.PI / 6));
-            ctx.lineTo(arrowX - 8 * Math.cos(angle + Math.PI / 6), arrowY - 8 * Math.sin(angle + Math.PI / 6));
-            ctx.fillStyle = isBlocked ? '#ef4444' : (isActive ? '#38bdf8' : '#64748b');
+            ctx.lineTo(arrowX - 9 * Math.cos(angle - Math.PI / 6), arrowY - 9 * Math.sin(angle - Math.PI / 6));
+            ctx.lineTo(arrowX - 9 * Math.cos(angle + Math.PI / 6), arrowY - 9 * Math.sin(angle + Math.PI / 6));
+            ctx.fillStyle = isBlocked ? '#dc2626' : (isActive ? '#ea580c' : '#92400e');
             ctx.fill();
         });
 
-        // 3. Draw Nodes
+        // 4. Draw Nodes
         Object.keys(this.nodes).forEach(id => {
             const node = this.nodes[id];
             const isCurrentActive = (current.activeNode === id);
@@ -434,41 +429,44 @@ class Sim21ConsistencyLab {
             if (isCurrentActive) {
                 ctx.beginPath();
                 ctx.arc(node.x, node.y, radius + 8, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+                ctx.fillStyle = 'rgba(234, 88, 12, 0.22)';
                 ctx.fill();
             }
 
             ctx.beginPath();
             ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
             if (node.isGoal) {
-                ctx.fillStyle = isCurrentActive ? '#059669' : '#064e3b';
-                ctx.strokeStyle = '#10b981';
+                ctx.fillStyle = isCurrentActive ? '#fef3c7' : '#fffbeb';
+                ctx.strokeStyle = '#d97706';
             } else if (node.isStart) {
-                ctx.fillStyle = isCurrentActive ? '#2563eb' : '#1e3a8a';
-                ctx.strokeStyle = '#60a5fa';
+                ctx.fillStyle = isCurrentActive ? '#d1fae5' : '#ecfdf5';
+                ctx.strokeStyle = '#059669';
             } else if (isExplored) {
-                ctx.fillStyle = '#1e293b';
-                ctx.strokeStyle = '#64748b';
+                ctx.fillStyle = '#f5f5f4';
+                ctx.strokeStyle = '#a8a29e';
+            } else if (isCurrentActive) {
+                ctx.fillStyle = '#fed7aa';
+                ctx.strokeStyle = '#ea580c';
             } else {
-                ctx.fillStyle = '#0f172a';
-                ctx.strokeStyle = '#38bdf8';
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#f59e0b';
             }
             ctx.lineWidth = 2.5;
             ctx.fill();
             ctx.stroke();
 
-            ctx.fillStyle = '#ffffff';
-            ctx.font = 'bold 13px sans-serif';
+            ctx.fillStyle = '#1c1917';
+            ctx.font = 'bold 14px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(id, node.x, node.y - 4);
 
-            ctx.fillStyle = '#f59e0b';
-            ctx.font = 'bold 10px monospace';
+            ctx.fillStyle = '#7c2d12';
+            ctx.font = 'bold 11px monospace';
             ctx.fillText(`h=${node.h}`, node.x, node.y + 11);
 
             if (isExplored && id !== 'S' && id !== 'G') {
-                ctx.fillStyle = '#10b981';
+                ctx.fillStyle = '#059669';
                 ctx.font = 'bold 9px sans-serif';
                 ctx.fillText('✓ Closed', node.x, node.y + radius + 14);
             }
@@ -477,10 +475,10 @@ class Sim21ConsistencyLab {
         const badge = document.getElementById('sim-2-1-consistency-badge');
         if (badge) {
             if (isConsistent) {
-                badge.className = 'absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
+                badge.className = 'absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border bg-emerald-50 text-emerald-800 border-emerald-300 shadow-xs';
                 badge.textContent = '✓ היוריסטיקה עקבית (Consistent)';
             } else {
-                badge.className = 'absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse';
+                badge.className = 'absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold border bg-rose-50 text-rose-800 border-rose-300 shadow-xs animate-pulse';
                 badge.textContent = '⚠️ אינה עקבית (הפרת אי-שוויון המשולש)';
             }
         }
@@ -498,10 +496,10 @@ class Sim21ConsistencyLab {
         const triangleDesc = document.getElementById('sim-2-1-triangle-desc');
         if (triangleMath && triangleDesc) {
             if (isConsistent) {
-                triangleMath.innerHTML = `<span class="text-emerald-400 font-bold">h(A)=${hA} ≤ c(A,C)+h(C)=${cAC}+${hC}=${sum} ✓ התנאי מתקיים</span>`;
+                triangleMath.innerHTML = `<span class="text-emerald-800 font-bold">h(A)=${hA} ≤ c(A,C)+h(C)=${cAC}+${hC}=${sum} ✓ התנאי מתקיים</span>`;
                 triangleDesc.textContent = 'הערכת המרחק אינה קופצת מעל עלות הקשת. סדר פיתוח הצמתים מובטח להיות מונוטוני עולה!';
             } else {
-                triangleMath.innerHTML = `<span class="text-rose-400 font-bold">h(A)=${hA} > c(A,C)+h(C)=${cAC}+${hC}=${sum} ✗ הפרה!</span>`;
+                triangleMath.innerHTML = `<span class="text-rose-800 font-bold">h(A)=${hA} > c(A,C)+h(C)=${cAC}+${hC}=${sum} ✗ הפרה!</span>`;
                 triangleDesc.textContent = `הפרש היוריסטיקות של ${hA - hC} גדול מעלות המעבר (${cAC})! הדבר גורם לערכי f לצנוח לאורך הקשת (11 ל-7) ושובר מונוטוניות.`;
             }
         }
@@ -593,7 +591,7 @@ window.initChap2Sim1 = function () {
     }
 };
 
-// CRITICAL: Execute initialization
+// Execute initialization
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', window.initChap2Sim1);
 } else {

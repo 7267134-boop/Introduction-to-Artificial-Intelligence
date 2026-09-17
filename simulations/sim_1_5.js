@@ -1,4 +1,4 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 1: יסודות הבינה המלאכותית
  * סימולציה 1.5: מעבדת A*, היוריסטיקות קבילות וקווי שיווי עלות (Iso-Cost Contours)
@@ -67,13 +67,13 @@ class Sim15AStarLab {
 
     renderHTML() {
         return `
-            <div class="sim-wrapper bg-slate-900/95 text-slate-100 rounded-3xl p-5 md:p-7 border border-slate-800/90 shadow-xl overflow-hidden" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-5 md:p-7 border-2 border-stone-700/80 shadow-2xl overflow-hidden" dir="rtl">
                 <!-- Header Toolbar & Controls -->
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-slate-800/80">
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-5 border-b border-amber-200/80">
                     <div>
                         <div class="flex items-center gap-2 mb-1">
                             <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                            <h4 class="text-lg md:text-xl font-black text-white">סימולטור 1.5: מעבדת אלגוריתם A*, היוריסטיקות וקווי שיווי עלות</h4>
+                            <h4 class="text-lg md:text-xl font-black text-stone-900">סימולטור 1.5: מעבדת אלגוריתם A*, היוריסטיקות וקווי שיווי עלות</h4>
                             <span class="text-[10px] bg-emerald-950/80 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-800/60 font-medium">A* & Heuristic Contours</span>
                         </div>
                         <p class="text-xs text-slate-400">ראו כיצד אלגוריתם A* מנתב סביב מכשולים בדיוק מרבי, ומדוע היוריסטיקה עם הערכת יתר שוברת את האופטימליות לחלוטין!</p>
@@ -112,7 +112,7 @@ class Sim15AStarLab {
                             <div class="mt-4 pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
                                 <div>
                                     <label class="text-slate-400 block mb-1 font-bold">אלגוריתם חיפוש:</label>
-                                    <select id="sim15-select-algo" class="w-full bg-slate-900/90 border border-slate-750 rounded-lg p-2 text-slate-200 text-xs font-medium outline-none">
+                                    <select id="sim15-select-algo" class="w-full bg-white border border-amber-200/90 rounded-lg p-2 text-stone-800 text-xs font-bold outline-none">
                                         <option value="astar">חיפוש A* (f = g + h) ⭐</option>
                                         <option value="greedy">חיפוש חמדן Greedy Best-First (f = h)</option>
                                         <option value="ucs">חיפוש עלות אחידה UCS (h = 0 ⟹ f = g)</option>
@@ -120,7 +120,7 @@ class Sim15AStarLab {
                                 </div>
                                 <div>
                                     <label class="text-slate-400 block mb-1 font-bold">סוג היוריסטיקה (h):</label>
-                                    <select id="sim15-select-heuristic" class="w-full bg-slate-900/90 border border-slate-750 rounded-lg p-2 text-slate-200 text-xs font-medium outline-none">
+                                    <select id="sim15-select-heuristic" class="w-full bg-white border border-amber-200/90 rounded-lg p-2 text-stone-800 text-xs font-bold outline-none">
                                         <option value="euclidean">מרחק אוקלידי (קו אווירי SLD - קבילה)</option>
                                         <option value="manhattan">מרחק מנהטן (Manhattan - קבילה)</option>
                                         <option value="overestimate">הערכת יתר פסולה (h * 2.5 - לא קבילה!)</option>
@@ -144,15 +144,15 @@ class Sim15AStarLab {
                             </h5>
                             
                             <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
-                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
                                     <span class="text-slate-400 block text-[10px]">עלות עבר g(n)</span>
                                     <b id="sim15-val-g" class="text-sky-300 text-sm">-</b>
                                 </div>
-                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
                                     <span class="text-slate-400 block text-[10px]">היוריסטיקה h(n)</span>
                                     <b id="sim15-val-h" class="text-purple-300 text-sm">-</b>
                                 </div>
-                                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                                <div class="bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80 shadow-xs text-stone-800">
                                     <span class="text-slate-400 block text-[10px]">עלות משוקללת f(n)</span>
                                     <b id="sim15-val-f" class="text-emerald-300 text-sm">-</b>
                                 </div>
@@ -450,7 +450,7 @@ class Sim15AStarLab {
         clearInterval(this.animationTimer);
         const btn = document.getElementById('sim15-btn-autorun');
         if (btn) {
-            btn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition-all flex items-center gap-1.5';
+            btn.className = 'px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5';
             btn.innerHTML = '<span>▶ הרצה רציפה (Auto Run)</span>';
         }
     }
@@ -523,7 +523,7 @@ class Sim15AStarLab {
         const cellH = h / this.gridHeight;
 
         // Fill background with soft dark navy
-        ctx.fillStyle = '#0f172a';
+        ctx.fillStyle = '#fffefb';
         ctx.fillRect(0, 0, w, h);
 
         // Draw cells
@@ -535,21 +535,21 @@ class Sim15AStarLab {
 
                 // Cell states with soft eye-friendly pastel tones
                 if (this.obstacles.has(key)) {
-                    ctx.fillStyle = '#334155'; // Soft slate wall
+                    ctx.fillStyle = '#78716c'; // Stone wall
                     ctx.fillRect(px + 1.5, py + 1.5, cellW - 3, cellH - 3);
                 } else if (this.foundPath.some(p => p.x === x && p.y === y)) {
-                    ctx.fillStyle = 'rgba(52, 211, 153, 0.25)'; // Soft mint path
+                    ctx.fillStyle = 'rgba(234, 88, 12, 0.35)'; // Amber path
                     ctx.fillRect(px + 1, py + 1, cellW - 2, cellH - 2);
                 } else if (this.closedSet.has(key)) {
-                    ctx.fillStyle = 'rgba(99, 102, 241, 0.20)'; // Soft indigo closed
+                    ctx.fillStyle = 'rgba(217, 119, 6, 0.15)'; // Soft amber closed
                     ctx.fillRect(px + 1, py + 1, cellW - 2, cellH - 2);
                 } else if (this.openSet.some(p => p.key === key)) {
-                    ctx.fillStyle = 'rgba(245, 158, 11, 0.22)'; // Soft warm amber open
+                    ctx.fillStyle = 'rgba(251, 191, 36, 0.35)'; // Golden open
                     ctx.fillRect(px + 1, py + 1, cellW - 2, cellH - 2);
                 }
 
                 // Delicate soft grid borders
-                ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+                ctx.strokeStyle = 'rgba(217, 119, 6, 0.12)';
                 ctx.lineWidth = 1;
                 ctx.strokeRect(px, py, cellW, cellH);
             }

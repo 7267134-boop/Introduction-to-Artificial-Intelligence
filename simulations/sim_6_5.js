@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 6: לוגיקה וסוכנים לוגיים
  * סימולציה 6.5: מעבדת ההאחדה (MGU) ועץ הרזולוציה ב-FOL (FOL Unification & Resolution Prover)
  * ---------------------------------------------------------------------------------------
@@ -112,25 +112,25 @@ window.initSim6_5 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">🧩</span>
-                            <h3 class="text-xl font-black text-white">מעבדת ההאחדה (MGU) ועץ הרזולוציה ב-FOL</h3>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת ההאחדה (MGU) ועץ הרזולוציה ב-FOL</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-violet-500/20 text-violet-400 border border-violet-500/30">פרק 6.5</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             אלגוריתם ההאחדה Unify, מבחן ה-Occurs Check, והוכחת הרזולוציה המפורסמת של "Criminal(West)".
                         </p>
                     </div>
                     <!-- Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim65-tab-mgu" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'mgu' ? 'bg-violet-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim65-tab-mgu" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'mgu' ? 'bg-violet-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🔍 מפצח ההאחדה (MGU Solver)
                         </button>
-                        <button id="sim65-tab-tree" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'west_tree' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim65-tab-tree" class="px-3.5 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'west_tree' ? 'bg-emerald-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🌲 עץ רזולוציה: Criminal(West)
                         </button>
                     </div>
@@ -140,12 +140,12 @@ window.initSim6_5 = function (containerId) {
                 <div id="sim65-content"></div>
 
                 <!-- Live Tutor Explanation Footer -->
-                <div class="p-4 rounded-2xl bg-slate-800/80 border border-slate-700/70 space-y-2">
-                    <div class="flex items-center gap-2 text-xs font-bold text-amber-400">
+                <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-300/80 text-stone-800 space-y-2 shadow-sm">
+                    <div class="flex items-center gap-2 text-xs font-bold text-amber-950 font-bold">
                         <span>💡</span>
                         <span>תובנה פדגוגית בזמן אמת:</span>
                     </div>
-                    <p id="sim65-tutor-text" class="text-xs md:text-sm text-slate-300 leading-relaxed"></p>
+                    <p id="sim65-tutor-text" class="text-xs md:text-sm text-stone-700 leading-relaxed"></p>
                 </div>
             </div>
         `;
@@ -181,41 +181,41 @@ window.initSim6_5 = function (containerId) {
                     <h4 class="text-xs font-black text-violet-300 uppercase tracking-wider">בחר זוג ביטויים להאחדה:</h4>
                     <div class="space-y-2">
                         ${UNIFY_PAIRS.map((item, idx) => `
-                            <button class="mgu-pair-btn w-full p-2.5 rounded-xl border text-right transition-all font-mono text-xs ${idx === currentPairIdx ? 'bg-violet-950/80 border-violet-500 text-violet-200 ring-1 ring-violet-400' : 'bg-slate-800/70 border-slate-700 text-slate-400 hover:text-white'}" data-idx="${idx}">
-                                <div class="text-[10px] text-slate-400 font-sans">זוג ${idx+1}:</div>
+                            <button class="mgu-pair-btn w-full p-2.5 rounded-xl border text-right transition-all font-mono text-xs ${idx === currentPairIdx ? 'bg-violet-950/80 border-violet-500 text-violet-200 ring-1 ring-violet-400' : 'bg-slate-800/70 border-amber-200/80 text-stone-600 hover:text-stone-900 font-bold'}" data-idx="${idx}">
+                                <div class="text-[10px] text-stone-600 font-sans">זוג ${idx+1}:</div>
                                 <div class="font-bold text-white">${item.p1}</div>
-                                <div class="text-slate-300">${item.p2}</div>
+                                <div class="text-stone-700">${item.p2}</div>
                             </button>
                         `).join('')}
                     </div>
                 </div>
 
                 <!-- Right Panel: Visual Lock & Key Matching (8 cols) -->
-                <div class="lg:col-span-8 bg-slate-950/60 p-6 rounded-3xl border border-slate-800 space-y-5">
-                    <div class="flex items-center justify-between text-xs text-slate-400">
+                <div class="lg:col-span-8 bg-white/90 p-6 rounded-3xl border border-amber-200/80 space-y-5">
+                    <div class="flex items-center justify-between text-xs text-stone-600">
                         <span>התאמת תבניות (Pattern Matching):</span>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${pair.success ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border border-rose-500/30'}">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${pair.success ? 'bg-emerald-500/20 text-emerald-950 font-bold border border-emerald-500/30' : 'bg-rose-500/20 text-rose-950 font-bold border border-rose-500/30'}">
                             ${pair.success ? 'ניתן להאחדה (Unifiable) ✓' : 'קריסת האחדה (FAIL) ✕'}
                         </span>
                     </div>
 
                     <!-- Lock & Key Visual Containers -->
                     <div class="space-y-3 font-mono">
-                        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-between">
+                        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex items-center justify-between">
                             <span class="text-slate-500 text-xs">ביטוי 1 (α):</span>
-                            <span class="text-lg font-bold text-cyan-400">${pair.p1}</span>
+                            <span class="text-lg font-bold text-sky-950 font-bold">${pair.p1}</span>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-900 border border-slate-700 flex items-center justify-between">
+                        <div class="p-4 rounded-2xl bg-amber-50/90 border border-amber-200/80 flex items-center justify-between">
                             <span class="text-slate-500 text-xs">ביטוי 2 (β):</span>
-                            <span class="text-lg font-bold text-amber-400">${pair.p2}</span>
+                            <span class="text-lg font-bold text-amber-950 font-bold">${pair.p2}</span>
                         </div>
                     </div>
 
                     <!-- Result Box -->
-                    <div class="p-4 rounded-2xl ${pair.success ? 'bg-emerald-950/50 border border-emerald-500/60 text-emerald-300' : 'bg-rose-950/50 border border-rose-500/60 text-rose-300'} space-y-2">
+                    <div class="p-4 rounded-2xl ${pair.success ? 'bg-emerald-950/50 border border-emerald-500/60 text-emerald-950 font-bold' : 'bg-rose-950/50 border border-rose-500/60 text-rose-950 font-bold'} space-y-2">
                         <div class="flex items-center justify-between font-bold text-sm">
                             <span>תוצאת ההאחדה (MGU θ):</span>
-                            <span class="font-mono text-base bg-slate-950 px-3 py-1 rounded-xl border border-slate-800">${pair.mgu}</span>
+                            <span class="font-mono text-base bg-amber-100/90 px-3 py-1 rounded-xl border border-amber-200/80">${pair.mgu}</span>
                         </div>
                         <p class="text-xs opacity-90 leading-relaxed font-sans">
                             ${pair.desc}
@@ -223,12 +223,12 @@ window.initSim6_5 = function (containerId) {
                     </div>
 
                     <!-- Occurs Check Callout -->
-                    <div class="p-3.5 bg-slate-900/90 rounded-2xl border border-slate-800 text-xs text-slate-300 space-y-1">
-                        <div class="font-bold text-amber-400 flex items-center gap-1.5">
+                    <div class="p-3.5 bg-amber-50/80 rounded-2xl border border-amber-200/80 text-xs text-stone-700 space-y-1">
+                        <div class="font-bold text-amber-950 font-bold flex items-center gap-1.5">
                             <span>⚠️</span>
                             <span>מבחן ה-Occurs Check:</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                        <p class="text-[11px] text-stone-600 leading-relaxed">
                             אלגוריתם האחדה תקני חייב לוודא שמשתנה אינו מוחלף במונח המכיל את עצמו (כגון \\(x / f(x)\\)). השמטת בדיקה זו (כפי שנעשה בשפות מסוימות מטעמי ביצועים) עלולה להוביל ללולאות אינסופיות!
                         </p>
                     </div>
@@ -277,20 +277,20 @@ window.initSim6_5 = function (containerId) {
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                 <!-- Left Panel: Steps & Controls (5 cols) -->
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-slate-800/90 p-4 rounded-2xl border border-slate-700 space-y-3">
+                    <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs space-y-3">
                         <div class="flex items-center justify-between">
-                            <h4 class="text-xs font-black text-emerald-300 uppercase tracking-wider">עץ הרזולוציה של Criminal(West)</h4>
-                            <span class="text-xs text-slate-400">שלב ${westStep + 1} / 5</span>
+                            <h4 class="text-xs font-black text-emerald-950 font-bold uppercase tracking-wider">עץ הרזולוציה של Criminal(West)</h4>
+                            <span class="text-xs text-stone-600">שלב ${westStep + 1} / 5</span>
                         </div>
                         <div class="flex gap-2">
                             <button id="sim65-west-next" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow transition-all" ${westStep >= 4 ? 'disabled' : ''}>
                                 צעד רזולוציה הבא ➔
                             </button>
-                            <button id="sim65-west-reset" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-all">
+                            <button id="sim65-west-reset" class="py-2 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold text-xs font-bold border border-amber-200/80 transition-all">
                                 איפוס
                             </button>
                         </div>
-                        <p class="text-[11px] text-slate-400">
+                        <p class="text-[11px] text-stone-600">
                             הוכחה על דרך השלילה: אנו מוסיפים את \\(\\neg\\text{Criminal}(\\text{West})\\) ומבצעים איחוד צעד אחר צעד עד לגזירת הפסוקית הריקה \\(\\square\\).
                         </p>
                     </div>
@@ -298,31 +298,31 @@ window.initSim6_5 = function (containerId) {
                     <!-- Steps Timeline -->
                     <div class="space-y-2">
                         ${WEST_STEPS.map((st, idx) => `
-                            <div class="p-3 rounded-2xl border transition-all ${idx === westStep ? 'bg-emerald-950/70 border-emerald-500 ring-1 ring-emerald-400 text-emerald-200' : (idx < westStep ? 'bg-slate-900/60 border-slate-800 text-slate-400' : 'bg-slate-900/40 border-slate-800 text-slate-600 opacity-50')}">
+                            <div class="p-3 rounded-2xl border transition-all ${idx === westStep ? 'bg-emerald-950/70 border-emerald-500 ring-1 ring-emerald-400 text-emerald-200' : (idx < westStep ? 'bg-amber-50/70 border-amber-200/80 text-stone-600' : 'bg-amber-50/80 border-amber-200/80 text-slate-600 opacity-50')}">
                                 <div class="flex items-center justify-between text-xs font-bold">
                                     <span>שלב ${st.step}: ${st.title}</span>
-                                    <span class="text-[10px] px-1.5 py-0.5 rounded ${idx <= westStep ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-800 text-slate-600'}">
+                                    <span class="text-[10px] px-1.5 py-0.5 rounded ${idx <= westStep ? 'bg-emerald-500/20 text-emerald-950 font-bold' : 'bg-slate-800 text-slate-600'}">
                                         ${idx <= westStep ? 'בוצע ✓' : 'ממתין'}
                                     </span>
                                 </div>
-                                <div class="font-mono text-[11px] text-slate-300 mt-1">${st.resolvent}</div>
+                                <div class="font-mono text-[11px] text-stone-700 mt-1">${st.resolvent}</div>
                             </div>
                         `).join('')}
                     </div>
                 </div>
 
                 <!-- Right Panel: Tree Visualizer & Strategies (7 cols) -->
-                <div class="lg:col-span-7 bg-slate-950/60 p-6 rounded-3xl border border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between text-xs text-slate-400">
+                <div class="lg:col-span-7 bg-white/90 p-6 rounded-3xl border border-amber-200/80 space-y-4">
+                    <div class="flex items-center justify-between text-xs text-stone-600">
                         <span>עץ ההוכחה הגרפי (Proof Tree):</span>
-                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-slate-900 text-emerald-400 border border-slate-700 font-bold">Set of Support Active</span>
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-amber-50/90 text-emerald-950 font-bold border border-amber-200/80 font-bold">Set of Support Active</span>
                     </div>
 
                     <!-- Interactive Tree Node Box -->
-                    <div class="p-5 rounded-3xl bg-slate-900/90 border border-slate-800 space-y-4 font-mono text-xs">
+                    <div class="p-5 rounded-3xl bg-amber-50/80 border border-amber-200/80 space-y-4 font-mono text-xs">
                         <div>
                             <div class="text-[10px] text-slate-500 font-sans uppercase font-black">פסוקית נכנסת:</div>
-                            <div class="p-2 rounded-xl bg-slate-950 text-cyan-400 border border-slate-800 mt-1 font-bold">
+                            <div class="p-2 rounded-xl bg-amber-100/90 text-sky-950 font-bold border border-amber-200/80 mt-1 font-bold">
                                 ${WEST_STEPS[westStep].clause}
                             </div>
                         </div>
@@ -334,26 +334,26 @@ window.initSim6_5 = function (containerId) {
 
                         <div>
                             <div class="text-[10px] text-slate-500 font-sans uppercase font-black">הצבת האחדה (MGU):</div>
-                            <div class="p-2 rounded-xl bg-slate-950 text-amber-300 border border-slate-800 mt-1 font-bold">
+                            <div class="p-2 rounded-xl bg-amber-100/90 text-amber-950 font-bold border border-amber-200/80 mt-1 font-bold">
                                 θ = ${WEST_STEPS[westStep].theta}
                             </div>
                         </div>
 
                         <div>
                             <div class="text-[10px] text-slate-500 font-sans uppercase font-black">פסוקית נגזרת (Resolvent):</div>
-                            <div class="p-3 rounded-2xl ${westStep === 4 ? 'bg-emerald-950 text-emerald-300 ring-2 ring-emerald-400 text-center text-sm font-black' : 'bg-slate-950 text-emerald-400 border border-slate-800'} mt-1 font-bold">
+                            <div class="p-3 rounded-2xl ${westStep === 4 ? 'bg-emerald-950 text-emerald-950 font-bold ring-2 ring-emerald-400 text-center text-sm font-black' : 'bg-amber-100/90 text-emerald-950 font-bold border border-amber-200/80'} mt-1 font-bold">
                                 ${WEST_STEPS[westStep].resolvent}
                             </div>
                         </div>
                     </div>
 
                     <!-- Strategy Callout -->
-                    <div class="p-3.5 bg-slate-900/80 rounded-2xl border border-slate-800 text-xs text-slate-300 space-y-1">
-                        <div class="font-bold text-cyan-400 flex items-center gap-1.5">
+                    <div class="p-3.5 bg-amber-50/80 rounded-2xl border border-amber-200/80 text-xs text-stone-700 space-y-1">
+                        <div class="font-bold text-sky-950 font-bold flex items-center gap-1.5">
                             <span>🎯</span>
                             <span>אסטרטגיית "קבוצת התמיכה" (Set of Support):</span>
                         </div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                        <p class="text-[11px] text-stone-600 leading-relaxed">
                             מנוע ההוכחה מחייב שכל צעד רזולוציה ישלב את שלילת השאילתה או פסוקית שניגזרה ממנה. הדבר מונע מן המערכת לבצע רזולוציות אקראיות בין חוקי אקסיומה של העולם וממקד את החיפוש ישירות במטרה.
                         </p>
                     </div>

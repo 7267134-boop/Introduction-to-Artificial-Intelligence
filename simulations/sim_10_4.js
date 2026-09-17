@@ -1,4 +1,4 @@
-/**
+﻿/**
  * sim_10_4.js
  * זירת המעבדה המפוצלת (The Case-Study Arena)
  * פרק 10 - תהליכי החלטה מרקוביים (MDP) | מבוא לבינה מלאכותית 20551
@@ -28,28 +28,28 @@ class CaseStudyArena {
 
     initDOM() {
         this.container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6" dir="rtl">
                 <!-- Header / Sub-Nav Tabs -->
-                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/30 text-lg">🧪</span>
                         <div>
-                            <h4 class="text-base font-black text-white">זירת מקרי הבוחן: מעבדת תרגילי מפתח</h4>
-                            <p class="text-xs text-slate-400">ניתוח אינטראקטיבי של 4 בעיות הדגל הפורמליות</p>
+                            <h4 class="text-base font-black text-stone-900">זירת מקרי הבוחן: מעבדת תרגילי מפתח</h4>
+                            <p class="text-xs text-stone-600">ניתוח אינטראקטיבי של 4 בעיות הדגל הפורמליות</p>
                         </div>
                     </div>
                     <!-- Tab Pills -->
-                    <div class="flex flex-wrap gap-1 bg-slate-950 p-1 rounded-2xl border border-slate-800">
-                        <button id="sim10-4-tab-101" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-white transition-all cursor-pointer">
+                    <div class="flex flex-wrap gap-1 bg-white/90 p-1 rounded-2xl border border-amber-200/80">
+                        <button id="sim10-4-tab-101" class="py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-stone-900 transition-all cursor-pointer">
                             עולם ה-101
                         </button>
-                        <button id="sim10-4-tab-pacman" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">
+                        <button id="sim10-4-tab-pacman" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
                             פקמן קרח
                         </button>
-                        <button id="sim10-4-tab-4state" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">
+                        <button id="sim10-4-tab-4state" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
                             4 המצבים
                         </button>
-                        <button id="sim10-4-tab-bits" class="py-1.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer">
+                        <button id="sim10-4-tab-bits" class="py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer">
                             סוכן הביטים
                         </button>
                     </div>
@@ -58,11 +58,11 @@ class CaseStudyArena {
                 <!-- Main Viewport Canvas & Context Panel -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                     <!-- Left: Interactive Canvas Viewport (8 cols) -->
-                    <div class="lg:col-span-8 flex flex-col items-center justify-center bg-slate-950 p-4 rounded-2xl border border-slate-800/80 relative overflow-hidden min-h-[360px]">
+                    <div class="lg:col-span-8 flex flex-col items-center justify-center bg-white/90 p-4 rounded-2xl border border-amber-200/80 relative overflow-hidden min-h-[360px]">
                         <canvas id="sim10-4-canvas" width="460" height="340" class="max-w-full block"></canvas>
                         
                         <!-- Floating Live Insight -->
-                        <div id="sim10-4-insight" class="absolute bottom-3 left-4 right-4 bg-slate-900/90 backdrop-blur-md border border-slate-700/60 p-2.5 rounded-xl text-center text-xs text-slate-300 shadow-lg">
+                        <div id="sim10-4-insight" class="absolute bottom-3 left-4 right-4 bg-white/90 backdrop-blur-md border border-amber-200/80 p-2.5 rounded-xl text-center text-xs text-stone-700 shadow-lg">
                             גרר את סליידר מקדם ההיוון gamma וחפש את נקודת השוויון 0.9844!
                         </div>
                     </div>
@@ -99,7 +99,7 @@ class CaseStudyArena {
         tabs.forEach(t => {
             const btn = document.getElementById(`sim10-4-tab-${t}`);
             if (btn) {
-                btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition-all cursor-pointer';
+                btn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition-all cursor-pointer';
             }
         });
 
@@ -110,7 +110,7 @@ class CaseStudyArena {
 
         const activeBtn = document.getElementById(activeBtnId);
         if (activeBtn) {
-            activeBtn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-white transition-all cursor-pointer';
+            activeBtn.className = 'py-1.5 px-3 rounded-xl text-xs font-bold bg-blue-600 text-stone-900 transition-all cursor-pointer';
         }
 
         this.renderControls();
@@ -124,20 +124,20 @@ class CaseStudyArena {
 
         if (this.currentTab === 'world101') {
             ctrl.innerHTML = `
-                <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-3">
-                    <div class="font-bold text-slate-200 flex justify-between">
+                <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                    <div class="font-bold text-stone-800 flex justify-between">
                         <span>מקדם היוון ($\\gamma$):</span>
                         <span id="sim10-4-g101-label" class="font-mono text-blue-400 font-bold">${this.gamma101.toFixed(4)}</span>
                     </div>
                     <input type="range" id="sim10-4-g101-slider" min="0.90" max="0.999" step="0.001" value="${this.gamma101}"
-                        class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500">
-                    <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                        class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                    <div class="flex justify-between text-[10px] text-stone-600 font-mono">
                         <span>0.90 (הווה שולט)</span>
                         <span>0.9844 (שוויון)</span>
                         <span>0.999 (עתיד שולט)</span>
                     </div>
 
-                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60 space-y-1 font-mono text-[11px]">
+                    <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-1 font-mono text-[11px]">
                         <div class="text-blue-300">U(UP) = 50γ - γ²(1-γ¹⁰⁰)/(1-γ)</div>
                         <div class="text-emerald-300">U(DOWN) = -50γ + γ²(1-γ¹⁰⁰)/(1-γ)</div>
                     </div>
@@ -166,20 +166,20 @@ class CaseStudyArena {
 
         } else if (this.currentTab === 'pacman') {
             ctrl.innerHTML = `
-                <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-3">
-                    <div class="font-bold text-slate-200 flex justify-between">
+                <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                    <div class="font-bold text-stone-800 flex justify-between">
                         <span>הסתברות החלקה לאלכסונים:</span>
                         <span id="sim10-4-slip-label" class="font-mono text-amber-400 font-bold">${Math.round(this.pacmanSlip * 100)}%</span>
                     </div>
                     <input type="range" id="sim10-4-slip-slider" min="0.0" max="0.25" step="0.01" value="${this.pacmanSlip}"
-                        class="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-amber-500">
-                    <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                        class="w-full h-2 bg-stone-300 rounded-lg appearance-none cursor-pointer accent-amber-500">
+                    <div class="flex justify-between text-[10px] text-stone-600 font-mono">
                         <span>0% (דטרמיניסטי)</span>
                         <span>10% (שיעור)</span>
                         <span>25% (סערה)</span>
                     </div>
 
-                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60 text-[11px] space-y-1">
+                    <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-[11px] space-y-1">
                         <div><strong>מטרות:</strong> (+25, +100, +80)</div>
                         <div><strong>בורות מסוכנים:</strong> (-100, -80)</div>
                         <div class="text-amber-300 font-mono">דיסקאונט קבוע: γ = 0.5</div>
@@ -203,15 +203,15 @@ class CaseStudyArena {
 
         } else if (this.currentTab === 'fourstates') {
             ctrl.innerHTML = `
-                <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-3">
-                    <div class="font-bold text-slate-200">איטרציות Value Iteration:</div>
+                <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                    <div class="font-bold text-stone-800">איטרציות Value Iteration:</div>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <button id="sim10-4-btn-4s-1" class="py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-white cursor-pointer">איטרציה 1</button>
-                        <button id="sim10-4-btn-4s-2" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 cursor-pointer">איטרציה 2</button>
-                        <button id="sim10-4-btn-4s-inf" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 cursor-pointer">גבול U*</button>
+                        <button id="sim10-4-btn-4s-1" class="py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer">איטרציה 1</button>
+                        <button id="sim10-4-btn-4s-2" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer">איטרציה 2</button>
+                        <button id="sim10-4-btn-4s-inf" class="py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer">גבול U*</button>
                     </div>
 
-                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60 font-mono text-[11px] space-y-1">
+                    <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 font-mono text-[11px] space-y-1">
                         <div>R(S0)=1, R(S1)=2, R(S2)=3, R(S3)=10</div>
                         <div class="text-emerald-400">U*(S3) = 10 / (1-0.9) = 100.0</div>
                         <div class="text-blue-400">U*(S1) = 47 / 0.55 ≈ 85.45</div>
@@ -232,16 +232,16 @@ class CaseStudyArena {
 
         } else if (this.currentTab === 'bitflipper') {
             ctrl.innerHTML = `
-                <div class="bg-slate-800/60 p-4 rounded-2xl border border-slate-700/60 space-y-3">
-                    <div class="font-bold text-slate-200">בחירת מצב ביטים נוכחי:</div>
+                <div class="bg-white/90 shadow-xs p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                    <div class="font-bold text-stone-800">בחירת מצב ביטים נוכחי:</div>
                     <div class="grid grid-cols-4 gap-1">
-                        <button id="sim10-4-b00" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-200">00</button>
-                        <button id="sim10-4-b01" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-200">01</button>
-                        <button id="sim10-4-b10" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-200">10</button>
-                        <button id="sim10-4-b11" class="py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-white">11</button>
+                        <button id="sim10-4-b00" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">00</button>
+                        <button id="sim10-4-b01" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">01</button>
+                        <button id="sim10-4-b10" class="py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800">10</button>
+                        <button id="sim10-4-b11" class="py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-stone-900">11</button>
                     </div>
 
-                    <div class="p-2.5 rounded-xl bg-slate-900 border border-slate-700/60 font-mono text-[11px] space-y-1">
+                    <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 font-mono text-[11px] space-y-1">
                         <div>פעולות: Flip (הסתברותי 0.9) | Swap (דטרמיניסטי)</div>
                         <div class="text-amber-400">במצב 11: פעולת Swap משאירה ב-11 ב-100%</div>
                         <div class="text-emerald-400">U*(11) = 2 + 0.8·U*(11) => U*(11)=10.0</div>
@@ -261,8 +261,8 @@ class CaseStudyArena {
                     ['00', '01', '10', '11'].forEach(other => {
                         const btn = document.getElementById(`sim10-4-b${other}`);
                         if (btn) btn.className = (other === b)
-                            ? 'py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-white'
-                            : 'py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-slate-200';
+                            ? 'py-2 rounded-xl font-mono font-bold text-xs bg-blue-600 text-stone-900'
+                            : 'py-2 rounded-xl font-mono font-bold text-xs bg-slate-700 text-stone-800';
                     });
                     this.render();
                 });
@@ -275,9 +275,9 @@ class CaseStudyArena {
         const b2 = document.getElementById('sim10-4-btn-4s-2');
         const binf = document.getElementById('sim10-4-btn-4s-inf');
 
-        if (b1) b1.className = (this.fourStateStep === 1) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-white cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 cursor-pointer';
-        if (b2) b2.className = (this.fourStateStep === 2) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-white cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 cursor-pointer';
-        if (binf) binf.className = (this.fourStateStep === 99) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-white cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-slate-300 cursor-pointer';
+        if (b1) b1.className = (this.fourStateStep === 1) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
+        if (b2) b2.className = (this.fourStateStep === 2) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
+        if (binf) binf.className = (this.fourStateStep === 99) ? 'py-2 px-1 rounded-xl font-bold text-xs bg-blue-600 text-stone-900 cursor-pointer' : 'py-2 px-1 rounded-xl font-bold text-xs bg-slate-700 text-stone-700 cursor-pointer';
     }
 
     updateInsight(text) {
@@ -301,7 +301,7 @@ class CaseStudyArena {
         const plotW = w - padL - padR;
         const plotH = h - padT - padB;
 
-        ctx.strokeStyle = '#334155';
+        ctx.strokeStyle = '#cbd5e1';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.moveTo(padL, padT);
@@ -436,8 +436,8 @@ class CaseStudyArena {
                 const y = startY + r * cell;
                 const item = cells[r][c];
 
-                ctx.fillStyle = '#1e293b';
-                ctx.strokeStyle = '#334155';
+                ctx.fillStyle = '#fffefb';
+                ctx.strokeStyle = '#cbd5e1';
                 ctx.lineWidth = 2;
 
                 if (item.isGoal) ctx.fillStyle = 'rgba(16, 185, 129, 0.25)';
@@ -504,7 +504,7 @@ class CaseStudyArena {
 
         // Draw Nodes
         nodes.forEach(n => {
-            ctx.fillStyle = '#0f172a';
+            ctx.fillStyle = '#e2e8f0';
             ctx.strokeStyle = '#38bdf8';
             ctx.lineWidth = 3;
             ctx.beginPath();

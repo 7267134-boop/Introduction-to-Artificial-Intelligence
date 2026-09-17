@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 5: בעיות סיפוק אילוצים (CSPs)
  * סימולציה 5.3: זירת החיפוש והיוריסטיקות (Backtracking & Heuristics Arena)
  * -------------------------------------------------------------------------
@@ -58,29 +58,29 @@ window.initSim5_3 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚔️</span>
-                            <h3 class="text-xl font-black text-white">זירת החיפוש והיוריסטיקות: Backtracking, MRV & CBJ</h3>
+                            <h3 class="text-xl font-black text-stone-900">זירת החיפוש והיוריסטיקות: Backtracking, MRV & CBJ</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-400 border border-purple-500/30">פרק 5.3</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             השוו בין חיפוש כרונולוגי נאיבי (טחינת מים), חיפוש מונחה MRV+LCV, ויוריסטיקת dom/wdeg המודרנית עם קפיצות CBJ.
                         </p>
                     </div>
 
                     <!-- Strategy Selector Tabs -->
                     <div class="flex items-center gap-1.5 bg-slate-800/80 p-1.5 rounded-2xl border border-slate-700">
-                        <button id="sim53-btn-naive" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'naive' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim53-btn-naive" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'naive' ? 'bg-rose-600 text-stone-900 shadow-sm' : 'text-stone-600 hover:text-stone-900'}">
                             1. נאיבי (טחינת מים)
                         </button>
-                        <button id="sim53-btn-mrv" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'mrv' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim53-btn-mrv" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'mrv' ? 'bg-indigo-600 text-stone-900 shadow-sm' : 'text-stone-600 hover:text-stone-900'}">
                             2. MRV + LCV + FC
                         </button>
-                        <button id="sim53-btn-domwdeg" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'domwdeg' ? 'bg-purple-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim53-btn-domwdeg" class="px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${currentMode === 'domwdeg' ? 'bg-purple-600 text-stone-900 shadow-sm' : 'text-stone-600 hover:text-stone-900'}">
                             3. dom/wdeg + CBJ
                         </button>
                     </div>
@@ -89,13 +89,13 @@ window.initSim5_3 = function (containerId) {
                 <!-- Live Metrics Dash -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div class="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase block">צמתים שנבדקו (Nodes)</span>
+                        <span class="text-[11px] font-bold text-stone-600 uppercase block">צמתים שנבדקו (Nodes)</span>
                         <div class="text-xl font-black text-blue-400 font-mono mt-1" id="sim53-nodes-count">${state.nodesExpanded}</div>
                         <span class="text-[10px] text-slate-500 block mt-0.5">צמתי עץ חיפוש</span>
                     </div>
 
                     <div class="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase block">חזרות לאחור (Backtracks)</span>
+                        <span class="text-[11px] font-bold text-stone-600 uppercase block">חזרות לאחור (Backtracks)</span>
                         <div class="text-xl font-black text-rose-400 font-mono mt-1" id="sim53-backtracks-count">${state.backtracksCount}</div>
                         <span class="text-[10px] text-slate-500 block mt-0.5">נסיגות במבוי סתום</span>
                     </div>
@@ -107,7 +107,7 @@ window.initSim5_3 = function (containerId) {
                     </div>
 
                     <div class="bg-slate-800/60 p-3.5 rounded-2xl border border-slate-700/60">
-                        <span class="text-[11px] font-bold text-slate-400 uppercase block">קפיצות חכמות (CBJ Leaps)</span>
+                        <span class="text-[11px] font-bold text-stone-600 uppercase block">קפיצות חכמות (CBJ Leaps)</span>
                         <div class="text-xl font-black text-emerald-400 font-mono mt-1" id="sim53-cbj-count">${state.conflictSets ? Object.values(state.conflictSets).filter(cs => cs.length > 0).length : 0}</div>
                         <span class="text-[10px] text-slate-500 block mt-0.5">דילוג על ענפי טעות</span>
                     </div>
@@ -116,8 +116,8 @@ window.initSim5_3 = function (containerId) {
                 <!-- Arena Main Area: Left (Tree & Path), Right (Variables & Weight Heatmap) -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <!-- Tree Visualization Panel -->
-                    <div class="lg:col-span-2 bg-slate-950/80 p-4 rounded-2xl border border-slate-800 flex flex-col space-y-3">
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b border-slate-800 pb-2">
+                    <div class="lg:col-span-2 bg-white/85 p-4 rounded-2xl border border-amber-200/80 flex flex-col space-y-3">
+                        <div class="flex items-center justify-between text-xs font-bold text-stone-600 border-b border-amber-200/80 pb-2">
                             <span class="flex items-center gap-1.5">
                                 <i data-lucide="git-branch" class="w-4 h-4 text-purple-400"></i>
                                 <span>מסלול עץ החיפוש הנוכחי (Search Branch Trace):</span>
@@ -125,7 +125,7 @@ window.initSim5_3 = function (containerId) {
                             <span class="text-[11px] font-mono text-slate-500">עומק: ${Object.values(state.assigned).filter(v => v !== null).length} / 4</span>
                         </div>
 
-                        <div id="sim53-tree-canvas" class="flex-1 min-h-[220px] bg-slate-900/90 rounded-xl p-4 overflow-y-auto flex flex-col items-center justify-start space-y-3 font-mono text-xs">
+                        <div id="sim53-tree-canvas" class="flex-1 min-h-[220px] bg-white/85 rounded-xl p-4 overflow-y-auto border border-amber-200/80 shadow-xs flex flex-col items-center justify-start space-y-3 font-mono text-xs">
                             <!-- Injected Tree Nodes -->
                         </div>
                     </div>
@@ -133,8 +133,8 @@ window.initSim5_3 = function (containerId) {
                     <!-- Right Column: Variables & Heuristic Weights -->
                     <div class="space-y-4">
                         <!-- Variables State -->
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2.5">
-                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b border-slate-800 pb-2">
+                        <div class="bg-white/85 p-4 rounded-2xl border border-amber-200/80 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs font-bold text-stone-600 border-b border-amber-200/80 pb-2">
                                 <span>השמת משתנים ודומיינים:</span>
                                 <span class="text-[10px] font-mono text-indigo-400">D = {1, 2, 3}</span>
                             </div>
@@ -142,8 +142,8 @@ window.initSim5_3 = function (containerId) {
                         </div>
 
                         <!-- dom/wdeg Heatmap Panel -->
-                        <div class="bg-slate-950/80 p-4 rounded-2xl border border-slate-800 space-y-2.5">
-                            <div class="flex items-center justify-between text-xs font-bold text-slate-400 border-b border-slate-800 pb-2">
+                        <div class="bg-white/85 p-4 rounded-2xl border border-amber-200/80 space-y-2.5">
+                            <div class="flex items-center justify-between text-xs font-bold text-stone-600 border-b border-amber-200/80 pb-2">
                                 <span class="flex items-center gap-1.5">
                                     <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
                                     <span>מפת חום של אילוצים (Weights):</span>
@@ -157,26 +157,26 @@ window.initSim5_3 = function (containerId) {
 
                 <!-- Nogood Learning & Event Trace Feed -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2">
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+                    <div class="bg-white/85 p-4 rounded-2xl border border-amber-200/80 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-stone-600">
                             <span class="flex items-center gap-1.5">
                                 <i data-lucide="shield-alert" class="w-4 h-4 text-rose-400"></i>
                                 <span>פסוקיות שנלמדו מכישלונות (Nogoods Recorded):</span>
                             </span>
                             <span class="text-[10px] font-mono text-rose-400" id="sim53-nogood-count">${state.learnedNogoods.length}</span>
                         </div>
-                        <div id="sim53-nogoods-box" class="h-20 overflow-y-auto p-2 bg-slate-900 rounded-xl border border-slate-800 font-mono text-[11px] space-y-1 text-rose-300"></div>
+                        <div id="sim53-nogoods-box" class="h-20 overflow-y-auto p-2 bg-amber-50 rounded-xl border border-amber-200/80 font-mono text-[11px] space-y-1 text-rose-300"></div>
                     </div>
 
-                    <div class="bg-slate-950/70 p-4 rounded-2xl border border-slate-800 space-y-2">
-                        <div class="flex items-center justify-between text-xs font-bold text-slate-400">
+                    <div class="bg-white/85 p-4 rounded-2xl border border-amber-200/80 space-y-2">
+                        <div class="flex items-center justify-between text-xs font-bold text-stone-600">
                             <span class="flex items-center gap-1.5">
                                 <i data-lucide="list" class="w-4 h-4 text-purple-400"></i>
                                 <span>יומן פעולות חיפוש ונסיגה (Search Trace):</span>
                             </span>
                             <span class="text-[10px] text-slate-500 font-mono">Real-time</span>
                         </div>
-                        <div id="sim53-trace-box" class="h-20 overflow-y-auto p-2 bg-slate-900 rounded-xl border border-slate-800 font-mono text-[11px] space-y-1 text-slate-300"></div>
+                        <div id="sim53-trace-box" class="h-20 overflow-y-auto p-2 bg-amber-50 rounded-xl border border-amber-200/80 font-mono text-[11px] space-y-1 text-stone-700"></div>
                     </div>
                 </div>
 
@@ -184,7 +184,7 @@ window.initSim5_3 = function (containerId) {
                 <div class="p-4 rounded-2xl bg-purple-950/40 border border-purple-800/40 flex items-start gap-3">
                     <span class="text-xl mt-0.5">💡</span>
                     <div class="space-y-1 text-xs sm:text-sm text-purple-200 leading-relaxed">
-                        <strong class="font-bold text-white block">תובנת המנחה הפרטי:</strong>
+                        <strong class="font-bold text-stone-900 block">תובנת המנחה הפרטי:</strong>
                         <div id="sim53-tutor-text">
                             במצב נאיבי (Chronological Backtracking), האלגוריתם נתקע שוב ושוב באותה טעות ברמות הנמוכות (טחינת מים).
                             לעומתו, יוריסטיקת dom/wdeg מזהה שהאילוץ X3=X4 גורם ל-DWO, מעלה את משקלו, ומאלצת את החיפוש לבחור ב-X3 ו-X4 מוקדם בהרבה, תוך קיצור עץ החיפוש!
@@ -193,9 +193,9 @@ window.initSim5_3 = function (containerId) {
                 </div>
 
                 <!-- Control Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-200/80">
                     <div class="flex items-center gap-2">
-                        <button id="sim53-btn-play" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 ${isPlaying ? 'bg-amber-600 hover:bg-amber-700 text-white' : 'bg-purple-600 hover:bg-purple-700 text-white'}">
+                        <button id="sim53-btn-play" class="px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md flex items-center gap-2 ${isPlaying ? 'bg-amber-600 hover:bg-amber-700 text-stone-900' : 'bg-purple-600 hover:bg-purple-700 text-stone-900'}">
                             <i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-4 h-4"></i>
                             <span>${isPlaying ? 'השהה הרצה' : 'הפעל חיפוש (Auto-Run)'}</span>
                         </button>
@@ -205,15 +205,15 @@ window.initSim5_3 = function (containerId) {
                             <span>צעד בודד (Step)</span>
                         </button>
 
-                        <button id="sim53-btn-reset" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-slate-200 text-xs font-bold transition-all border border-slate-700 flex items-center gap-2">
+                        <button id="sim53-btn-reset" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-stone-600 hover:text-slate-200 text-xs font-bold transition-all border border-slate-700 flex items-center gap-2">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                             <span>איפוס זירה</span>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <span class="text-xs text-slate-400 font-bold">מהירות:</span>
-                        <button id="sim53-speed-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700 hover:bg-slate-700 transition-all">
+                        <span class="text-xs text-stone-600 font-medium font-bold">מהירות:</span>
+                        <button id="sim53-speed-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 text-stone-700 text-xs font-bold border border-slate-700 hover:bg-slate-700 transition-all">
                             ${speed === 800 ? 'רגיל (1x)' : 'מהיר (2x)'}
                         </button>
                     </div>
@@ -243,7 +243,7 @@ window.initSim5_3 = function (containerId) {
         }
 
         c.innerHTML = state.historyTree.map((node, i) => {
-            let colorClass = 'bg-slate-800 text-slate-300 border-slate-700';
+            let colorClass = 'bg-slate-800 text-stone-700 border-slate-700';
             if (node.type === 'assign') colorClass = 'bg-blue-950/80 text-blue-300 border-blue-500 shadow-sm';
             if (node.type === 'fail') colorClass = 'bg-rose-950/80 text-rose-300 border-rose-500 line-through animate-pulse';
             if (node.type === 'cbj') colorClass = 'bg-purple-950/80 text-purple-300 border-purple-500 font-bold';
@@ -252,7 +252,7 @@ window.initSim5_3 = function (containerId) {
             return `
                 <div class="w-full max-w-md p-2 rounded-xl border ${colorClass} flex items-center justify-between text-xs transition-all">
                     <span class="flex items-center gap-2">
-                        <span class="w-5 h-5 rounded-full bg-slate-900 flex items-center justify-center font-bold text-[10px]">${i + 1}</span>
+                        <span class="w-5 h-5 rounded-full bg-amber-50 flex items-center justify-center font-bold text-[10px]">${i + 1}</span>
                         <span>${node.text}</span>
                     </span>
                     <span class="text-[10px] font-mono opacity-70">${node.meta || ''}</span>
@@ -273,12 +273,12 @@ window.initSim5_3 = function (containerId) {
             const conf = state.conflictSets[v] || [];
 
             return `
-                <div class="p-2 rounded-xl bg-slate-900 border ${val !== null ? 'border-indigo-500 bg-indigo-950/20' : 'border-slate-800'} flex items-center justify-between text-xs">
+                <div class="p-2 rounded-xl bg-amber-50 border ${val !== null ? 'border-indigo-500 bg-indigo-950/20' : 'border-amber-200/80'} flex items-center justify-between text-xs">
                     <div class="flex items-center gap-2">
-                        <span class="font-mono font-bold text-white">${v}:</span>
-                        ${val !== null ? `<span class="px-2 py-0.5 rounded bg-indigo-600 text-white font-mono font-black">${val}</span>` : `<span class="text-slate-500">טרם הוקצה</span>`}
+                        <span class="font-mono font-bold text-stone-900">${v}:</span>
+                        ${val !== null ? `<span class="px-2 py-0.5 rounded bg-indigo-600 text-stone-900 font-mono font-black">${val}</span>` : `<span class="text-slate-500">טרם הוקצה</span>`}
                     </div>
-                    <div class="text-[11px] text-slate-400 font-mono">
+                    <div class="text-[11px] text-stone-600 font-mono">
                         D={${dom.join(',')}} | conf={${conf.join(',')}}
                     </div>
                 </div>
@@ -293,9 +293,9 @@ window.initSim5_3 = function (containerId) {
         wl.innerHTML = state.constraints.map(c => {
             const isHeated = c.weight > 1;
             return `
-                <div class="p-2 rounded-xl bg-slate-900 border ${isHeated ? 'border-amber-500/70 bg-amber-950/20' : 'border-slate-800'} flex items-center justify-between text-xs">
-                    <span class="font-mono ${isHeated ? 'text-amber-300 font-bold' : 'text-slate-300'}">${c.desc}</span>
-                    <span class="px-2 py-0.5 rounded font-mono font-bold text-[11px] ${isHeated ? 'bg-amber-500 text-slate-950 animate-pulse' : 'bg-slate-800 text-slate-400'}">משקל: ${c.weight}</span>
+                <div class="p-2 rounded-xl bg-amber-50 border ${isHeated ? 'border-amber-500/70 bg-amber-950/20' : 'border-amber-200/80'} flex items-center justify-between text-xs">
+                    <span class="font-mono ${isHeated ? 'text-amber-300 font-bold' : 'text-stone-700'}">${c.desc}</span>
+                    <span class="px-2 py-0.5 rounded font-mono font-bold text-[11px] ${isHeated ? 'bg-amber-500 text-slate-950 animate-pulse' : 'bg-slate-800 text-stone-600'}">משקל: ${c.weight}</span>
                 </div>
             `;
         }).join('');

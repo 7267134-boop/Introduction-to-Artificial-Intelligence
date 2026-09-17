@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Simulation 9.1: קללת הממדיות: מחשבון משאבים פוליגונלי ו-Noisy-OR
  * Multi-state CPT Parameter Explosion & Noisy-OR Linear Compression Lab
  */
@@ -7,30 +7,30 @@ window.initSim9_1 = function (containerId) {
     if (!container) return;
 
     container.innerHTML = `
-    <div class="flex flex-col h-full bg-slate-950 text-slate-100 rounded-2xl overflow-hidden font-sans border border-slate-800 select-none" dir="rtl">
+    <div class="sim-wrapper flex flex-col h-full bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl overflow-hidden font-sans border-2 border-stone-700/80 shadow-2xl select-none" dir="rtl">
         <!-- Header Bar -->
-        <div class="flex flex-wrap items-center justify-between p-4 border-b border-slate-800 bg-slate-900/90 gap-3">
+        <div class="flex flex-wrap items-center justify-between p-4 border-b border-amber-200/80 bg-amber-50/90 gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center font-bold text-sm">
+                <div class="w-8 h-8 rounded-xl bg-blue-600/20 border border-blue-500/40 text-sky-950 font-bold flex items-center justify-center font-bold text-sm">
                     9.1
                 </div>
                 <div>
-                    <h4 class="font-black text-sm text-white flex items-center gap-2">
+                    <h4 class="font-black text-sm text-stone-900 flex items-center gap-2">
                         <span>קללת הממדיות: חישוב גדלי CPT ומודל Noisy-OR</span>
                         <span class="text-[10px] px-2 py-0.5 rounded-md bg-blue-900/60 text-blue-300 font-mono">Curse of Dimensionality</span>
                     </h4>
-                    <p class="text-[11px] text-slate-400">השוואת משתנים בינאריים מול רב-ערכיים ודחיסת פרמטרים ליניארית ב-Noisy-OR</p>
+                    <p class="text-[11px] text-stone-600">השוואת משתנים בינאריים מול רב-ערכיים ודחיסת פרמטרים ליניארית ב-Noisy-OR</p>
                 </div>
             </div>
             <!-- Mode Switcher -->
-            <div class="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
-                <button id="btn-mode-standard" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-white shadow-sm cursor-pointer">
+            <div class="flex items-center gap-1.5 bg-stone-200/70 p-1 rounded-xl border border-stone-300 text-xs">
+                <button id="btn-mode-standard" class="px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-stone-900 shadow-sm cursor-pointer">
                     רשת בוליאנית (15 פרמטרים)
                 </button>
-                <button id="btn-mode-multistate" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
+                <button id="btn-mode-multistate" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
                     הרחבה רב-ערכית (96 פרמטרים)
                 </button>
-                <button id="btn-mode-noisyor" class="px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer">
+                <button id="btn-mode-noisyor" class="px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer">
                     דחיסת Noisy-OR
                 </button>
             </div>
@@ -40,18 +40,18 @@ window.initSim9_1 = function (containerId) {
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 overflow-y-auto">
             <!-- Left Panel: Interactive Graph & CPT Specs (7 cols) -->
             <div class="lg:col-span-7 flex flex-col gap-4">
-                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-3">
-                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
-                        <span class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-3">
+                    <div class="flex items-center justify-between border-b border-amber-200/80/80 pb-2.5">
+                        <span class="text-xs font-bold text-sky-950 font-bold flex items-center gap-1.5">
                             <span>טופולוגיית הרשת: צמתים, הורים ומרחב המצבים</span>
                         </span>
-                        <span id="label-network-status" class="text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
+                        <span id="label-network-status" class="text-[11px] font-mono text-emerald-950 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
                             מצב: 5 משתנים בינאריים
                         </span>
                     </div>
 
                     <!-- SVG Network Canvas -->
-                    <div class="relative w-full h-56 bg-slate-950 rounded-xl border border-slate-800/60 flex items-center justify-center overflow-hidden">
+                    <div class="relative w-full h-56 bg-[#fffefb] rounded-xl border border-amber-200/80 shadow-inner flex items-center justify-center overflow-hidden">
                         <svg id="cpt-network-svg" class="w-full h-full" viewBox="0 0 520 220">
                             <defs>
                                 <marker id="arrow" viewBox="0 0 10 10" refX="18" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -106,35 +106,35 @@ window.initSim9_1 = function (containerId) {
                     </div>
 
                     <!-- Formula Explanation Card -->
-                    <div class="p-3 bg-slate-950/80 rounded-xl border border-slate-800 text-[11px] font-mono text-slate-300 space-y-1.5">
-                        <div class="flex items-center justify-between text-blue-400 font-bold font-sans">
+                    <div class="p-3 bg-white/90 rounded-xl border border-amber-200/80 text-[11px] font-mono text-stone-700 space-y-1.5">
+                        <div class="flex items-center justify-between text-sky-950 font-bold font-bold font-sans">
                             <span>נוסחת חישוב גודל טבלת CPT לצומת יחיד:</span>
-                            <span class="text-xs text-slate-400">$(d - 1) \\times \\prod_{i} d_{p_i}$</span>
+                            <span class="text-xs text-stone-600">$(d - 1) \\times \\prod_{i} d_{p_i}$</span>
                         </div>
-                        <div id="math-cpt-breakdown" class="text-slate-400 leading-relaxed text-xs">
+                        <div id="math-cpt-breakdown" class="text-stone-600 leading-relaxed text-xs">
                             A: (2-1) = 1 | S: (2-1) = 1 | H: (2-1) = 1 | E: (2-1)×(2×2×2) = 8 | C: (2-1)×(2×2) = 4
                         </div>
                     </div>
                 </div>
 
                 <!-- Noisy-OR Parameters Slider (Visible in Noisy-OR mode) -->
-                <div id="panel-noisyor-controls" class="hidden bg-slate-900/70 border border-slate-800 rounded-xl p-4 space-y-3">
-                    <span class="text-xs font-bold text-amber-400 block">פרמטרים של מודל Noisy-OR לצומת E (עבור כל הורה):</span>
+                <div id="panel-noisyor-controls" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 space-y-3">
+                    <span class="text-xs font-bold text-amber-950 font-bold block">פרמטרים של מודל Noisy-OR לצומת E (עבור כל הורה):</span>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                         <div class="space-y-1">
-                            <label class="text-slate-400 text-[11px] block">הסתברות $q_A$ (כישלון הפעלה מ-A):</label>
+                            <label class="text-stone-600 text-[11px] block">הסתברות $q_A$ (כישלון הפעלה מ-A):</label>
                             <input id="slider-qa" type="range" min="0.05" max="0.95" step="0.05" value="0.2" class="w-full accent-blue-500 cursor-pointer">
-                            <span id="val-qa" class="text-blue-400 font-mono text-[11px]">q_A = 0.20 ($p_A = 0.80$)</span>
+                            <span id="val-qa" class="text-sky-950 font-bold font-mono text-[11px]">q_A = 0.20 ($p_A = 0.80$)</span>
                         </div>
                         <div class="space-y-1">
-                            <label class="text-slate-400 text-[11px] block">הסתברות $q_S$ (כישלון הפעלה מ-S):</label>
+                            <label class="text-stone-600 text-[11px] block">הסתברות $q_S$ (כישלון הפעלה מ-S):</label>
                             <input id="slider-qs" type="range" min="0.05" max="0.95" step="0.05" value="0.3" class="w-full accent-blue-500 cursor-pointer">
-                            <span id="val-qs" class="text-blue-400 font-mono text-[11px]">q_S = 0.30 ($p_S = 0.70$)</span>
+                            <span id="val-qs" class="text-sky-950 font-bold font-mono text-[11px]">q_S = 0.30 ($p_S = 0.70$)</span>
                         </div>
                         <div class="space-y-1">
-                            <label class="text-slate-400 text-[11px] block">הסתברות $q_H$ (כישלון הפעלה מ-H):</label>
+                            <label class="text-stone-600 text-[11px] block">הסתברות $q_H$ (כישלון הפעלה מ-H):</label>
                             <input id="slider-qh" type="range" min="0.05" max="0.95" step="0.05" value="0.4" class="w-full accent-blue-500 cursor-pointer">
-                            <span id="val-qh" class="text-blue-400 font-mono text-[11px]">q_H = 0.40 ($p_H = 0.60$)</span>
+                            <span id="val-qh" class="text-sky-950 font-bold font-mono text-[11px]">q_H = 0.40 ($p_H = 0.60$)</span>
                         </div>
                     </div>
                     <div class="p-2.5 rounded-lg bg-amber-950/40 border border-amber-900/50 text-[11px] text-amber-200">
@@ -146,8 +146,8 @@ window.initSim9_1 = function (containerId) {
             <!-- Right Panel: Visual Memory Meters & Comparison (5 cols) -->
             <div class="lg:col-span-5 flex flex-col gap-4">
                 <!-- Memory Gauge Box -->
-                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-4">
-                    <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-4">
+                    <div class="flex items-center justify-between border-b border-amber-200/80 pb-2.5">
                         <span class="text-xs font-bold text-slate-200">מד עומס הפרמטרים (Memory & CPT Footprint)</span>
                         <span id="badge-total-params" class="text-xs px-2.5 py-0.5 rounded-full bg-blue-900/80 text-blue-300 font-black font-mono">
                             15 פרמטרים
@@ -157,67 +157,67 @@ window.initSim9_1 = function (containerId) {
                     <!-- Beaker / Bar Graph Visualizer -->
                     <div class="space-y-3">
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-slate-400">
+                            <div class="flex justify-between text-[11px] text-stone-600">
                                 <span>צומת A</span>
-                                <span id="bar-val-a" class="font-mono text-white">1</span>
+                                <span id="bar-val-a" class="font-mono text-stone-900">1</span>
                             </div>
-                            <div class="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-a" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
                             </div>
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-slate-400">
+                            <div class="flex justify-between text-[11px] text-stone-600">
                                 <span>צומת S</span>
-                                <span id="bar-val-s" class="font-mono text-white">1</span>
+                                <span id="bar-val-s" class="font-mono text-stone-900">1</span>
                             </div>
-                            <div class="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-s" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
                             </div>
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-slate-400">
+                            <div class="flex justify-between text-[11px] text-stone-600">
                                 <span>צומת H</span>
-                                <span id="bar-val-h" class="font-mono text-white">1</span>
+                                <span id="bar-val-h" class="font-mono text-stone-900">1</span>
                             </div>
-                            <div class="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-h" class="h-full bg-blue-500 transition-all duration-300" style="width: 6.6%;"></div>
                             </div>
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-slate-400 font-bold">
+                            <div class="flex justify-between text-[11px] text-stone-600 font-bold">
                                 <span class="text-indigo-400">צומת E (מוקד ההתפוצצות)</span>
                                 <span id="bar-val-e" class="font-mono text-indigo-300">8</span>
                             </div>
-                            <div class="h-3.5 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-3.5 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-e" class="h-full bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300" style="width: 53.3%;"></div>
                             </div>
                         </div>
 
                         <div class="space-y-1">
-                            <div class="flex justify-between text-[11px] text-slate-400">
+                            <div class="flex justify-between text-[11px] text-stone-600">
                                 <span>צומת C</span>
-                                <span id="bar-val-c" class="font-mono text-white">4</span>
+                                <span id="bar-val-c" class="font-mono text-stone-900">4</span>
                             </div>
-                            <div class="h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+                            <div class="h-2 bg-amber-50/80 rounded-full overflow-hidden border border-amber-200/80">
                                 <div id="bar-fill-c" class="h-full bg-cyan-500 transition-all duration-300" style="width: 26.6%;"></div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Comparison Box -->
-                    <div id="box-comparison-result" class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-2">
+                    <div id="box-comparison-result" class="p-3 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-400">התפלגות משותפת ללא רשת:</span>
+                            <span class="text-stone-600">התפלגות משותפת ללא רשת:</span>
                             <span id="val-joint-unconstrained" class="font-mono font-bold text-rose-400">2⁵ - 1 = 31</span>
                         </div>
                         <div class="flex items-center justify-between">
-                            <span class="text-slate-400">סך פרמטרים בטבלאות CPT:</span>
-                            <span id="val-cpt-constrained" class="font-mono font-bold text-emerald-400">15 פרמטרים</span>
+                            <span class="text-stone-600">סך פרמטרים בטבלאות CPT:</span>
+                            <span id="val-cpt-constrained" class="font-mono font-bold text-emerald-950 font-bold">15 פרמטרים</span>
                         </div>
-                        <div class="flex items-center justify-between border-t border-slate-800/80 pt-1.5 text-blue-300 font-black">
+                        <div class="flex items-center justify-between border-t border-amber-200/80/80 pt-1.5 text-blue-300 font-black">
                             <span>חיסכון בפרמטרים:</span>
                             <span id="val-savings" class="font-mono">51.6% חיסכון</span>
                         </div>
@@ -225,12 +225,12 @@ window.initSim9_1 = function (containerId) {
                 </div>
 
                 <!-- Live Query Tester Box -->
-                <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-4 flex flex-col gap-2.5">
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-4 flex flex-col gap-2.5">
                     <span class="text-xs font-bold text-slate-200 block">בדיקת אירוע משותף ספציפי: $P(A, \\neg S, H, E, \\neg C)$</span>
-                    <div class="p-2.5 bg-slate-950 rounded-lg font-mono text-xs text-cyan-300 leading-relaxed break-words">
+                    <div class="p-2.5 bg-amber-50/80 rounded-lg font-mono text-xs text-cyan-300 leading-relaxed break-words">
                         $P(A) \\cdot P(\\neg S) \\cdot P(H) \\cdot P(E \\mid A, \\neg S, H) \\cdot P(\\neg C \\mid E, H)$
                     </div>
-                    <p class="text-[11px] text-slate-400 leading-normal">
+                    <p class="text-[11px] text-stone-600 leading-normal">
                         פירוק זה מוכיח מדוע $P(A, \\neg C, E) \\neq P(A)P(\\neg C)P(E)$ — המשתנים אינם בלתי תלויים לחלוטין אלא מקושרים דרך מסלולי השפעה ישירים.
                     </p>
                 </div>
@@ -280,18 +280,18 @@ window.initSim9_1 = function (containerId) {
 
     function updateView() {
         if (currentMode === 'standard') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-white shadow-sm cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-blue-600 text-stone-900 shadow-sm cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
             panelNoisyor.classList.add('hidden');
 
             labelStatus.textContent = 'מצב: 5 משתנים בינאריים';
-            labelStatus.className = 'text-[11px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800';
+            labelStatus.className = 'text-[11px] font-mono text-emerald-950 font-bold bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800';
 
             nodeAStates.textContent = '|d|=2';
             nodeEStates.textContent = '|d|=2';
 
-            mathBreakdown.innerHTML = 'A: (2-1) = 1 | S: (2-1) = 1 | H: (2-1) = 1 | E: (2-1)×(2×2×2) = 8 | C: (2-1)×(2×2) = 4 <br><strong class="text-emerald-400">סך הכל: 1 + 1 + 1 + 8 + 4 = 15 פרמטרים</strong>';
+            mathBreakdown.innerHTML = 'A: (2-1) = 1 | S: (2-1) = 1 | H: (2-1) = 1 | E: (2-1)×(2×2×2) = 8 | C: (2-1)×(2×2) = 4 <br><strong class="text-emerald-950 font-bold">סך הכל: 1 + 1 + 1 + 8 + 4 = 15 פרמטרים</strong>';
 
             badgeTotal.textContent = '15 פרמטרים';
             badgeTotal.className = 'text-xs px-2.5 py-0.5 rounded-full bg-blue-900/80 text-blue-300 font-black font-mono';
@@ -312,9 +312,9 @@ window.initSim9_1 = function (containerId) {
             valCpt.textContent = '15 פרמטרים';
             valSavings.textContent = '51.6% חיסכון במקום';
         } else if (currentMode === 'multistate') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-white shadow-sm cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-purple-600 text-stone-900 shadow-sm cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
             panelNoisyor.classList.add('hidden');
 
             labelStatus.textContent = 'הרחבה: A ו-E בעלי 5 מצבים (|d|=5)';
@@ -344,18 +344,18 @@ window.initSim9_1 = function (containerId) {
             valCpt.textContent = '96 פרמטרים';
             valSavings.textContent = '76.0% חיסכון ביחס למלאה';
         } else if (currentMode === 'noisyor') {
-            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
-            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-slate-400 hover:text-white cursor-pointer';
-            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-white shadow-sm cursor-pointer';
+            btnStandard.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnMultistate.className = 'px-3 py-1.5 rounded-lg font-bold transition-all text-stone-600 hover:text-stone-900 cursor-pointer';
+            btnNoisyOr.className = 'px-3 py-1.5 rounded-lg font-bold transition-all bg-amber-600 text-stone-900 shadow-sm cursor-pointer';
             panelNoisyor.classList.remove('hidden');
 
             labelStatus.textContent = 'דחיסה: Noisy-OR מודל ליניארי';
-            labelStatus.className = 'text-[11px] font-mono text-amber-400 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800';
+            labelStatus.className = 'text-[11px] font-mono text-amber-950 font-bold bg-amber-950/60 px-2 py-0.5 rounded border border-amber-800';
 
             nodeAStates.textContent = '|d|=2';
             nodeEStates.textContent = 'Noisy-OR';
 
-            mathBreakdown.innerHTML = 'A: 1 | S: 1 | H: 1 | E: רק 3 פרמטרים (p_A, p_S, p_H) במקום 8! | C: 4 <br><strong class="text-amber-400">סך הכל: 1 + 1 + 1 + 3 + 4 = 10 פרמטרים בלבד!</strong>';
+            mathBreakdown.innerHTML = 'A: 1 | S: 1 | H: 1 | E: רק 3 פרמטרים (p_A, p_S, p_H) במקום 8! | C: 4 <br><strong class="text-amber-950 font-bold">סך הכל: 1 + 1 + 1 + 3 + 4 = 10 פרמטרים בלבד!</strong>';
 
             badgeTotal.textContent = '10 פרמטרים בלבד';
             badgeTotal.className = 'text-xs px-2.5 py-0.5 rounded-full bg-amber-900/80 text-amber-300 font-black font-mono';

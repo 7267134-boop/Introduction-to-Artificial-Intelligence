@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 7: תרגול מעמיק בלוגיקה פורמלית בבינה מלאכותית
  * סימולציה 7.1: מעבדת פירוק ל-CNF ועץ רזולוציה מונחה (CNF Converter & Guided Resolution Tree)
  * -----------------------------------------------------------------------------------------
@@ -67,28 +67,28 @@ window.initSim7_1 = function (containerId) {
 
     function renderUI() {
         container.innerHTML = `
-            <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
+            <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none font-sans" dir="rtl">
                 <!-- Header -->
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <span class="text-2xl">⚡</span>
-                            <h3 class="text-xl font-black text-white">מעבדת פירוק CNF ועץ רזולוציה מונחה</h3>
+                            <h3 class="text-xl font-black text-stone-900">מעבדת פירוק CNF ועץ רזולוציה מונחה</h3>
                             <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-500/20 text-blue-400 border border-blue-500/30">תרגול מודרך מקיף</span>
                         </div>
-                        <p class="text-xs md:text-sm text-slate-400 mt-1">
+                        <p class="text-xs md:text-sm text-stone-600 mt-1">
                             חקירה חיה של הוכחת שקילות, העלמת גרירות, חוקי דה-מורגן וגזירת הפסוקית הריקה ברזולוציה.
                         </p>
                     </div>
                     <!-- Mode Switcher -->
-                    <div class="flex items-center gap-1 bg-slate-800 p-1.5 rounded-2xl border border-slate-700/60">
-                        <button id="sim71-tab-cnf" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'cnf_pipeline' ? 'bg-blue-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                    <div class="flex items-center gap-1 bg-stone-200/70 p-1.5 rounded-2xl border border-stone-300">
+                        <button id="sim71-tab-cnf" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'cnf_pipeline' ? 'bg-blue-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             🔄 המרה ל-CNF
                         </button>
-                        <button id="sim71-tab-res" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'resolution_arena' ? 'bg-emerald-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim71-tab-res" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'resolution_arena' ? 'bg-emerald-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             ⚔️ זירת הרזולוציה
                         </button>
-                        <button id="sim71-tab-table" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'truth_table' ? 'bg-purple-600 text-white shadow-lg' : 'text-slate-400 hover:text-white'}">
+                        <button id="sim71-tab-table" class="px-3 py-1.5 rounded-xl text-xs font-black transition-all ${activeTab === 'truth_table' ? 'bg-purple-600 text-white shadow-lg' : 'text-stone-600 hover:text-stone-900 font-bold'}">
                             📊 טבלת אמת מול רזולוציה
                         </button>
                     </div>
@@ -100,35 +100,35 @@ window.initSim7_1 = function (containerId) {
                         <!-- Pipeline Stepper -->
                         <div class="grid grid-cols-5 gap-2 text-center text-xs font-bold">
                             ${cnfStages.map((s, idx) => `
-                                <button onclick="window.sim71_setCnfStep(${idx})" class="p-2.5 rounded-xl border transition-all ${cnfStep === idx ? 'bg-blue-600/30 border-blue-500 text-blue-300 ring-2 ring-blue-500/40' : idx < cnfStep ? 'bg-slate-800/80 border-slate-700 text-emerald-400' : 'bg-slate-800/40 border-slate-800 text-slate-500 hover:bg-slate-800'}">
-                                    <div class="text-[10px] uppercase text-slate-400">שלב ${idx}</div>
+                                <button onclick="window.sim71_setCnfStep(${idx})" class="p-2.5 rounded-xl border transition-all ${cnfStep === idx ? 'bg-blue-600/30 border-blue-500 text-blue-300 ring-2 ring-blue-500/40' : idx < cnfStep ? 'bg-slate-800/80 border-amber-200/80 text-emerald-950 font-bold' : 'bg-slate-800/40 border-amber-200/80 text-slate-500 hover:bg-slate-800'}">
+                                    <div class="text-[10px] uppercase text-stone-600">שלב ${idx}</div>
                                     <div class="truncate text-xs mt-0.5">${idx === 0 ? 'המקור' : idx === 1 ? 'שלילה' : idx === 2 ? 'גרירה' : idx === 3 ? 'דה-מורגן' : '4 פסוקיות'}</div>
                                 </button>
                             `).join('')}
                         </div>
 
                         <!-- Current Stage Card -->
-                        <div class="bg-slate-950/70 border border-slate-800 rounded-2xl p-6 space-y-4">
+                        <div class="bg-white/90 border border-amber-200/80 shadow-xs rounded-2xl p-6 space-y-4">
                             <div class="flex items-center justify-between">
                                 <span class="text-sm font-black text-blue-400">${cnfStages[cnfStep].title}</span>
-                                <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 font-mono">Step ${cnfStep + 1} of 5</span>
+                                <span class="text-xs px-2.5 py-1 rounded-full bg-stone-200/70 text-stone-600 font-bold font-mono">Step ${cnfStep + 1} of 5</span>
                             </div>
                             
                             <!-- Formula Display -->
-                            <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-center overflow-x-auto">
-                                <div class="text-sm md:text-base font-mono text-cyan-300 tracking-wide font-black" dir="ltr">
+                            <div class="bg-amber-50/90 border border-amber-200/80 rounded-xl p-4 text-center overflow-x-auto">
+                                <div class="text-sm md:text-base font-mono text-sky-950 font-bold tracking-wide font-black" dir="ltr">
                                     ${cnfStages[cnfStep].formula}
                                 </div>
                             </div>
 
                             <!-- Explanatory note -->
-                            <p class="text-xs md:text-sm text-slate-300 leading-relaxed bg-slate-900/60 p-3.5 rounded-xl border border-slate-800/80">
+                            <p class="text-xs md:text-sm text-stone-700 leading-relaxed bg-amber-50/80 p-3.5 rounded-xl border border-amber-200/80">
                                 💡 ${cnfStages[cnfStep].hebrew}
                             </p>
 
                             <!-- Navigation buttons -->
                             <div class="flex items-center justify-between pt-2">
-                                <button onclick="window.sim71_setCnfStep(${Math.max(0, cnfStep - 1)})" ${cnfStep === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none text-slate-300">
+                                <button onclick="window.sim71_setCnfStep(${Math.max(0, cnfStep - 1)})" ${cnfStep === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-amber-200 disabled:opacity-30 disabled:pointer-events-none text-stone-700">
                                     ⬅️ שלב קודם
                                 </button>
                                 <button onclick="window.sim71_setCnfStep(${Math.min(cnfStages.length - 1, cnfStep + 1)})" ${cnfStep === cnfStages.length - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl text-xs font-black bg-blue-600 hover:bg-blue-500 disabled:opacity-30 disabled:pointer-events-none text-white shadow-lg">
@@ -140,7 +140,7 @@ window.initSim7_1 = function (containerId) {
                         <!-- Pedagogical Insight Box -->
                         <div class="bg-gradient-to-r from-blue-950/40 via-slate-900 to-indigo-950/40 border border-blue-900/40 rounded-2xl p-4 flex items-start gap-3">
                             <span class="text-xl">🧠</span>
-                            <div class="text-xs space-y-1 text-slate-300">
+                            <div class="text-xs space-y-1 text-stone-700">
                                 <span class="font-black text-blue-300">תובנת מפתח ב-CNF:</span>
                                 <p>
                                     אגף שמאל $(Food \\Rightarrow Party) \\lor (Drinks \\Rightarrow Party)$ ואגף ימין $(Food \\land Drinks) \\Rightarrow Party$ שקולים שניהם לוגית לאותו ביטוי דיסיונקטיבי: $\\neg Food \\lor \\neg Drinks \\lor Party$.
@@ -155,10 +155,10 @@ window.initSim7_1 = function (containerId) {
                 ${activeTab === 'resolution_arena' ? `
                     <div class="space-y-6">
                         <!-- Arena Controls & Status -->
-                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs">
                             <div>
-                                <span class="text-xs text-slate-400 font-bold">מצב ההוכחה:</span>
-                                <div class="text-sm font-black ${arenaStep === 3 ? 'text-emerald-400 animate-pulse' : 'text-amber-400'}">
+                                <span class="text-xs text-stone-600 font-bold">מצב ההוכחה:</span>
+                                <div class="text-sm font-black ${arenaStep === 3 ? 'text-emerald-950 font-bold animate-pulse' : 'text-amber-950 font-bold'}">
                                     ${arenaStep === 0 ? 'בסיס ידע טעון (4 פסוקיות מקור). בצע צעד 1.' :
                                       arenaStep === 1 ? 'שלב 1 הושלם: נגזרה פסוקית (5) Party ∨ ¬Drinks' :
                                       arenaStep === 2 ? 'שלב 2 הושלם: נגזרה פסוקית (6) Party' :
@@ -172,7 +172,7 @@ window.initSim7_1 = function (containerId) {
                                 <button onclick="window.sim71_stepArena()" ${arenaStep >= 3 ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 disabled:opacity-30 disabled:pointer-events-none text-white shadow-md">
                                     ⚡ צעד רזולוציה הבא
                                 </button>
-                                <button onclick="window.sim71_resetArena()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-300">
+                                <button onclick="window.sim71_resetArena()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-stone-900 border border-amber-300/80 font-bold">
                                     🔄 איפוס
                                 </button>
                             </div>
@@ -181,64 +181,64 @@ window.initSim7_1 = function (containerId) {
                         <!-- Resolution Tree Visualization -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <!-- Left: Active Clauses Pool -->
-                            <div class="bg-slate-950/50 p-4 rounded-2xl border border-slate-800 space-y-3">
-                                <h4 class="text-xs font-black text-slate-300 flex items-center justify-between border-b border-slate-800 pb-2">
+                            <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 space-y-3">
+                                <h4 class="text-xs font-black text-stone-700 flex items-center justify-between border-b border-amber-200/80 pb-2">
                                     <span>📦 מאגר הפסוקיות (Knowledge Base Clauses)</span>
-                                    <span class="text-cyan-400 font-mono text-[11px]">${4 + arenaStep} פסוקיות</span>
+                                    <span class="text-sky-950 font-bold font-mono text-[11px]">${4 + arenaStep} פסוקיות</span>
                                 </h4>
                                 <div class="space-y-2">
                                     <!-- Clause 1 -->
-                                    <div class="p-3 rounded-xl border ${arenaStep >= 1 ? 'bg-slate-800/40 border-slate-700 text-slate-400' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
+                                    <div class="p-3 rounded-xl border ${arenaStep >= 1 ? 'bg-slate-800/40 border-amber-200/80 text-stone-600' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
                                         <div class="flex items-center gap-2">
                                             <span class="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono text-xs font-bold">(1)</span>
                                             <span class="font-mono text-xs md:text-sm font-bold">¬Food ∨ Party ∨ ¬Drinks</span>
                                         </div>
-                                        <span class="text-[10px] text-slate-400">אגף שמאל</span>
+                                        <span class="text-[10px] text-stone-600">אגף שמאל</span>
                                     </div>
                                     <!-- Clause 2 -->
-                                    <div class="p-3 rounded-xl border ${arenaStep >= 1 ? 'bg-slate-800/40 border-slate-700 text-slate-400' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
+                                    <div class="p-3 rounded-xl border ${arenaStep >= 1 ? 'bg-slate-800/40 border-amber-200/80 text-stone-600' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
                                         <div class="flex items-center gap-2">
                                             <span class="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono text-xs font-bold">(2)</span>
-                                            <span class="font-mono text-xs md:text-sm font-bold text-amber-300">Food</span>
+                                            <span class="font-mono text-xs md:text-sm font-bold text-amber-950 font-bold">Food</span>
                                         </div>
-                                        <span class="text-[10px] text-slate-400">שלילת אגף ימין</span>
+                                        <span class="text-[10px] text-stone-600">שלילת אגף ימין</span>
                                     </div>
                                     <!-- Clause 3 -->
-                                    <div class="p-3 rounded-xl border ${arenaStep >= 2 ? 'bg-slate-800/40 border-slate-700 text-slate-400' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
+                                    <div class="p-3 rounded-xl border ${arenaStep >= 2 ? 'bg-slate-800/40 border-amber-200/80 text-stone-600' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
                                         <div class="flex items-center gap-2">
                                             <span class="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono text-xs font-bold">(3)</span>
-                                            <span class="font-mono text-xs md:text-sm font-bold text-amber-300">Drinks</span>
+                                            <span class="font-mono text-xs md:text-sm font-bold text-amber-950 font-bold">Drinks</span>
                                         </div>
-                                        <span class="text-[10px] text-slate-400">שלילת אגף ימין</span>
+                                        <span class="text-[10px] text-stone-600">שלילת אגף ימין</span>
                                     </div>
                                     <!-- Clause 4 -->
-                                    <div class="p-3 rounded-xl border ${arenaStep >= 3 ? 'bg-slate-800/40 border-slate-700 text-slate-400' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
+                                    <div class="p-3 rounded-xl border ${arenaStep >= 3 ? 'bg-slate-800/40 border-amber-200/80 text-stone-600' : 'bg-slate-800 border-blue-500/50 text-white'} flex items-center justify-between">
                                         <div class="flex items-center gap-2">
                                             <span class="px-2 py-0.5 rounded bg-blue-900/60 text-blue-300 font-mono text-xs font-bold">(4)</span>
-                                            <span class="font-mono text-xs md:text-sm font-bold text-rose-300">¬Party</span>
+                                            <span class="font-mono text-xs md:text-sm font-bold text-rose-950 font-bold">¬Party</span>
                                         </div>
-                                        <span class="text-[10px] text-slate-400">שלילת אגף ימין</span>
+                                        <span class="text-[10px] text-stone-600">שלילת אגף ימין</span>
                                     </div>
 
                                     <!-- Derived (5) -->
                                     ${arenaStep >= 1 ? `
-                                        <div class="p-3 rounded-xl border border-emerald-500/50 bg-emerald-950/30 text-emerald-300 flex items-center justify-between animate-fadeIn">
+                                        <div class="p-3 rounded-xl border border-emerald-500/50 bg-emerald-950/30 text-emerald-950 font-bold flex items-center justify-between animate-fadeIn">
                                             <div class="flex items-center gap-2">
                                                 <span class="px-2 py-0.5 rounded bg-emerald-800/60 text-emerald-200 font-mono text-xs font-bold">(5)</span>
                                                 <span class="font-mono text-xs md:text-sm font-black">Party ∨ ¬Drinks</span>
                                             </div>
-                                            <span class="text-[10px] text-emerald-400 font-bold">רזולוציה בין (1) ל-(2) על Food</span>
+                                            <span class="text-[10px] text-emerald-950 font-bold font-bold">רזולוציה בין (1) ל-(2) על Food</span>
                                         </div>
                                     ` : ''}
 
                                     <!-- Derived (6) -->
                                     ${arenaStep >= 2 ? `
-                                        <div class="p-3 rounded-xl border border-emerald-500/50 bg-emerald-950/30 text-emerald-300 flex items-center justify-between animate-fadeIn">
+                                        <div class="p-3 rounded-xl border border-emerald-500/50 bg-emerald-950/30 text-emerald-950 font-bold flex items-center justify-between animate-fadeIn">
                                             <div class="flex items-center gap-2">
                                                 <span class="px-2 py-0.5 rounded bg-emerald-800/60 text-emerald-200 font-mono text-xs font-bold">(6)</span>
-                                                <span class="font-mono text-xs md:text-sm font-black text-amber-300">Party</span>
+                                                <span class="font-mono text-xs md:text-sm font-black text-amber-950 font-bold">Party</span>
                                             </div>
-                                            <span class="text-[10px] text-emerald-400 font-bold">רזולוציה בין (5) ל-(3) על Drinks</span>
+                                            <span class="text-[10px] text-emerald-950 font-bold font-bold">רזולוציה בין (5) ל-(3) על Drinks</span>
                                         </div>
                                     ` : ''}
 
@@ -249,20 +249,20 @@ window.initSim7_1 = function (containerId) {
                                                 <span class="px-2 py-0.5 rounded bg-rose-900 text-rose-100 font-mono text-xs font-black">(7)</span>
                                                 <span class="font-mono text-base font-black text-white">□  (הפסוקית הריקה)</span>
                                             </div>
-                                            <span class="text-[10px] font-black text-rose-300">סתירה בין (6) ל-(4) על Party</span>
+                                            <span class="text-[10px] font-black text-rose-950 font-bold">סתירה בין (6) ל-(4) על Party</span>
                                         </div>
                                     ` : ''}
                                 </div>
                             </div>
 
                             <!-- Right: Tree View Representation -->
-                            <div class="bg-slate-950/50 p-4 rounded-2xl border border-slate-800 flex flex-col justify-between">
-                                <h4 class="text-xs font-black text-slate-300 border-b border-slate-800 pb-2">
+                            <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 flex flex-col justify-between">
+                                <h4 class="text-xs font-black text-stone-700 border-b border-amber-200/80 pb-2">
                                     🌲 עץ גזירת הרזולוציה (Derivation Graph)
                                 </h4>
                                 <div class="py-4 space-y-4 font-mono text-xs text-center">
                                     <div class="flex items-center justify-center gap-4">
-                                        <div class="p-2 rounded bg-slate-800 border border-slate-700 text-slate-200">
+                                        <div class="p-2 rounded bg-slate-800 border border-amber-200/80 text-stone-800">
                                             (1) ¬Food ∨ Party ∨ ¬Drinks
                                         </div>
                                         <div class="text-slate-500">+</div>
@@ -270,7 +270,7 @@ window.initSim7_1 = function (containerId) {
                                             (2) Food
                                         </div>
                                     </div>
-                                    <div class="text-emerald-400 font-bold text-center">↓ ביטול Food / ¬Food</div>
+                                    <div class="text-emerald-950 font-bold font-bold text-center">↓ ביטול Food / ¬Food</div>
                                     
                                     ${arenaStep >= 1 ? `
                                         <div class="flex items-center justify-center gap-4">
@@ -282,7 +282,7 @@ window.initSim7_1 = function (containerId) {
                                                 (3) Drinks
                                             </div>
                                         </div>
-                                        <div class="text-emerald-400 font-bold text-center">↓ ביטול Drinks / ¬Drinks</div>
+                                        <div class="text-emerald-950 font-bold font-bold text-center">↓ ביטול Drinks / ¬Drinks</div>
                                     ` : '<div class="text-slate-600 text-[11px] py-3 italic">לחץ על "צעד רזולוציה הבא" להמשך הגזירה...</div>'}
 
                                     ${arenaStep >= 2 ? `
@@ -295,7 +295,7 @@ window.initSim7_1 = function (containerId) {
                                                 (4) ¬Party
                                             </div>
                                         </div>
-                                        <div class="text-rose-400 font-bold text-center">↓ ביטול Party / ¬Party</div>
+                                        <div class="text-rose-950 font-bold font-bold text-center">↓ ביטול Party / ¬Party</div>
                                     ` : ''}
 
                                     ${arenaStep >= 3 ? `
@@ -304,7 +304,7 @@ window.initSim7_1 = function (containerId) {
                                         </div>
                                     ` : ''}
                                 </div>
-                                <div class="text-[11px] text-slate-400 bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+                                <div class="text-[11px] text-stone-600 bg-amber-50/90 p-2.5 rounded-xl border border-amber-200/80">
                                     🎯 <strong>יוריסטיקת הרזולוציה:</strong> הוכחה זו מומשה בעזרת <strong>Linear Resolution</strong> (כל צעד משלב את הפסוקית שזה עתה נגזרה) ו-<strong>Unit Resolution</strong> (שימוש בפסוקיות בודדות Food, Drinks, ¬Party).
                                 </div>
                             </div>
@@ -315,23 +315,23 @@ window.initSim7_1 = function (containerId) {
                 <!-- Tab 3: Truth Table Comparison -->
                 ${activeTab === 'truth_table' ? `
                     <div class="space-y-4">
-                        <div class="bg-slate-950/60 p-4 rounded-2xl border border-slate-800">
+                        <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs">
                             <h4 class="text-xs font-black text-purple-400 mb-2">
                                 📊 בדיקת השמות מלאה (Model Enumeration) עבור 3 משתנים ($2^3 = 8$ מודלים)
                             </h4>
-                            <p class="text-xs text-slate-300 mb-4">
+                            <p class="text-xs text-stone-700 mb-4">
                                 השוואה בין ערכי האמת של אגף שמאל, אגף ימין, והמשפט השלם. שים לב שבכל 8 השורות המשפט מקבל אמת (T), מה שמאשר טאוטולוגיה.
                             </p>
                             <div class="overflow-x-auto">
                                 <table class="w-full text-center text-xs border-collapse">
                                     <thead>
-                                        <tr class="bg-slate-800 text-slate-300 font-bold border-b border-slate-700">
-                                            <th class="p-2 border-l border-slate-700">Food</th>
-                                            <th class="p-2 border-l border-slate-700">Drinks</th>
-                                            <th class="p-2 border-l border-slate-700">Party</th>
-                                            <th class="p-2 border-l border-slate-700 bg-blue-950/40 text-blue-300">אגף שמאל</th>
-                                            <th class="p-2 border-l border-slate-700 bg-indigo-950/40 text-indigo-300">אגף ימין</th>
-                                            <th class="p-2 bg-emerald-950/60 text-emerald-300 font-black">המשפט המקורי (שמאל ⇒ ימין)</th>
+                                        <tr class="bg-slate-800 text-stone-700 font-bold border-b border-amber-200/80">
+                                            <th class="p-2 border-l border-amber-200/80">Food</th>
+                                            <th class="p-2 border-l border-amber-200/80">Drinks</th>
+                                            <th class="p-2 border-l border-amber-200/80">Party</th>
+                                            <th class="p-2 border-l border-amber-200/80 bg-blue-950/40 text-blue-300">אגף שמאל</th>
+                                            <th class="p-2 border-l border-amber-200/80 bg-indigo-950/40 text-indigo-300">אגף ימין</th>
+                                            <th class="p-2 bg-emerald-950/60 text-emerald-950 font-bold font-black">המשפט המקורי (שמאל ⇒ ימין)</th>
                                         </tr>
                                     </thead>
                                     <tbody class="divide-y divide-slate-800 font-mono">
@@ -345,13 +345,13 @@ window.initSim7_1 = function (containerId) {
                                             [false, false, true, true, true, true],
                                             [false, false, false, true, true, true]
                                         ].map((row, i) => `
-                                            <tr class="hover:bg-slate-800/40 ${i % 2 === 0 ? 'bg-slate-900/30' : ''}">
-                                                <td class="p-2 border-l border-slate-800 ${row[0] ? 'text-emerald-400' : 'text-slate-500'}">${row[0] ? 'T' : 'F'}</td>
-                                                <td class="p-2 border-l border-slate-800 ${row[1] ? 'text-emerald-400' : 'text-slate-500'}">${row[1] ? 'T' : 'F'}</td>
-                                                <td class="p-2 border-l border-slate-800 ${row[2] ? 'text-emerald-400' : 'text-slate-500'}">${row[2] ? 'T' : 'F'}</td>
-                                                <td class="p-2 border-l border-slate-800 ${row[3] ? 'text-blue-400' : 'text-rose-400'} font-bold">${row[3] ? 'T' : 'F'}</td>
-                                                <td class="p-2 border-l border-slate-800 ${row[4] ? 'text-indigo-400' : 'text-rose-400'} font-bold">${row[4] ? 'T' : 'F'}</td>
-                                                <td class="p-2 text-emerald-300 font-black bg-emerald-950/20">T (תקף)</td>
+                                            <tr class="hover:bg-amber-100 ${i % 2 === 0 ? 'bg-amber-50/80' : ''}">
+                                                <td class="p-2 border-l border-amber-200/80 ${row[0] ? 'text-emerald-950 font-bold' : 'text-slate-500'}">${row[0] ? 'T' : 'F'}</td>
+                                                <td class="p-2 border-l border-amber-200/80 ${row[1] ? 'text-emerald-950 font-bold' : 'text-slate-500'}">${row[1] ? 'T' : 'F'}</td>
+                                                <td class="p-2 border-l border-amber-200/80 ${row[2] ? 'text-emerald-950 font-bold' : 'text-slate-500'}">${row[2] ? 'T' : 'F'}</td>
+                                                <td class="p-2 border-l border-amber-200/80 ${row[3] ? 'text-blue-400' : 'text-rose-950 font-bold'} font-bold">${row[3] ? 'T' : 'F'}</td>
+                                                <td class="p-2 border-l border-amber-200/80 ${row[4] ? 'text-indigo-400' : 'text-rose-950 font-bold'} font-bold">${row[4] ? 'T' : 'F'}</td>
+                                                <td class="p-2 text-emerald-950 font-bold font-black bg-emerald-950/20">T (תקף)</td>
                                             </tr>
                                         `).join('')}
                                     </tbody>
@@ -360,9 +360,9 @@ window.initSim7_1 = function (containerId) {
                         </div>
 
                         <!-- Refutation Complexity Callout -->
-                        <div class="bg-slate-950/60 p-4 rounded-2xl border border-purple-900/50 flex items-start gap-3">
+                        <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80 shadow-xs border border-purple-900/50 flex items-start gap-3">
                             <span class="text-2xl">⚖️</span>
-                            <div class="text-xs space-y-1 text-slate-300">
+                            <div class="text-xs space-y-1 text-stone-700">
                                 <span class="font-black text-purple-300">מדוע רזולוציה עדיפה על טבלת אמת?</span>
                                 <p>
                                     טבלת אמת צומחת בסיבוכיות של $O(2^n)$. עבור בעיה בעלת 100 משתנים, יש לבדוק $2^{100} \\approx 1.26 \\times 10^{30}$ שורות (בלתי אפשרי פיזיקלית!). לעומת זאת, רזולוציה (במיוחד מונחית ע"י אלגוריתמי CDCL ו-Unit Propagation) מסוגלת לגזור סתירה במספר מצומצם של צעדים דדוקטיביים.

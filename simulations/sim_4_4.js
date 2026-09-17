@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 4: חיפוש יריבותי ו-CSP
  * סימולציה 4.4: מעבדת מפת אוסטרליה, גרף אילוצים וטרנספורמציית Dual Graph
  * ---------------------------------------------------------------------
@@ -45,9 +45,9 @@ window.initSim4_4 = function (containerId) {
     };
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
                     <h3 class="text-xl font-black text-white flex items-center gap-2">
                         <span class="text-2xl">🗺️</span> מעבדת מפת אוסטרליה (CSP Graph) וטרנספורמציות
@@ -97,7 +97,7 @@ window.initSim4_4 = function (containerId) {
                 <!-- Map SVG Display -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 items-center">
                     <!-- SVG Map Display -->
-                    <div class="lg:col-span-2 p-4 rounded-2xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center relative">
+                    <div class="lg:col-span-2 p-4 rounded-2xl bg-white border border-slate-800 flex flex-col items-center justify-center relative">
                         <div class="w-full max-w-[540px] h-[340px]">
                             <svg id="sim44-map-svg" viewBox="0 0 540 340" class="w-full h-full select-none cursor-pointer">
                                 <!-- Borders and territories defined here -->
@@ -118,7 +118,7 @@ window.initSim4_4 = function (containerId) {
                                     חוקי (0 קונפליקטים)
                                 </span>
                             </div>
-                            <p id="sim44-stat-desc" class="text-xs text-slate-400 leading-relaxed">
+                            <p id="sim44-stat-desc" class="text-xs text-stone-600 font-medium leading-relaxed">
                                 כל ההשמות הנוכחיות תואמות את האילוצים הבינאריים ($X_i \ne X_j$).
                             </p>
                         </div>
@@ -157,11 +157,11 @@ window.initSim4_4 = function (containerId) {
                 </div>
 
                 <!-- Dual vs Hidden Diagram -->
-                <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                <div class="p-6 rounded-2xl bg-white border border-slate-800 space-y-4">
                     <div id="sim44-trans-svg-wrap" class="w-full h-64 flex items-center justify-center">
                         <svg id="sim44-trans-svg" viewBox="0 0 640 240" class="w-full h-full select-none"></svg>
                     </div>
-                    <div id="sim44-trans-explanation" class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                    <div id="sim44-trans-explanation" class="p-4 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs text-xs text-slate-300 leading-relaxed">
                         טוען הסבר טרנספורמציה...
                     </div>
                 </div>

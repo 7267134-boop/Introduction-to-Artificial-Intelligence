@@ -831,10 +831,10 @@
                         </div>
 
                         <!-- The Pruning Condition Banner -->
-                        <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-2">
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 shadow-md space-y-2">
                             <div class="flex items-center justify-between">
-                                <span class="text-amber-400 font-bold text-sm tracking-wide uppercase">תנאי הגיזום הקדוש (The Invariant)</span>
-                                <span class="text-xs px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono font-bold">\(\alpha \ge \beta\)</span>
+                                <span class="text-amber-900 font-black text-sm tracking-wide uppercase">תנאי הגיזום הקדוש (The Invariant)</span>
+                                <span class="text-xs px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold font-mono font-bold">\(\alpha \ge \beta\)</span>
                             </div>
                             <p class="text-xs md:text-sm text-slate-200 leading-relaxed">
                                 בכל רגע שבו מתקיים <strong>\(\alpha \ge \beta\)</strong> (הרצפה פגשה את התקרה או עלתה מעליה), מתבצע <strong>גיזום מידי (Cutoff)</strong> של כל שאר האחים שטרם נסרקו תחת אותו צומת!
@@ -1095,8 +1095,8 @@
                             </p>
 
                             <!-- Numerical Example from Slide -->
-                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 font-mono text-xs space-y-3">
-                                <div class="text-cyan-400 font-bold text-center border-b border-slate-800 pb-2">
+                            <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 font-mono text-xs space-y-3 shadow-md">
+                                <div class="text-amber-950 font-bold text-center border-b border-amber-200/80 pb-2">
                                     הצבה מספרית מודרכת ומדויקת להדגמת אי-גיזום מלא:
                                 </div>
                                 <div class="flex justify-around items-center text-center">
@@ -1109,10 +1109,10 @@
                                     <div class="p-2 bg-slate-800 rounded-lg">צומת C (MIN) = 5<br><span class="text-[10px] text-slate-400">F=7, G=5</span></div>
                                 </div>
                                 <div class="grid grid-cols-4 gap-2 text-center text-[11px]">
-                                    <div class="bg-slate-950 p-1.5 rounded border border-slate-800">D = max(8, 1) = 8</div>
-                                    <div class="bg-slate-950 p-1.5 rounded border border-slate-800">E = max(3, 6) = 6</div>
-                                    <div class="bg-slate-950 p-1.5 rounded border border-slate-800">F = max(7, 2) = 7</div>
-                                    <div class="bg-slate-950 p-1.5 rounded border border-slate-800">G = max(4, 5) = 5</div>
+                                    <div class="bg-amber-50/90 p-1.5 rounded border border-amber-200/90 text-stone-900 font-bold">D = max(8, 1) = 8</div>
+                                    <div class="bg-amber-50/90 p-1.5 rounded border border-amber-200/90 text-stone-900 font-bold">E = max(3, 6) = 6</div>
+                                    <div class="bg-amber-50/90 p-1.5 rounded border border-amber-200/90 text-stone-900 font-bold">F = max(7, 2) = 7</div>
+                                    <div class="bg-amber-50/90 p-1.5 rounded border border-amber-200/90 text-stone-900 font-bold">G = max(4, 5) = 5</div>
                                 </div>
                                 <div class="text-[11px] text-amber-300 pt-2 border-t border-slate-800 text-right space-y-1">
                                     <div>• <strong>תנאי מניעת גיזום בסריקה משמאל לימין (L \(\to\) R):</strong> נדרש $D > J$ (כלומר $8 > 1$), $F > N$ (כלומר $7 > 2$), וכן $B < F$ (כלומר $6 < 7$). תנאים אלו מבטיחים שאי-השוויון \(\alpha \ge \beta\) לעולם אינו מתקיים בעת סריקת הבנים השניים.</div>
@@ -1414,10 +1414,10 @@
                         </p>
 
                         <!-- Zobrist XOR Deep Dive -->
-                        <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-4 font-mono text-xs">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-2 font-sans">
-                                <strong class="text-cyan-400 text-sm">המצאתו של אלברט זוברסיט (Albert Zobrist, 1970)</strong>
-                                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">Bitwise XOR Engine</span>
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-4 font-mono text-xs shadow-md">
+                            <div class="flex items-center justify-between border-b border-amber-200/80 pb-2 font-sans">
+                                <strong class="text-amber-950 text-sm font-bold">המצאתו של אלברט זוברסיט (Albert Zobrist, 1970)</strong>
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px]">Bitwise XOR Engine</span>
                             </div>
                             <p class="text-slate-300 font-sans leading-relaxed">
                                 מאתחלים מראש טבלה של מספרים אקראיים בני 64-ביט: <code>Table[64_squares][12_pieces]</code>.
@@ -1425,7 +1425,7 @@
                                 $$Hash = \bigoplus_{i=1}^n Table[\text{square}_i][\text{piece}_i]$$
                             </p>
 
-                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-2">
+                            <div class="p-3 bg-amber-50/90 rounded-xl border border-amber-200/90 space-y-2 text-stone-900">
                                 <span class="text-amber-400 font-bold font-sans block">עדכון מצב ב-O(1) בלבד בזכות תכונות ה-XOR:</span>
                                 <div class="text-slate-300">
                                     כאשר כלי זז ממשבצת מקור $from$ למשבצת יעד $to$:
@@ -1719,24 +1719,24 @@
                         </div>
 
                         <!-- UCB1 Formula Breakdown Card -->
-                        <div class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-4">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                                <strong class="text-cyan-400 text-sm font-mono">משוואת UCB1 (Upper Confidence Bound for Trees):</strong>
-                                <span class="text-xs px-2.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-mono">Kocsis & Szepesvári, 2006</span>
+                        <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-4 shadow-md">
+                            <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
+                                <strong class="text-amber-950 text-sm font-bold font-mono">משוואת UCB1 (Upper Confidence Bound for Trees):</strong>
+                                <span class="text-xs px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold font-mono">Kocsis & Szepesvári, 2006</span>
                             </div>
                             <div class="text-lg md:text-xl text-amber-300 font-black text-center py-2 font-mono">
                                 $$UCB1(i) = \frac{w_i}{n_i} + c \cdot \sqrt{\frac{\ln N}{n_i}}$$
                             </div>
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
-                                <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                                <div class="p-3 bg-amber-50/90 rounded-xl border border-amber-200/90 space-y-1 text-stone-900">
                                     <strong class="text-emerald-400 block text-sm">1. איבר הניצול (Exploitation Term): $\frac{w_i}{n_i}$</strong>
                                     <p class="text-slate-400 leading-relaxed">
                                         אחוז הזכיות הממוצע של הצומת ($w_i$ מספר הזכיות, $n_i$ מספר הביקורים). ככל שצומת הוכיח את עצמו כיותר מוצלח בסימולציות, ערך זה גבוה יותר, והאלגוריתם ישאף לחזור אליו שוב!
                                     </p>
                                 </div>
 
-                                <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 space-y-1">
+                                <div class="p-3 bg-amber-50/90 rounded-xl border border-amber-200/90 space-y-1 text-stone-900">
                                     <strong class="text-cyan-400 block text-sm">2. איבר החקר (Exploration Term): $c \cdot \sqrt{\frac{\ln N}{n_i}}$</strong>
                                     <p class="text-slate-400 leading-relaxed">
                                         איבר המודד את חוסר הוודאות. $N$ הוא סך הביקורים באב, ו-$n_i$ מספר הביקורים בבן. ככל שאנו מבקרים בצמתים אחרים אך מזניחים את בן $i$, המונה $\ln N$ גדל בעוד המכנה $n_i$ נשאר קבוע – מה ש<strong>מזניק את הציון שלו ומכריח את המערכת לבדוק אותו!</strong>
@@ -1888,7 +1888,7 @@
                         </p>
 
                         <!-- Australia Formulation Card -->
-                        <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 font-mono text-xs space-y-3">
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 font-mono text-xs space-y-3 shadow-md">
                             <div>• <strong>משתנים:</strong> $X = \{WA, NT, SA, Q, NSW, V, T\}$ ($n=7$).</div>
                             <div>• <strong>תחומים:</strong> לכל טריטוריה $D_i = \{\text{Red, Green, Blue}\}$ ($d=3$). מרחב המצבים הנאיבי: $3^7 = 2,187$ השמות.</div>
                             <div>• <strong>אילוצים בינאריים:</strong> $WA \ne NT, WA \ne SA, NT \ne SA, NT \ne Q, SA \ne Q, SA \ne NSW, SA \ne V, Q \ne NSW, NSW \ne V$.</div>
@@ -1951,10 +1951,10 @@
                         </p>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-4 text-xs">
-                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3">
-                                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                                    <strong class="text-cyan-400 text-sm">שיטה 1: הגרף הדואלי (Dual Graph Transformation)</strong>
-                                    <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">האילוצים הם המשתנים</span>
+                            <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-3 shadow-md">
+                                <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
+                                    <strong class="text-amber-950 text-sm font-bold">שיטה 1: הגרף הדואלי (Dual Graph Transformation)</strong>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold font-mono">האילוצים הם המשתנים</span>
                                 </div>
                                 <p class="text-slate-300 leading-relaxed">
                                     <strong>צעד 1:</strong> כל אילוץ מקורי מסדר גבוה $C_i$ הופך ל<strong>משתנה חדש</strong> בגרף הדואלי!
@@ -1965,10 +1965,10 @@
                                 </p>
                             </div>
 
-                            <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3">
-                                <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-3 shadow-md">
+                                <div class="flex items-center justify-between border-b border-amber-200/80 pb-2">
                                     <strong class="text-purple-400 text-sm">שיטה 2: משתנה מוסתר (Hidden Variable Representation)</strong>
-                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono">גרף דו-צדדי (Bipartite)</span>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-purple-100 text-purple-900 border border-purple-300 font-bold font-mono">גרף דו-צדדי (Bipartite)</span>
                                 </div>
                                 <p class="text-slate-300 leading-relaxed">
                                     <strong>צעד 1:</strong> שומרים את כל המשתנים המקוריים כפי שהם.
@@ -2143,8 +2143,8 @@
                         </p>
 
                         <!-- Algorithm Pseudocode Card -->
-                        <div class="p-6 rounded-2xl bg-slate-900 text-white border border-slate-800 font-mono text-xs space-y-4">
-                            <div class="text-cyan-400 font-bold text-sm border-b border-slate-800 pb-2 font-sans">
+                        <div class="p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 font-mono text-xs space-y-4 shadow-md">
+                            <div class="text-amber-950 font-bold text-sm border-b border-amber-200/80 pb-2 font-sans">
                                 פסיאודו-קוד פורמלי: אלגוריתם AC-3 ופונקציית Revise
                             </div>
                             <div class="space-y-1 text-slate-300">
@@ -2376,10 +2376,10 @@
                         </div>
 
                         <!-- Australia Map FC Failure vs MAC Victory Demonstration -->
-                        <div class="p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3 font-mono text-xs">
-                            <div class="flex items-center justify-between border-b border-slate-800 pb-2 font-sans">
-                                <strong class="text-cyan-400 text-sm">הדגמת מופת: מדוע FC נכשל במקום שבו MAC מנצח מיד?</strong>
-                                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">מפת אוסטרליה (3 צבעים: R, G, B)</span>
+                        <div class="p-5 md:p-6 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-800 border border-amber-200/90 space-y-3 font-mono text-xs shadow-md">
+                            <div class="flex items-center justify-between border-b border-amber-200/80 pb-2 font-sans">
+                                <strong class="text-amber-950 text-sm font-bold">הדגמת מופת: מדוע FC נכשל במקום שבו MAC מנצח מיד?</strong>
+                                <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 font-bold text-[10px]">מפת אוסטרליה (3 צבעים: R, G, B)</span>
                             </div>
                             <div class="space-y-1.5 font-sans text-slate-300">
                                 <div>1. משבצים: \(WA = \text{Red}\).</div>

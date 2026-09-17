@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 4: חיפוש יריבותי ו-CSP
  * סימולציה 4.5: מעבדת הפצת אילוצים (AC-3) וזירת קרב FC מול MAC
  * -------------------------------------------------------------
@@ -32,9 +32,9 @@ window.initSim4_5 = function (containerId) {
     let propagationLog = [];
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
                     <h3 class="text-xl font-black text-white flex items-center gap-2">
                         <span class="text-2xl">⚡</span> מעבדת הפצת אילוצים (AC-3) וזירת קרב FC מול MAC
@@ -76,7 +76,7 @@ window.initSim4_5 = function (containerId) {
 
                 <!-- Live Queue & Status -->
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="md:col-span-2 p-4 rounded-2xl bg-slate-950 border border-slate-800 relative min-h-[280px]">
+                    <div class="md:col-span-2 p-4 rounded-2xl bg-white border border-slate-800 relative min-h-[280px]">
                         <span class="text-xs font-bold text-slate-400 mb-2 block">גרף האילוצים והתחומים הנוכחיים:</span>
                         <div id="sim45-graph-canvas" class="w-full h-56 flex items-center justify-center">
                             <!-- SVG network graph -->
@@ -85,7 +85,7 @@ window.initSim4_5 = function (containerId) {
                     </div>
 
                     <!-- Arc Queue Monitor -->
-                    <div class="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-3">
+                    <div class="p-4 rounded-2xl bg-white border border-slate-800 space-y-3">
                         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
                             <span class="text-xs font-black text-cyan-400">תור הקשתות (Arc Queue):</span>
                             <span id="sim45-queue-count" class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono">0 קשתות</span>
@@ -118,21 +118,21 @@ window.initSim4_5 = function (containerId) {
                 <!-- Battle Split Cards -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <!-- Forward Checking Card -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-800 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                             <span class="text-xs font-black text-rose-400">1. Forward Checking (בדיקה קדימה בלבד)</span>
                             <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-mono">Look-ahead מוגבל</span>
                         </div>
                         <div class="space-y-2 text-xs">
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">אופן סינון:</span>
                                 <span class="text-slate-200 font-bold">שכנים ישירים בלבד של ההשמה</span>
                             </div>
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">סך נסיגות (Backtracks):</span>
                                 <span id="sim45-fc-backtracks" class="text-rose-400 font-mono font-black text-sm">24 נסיגות (Thrashing!)</span>
                             </div>
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">צמתים שפותחו בעץ:</span>
                                 <span id="sim45-fc-nodes" class="text-amber-400 font-mono font-bold">68 צמתים</span>
                             </div>
@@ -143,21 +143,21 @@ window.initSim4_5 = function (containerId) {
                     </div>
 
                     <!-- MAC Card -->
-                    <div class="p-5 rounded-2xl bg-slate-950 border border-slate-800 space-y-4">
+                    <div class="p-5 rounded-2xl bg-white border border-slate-800 space-y-4">
                         <div class="flex items-center justify-between border-b border-slate-800/80 pb-2">
                             <span class="text-xs font-black text-emerald-400">2. Maintaining Arc Consistency (MAC)</span>
                             <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono">Look-ahead מלא</span>
                         </div>
                         <div class="space-y-2 text-xs">
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">אופן סינון:</span>
                                 <span class="text-slate-200 font-bold">עקביות קשת מלאה (AC-2001) על כל הרשת</span>
                             </div>
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">סך נסיגות (Backtracks):</span>
                                 <span id="sim45-mac-backtracks" class="text-emerald-400 font-mono font-black text-sm">0 נסיגות! (גיזום מושלם)</span>
                             </div>
-                            <div class="flex justify-between p-2.5 rounded-xl bg-slate-900 border border-slate-800">
+                            <div class="flex justify-between p-2.5 rounded-xl bg-white/85 border border-amber-200/80 shadow-xs">
                                 <span class="text-slate-400">צמתים שפותחו בעץ:</span>
                                 <span id="sim45-mac-nodes" class="text-cyan-400 font-mono font-bold">5 צמתים בלבד</span>
                             </div>
@@ -268,7 +268,7 @@ window.initSim4_5 = function (containerId) {
         }
 
         qList.innerHTML = arcQueue.map((arc, i) => `
-            <div class="p-1.5 rounded-lg bg-slate-900/80 border border-slate-800 flex items-center justify-between text-slate-300">
+            <div class="p-1.5 rounded-lg bg-amber-50/80 border border-slate-800 flex items-center justify-between text-slate-300">
                 <span>#${i+1}: (${arc.u} ➔ ${arc.v})</span>
                 <span class="text-cyan-400 text-[10px]">${arc.label}</span>
             </div>

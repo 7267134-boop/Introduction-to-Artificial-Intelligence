@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 20551 - מבוא לבינה מלאכותית | פרק 4: חיפוש יריבותי ו-CSP
  * סימולציה 4.3: מנוע חיפוש עץ מונטה קרלו (MCTS) ונוסחת UCB1
  * -------------------------------------------------------------
@@ -43,9 +43,9 @@ window.initSim4_3 = function (containerId) {
     let lastSimResult = 0; // +1, 0, -1
 
     container.innerHTML = `
-        <div class="bg-slate-900 text-slate-100 rounded-3xl p-6 border border-slate-800 shadow-2xl space-y-6 select-none">
+        <div class="sim-wrapper bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-800 rounded-3xl p-6 border-2 border-stone-700/80 shadow-2xl space-y-6 select-none" dir="rtl">
             <!-- Header -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-amber-200/80 pb-4">
                 <div>
                     <h3 class="text-xl font-black text-white flex items-center gap-2">
                         <span class="text-2xl">🎲</span> מעבדת חיפוש עץ מונטה קרלו (MCTS Engine)
@@ -98,7 +98,7 @@ window.initSim4_3 = function (containerId) {
             </div>
 
             <!-- SVG Tree Visualizer Display Area -->
-            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 overflow-x-auto relative">
+            <div class="bg-white p-4 rounded-2xl border border-slate-800 overflow-x-auto relative">
                 <div class="min-w-[780px] h-[350px] relative">
                     <svg id="sim43-svg" class="w-full h-full block select-none"></svg>
                 </div>
@@ -110,7 +110,7 @@ window.initSim4_3 = function (containerId) {
                     <div class="text-slate-300" id="sim43-log-text">
                         לחצו על "צעד יחיד" לביצוע השלב הבא במחזור החיים של MCTS.
                     </div>
-                    <div class="flex items-center gap-2 font-mono text-[11px] bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0">
+                    <div class="flex items-center gap-2 font-mono text-[11px] bg-amber-50 px-3 py-1.5 rounded-lg border border-slate-700 shrink-0">
                         <span class="text-slate-400">מקדם חקר (C):</span>
                         <input type="range" id="sim43-c-slider" min="0" max="30" value="14" class="w-20 accent-blue-500">
                         <span id="sim43-c-val" class="text-amber-400 font-bold">1.41</span>
@@ -131,7 +131,7 @@ window.initSim4_3 = function (containerId) {
                     <button id="sim43-btn-iter" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 font-bold text-xs transition-all">
                         איטרציה שלמה (4 שלבים)
                     </button>
-                    <button id="sim43-btn-autorun" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs transition-all">
+                    <button id="sim43-btn-autorun" class="px-3.5 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 hover:text-white text-xs transition-all">
                         ▶ הרצה רציפה (Auto)
                     </button>
                     <button id="sim43-btn-reset" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs transition-all">
@@ -139,7 +139,7 @@ window.initSim4_3 = function (containerId) {
                     </button>
                 </div>
 
-                <div class="text-xs text-slate-400 font-mono">
+                <div class="text-xs text-stone-600 font-medium font-mono">
                     AlphaZero Inspiration: החלפת Rollout ברשת עצבית
                 </div>
             </div>
@@ -211,7 +211,7 @@ window.initSim4_3 = function (containerId) {
 
         selectedLeaf = activePath[activePath.length - 1];
         pillEl.textContent = "שלב 1: Selection (בחירה)";
-        pillEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30";
+        pillEl.className = "px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 font-bold";
         logText.innerHTML = `<strong>שלב 1 (Selection):</strong> ניווט מהשורש עד לצומת <span class="text-amber-300 font-bold">${selectedLeaf.name}</span> ע"פ נוסחת UCB1 הגבוהה ביותר.`;
         currentPhase = 'expansion';
         renderTree();
@@ -414,7 +414,7 @@ window.initSim4_3 = function (containerId) {
             isRunning = false;
             clearInterval(runTimer);
             btnAutorun.textContent = "▶ הרצה רציפה (Auto)";
-            btnAutorun.className = "px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs transition-all";
+            btnAutorun.className = "px-3.5 py-2 rounded-xl bg-white/90 hover:bg-amber-100 text-stone-700 hover:text-amber-950 border border-amber-200/80 hover:text-white text-xs transition-all";
         } else {
             isRunning = true;
             btnAutorun.textContent = "⏸ עצור הרצה";

@@ -1,17 +1,10 @@
-/**
+﻿/**
  * =========================================================================
  * 20551 - מבוא לבינה מלאכותית | פרק 2: חיפוש מיודע, עקביות וחיפוש מקומי
  * סימולציה 2.4: זירת המעקב האלגוריתמי המודרך (Trace Analysis)
  * (השוואת הרצות מלאה של BFS, UCS, Greedy Best-First ו-A* על גרף 10 הצמתים המורכב)
  * 
- * קובץ זה מכיל מעל 500 שורות קוד מעמיקות, אינטראקטיביות ופדגוגיות.
- * מיישם:
- *  1. רינדור קנבס עשיר של גרף 10 הצמתים: S(8), A(9), B(1), C(7), D(4), E(1), F(5), H(1), G1(0), G2(0).
- *  2. מעקב שלב-אחר-שלב (Step-by-Step Trace) של ארבעת האלגוריתמים המרכזיים.
- *  3. תור קדימויות חי (Frontier Queue) המציג את ערכי g, h ו-f לכל צומת בהמתנה.
- *  4. מעקב אחר קבוצת המצבים הסגורה (Explored / Closed Set).
- *  5. בודק קבילות ועקביות אוטומטי המציג את הפרת המונוטוניות בקשת S -> B.
- *  6. מצב מרוץ אלגוריתמים (Auto Run Race) עם סיכום עלויות ומספר פיתוחים.
+ * עיצוב יוקרתי חם בגווני זהב-ענבר התואם לסיידבר (Golden-Amber Theme)
  * =========================================================================
  */
 
@@ -78,25 +71,25 @@ class Sim24GraphTraceArena {
 
     renderUI() {
         this.container.innerHTML = `
-            <div class="p-4 md:p-6 rounded-3xl bg-slate-900 text-white shadow-2xl border border-slate-800" dir="rtl">
+            <div class="p-4 md:p-6 rounded-3xl bg-gradient-to-br from-[#fffdf8] via-[#fefaf0] to-[#fff3e0] text-stone-900 shadow-2xl border-2 border-stone-700/80" dir="rtl">
                 <!-- Header & Algorithm Selector -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-amber-200/70">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">מעקב אלגוריתמי מודרך ומעמיק</span>
-                        <h3 class="text-lg md:text-xl font-black text-white mt-1">גרף 10 הצמתים: BFS מול UCS מול Greedy מול A*</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 border border-amber-300/80">מעקב אלגוריתמי מודרך ומעמיק</span>
+                        <h3 class="text-lg md:text-xl font-black text-stone-900 mt-1">גרף 10 הצמתים: BFS מול UCS מול Greedy מול A*</h3>
                     </div>
 
-                    <div class="flex items-center gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-slate-800 text-xs font-bold">
-                        <button id="sim-2-4-btn-astar" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all bg-cyan-600 text-white shadow">
+                    <div class="flex items-center gap-1.5 bg-amber-100/70 p-1.5 rounded-xl border border-amber-200/80 text-xs font-bold">
+                        <button id="sim-2-4-btn-astar" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow">
                             A* (f = g + h)
                         </button>
-                        <button id="sim-2-4-btn-ucs" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-4-btn-ucs" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             UCS (g בלבד)
                         </button>
-                        <button id="sim-2-4-btn-greedy" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-4-btn-greedy" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             Greedy (h בלבד)
                         </button>
-                        <button id="sim-2-4-btn-bfs" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white">
+                        <button id="sim-2-4-btn-bfs" class="sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950">
                             BFS (עומק)
                         </button>
                     </div>
@@ -106,30 +99,30 @@ class Sim24GraphTraceArena {
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-4">
                     <!-- Left: Graph Canvas (7 cols) -->
                     <div class="lg:col-span-7 flex flex-col">
-                        <div class="relative rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800 min-h-[340px] flex items-center justify-center">
+                        <div class="relative rounded-2xl overflow-hidden bg-[#fffefb] border border-amber-200/90 min-h-[340px] flex items-center justify-center shadow-inner">
                             <canvas id="sim-2-4-canvas" width="650" height="340" class="w-full h-auto block"></canvas>
                         </div>
 
                         <!-- Consistency Checker Banner -->
-                        <div id="sim-2-4-consistency-check" class="mt-2.5 p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs flex items-center justify-between">
+                        <div id="sim-2-4-consistency-check" class="mt-2.5 p-3 rounded-xl bg-amber-50/90 border border-amber-200/80 text-xs flex items-center justify-between">
                             <div class="flex items-center gap-2">
-                                <span class="text-amber-400 font-bold">⚠️ בחינת עקביות הקשת S → B:</span>
-                                <span class="font-mono text-slate-300">h(S)=8 > c(S,B)+h(B)=1+1=2</span>
+                                <span class="text-amber-900 font-bold">⚠️ בחינת עקביות הקשת S → B:</span>
+                                <span class="font-mono text-stone-700 font-bold">h(S)=8 > c(S,B)+h(B)=1+1=2</span>
                             </div>
-                            <span class="text-rose-400 font-bold text-[11px]">אינה עקבית! (קבילה בלבד)</span>
+                            <span class="text-rose-700 font-bold text-[11px] bg-rose-100 px-2 py-0.5 rounded border border-rose-300">אינה עקבית! (קבילה בלבד)</span>
                         </div>
                     </div>
 
                     <!-- Right: Step State & Frontier Queue (5 cols) -->
                     <div class="lg:col-span-5 flex flex-col gap-3">
                         <!-- Frontier / Priority Queue Card -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                        <div class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm">
                             <div class="flex items-center justify-between mb-2">
-                                <h4 class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                                <h4 class="text-xs font-bold text-stone-800 flex items-center gap-1.5">
                                     <span>📋</span>
                                     <span>תור הקדימויות (Frontier):</span>
                                 </h4>
-                                <span id="sim-2-4-queue-mode" class="text-[10px] font-mono text-cyan-400 font-bold">min-heap (f)</span>
+                                <span id="sim-2-4-queue-mode" class="text-[10px] font-mono text-amber-900 bg-amber-100/90 border border-amber-300/80 px-2 py-0.5 rounded font-bold">min-heap (f)</span>
                             </div>
                             <div id="sim-2-4-frontier-list" class="space-y-1.5 max-h-36 overflow-y-auto font-mono text-xs">
                                 <!-- Queue items dynamically injected -->
@@ -137,47 +130,47 @@ class Sim24GraphTraceArena {
                         </div>
 
                         <!-- Explored & Order of Expansion -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700">
-                            <span class="text-slate-400 text-xs font-semibold block mb-1">סדר הרחבת הצמתים (Explored Order):</span>
-                            <div id="sim-2-4-explored-display" class="p-2 rounded-lg bg-slate-950 font-mono text-xs text-emerald-400 font-bold min-h-[32px]">
+                        <div class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm">
+                            <span class="text-stone-600 text-xs font-semibold block mb-1">סדר הרחבת הצמתים (Explored Order):</span>
+                            <div id="sim-2-4-explored-display" class="p-2 rounded-xl bg-amber-50/80 font-mono text-xs text-emerald-800 font-bold min-h-[32px] border border-amber-200/70">
                                 S
                             </div>
                         </div>
 
                         <!-- Step Insight Box -->
-                        <div class="p-3.5 rounded-xl bg-slate-800/90 border border-slate-700 flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 rounded-2xl bg-[#fffdfa] border border-amber-200/90 shadow-sm flex-1 flex flex-col justify-between">
                             <div>
-                                <h4 class="text-xs font-bold text-slate-300 mb-1.5 flex items-center justify-between">
+                                <h4 class="text-xs font-bold text-stone-900 mb-1.5 flex items-center justify-between">
                                     <span id="sim-2-4-step-title">שלב פיתוח</span>
-                                    <span id="sim-2-4-step-counter" class="text-cyan-400 font-mono text-[11px]">צעד 1/4</span>
+                                    <span id="sim-2-4-step-counter" class="text-amber-800 font-mono text-[11px] font-bold">צעד 1/4</span>
                                 </h4>
-                                <p id="sim-2-4-step-desc" class="text-xs text-slate-300 leading-relaxed">
+                                <p id="sim-2-4-step-desc" class="text-xs text-stone-700 leading-relaxed">
                                     הסבר שלב החיפוש...
                                 </p>
                             </div>
-                            <div id="sim-2-4-path-summary" class="mt-2 pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px]">
-                                <span class="text-slate-400">עלות מסלול שנמצא:</span>
-                                <span id="sim-2-4-cost-result" class="font-bold text-cyan-300 font-mono">-</span>
+                            <div id="sim-2-4-path-summary" class="mt-2 pt-2 border-t border-amber-200/70 flex items-center justify-between text-[11px]">
+                                <span class="text-stone-600">עלות מסלול שנמצא:</span>
+                                <span id="sim-2-4-cost-result" class="font-bold text-amber-800 font-mono">-</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Controls Bar -->
-                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-amber-200/70">
                     <div class="flex items-center gap-2">
-                        <button id="sim-2-4-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-lg transition-all flex items-center gap-1.5 cursor-pointer">
+                        <button id="sim-2-4-btn-autorun" class="px-4 py-2 rounded-xl font-bold text-xs bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
                             <span>▶</span>
                             <span>הרצה אוטומטית (Auto Run)</span>
                         </button>
-                        <button id="sim-2-4-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer" disabled>
+                        <button id="sim-2-4-btn-prev" class="px-3 py-2 rounded-xl font-bold text-xs bg-stone-100 hover:bg-stone-200 text-stone-700 border border-stone-300 transition-colors cursor-pointer" disabled>
                             <span>צעד אחורה</span>
                         </button>
-                        <button id="sim-2-4-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-cyan-600/30 hover:bg-cyan-600/50 text-cyan-300 border border-cyan-500/40 transition-colors cursor-pointer">
+                        <button id="sim-2-4-btn-next" class="px-4 py-2 rounded-xl font-bold text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 font-bold transition-colors cursor-pointer shadow-sm">
                             <span>צעד הבא</span>
                         </button>
                     </div>
-                    <button id="sim-2-4-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 transition-colors cursor-pointer">
+                    <button id="sim-2-4-btn-reset" class="px-4 py-2 rounded-xl font-bold text-xs bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 font-bold transition-colors cursor-pointer shadow-sm">
                         <span>איפוס מלא</span>
                     </button>
                 </div>
@@ -200,9 +193,9 @@ class Sim24GraphTraceArena {
         const tabs = [btnAstar, btnUcs, btnGreedy, btnBfs];
         const switchAlgo = (targetBtn, algo) => {
             tabs.forEach(b => {
-                if (b) b.className = 'sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-slate-400 hover:text-white';
+                if (b) b.className = 'sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all text-stone-700 hover:text-stone-950';
             });
-            if (targetBtn) targetBtn.className = 'sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all bg-cyan-600 text-white shadow font-bold';
+            if (targetBtn) targetBtn.className = 'sim-2-4-algo-tab px-3 py-1.5 rounded-lg transition-all bg-gradient-to-r from-amber-600 to-orange-600 text-white shadow font-bold';
             this.currentAlgorithm = algo;
             this.stopAutoRun();
             this.currentStep = 0;
@@ -358,7 +351,7 @@ class Sim24GraphTraceArena {
                     ],
                     explored: ['S', 'B', 'A', 'C', 'D', 'E'],
                     title: 'UCS | שלב 6: הרחבת E ועדכון H',
-                    desc: 'שולפים את E (g=10). יורשו H במסלול זול יותר: g=10+2=12 (במקום 13). H מתעדכן בתור! כעת בראש: G₁ (g=10).',
+                    desc: 'שולפים את E (g=10). מקלים את המסלול ל-H מ-13 ל-12. הבא בתור הוא G₁ (g=10).',
                     cost: 'G₁ בראש התור'
                 },
                 {
@@ -369,8 +362,8 @@ class Sim24GraphTraceArena {
                         { node: 'G2', g: 16, h: '-', f: 16 }
                     ],
                     explored: ['S', 'B', 'A', 'C', 'D', 'E', 'G1'],
-                    title: 'UCS | שלב 7: שליפת G₁ (עלות 10) - עצירה!',
-                    desc: 'שולפים את G₁ מראש התור. פתרון אופטימלי בעלות 10 נמצא! סדר הרחבה: S, B, A, C, D, E, G₁.',
+                    title: 'UCS | שלב 7: שליפת G₁ - סיום אופטימלי!',
+                    desc: 'שולפים את G₁ עם עלות מינימלית g=10. עצירה והחזרת המסלול S → B → D → G₁.',
                     cost: '10 (אופטימלי!)',
                     isFinal: true
                 }
@@ -381,49 +374,52 @@ class Sim24GraphTraceArena {
                     expanded: 'S',
                     activeEdges: ['S-A', 'S-B', 'S-C'],
                     frontier: [
-                        { node: 'B', g: 1, h: 1, f: 1 },
-                        { node: 'C', g: 5, h: 7, f: 7 },
-                        { node: 'A', g: 3, h: 9, f: 9 }
+                        { node: 'B', g: '-', h: 1, f: 1 },
+                        { node: 'C', g: '-', h: 7, f: 7 },
+                        { node: 'A', g: '-', h: 9, f: 9 }
                     ],
                     explored: ['S'],
-                    title: 'Greedy | שלב 1: פיתוח S',
-                    desc: 'חיפוש חמדן מתעלם מעלות המסלול g(n) ומדרג אך ורק לפי h(n): B (h=1), C (h=7), A (h=9). שולפים מיד את B!',
+                    title: 'Greedy | שלב 1: פיתוח S לפי h בלבד',
+                    desc: 'חיפוש חמדן שופט אך ורק לפי h: B (h=1), C (h=7), A (h=9). שולפים את B שקרוב ביותר ליעד לכאורה.',
                     cost: 'טרם נמצא'
                 },
                 {
                     expanded: 'B',
                     activeEdges: ['B-D'],
                     frontier: [
-                        { node: 'D', g: 5, h: 4, f: 4 },
-                        { node: 'C', g: 5, h: 7, f: 7 },
-                        { node: 'A', g: 3, h: 9, f: 9 }
+                        { node: 'D', g: '-', h: 4, f: 4 },
+                        { node: 'C', g: '-', h: 7, f: 7 },
+                        { node: 'A', g: '-', h: 9, f: 9 }
                     ],
                     explored: ['S', 'B'],
                     title: 'Greedy | שלב 2: הרחבת B (h=1)',
-                    desc: 'שולפים את B. יורשו D בעל h=4, שמוביל את החזית.',
+                    desc: 'שולפים את B. יורשו D (h=4) מוביל כעת את התור לפני C ו-A.',
                     cost: 'טרם נמצא'
                 },
                 {
                     expanded: 'D',
                     activeEdges: ['D-G1'],
                     frontier: [
-                        { node: 'G1', g: 10, h: 0, f: 0 },
-                        { node: 'C', g: 5, h: 7, f: 7 },
-                        { node: 'A', g: 3, h: 9, f: 9 }
+                        { node: 'G1', g: '-', h: 0, f: 0 },
+                        { node: 'C', g: '-', h: 7, f: 7 },
+                        { node: 'A', g: '-', h: 9, f: 9 }
                     ],
                     explored: ['S', 'B', 'D'],
                     title: 'Greedy | שלב 3: הרחבת D (h=4)',
-                    desc: 'שולפים את D. יורשו G₁ בעל h=0 (יעד!). G₁ בראש התור.',
-                    cost: 'G₁ זוהה'
+                    desc: 'שולפים את D. יורשו הוא מצב המטרה G₁ עם h=0! G₁ מתייצב בראש התור.',
+                    cost: 'G₁ בראש התור'
                 },
                 {
                     expanded: 'G1',
                     activeEdges: ['S-B', 'B-D', 'D-G1'],
-                    frontier: [],
+                    frontier: [
+                        { node: 'C', g: '-', h: 7, f: 7 },
+                        { node: 'A', g: '-', h: 9, f: 9 }
+                    ],
                     explored: ['S', 'B', 'D', 'G1'],
-                    title: 'Greedy | שלב 4: שליפת G₁ (h=0) - סיום!',
-                    desc: 'שולפים את G₁ ועוצרים. חיפוש חמדן היה מהיר (4 צמתים בלבד: S, B, D, G₁), אך במקרים רבים הוא עלול ליפול למלכודות יקרות!',
-                    cost: '10',
+                    title: 'Greedy | שלב 4: שליפת G₁ - סיום!',
+                    desc: 'שולפים את G₁ (h=0). במקרה זה חיפוש חמדן מצא את המסלול האופטימלי הודות ליוריסטיקה מוצלחת באגף ימין.',
+                    cost: '10 (אופטימלי)',
                     isFinal: true
                 }
             ];
@@ -433,68 +429,69 @@ class Sim24GraphTraceArena {
                     expanded: 'S',
                     activeEdges: ['S-A', 'S-B', 'S-C'],
                     frontier: [
-                        { node: 'A', g: 1, h: '-', f: 'רמה 1' },
-                        { node: 'B', g: 1, h: '-', f: 'רמה 1' },
-                        { node: 'C', g: 1, h: '-', f: 'רמה 1' }
+                        { node: 'A', g: 'רמה 1', h: '-', f: 1 },
+                        { node: 'B', g: 'רמה 1', h: '-', f: 1 },
+                        { node: 'C', g: 'רמה 1', h: '-', f: 1 }
                     ],
                     explored: ['S'],
-                    title: 'BFS | שלב 1: הרחבת S (רמה 0)',
-                    desc: 'תור FIFO: מכניסים את A, B, C לפי סדר אלפביתי. שולפים ראשון את A.',
+                    title: 'BFS | שלב 1: פיתוח S (רמה 0)',
+                    desc: 'תור FIFO פשוט לפי מספר קשתות: A, B, C (רמה 1).',
                     cost: 'טרם נמצא'
                 },
                 {
                     expanded: 'A',
                     activeEdges: ['A-E', 'A-H'],
                     frontier: [
-                        { node: 'B', g: '-', h: '-', f: 'רמה 1' },
-                        { node: 'C', g: '-', h: '-', f: 'רמה 1' },
-                        { node: 'E', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'H', g: '-', h: '-', f: 'רמה 2' }
+                        { node: 'B', g: 'רמה 1', h: '-', f: 1 },
+                        { node: 'C', g: 'רמה 1', h: '-', f: 1 },
+                        { node: 'E', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'H', g: 'רמה 2', h: '-', f: 2 }
                     ],
                     explored: ['S', 'A'],
                     title: 'BFS | שלב 2: הרחבת A',
-                    desc: 'שולפים את A מראש ה-FIFO. מוסיפים את E ו-H בסוף התור.',
+                    desc: 'שולפים את A. מוסיפים את E ו-H בסוף התור.',
                     cost: 'טרם נמצא'
                 },
                 {
                     expanded: 'B',
                     activeEdges: ['B-D'],
                     frontier: [
-                        { node: 'C', g: '-', h: '-', f: 'רמה 1' },
-                        { node: 'E', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'H', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'D', g: '-', h: '-', f: 'רמה 2' }
+                        { node: 'C', g: 'רמה 1', h: '-', f: 1 },
+                        { node: 'E', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'H', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'D', g: 'רמה 2', h: '-', f: 2 }
                     ],
                     explored: ['S', 'A', 'B'],
                     title: 'BFS | שלב 3: הרחבת B',
-                    desc: 'שולפים את B. יורש D מתווסף לסוף התור. שולפים את C.',
+                    desc: 'שולפים את B. מוסיפים את D לסוף התור.',
                     cost: 'טרם נמצא'
                 },
                 {
                     expanded: 'C',
                     activeEdges: ['C-G2'],
                     frontier: [
-                        { node: 'E', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'H', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'D', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'G2', g: '-', h: '-', f: 'רמה 2' }
+                        { node: 'E', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'H', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'D', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'G2', g: 'רמה 2', h: '-', f: 2 }
                     ],
                     explored: ['S', 'A', 'B', 'C'],
                     title: 'BFS | שלב 4: הרחבת C ויצירת G₂',
-                    desc: 'שולפים את C. יורשו G₂ מתווסף לרמה 2 בסוף התור.',
-                    cost: 'G₂ נוצר בעומק 2'
+                    desc: 'שולפים את C. יורשו הוא מצב מטרה G₂ ברמה 2!',
+                    cost: 'G₂ בתור'
                 },
                 {
-                    expanded: 'E, H, D',
-                    activeEdges: ['D-G1'],
+                    expanded: 'E',
+                    activeEdges: ['E-H'],
                     frontier: [
-                        { node: 'G2', g: '-', h: '-', f: 'רמה 2' },
-                        { node: 'G1', g: '-', h: '-', f: 'רמה 3' }
+                        { node: 'H', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'D', g: 'רמה 2', h: '-', f: 2 },
+                        { node: 'G2', g: 'רמה 2', h: '-', f: 2 }
                     ],
-                    explored: ['S', 'A', 'B', 'C', 'E', 'H', 'D'],
-                    title: 'BFS | שלב 5: הרחבת רמה 2 (E, H, D)',
-                    desc: 'מרחיבים את E (H כבר בתור), H (ללא יורשים), ו-D (מייצר את G₁ ברמה 3). כעת בראש התור: G₂!',
-                    cost: 'G₂ בראש התור'
+                    explored: ['S', 'A', 'B', 'C', 'E'],
+                    title: 'BFS | שלב 5: הרחבת E',
+                    desc: 'שולפים את E וממשיכים בתור ה-FIFO עד הגעה ל-G₂.',
+                    cost: 'G₂ ממתין'
                 },
                 {
                     expanded: 'G2',
@@ -502,7 +499,7 @@ class Sim24GraphTraceArena {
                     frontier: [],
                     explored: ['S', 'A', 'B', 'C', 'E', 'H', 'D', 'G2'],
                     title: 'BFS | שלב 6: שליפת G₂ - סיום!',
-                    desc: 'שולפים את G₂ (רמה 2). האלגוריתם מחזיר את המסלול S → C → G₂ בעלות 16! <br><span class="text-rose-400 font-bold">סאב-אופטימלי:</span> BFS מתעלם ממשקלי קשתות ובוחר במסלול בעל 2 קשתות בלבד, אף שעלותו 16 לעומת 10 ב-G₁!',
+                    desc: 'שולפים את G₂ (רמה 2). האלגוריתם מחזיר את המסלול S → C → G₂ בעלות 16! <br><span class="text-rose-700 font-bold">סאב-אופטימלי:</span> BFS מתעלם ממשקלי קשתות ובוחר במסלול בעל 2 קשתות בלבד, אף שעלותו 16 לעומת 10 ב-G₁!',
                     cost: '16 (יקר ב-60%!)',
                     isFinal: true
                 }
@@ -514,6 +511,26 @@ class Sim24GraphTraceArena {
         if (!this.ctx || !this.canvas) return;
         const ctx = this.ctx;
         ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+        // Fill background
+        ctx.fillStyle = '#fffefb';
+        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+        // Draw subtle amber grid
+        ctx.strokeStyle = 'rgba(217, 119, 6, 0.08)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x < this.canvas.width; x += 35) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, this.canvas.height);
+            ctx.stroke();
+        }
+        for (let y = 0; y < this.canvas.height; y += 35) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(this.canvas.width, y);
+            ctx.stroke();
+        }
 
         const current = this.traceSteps[this.currentStep] || this.traceSteps[0];
         const explored = current.explored || [];
@@ -530,10 +547,10 @@ class Sim24GraphTraceArena {
             ctx.lineTo(v.x, v.y);
 
             if (isActive) {
-                ctx.strokeStyle = '#22d3ee';
-                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#ea580c';
+                ctx.lineWidth = 3.5;
             } else {
-                ctx.strokeStyle = '#334155';
+                ctx.strokeStyle = '#d97706';
                 ctx.lineWidth = 1.5;
             }
             ctx.stroke();
@@ -541,13 +558,13 @@ class Sim24GraphTraceArena {
             // Midpoint cost label
             const midX = (u.x + v.x) / 2;
             const midY = (u.y + v.y) / 2;
-            ctx.fillStyle = '#090d16';
+            ctx.fillStyle = '#ffffff';
             ctx.fillRect(midX - 10, midY - 8, 20, 16);
-            ctx.strokeStyle = isActive ? '#22d3ee' : '#1e293b';
+            ctx.strokeStyle = isActive ? '#ea580c' : '#fde68a';
             ctx.lineWidth = 1;
             ctx.strokeRect(midX - 10, midY - 8, 20, 16);
 
-            ctx.fillStyle = isActive ? '#38bdf8' : '#64748b';
+            ctx.fillStyle = isActive ? '#c2410c' : '#78350f';
             ctx.font = 'bold 10px monospace';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
@@ -562,7 +579,7 @@ class Sim24GraphTraceArena {
             ctx.moveTo(ax, ay);
             ctx.lineTo(ax - 6 * Math.cos(angle - Math.PI / 6), ay - 6 * Math.sin(angle - Math.PI / 6));
             ctx.lineTo(ax - 6 * Math.cos(angle + Math.PI / 6), ay - 6 * Math.sin(angle + Math.PI / 6));
-            ctx.fillStyle = isActive ? '#22d3ee' : '#475569';
+            ctx.fillStyle = isActive ? '#ea580c' : '#b45309';
             ctx.fill();
         });
 
@@ -576,7 +593,7 @@ class Sim24GraphTraceArena {
             if (isExpanded) {
                 ctx.beginPath();
                 ctx.arc(node.x, node.y, radius + 7, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(34, 211, 238, 0.25)';
+                ctx.fillStyle = 'rgba(245, 158, 11, 0.35)';
                 ctx.fill();
             }
 
@@ -584,33 +601,33 @@ class Sim24GraphTraceArena {
             ctx.arc(node.x, node.y, radius, 0, Math.PI * 2);
 
             if (node.isGoal) {
-                ctx.fillStyle = isExplored ? '#065f46' : '#022c22';
-                ctx.strokeStyle = '#10b981';
+                ctx.fillStyle = isExplored ? '#ecfdf5' : '#f0fdf4';
+                ctx.strokeStyle = '#059669';
                 ctx.lineWidth = 2.5;
             } else if (node.isStart) {
-                ctx.fillStyle = '#1e3a8a';
-                ctx.strokeStyle = '#60a5fa';
+                ctx.fillStyle = '#eff6ff';
+                ctx.strokeStyle = '#2563eb';
                 ctx.lineWidth = 2.5;
             } else if (isExplored) {
-                ctx.fillStyle = '#1e293b';
-                ctx.strokeStyle = '#475569';
+                ctx.fillStyle = '#fef3c7';
+                ctx.strokeStyle = '#d97706';
                 ctx.lineWidth = 2;
             } else {
-                ctx.fillStyle = '#0f172a';
-                ctx.strokeStyle = '#38bdf8';
-                ctx.lineWidth = 1.5;
+                ctx.fillStyle = '#ffffff';
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 1.8;
             }
             ctx.fill();
             ctx.stroke();
 
             // Text
-            ctx.fillStyle = '#ffffff';
+            ctx.fillStyle = '#1c1917';
             ctx.font = 'bold 11px sans-serif';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(id, node.x, node.y - 3);
 
-            ctx.fillStyle = '#f59e0b';
+            ctx.fillStyle = '#92400e';
             ctx.font = 'bold 9px monospace';
             ctx.fillText(`h=${node.h}`, node.x, node.y + 9);
         });
@@ -631,13 +648,13 @@ class Sim24GraphTraceArena {
         if (frontierList) {
             frontierList.innerHTML = '';
             if (!current.frontier || current.frontier.length === 0) {
-                frontierList.innerHTML = '<span class="text-slate-500 italic">החזית ריקה</span>';
+                frontierList.innerHTML = '<span class="text-stone-500 italic">החזית ריקה</span>';
             } else {
                 current.frontier.forEach(item => {
                     const el = document.createElement('div');
-                    el.className = 'p-1.5 rounded bg-slate-950/80 border border-slate-800 flex justify-between items-center text-[11px]';
+                    el.className = 'p-1.5 rounded-xl bg-amber-50/70 border border-amber-200/70 flex justify-between items-center text-[11px]';
                     const scoreText = typeof item.f === 'number' ? `f=${item.f} (g=${item.g}, h=${item.h})` : item.f;
-                    el.innerHTML = `<span class="text-cyan-300 font-bold">${item.node}</span> <span class="text-slate-400">${scoreText}</span>`;
+                    el.innerHTML = `<span class="text-amber-900 font-bold">${item.node}</span> <span class="text-stone-700 font-mono">${scoreText}</span>`;
                     frontierList.appendChild(el);
                 });
             }
