@@ -1,19 +1,13 @@
-$raw = [System.IO.File]::ReadAllBytes("chapter_9.html")
-$c = [System.Text.Encoding]::UTF8.GetString($raw)
-
-$tags = @("div", "section", "button", "details", "summary", "table", "aside", "main", "span", "p", "tbody", "thead", "tr", "th", "td")
-$allBalanced = $true
-foreach ($t in $tags) {
-    $op = ([regex]::Matches($c, "<$t(\s|>)")).Count
-    $cl = ([regex]::Matches($c, "</$t>")).Count
-    if ($op -ne $cl) {
-        Write-Output "MISMATCH: $t (opens=$op, closes=$cl)"
-        $allBalanced = $false
-    } else {
-        Write-Output "BALANCED: $t ($op)"
+$files = @('exam_prep.html', 'chapter_10.html', 'chapter_11.html', 'chapter_2.html', 'index.html')
+foreach ($f in $files) {
+    if (Test-Path $f) {
+        $text = [System.IO.File]::ReadAllText((Resolve-Path $f))
+        $dOpen = ([regex]::Matches($text, '<div\b')).Count
+        $dClose = ([regex]::Matches($text, '</div>')).Count
+        $sOpen = ([regex]::Matches($text, '<section\b')).Count
+        $sClose = ([regex]::Matches($text, '</section>')).Count
+        $detOpen = ([regex]::Matches($text, '<details\b')).Count
+        $detClose = ([regex]::Matches($text, '</details>')).Count
+        Write-Output "$f : div $dOpen/$dClose, sec $sOpen/$sClose, det $detOpen/$detClose"
     }
-}
-
-if ($allBalanced) {
-    Write-Output "ALL TAGS PERFECTLY BALANCED!"
 }

@@ -1,0 +1,246 @@
+                <!-- 4. Classical Planning, PDDL & Planning Graphs (Dvir Lesson 8) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-lg font-black">🗺️</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                4. תכנון פעולות קלאסי (Classical Planning), שפת PDDL וגרפי תכנון (Planning Graphs)
+                            </h3>
+                            <p class="text-xs text-slate-500">מידול בעיות תכנון מורכבות, אופרטורים ב-PDDL, גרפי תכנון רב-שכבתיים ו-4 קשרי ה-Mutex הפורמליים (דביר שיעור 8)</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-5">
+                        <p>
+                            עד כה עסקנו בחיפוש במרחב מצבים שבו המצבים היו "קופסאות שחורות" (Black-Box States) ללא מבנה פנימי גלוי. 
+                            ב<strong>תכנון פעולות (Planning)</strong>, אנו פותחים את הקופסה: אנו מייצגים את המצבים והפעולות באמצעות <strong>שפה לוגית מובנית</strong>, המאפשרת לאלגוריתם להבין <em>אילו</em> רכיבים בעולם מושפעים מכל פעולה, ולחשב יוריסטיקות עוצמתיות ללא צורך בסימולציה עיוורת של כל המצבים האפשריים.
+                        </p>
+
+                        <!-- PDDL Formal Architecture -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-black text-slate-900 block text-base flex items-center gap-2">
+                                <span class="text-blue-600">📜</span>
+                                <span>שפת PDDL (Planning Domain Definition Language) ומבנה המודל</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                שפת PDDL (התפתחות של שפת STRIPS ההיסטורית) מגדירה תחום תכנון באמצעות המרכיבים הפורמליים הבאים:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+                                    <strong class="text-blue-700 block">1. ייצוג מצב (State Representation):</strong>
+                                    מצב בעולם מיוצג על ידי <strong>קוניונקציה של ליטרלים חיוביים נטולי משתנים (Positive Ground Literals)</strong>.<br>
+                                    <strong>הנחת עולם סגור (Closed World Assumption - CWA):</strong> כל ליטרל שאינו מופיע במפורש ברשימת המצב נחשב כ-<strong>שקרי (False)</strong>.
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+                                    <strong class="text-indigo-700 block">2. ייצוג פעולה (Action Representation):</strong>
+                                    כל פעולה מוגדרת על ידי:
+                                    <ul class="list-disc list-inside space-y-0.5 text-slate-600">
+                                        <li><strong>שם ופרמטרים:</strong> למשל $Drive(x, y)$.</li>
+                                        <li><strong>Preconditions (תנאים מוקדמים):</strong> ליטרלים שחייבים להתקיים במצב הנוכחי כדי שניתן יהיה להפעיל את הפעולה.</li>
+                                        <li><strong>Effects (תוצאות):</strong> מחולקות ל-<strong>Add-List</strong> (ליטרלים שנוספים לעולם) ו-<strong>Delete-List</strong> (ליטרלים שנמחקים מהעולם).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car & Key Case Study from Dvir -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 shadow-sm">
+                            <div class="flex items-center gap-2 border-b border-amber-200 pb-2">
+                                <span class="text-xl">🚗</span>
+                                <strong class="text-stone-900 text-sm md:text-base">מקרה הבוחן של דביר (שיעור 8): דוגמת הרכב, המפתח, ירושלים וים המלח</strong>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                <strong>תרחיש:</strong> הרכב נמצא בירושלים ($J$), המפתח בכיס הנהג, ויש להביא את הרכב לים המלח ($DS$) כאשר בסיום המפתח חייב לחזור לכיס.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm font-mono">
+                                <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 font-sans block font-bold">מצב התחלה ומצב מטרה:</strong>
+                                    <div><strong>Init:</strong> $At(Car, J) \land InPocket(Key)$</div>
+                                    <div><strong>Goal:</strong> $At(Car, DS) \land InPocket(Key)$</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 font-sans block font-bold">התוכנית האופטימלית (Plan):</strong>
+                                    <div class="text-emerald-700 font-bold">
+                                        1. $Insert(Key)$<br>
+                                        2. $Drive(DS)$<br>
+                                        3. $Remove(Key)$
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PDDL Actions Definition -->
+                            <div class="space-y-2 text-xs md:text-sm font-mono">
+                                <strong class="text-stone-800 font-sans block text-xs font-bold">הגדרת הפעולות ב-PDDL:</strong>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-800">
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-blue-600 font-bold">Action(Insert(Key))</span><br>
+                                        <strong>PreCond:</strong> $InPocket(Key)$<br>
+                                        <strong>Effect:</strong> $InIgnition(Key) \land \neg InPocket(Key)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-blue-600 font-bold">Action(Remove(Key))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key)$<br>
+                                        <strong>Effect:</strong> $InPocket(Key) \land \neg InIgnition(Key)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-indigo-600 font-bold">Action(Drive(DS))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key) \land At(Car, J)$<br>
+                                        <strong>Effect:</strong> $At(Car, DS) \land \neg At(Car, J)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-indigo-600 font-bold">Action(Drive(J))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key) \land At(Car, DS)$<br>
+                                        <strong>Effect:</strong> $At(Car, J) \land \neg At(Car, DS)$
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Planning Graphs (Blum & Furst) -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-black text-slate-900 block text-base flex items-center gap-2">
+                                <span class="text-purple-600">📊</span>
+                                <span>גרפי תכנון (Planning Graphs - אלגוריתם Graphplan)</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                גרף תכנון הוא גרף מכוון רב-שכבתי מפוצל (Layered Directed Graph) של רמות מצב $S_i$ ורמות פעולה $A_i$:
+                                $$S_0 \longrightarrow A_0 \longrightarrow S_1 \longrightarrow A_1 \longrightarrow S_2 \longrightarrow \dots$$
+                            </p>
+                            <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-slate-600">
+                                <li><strong>רמת מצב $S_i$:</strong> מכילה את כל הליטרלים ש<em>ייתכן</em> שמתקיימים בשלב $i$.</li>
+                                <li><strong>רמת פעולה $A_i$:</strong> מכילה את כל הפעולות ש<em>ייתכן</em> שניתן להפעיל בשלב $i$ (שכל התנאים המוקדמים שלהן מופיעים ב-$S_i$ ואינם סותרים).</li>
+                                <li><strong>פעולות התמדה (Persistence / No-op):</strong> פעולות סרק המשמרות ליטרל מ-$S_i$ ישירות ל-$S_{i+1}$ (מייצגות את ההנחה שליטרל נשאר ללא שינוי אם אף פעולה לא שינתה אותו).</li>
+                            </ul>
+                        </div>
+
+                        <!-- 4 Formal Mutex Relations -->
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
+                            <span class="font-black text-rose-950 block text-base flex items-center gap-2">
+                                <span class="text-rose-600">⚔️</span>
+                                <span>ארבעת קשרי ה-Mutex (Mutual Exclusion) הפורמליים</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-rose-900 leading-relaxed">
+                                קשר <strong>Mutex</strong> (חוסר התיישבות הדדית) מסמן ששתי פעולות או שני ליטרלים <strong>אינם יכולים להתקיים בו-זמנית</strong> באותה שכבה:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">1. תוצאות סותרות (Inconsistent Effects):</strong>
+                                    שתי פעולות שתוצאתן סותרת — פעולה אחת מוסיפה ליטרל $P$ בעוד שהשנייה מוסיפה $\neg P$ (או מוחקת את $P$).
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: $Insert(Key)$ מוסיף $InIgnition$, פעולת No-op של $\neg InIgnition$ משמרת שלילה.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">2. הפרעה (Interference):</strong>
+                                    אחת הפעולות מוחקת (מוסיפה $\neg P$) ליטרל שמהווה <em>תנאי מוקדם (Precondition)</em> של הפעולה השנייה.
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: $Drive(DS)$ דורש $At(Car, J)$, בעוד שפעולה אחרת מוחקת את $At(Car, J)$.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">3. צרכים מתחרים (Competing Needs):</strong>
+                                    לאחת הפעולות יש תנאי מוקדם $P$ ולשנייה יש תנאי מוקדם $Q$, כאשר $P$ ו-$Q$ הם ב-Mutex בשכבת המצב הקודמת $S_i$.
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: שתי פעולות הדורשות מצבים סותרים של המפתח.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">4. תמיכה סותרת ברמת מצב (Inconsistent Support):</strong>
+                                    שני ליטרלים ברמת מצב $S_i$ הם Mutex אם <strong>כל</strong> זוג אפשרי של פעולות ברמת הפעולות הקודמת $A_{i-1}$ שמייצר אותם הוא ב-Mutex!
+                                    <div class="text-slate-500 font-mono text-xs">זהו הקשר היחיד המוגדר בין ליטרלים (ולא בין פעולות).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Planning Graph Visualization -->
+                        <div class="my-4 bg-slate-900 rounded-2xl p-4 border border-slate-700 shadow-lg text-white">
+                            <div class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
+                                <span>תרשים גרף תכנון (Planning Graph) עם פעולות No-op וקשרי Mutex:</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-900/80 text-indigo-300 text-xs font-mono">Leveling Off</span>
+                            </div>
+                            <svg viewBox="0 0 820 250" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+                                <!-- Layer Backgrounds -->
+                                <rect x="30" y="20" width="130" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="95" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₀ (מצב התחלתי)</text>
+
+                                <rect x="190" y="20" width="140" height="210" rx="10" fill="#0f172a" stroke="#334155"/>
+                                <text x="260" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#a855f7">A₀ (פעולות)</text>
+
+                                <rect x="360" y="20" width="140" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="430" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₁ (מצב רמה 1)</text>
+
+                                <rect x="530" y="20" width="130" height="210" rx="10" fill="#0f172a" stroke="#334155"/>
+                                <text x="595" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#a855f7">A₁ (פעולות)</text>
+
+                                <rect x="690" y="20" width="100" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="740" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₂ (מטרה)</text>
+
+                                <!-- Literals in S0 -->
+                                <rect x="40" y="60" width="110" height="26" rx="6" fill="#0369a1"/>
+                                <text x="95" y="77" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">At(Car, J)</text>
+
+                                <rect x="40" y="100" width="110" height="26" rx="6" fill="#0369a1"/>
+                                <text x="95" y="117" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">InPocket(Key)</text>
+
+                                <rect x="40" y="140" width="110" height="26" rx="6" fill="#334155"/>
+                                <text x="95" y="157" text-anchor="middle" font-size="9" font-family="monospace" fill="#94a3b8">¬InIgnition(Key)</text>
+
+                                <rect x="40" y="180" width="110" height="26" rx="6" fill="#334155"/>
+                                <text x="95" y="197" text-anchor="middle" font-size="9" font-family="monospace" fill="#94a3b8">¬At(Car, DS)</text>
+
+                                <!-- Actions in A0 -->
+                                <rect x="200" y="60" width="120" height="26" rx="6" fill="#475569"/>
+                                <text x="260" y="77" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">No-op: At(Car,J)</text>
+
+                                <rect x="200" y="100" width="120" height="26" rx="6" fill="#7e22ce"/>
+                                <text x="260" y="117" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">Insert(Key)</text>
+
+                                <rect x="200" y="140" width="120" height="26" rx="6" fill="#475569"/>
+                                <text x="260" y="157" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">No-op: InPocket</text>
+
+                                <!-- Mutex Arc between Insert(Key) and No-op InPocket -->
+                                <path d="M 320 113 C 335 125, 335 145, 320 153" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="345" y="138" font-size="10" font-weight="bold" fill="#f43f5e">Mutex</text>
+
+                                <!-- Connectors S0 -> A0 -->
+                                <line x1="150" y1="73" x2="200" y2="73" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="150" y1="113" x2="200" y2="113" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="150" y1="113" x2="200" y2="153" stroke="#38bdf8" stroke-width="1.5"/>
+
+                                <!-- Literals in S1 -->
+                                <rect x="370" y="60" width="120" height="26" rx="6" fill="#0369a1"/>
+                                <text x="430" y="77" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">At(Car, J)</text>
+
+                                <rect x="370" y="100" width="120" height="26" rx="6" fill="#059669"/>
+                                <text x="430" y="117" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">InIgnition(Key)</text>
+
+                                <rect x="370" y="140" width="120" height="26" rx="6" fill="#0369a1"/>
+                                <text x="430" y="157" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">InPocket(Key)</text>
+
+                                <!-- Mutex Arc in S1 between InIgnition and InPocket (Inconsistent Support) -->
+                                <path d="M 490 113 C 505 125, 505 145, 490 153" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="515" y="138" font-size="10" font-weight="bold" fill="#f43f5e">Mutex</text>
+
+                                <!-- Connectors A0 -> S1 -->
+                                <line x1="320" y1="73" x2="370" y2="73" stroke="#a855f7" stroke-width="1.5"/>
+                                <line x1="320" y1="113" x2="370" y2="113" stroke="#a855f7" stroke-width="1.5"/>
+                                <line x1="320" y1="153" x2="370" y2="153" stroke="#a855f7" stroke-width="1.5"/>
+
+                                <!-- Action in A1: Drive(DS) enabled because At(Car,J) and InIgnition both present in S1! -->
+                                <rect x="540" y="80" width="110" height="30" rx="6" fill="#059669"/>
+                                <text x="595" y="100" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">Drive(DS)</text>
+                                <line x1="490" y1="73" x2="540" y2="90" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="490" y1="113" x2="540" y2="100" stroke="#38bdf8" stroke-width="1.5"/>
+
+                                <!-- S2 Goal -->
+                                <rect x="700" y="80" width="80" height="30" rx="6" fill="#16a34a"/>
+                                <text x="740" y="100" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">At(Car, DS)</text>
+                                <line x1="650" y1="95" x2="700" y2="95" stroke="#a855f7" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <!-- Leveling off and Plan Extraction -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-xs md:text-sm text-indigo-950 space-y-2">
+                            <span class="font-black text-indigo-900 block text-sm">🔄 יישור הגרף (Leveling Off) וחילוץ התוכנית:</span>
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+                                <li><strong>מונוטוניות הגרף:</strong> קבוצת הליטרלים ברמות המצב וקבוצת הפעולות ברמות הפעולה הן <em>מונוטוניות עולות</em>: $S_i \subseteq S_{i+1}$ ו-$A_i \subseteq A_{i+1}$. קבוצת קשרי ה-Mutex היא <em>מונוטונית יורדת</em> (קשרי Mutex יכולים להיעלם ככל שמתווספות פעולות תומכות חדשות).</li>
+                                <li><strong>יישור (Leveling Off):</strong> קיים שלב שבו שתי רמות עוקבות $S_k$ ו-$S_{k+1}$ זהות לחלוטין (אותם ליטרלים ואותם קשרי Mutex). זהו חסם עליון — אם המטרה לא הושגה עד שלב זה, הבעיה בלתי פתירה!</li>
+                                <li><strong>חילוץ תוכנית (Plan Extraction):</strong> ברגע שכל ליטרלי המטרה מופיעים ברמת מצב מסוימת $S_k$ <strong>ואין אף קשר Mutex בין אף זוג מליטרלי המטרה</strong>, מבצעים חיפוש נסיגה (Backtracking) מ-$S_k$ אחורה עד $S_0$. בכל שלב בוחרים תת-קבוצת פעולות שאינן ב-Mutex המכסות את כל ליטרלי השלב הבא. אם החיפוש הצליח — נמצאה תוכנית תקפה ואופטימלית!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>

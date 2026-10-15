@@ -1,0 +1,102 @@
+                <!-- Section 5: Practical Challenges in Decision Tree Learning (Nir Adar 8.3) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">חמשת האתגרים המעשיים המרכזיים בלמידת עצי החלטה</h3>
+                            <p class="text-xs text-slate-500">ניתוח מעמיק לפי סיכום ניר אדר (סעיף 8.3): רעש, מחסור בדוגמאות, תכונות רציפות, מחיר בדיקות וערכים חסרים</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            בעולם האקדמי והמעשי, אלגוריתם ID3 הבסיסי נתקל במגבלות כאשר הנתונים אינם אידיאליים. סיכום הקורס (ניר אדר סעיף 8.3) מפרט 5 אתגרים קריטיים ופתרונם האלגוריתמי:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <!-- Challenge 1: Noise -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-rose-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-rose-100 text-rose-800 font-mono text-xs">8.3.1</span>
+                                    <span>רעש בדוגמאות (Noise & Misclassification)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> דוגמאות אימון שגויות, או דוגמאות בעלות ערכי תכונות זהים לחלוטין אך סיווגים סותרים (למשל אחת "חיובית" ואחת "שלילית"). בעץ נוצר מצב שבו לא ניתן לפצל עוד את הצומת (מוצו כל התכונות), אך הדוגמאות בעלה אינן טהורות.
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-rose-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> קביעת ערך העלה לפי <strong>רוב הדוגמאות שבו (Majority Voting / Mode)</strong>. לחלופין, זריקת הדוגמאות הבעייתיות מראש אם הן מזוהות כחריגות קיצוניות.
+                                </div>
+                            </div>
+
+                            <!-- Challenge 2: Missing Examples / Empty Leaves -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-amber-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-amber-100 text-amber-800 font-mono text-xs">8.3.2</span>
+                                    <span>אין מספיק דוגמאות / עלים ריקים (Empty Leaves)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> תכונה מסוימת כוללת ערך אפשרי (למשל צבע "צהוב"), אך בקבוצת האימון הנוכחית של הצומת לא הגיעה אף דוגמה עם ערך זה ($|Examples| = 0$).
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> קביעת סיווג ברירת מחדל (Default Class) לפי <strong>הסיווג הדומיננטי (רוב הדוגמאות) של צומת האב</strong> שממנו התפצל הענף הריק.
+                                </div>
+                            </div>
+
+                            <!-- Challenge 3: Continuous Attributes -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-blue-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-blue-100 text-blue-800 font-mono text-xs">8.3.3</span>
+                                    <span>תחומים רציפים של תכונות (Continuous Attributes)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> אלגוריתם ID3 המקורי מתאים רק לתכונות בדידות (דיסקרטיות). מה עושים עם תכונה מספרית רציפה כמו משקל, גובה או טמפרטורה?
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-800 text-xs space-y-1">
+                                    <strong>הפתרון: דיסקרטיזציה של התחום:</strong>
+                                    <ul class="list-disc list-inside space-y-0.5 text-slate-600 text-xs">
+                                        <li><strong>דיסקרטיזציה סטטית:</strong> חלוקה מוגדרת מראש לתחומים קבועים (למשל: נמוך, בינוני, גבוה).</li>
+                                        <li><strong>דיסקרטיזציה דינמית:</strong> מציאת סף חיתוך אופטימלי $t$ הממקסם את רווח המידע $IG(A > t)$ מתוך הערכים שמופיעים בדוגמאות האימון.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Challenge 4: Unequal Test Costs -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-emerald-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-emerald-100 text-emerald-800 font-mono text-xs">8.3.4</span>
+                                    <span>מחירים שונים למבחנים/תכונות (Different Test Costs)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> בעולם האמיתי (למשל בדיקות רפואיות), מדידת דופק עולה 10 שקלים ואינה פולשנית, בעוד בדיקת MRI עולה 5,000 שקלים. בחירה עיוורת לפי $IG$ בלבד עלולה לשלוח מטופלים לבדיקות יקרות ומיותרות.
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-emerald-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> שקלול פונקציית מחיר התכונה יחד עם ה-$Gain$, למשל באמצעות מדדים מנורמלים כגון $\frac{Gain^2(A)}{Cost(A)}$ או $\frac{2^{Gain(A)} - 1}{Cost(A) + 1}$, המעדיפים תכונות זולות ויעילות.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Challenge 5: Missing Values -->
+                        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 text-xs md:text-sm text-purple-950 space-y-2">
+                            <span class="font-bold text-purple-900 block text-sm">8.3.5 ערכים חסרים בדוגמאות (Missing Values):</span>
+                            <p class="leading-relaxed">
+                                כאשר בדוגמת אימון מסוימת ערך התכונה חסר ("לא ידוע"):
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 font-sans">
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">1. השלמה לפי השכיח:</strong>
+                                    הצבת הערך הנפוץ ביותר של התכונה בכלל הדוגמאות, או בכלל הדוגמאות בעלות אותו סיווג מטרה.
+                                </div>
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">2. חלוקה שברית (Fractional):</strong>
+                                    פיצול הדוגמה לכל ענפי התכונה עם משקל יחסי לפי שכיחות כל ערך (כפי שמבוצע באלגוריתם C4.5 של Quinlan).
+                                </div>
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">3. טיפול כערך מיוחד:</strong>
+                                    הגדרת "חסר" כערך חוקי נוסף בעל ענף ייעודי בעץ ההחלטה.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>

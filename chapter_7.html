@@ -1468,7 +1468,7 @@
                         <div class="space-y-3">
                             <span class="font-black text-slate-900 text-base flex items-center gap-2">
                                 <span>🍲</span>
-                                <span>בעיית העדפות המרק (עמוד 4 בקובץ הקורס)</span>
+                                <span>חידת מודל: בעיית העדפות המרק</span>
                             </span>
                             <p class="text-slate-600 text-xs md:text-sm leading-relaxed">
                                 מידול העדפות סועדים באמצעות תחשיב הפסוקים:
@@ -1590,7 +1590,7 @@
                     </div>
 
                     <div class="bg-slate-50 border border-slate-200 p-5 rounded-2xl space-y-3 text-sm">
-                        <span class="font-black text-slate-900 text-base block">החשודים והעדויות (עמודים 7-10 בקובץ הקורס):</span>
+                        <span class="font-black text-slate-900 text-base block">החשודים והעדויות של שאלת המבחן:</span>
                         <p class="text-slate-700 leading-relaxed">
                             ארבעה חשודים ברצח של דן: <strong>צחי, גיא, דודי ועופר</strong>.
                         </p>
@@ -2116,12 +2116,164 @@
 </div>
                 </div>
 
-                <!-- Section 4: Simulation 7.4 Container -->
+                <!-- Case Study 4.2: Fred the Collie & Sam his Owner (Set of Support) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-8 bg-purple-600 rounded-full inline-block"></span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                                3. מקרה בוחן 4.2: פרד הקולי וסם בעליו (Fred & Sam) – הוכחה מלאה ב-Set of Support
+                            </h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs">
+                            שאלות דגל ממבחני הקורס
+                        </span>
+                    </div>
+
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        תרגיל מבחן קלאסי המדגים רזולוציה מסדר ראשון (FOL) עם קבוצת הנחות עשירה ושימוש באסטרטגיית <strong>Set of Support (SOS)</strong>. 
+                        מטרתנו: להוכיח מתוך 10 הנחות עולם האם הכלב פרד נרטב בגשם או נשאר יבש בבית.
+                    </p>
+
+                    <!-- 10 Premises Table -->
+                    <div class="space-y-3">
+                        <span class="font-bold text-sm text-slate-900 block">עשר עובדות והנחות העולם ($KB$):</span>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs md:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                                <thead class="bg-slate-800 text-slate-100 font-bold text-center">
+                                    <tr>
+                                        <th class="p-2.5 border border-slate-700 w-12">#</th>
+                                        <th class="p-2.5 border border-slate-700 text-right">ניסוח בשפה טבעית</th>
+                                        <th class="p-2.5 border border-slate-700 text-right">הצרנה ב-FOL</th>
+                                        <th class="p-2.5 border border-slate-700 text-right font-mono text-cyan-300">פסוקית CNF</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-slate-100 text-right">
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">1</td><td class="p-2 font-medium">פרד הוא כלב מסוג קולי.</td><td class="p-2 font-mono text-indigo-700">Collie(Fred)</td><td class="p-2 font-mono font-bold text-slate-800">Collie(Fred)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">2</td><td class="p-2 font-medium">סם הוא בעליו החוקיים של פרד.</td><td class="p-2 font-mono text-indigo-700">Master(Fred, Sam)</td><td class="p-2 font-mono font-bold text-slate-800">Master(Fred, Sam)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">3</td><td class="p-2 font-medium">היום הוא יום שבת.</td><td class="p-2 font-mono text-indigo-700">Day(Saturday)</td><td class="p-2 font-mono font-bold text-slate-800">Day(Saturday)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">4</td><td class="p-2 font-medium">מזג האוויר בחוץ קר.</td><td class="p-2 font-mono text-indigo-700">Weather(Cold)</td><td class="p-2 font-mono font-bold text-slate-800">Weather(Cold)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">5</td><td class="p-2 font-medium">יורד גשם.</td><td class="p-2 font-mono text-indigo-700">Weather(Rain)</td><td class="p-2 font-mono font-bold text-slate-800">Weather(Rain)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">6</td><td class="p-2 font-medium">כל קולי הוא כלב.</td><td class="p-2 font-mono text-indigo-700">∀x (Collie(x) ⇒ Dog(x))</td><td class="p-2 font-mono font-bold text-slate-800">¬Collie(x) ∨ Dog(x)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">7</td><td class="p-2 font-medium">כל כלב פוחד מרעמים כשיורד גשם.</td><td class="p-2 font-mono text-indigo-700">∀x (Dog(x) ∧ Weather(Rain) ⇒ Scared(x))</td><td class="p-2 font-mono font-bold text-slate-800">¬Dog(x) ∨ ¬Weather(Rain) ∨ Scared(x)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">8</td><td class="p-2 font-medium">אם הבעלים שוהה בבית, הכלב שוהה עמו בבית.</td><td class="p-2 font-mono text-indigo-700">∀x∀y (Dog(x) ∧ Master(x, y) ∧ In(y, House) ⇒ In(x, House))</td><td class="p-2 font-mono font-bold text-slate-800">¬Dog(x) ∨ ¬Master(x, y) ∨ ¬In(y, House) ∨ In(x, House)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">9</td><td class="p-2 font-medium">בימי שבת כשיורד גשם או כשקר, אנשים שוהים בביתם.</td><td class="p-2 font-mono text-indigo-700">∀y (Day(Saturday) ∧ Weather(Cold) ⇒ In(y, House))</td><td class="p-2 font-mono font-bold text-slate-800">¬Day(Saturday) ∨ ¬Weather(Cold) ∨ In(y, House)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-purple-700">10</td><td class="p-2 font-medium">כלב ששוהה בבית אינו נרטב.</td><td class="p-2 font-mono text-indigo-700">∀x (Dog(x) ∧ In(x, House) ⇒ ¬Wet(x))</td><td class="p-2 font-mono font-bold text-slate-800">¬Dog(x) ∨ ¬In(x, House) ∨ ¬Wet(x)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Query & Negation Box -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 space-y-1">
+                            <span class="font-bold text-blue-950 text-xs block">השאילתה המבוקשת להוכחה:</span>
+                            <div class="font-mono text-sm font-bold text-blue-800">¬Wet(Fred) ("פרד אינו נרטב")</div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 space-y-1">
+                            <span class="font-bold text-rose-950 text-xs block">שלילת השאילתה (פסוקית 11 - גרעין ה-SOS):</span>
+                            <div class="font-mono text-sm font-bold text-rose-700">Wet(Fred) [Clause 11]</div>
+                        </div>
+                    </div>
+
+                    <!-- Set of Support Definition -->
+                    <div class="concept-box p-5 rounded-2xl space-y-2">
+                        <span class="font-bold text-sm text-purple-950 block">אסטרטגיית Set of Support (SOS):</span>
+                        <p class="text-xs text-slate-700 leading-relaxed">
+                            קבוצת האקסיומות $A = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$ ספיקה ועקבית בפני עצמה.
+                            קבוצת התמיכה הראשונית היא שלילת השאילתה: $B = \{11\}$.
+                            <strong>חוק ברזל:</strong> כל צעד רזולוציה יערב לפחות פסוקית אחת מקבוצת התמיכה $B$, והרזולבנטה החדשה תתווסף ל-$B$.
+                        </p>
+                    </div>
+
+                    <!-- Step-by-Step Resolution Trace -->
+                    <div class="space-y-3">
+                        <span class="font-bold text-sm text-slate-900 block">מהלך הרזולוציה צעד-אחר-צעד (8 צעדים אל הסתירה):</span>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs font-mono border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                                <thead class="bg-purple-900 text-purple-100 font-bold text-center">
+                                    <tr>
+                                        <th class="p-2.5 border border-purple-800">פסוקית חדשה</th>
+                                        <th class="p-2.5 border border-purple-800">פסוקיות אב ברזולוציה</th>
+                                        <th class="p-2.5 border border-purple-800">האחדה (MGU θ)</th>
+                                        <th class="p-2.5 border border-purple-800 text-right">רזולבנטה מופקת (Resolvent)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-purple-100 text-center">
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">12</td>
+                                        <td class="p-2.5 text-slate-700">11, 10</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{x / Fred}</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Dog(Fred) ∨ ¬In(Fred, House)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">13</td>
+                                        <td class="p-2.5 text-slate-700">12, 6</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{x / Fred}</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Collie(Fred) ∨ ¬In(Fred, House)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">14</td>
+                                        <td class="p-2.5 text-slate-700">13, 1</td>
+                                        <td class="p-2.5 text-slate-500 font-bold">∅</td>
+                                        <td class="p-2.5 text-right font-bold text-rose-700">¬In(Fred, House) (פרד אינו בבית!)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">15</td>
+                                        <td class="p-2.5 text-slate-700">14, 8</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{x / Fred}</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Dog(Fred) ∨ ¬Master(Fred, y) ∨ ¬In(y, House)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">16</td>
+                                        <td class="p-2.5 text-slate-700">15, 6</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{x / Fred}</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Collie(Fred) ∨ ¬Master(Fred, y) ∨ ¬In(y, House)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">17</td>
+                                        <td class="p-2.5 text-slate-700">16, 1, 2</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{y / Sam}</td>
+                                        <td class="p-2.5 text-right font-bold text-rose-700">¬In(Sam, House) (סם אינו בבית!)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">18</td>
+                                        <td class="p-2.5 text-slate-700">17, 9</td>
+                                        <td class="p-2.5 text-indigo-600 font-bold">{y / Sam}</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Day(Saturday) ∨ ¬Weather(Cold)</td>
+                                    </tr>
+                                    <tr class="hover:bg-purple-50/50">
+                                        <td class="p-2.5 font-bold text-purple-700">19</td>
+                                        <td class="p-2.5 text-slate-700">18, 3</td>
+                                        <td class="p-2.5 text-slate-500 font-bold">∅</td>
+                                        <td class="p-2.5 text-right font-bold text-slate-800">¬Weather(Cold)</td>
+                                    </tr>
+                                    <tr class="bg-emerald-50 hover:bg-emerald-100/60 font-bold">
+                                        <td class="p-2.5 text-emerald-800">20</td>
+                                        <td class="p-2.5 text-slate-700">19, 4</td>
+                                        <td class="p-2.5 text-slate-500 font-bold">∅</td>
+                                        <td class="p-2.5 text-right text-emerald-800 text-sm">□ (הפסוקית הריקה - סתירה הושגה!)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs md:text-sm font-bold flex items-center gap-3">
+                        <span class="text-2xl">🎉</span>
+                        <span>
+                            <strong>מסקנת ההוכחה:</strong> ההנחה $\text{Wet}(\text{Fred})$ נסתרה לחלוטין! הוכח פורמלית באמצעות Set of Support כי <strong>$\neg\text{Wet}(\text{Fred})$</strong> נובע מ-$KB$ (פרד אכן בבית ואינו נרטב).
+                        </span>
+                    </div>
+                </div>
+
+
+                <!-- Section 5: Simulation 7.4 Container -->
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
                             <span class="w-2.5 h-7 bg-purple-500 rounded-full inline-block"></span>
-                            4. סימולציה אינטראקטיבית 7.4: מעבדת כמתים וחידת האנשים בחדר
+                            5. סימולציה אינטראקטיבית 7.4: מעבדת כמתים וחידת האנשים בחדר
                         </h3>
                     </div>
                     <!-- Target Simulation Container -->
@@ -2463,12 +2615,235 @@
                     </div>
                 </div>
 
-                <!-- Section 5: Simulation 7.5 Container -->
+                <!-- Case Study 5.3: Dvir's Complete Genealogy Resolution (16 Steps to Empty Clause) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-8 bg-cyan-600 rounded-full inline-block"></span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                                3. מקרה בוחן 5.3: אילן היוחסין המוזר (`gparent(I, I)`) – 16 צעדי רזולוציה מלאים
+                            </h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-cyan-100 text-cyan-800 font-bold text-xs">
+                            תרגיל מודרך: רזולוציה באסטרטגיית קבוצת תמיכה (Set of Support) – בעיית פרד וסם
+                        </span>
+                    </div>
+
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        מבוסס על שיר העם המפורסם <em>"I'm My Own Grandpa"</em>. נתון אילן יוחסין שבו בעקבות שרשרת נישואין, האדם $I$ הפך להורה של אמו $M$ ($Parent(I, M)$).
+                        מטרתנו: להוכיח פורמלית ברזולוציית FOL עם האחדה (MGU) האם האדם $I$ הוא סב של עצמו ($Gparent(I, I)$).
+                    </p>
+
+                    <!-- Axioms & CNF Table -->
+                    <div class="space-y-3">
+                        <span class="font-bold text-sm text-slate-900 block">בסיס הידע ($KB$) והמרתו ל-CNF:</span>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs md:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                                <thead class="bg-slate-800 text-slate-100 font-bold text-center">
+                                    <tr>
+                                        <th class="p-2 border border-slate-700 w-12">#</th>
+                                        <th class="p-2 border border-slate-700 text-right">הגדרה / עובדה בלוגיקה</th>
+                                        <th class="p-2 border border-slate-700 text-right font-mono text-cyan-300">פסוקית CNF</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-slate-100 text-right">
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">1</td><td class="p-2">הגדרת סב: מי שהוא הורה של הורה ($∀x∀y (∃z (P(x,z) ∧ P(z,y)) ⇒ G(x,y))$)</td><td class="p-2 font-mono font-bold text-slate-800">¬Parent(x, z) ∨ ¬Parent(z, y) ∨ Gparent(x, y)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">2</td><td class="p-2">אם היא הורה: $∀m∀c (Mother(m, c) ⇒ Parent(m, c))$</td><td class="p-2 font-mono font-bold text-slate-800">¬Mother(m, c) ∨ Parent(m, c)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">3</td><td class="p-2">אב הוא הורה: $∀f∀c (Father(f, c) ⇒ Parent(f, c))$</td><td class="p-2 font-mono font-bold text-slate-800">¬Father(f, c) ∨ Parent(f, c)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">4</td><td class="p-2">עובדה: $M$ היא אמו של $I$</td><td class="p-2 font-mono font-bold text-slate-800">Mother(M, I)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">5</td><td class="p-2">עובדה: $F$ הוא אביו של $I$</td><td class="p-2 font-mono font-bold text-slate-800">Father(F, I)</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 text-center font-bold text-cyan-700">6</td><td class="p-2">עובדת נישואין חריגה: $I$ הפך להורה של $M$</td><td class="p-2 font-mono font-bold text-slate-800">Parent(I, M)</td></tr>
+                                    <tr class="bg-rose-50 hover:bg-rose-100/50"><td class="p-2 text-center font-bold text-rose-700">7</td><td class="p-2 font-bold text-rose-900">שלילת השאילתה (Negated Query): $¬Gparent(I, I)$</td><td class="p-2 font-mono font-bold text-rose-700">¬Gparent(I, I)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 16 Detailed Steps Trace -->
+                    <div class="space-y-3">
+                        <span class="font-bold text-sm text-slate-900 block">עץ הרזולוציה המלא (כל צעדי הגזירה וההאחדה):</span>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs font-mono border-collapse border border-slate-200 rounded-xl overflow-hidden shadow-xs">
+                                <thead class="bg-cyan-950 text-cyan-200 font-bold text-center">
+                                    <tr>
+                                        <th class="p-2.5 border border-cyan-900">צעד</th>
+                                        <th class="p-2.5 border border-cyan-900">פסוקית ראשונה</th>
+                                        <th class="p-2.5 border border-cyan-900">פסוקית שנייה</th>
+                                        <th class="p-2.5 border border-cyan-900">מאחד כללי (MGU θ)</th>
+                                        <th class="p-2.5 border border-cyan-900 text-right">פסוקית מופקת (Resolvent)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-cyan-100 text-center">
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 1 (8)</td>
+                                        <td class="p-2">1</td>
+                                        <td class="p-2 text-rose-700 font-bold">7</td>
+                                        <td class="p-2 font-bold text-purple-700">{x / I, y / I}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">¬Parent(I, z) ∨ ¬Parent(z, I)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 2 (9)</td>
+                                        <td class="p-2">8</td>
+                                        <td class="p-2">6</td>
+                                        <td class="p-2 font-bold text-purple-700">{z / M}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">¬Parent(M, I)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 3 (10)</td>
+                                        <td class="p-2">9</td>
+                                        <td class="p-2">2</td>
+                                        <td class="p-2 font-bold text-purple-700">{m / M, c / I}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">¬Mother(M, I)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 4 (11)</td>
+                                        <td class="p-2">10</td>
+                                        <td class="p-2">4</td>
+                                        <td class="p-2 font-bold text-slate-400">∅</td>
+                                        <td class="p-2 text-right font-bold text-emerald-700 bg-emerald-50">□ (סתירה ראשית במסלול M!)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 5 (12)</td>
+                                        <td class="p-2">2</td>
+                                        <td class="p-2">4</td>
+                                        <td class="p-2 font-bold text-purple-700">{m / M, c / I}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">Parent(M, I) [עובדת הורות נגזרת]</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 6 (13)</td>
+                                        <td class="p-2">3</td>
+                                        <td class="p-2">5</td>
+                                        <td class="p-2 font-bold text-purple-700">{f / F, c / I}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">Parent(F, I)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 7 (14)</td>
+                                        <td class="p-2">1</td>
+                                        <td class="p-2">6</td>
+                                        <td class="p-2 font-bold text-purple-700">{x / I, z / M}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">¬Parent(M, y) ∨ Gparent(I, y)</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 8 (15)</td>
+                                        <td class="p-2">14</td>
+                                        <td class="p-2">12</td>
+                                        <td class="p-2 font-bold text-purple-700">{y / I}</td>
+                                        <td class="p-2 text-right font-bold text-slate-800">Gparent(I, I) [גזירה ישירה!]</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50">
+                                        <td class="p-2 font-bold text-cyan-800">צעד 9 (16)</td>
+                                        <td class="p-2">15</td>
+                                        <td class="p-2 text-rose-700 font-bold">7</td>
+                                        <td class="p-2 font-bold text-slate-400">∅</td>
+                                        <td class="p-2 text-right font-bold text-emerald-700 bg-emerald-50">□ (סתירה מול שלילת השאילתה!)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cyan-50 border border-cyan-200 text-cyan-950 text-xs md:text-sm">
+                        <strong>משמעות מתמטית:</strong> הרזולוציה מראה שקיימים מספר נתיבי גזירה עצמאיים (הוכחה בשלילה ישירה בצעד 11, וגזירת $Gparent(I, I)$ כמשפט והצלבתה מול שלילת השאילתה בצעד 16). שניהם מביאים לפסוקית הריקה $\square$, ומוכיחים כי $I$ הוא אכן סב של עצמו.
+                    </div>
+                </div>
+
+                <!-- Case Study 5.4: Multi-Quantifier Skolemization & Non-Provability Query -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-8 bg-indigo-600 rounded-full inline-block"></span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                                4. סקולמיזציה מרובת משתנים ושאילתת אי-נביעה (Non-Provability Saturation)
+                            </h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold text-xs">
+                            תרגול מבחן מתקדם: הוכחת קשרי יוחסין (Genealogy Resolution Tree)
+                        </span>
+                    </div>
+
+                    <!-- Part A: Multi-variable Skolemization -->
+                    <div class="space-y-3">
+                        <h4 class="text-base font-black text-slate-900 flex items-center gap-2">
+                            <span>🐶</span>
+                            <span>חלק א': סקולמיזציה מרובת משתנים ("לכל כלב ובעליו...")</span>
+                        </h4>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2 text-xs md:text-sm">
+                            <span class="font-bold text-slate-900 block">המשפט בשפה טבעית:</span>
+                            <p class="text-slate-700 leading-relaxed italic">
+                                "לכל אדם ולכל כלב, אם האדם הוא בעליו של הכלב, אזי קיים מקום וקיים זמן שבהם הכלב נמצא עם בעליו."
+                            </p>
+                            <span class="font-bold text-slate-900 block pt-1">הצרנה לוגית פורמלית:</span>
+                            <div class="p-3 bg-white rounded-xl border border-slate-200 font-mono text-indigo-900 font-bold" dir="ltr">
+                                ∀x ∀y (Person(x) ∧ Dog(y) ∧ Master(x, y) ⇒ ∃l ∃t (Location(l) ∧ Time(t) ∧ At(x, l, t) ∧ At(y, l, t)))
+                            </div>
+                            <span class="font-bold text-slate-900 block pt-1">תהליך הסקולמיזציה של הכמתים הקיומיים $\exists l, \exists t$:</span>
+                            <p class="text-slate-700 leading-relaxed">
+                                שימו לב: שני הכמתים הקיומיים $\exists l$ (מקום) ו-$\exists t$ (זמן) נמצאים בתוך תחום ההשפעה של <strong>שני כמתים כוללים</strong>: $\forall x$ ו-$\forall y$.<br>
+                                לכן, לא ניתן להחליפם בקבועי סקולם, וגם לא בפונקציה של משתנה יחיד! חובה להגדיר <strong>שתי פונקציות סקולם דו-ממדיות</strong>:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs pt-1">
+                                <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-950 font-bold">
+                                    פונקציית מקום: l = place_of(x, y)
+                                </div>
+                                <div class="p-3 bg-indigo-50 border border-indigo-200 rounded-xl text-indigo-950 font-bold">
+                                    פונקציית זמן: t = time_of(x, y)
+                                </div>
+                            </div>
+                            <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-xl font-mono text-xs text-emerald-950 font-bold" dir="ltr">
+                                CNF: ¬Person(x) ∨ ¬Dog(y) ∨ ¬Master(x, y) ∨ At(x, place_of(x,y), time_of(x,y))
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Part B: Non-Provability Query & Saturation -->
+                    <div class="space-y-3 pt-2">
+                        <h4 class="text-base font-black text-slate-900 flex items-center gap-2">
+                            <span>🪐</span>
+                            <span>חלק ב': שאילתת אי-נביעה ורוויה ללא סתירה ("האם יש מקום שכולם בו?")</span>
+                        </h4>
+                        <div class="p-4 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3 text-xs md:text-sm">
+                            <p class="text-slate-700 leading-relaxed">
+                                נניח שבסיס הידע קובע ש"לכל אדם יש מקום שבו הוא נמצא":
+                                $$\forall x \exists y \text{ In}(x, y) \quad \xrightarrow{\text{Skolem}} \quad \text{In}(x, f(x)) \quad \text{[פסוקית 1]}$$
+                                אנו מבקשים לדעת האם נובעת השאילתה: <strong>"האם קיים מקום מסוים שכל האנשים ביקום נמצאים בו?"</strong>
+                                $$Q: \exists y \forall x \text{ In}(x, y)$$
+                            </p>
+
+                            <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1.5 font-mono text-xs">
+                                <span class="font-bold text-amber-900 font-sans block">שלילת השאילתה:</span>
+                                <div>¬(∃y ∀x In(x, y)) ≡ ∀y ∃x ¬In(x, y)</div>
+                                <span class="font-bold text-amber-900 font-sans block pt-1">סקולמיזציה לשלילה:</span>
+                                <div>¬In(g(y), y)  [פסוקית 2, כאשר g היא פונקציית סקולם חדשה]</div>
+                            </div>
+
+                            <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-2">
+                                <span class="font-bold text-slate-900 block">ניסיון האחדה (Unification) ורזולוציה בין פסוקית 1 ל-2:</span>
+                                <p class="text-slate-700 text-xs leading-relaxed">
+                                    אנו מנסים לאחד את $\text{In}(x, f(x))$ עם $\text{In}(g(y), y)$:<br>
+                                    1. מהארגומנט הראשון דורשים: $x = g(y)$.<br>
+                                    2. מהארגומנט השני דורשים: $y = f(x)$.<br>
+                                    3. בהצבת $x$ לתוך $y$, נקבל את המשוואה: $y = f(g(y))$!
+                                </p>
+                                <div class="p-2.5 bg-rose-50 border border-rose-200 rounded-lg text-rose-900 text-xs font-bold">
+                                    🛑 כישלון האחדה (FAIL / Occurs Check)! המשתנה $y$ מופיע בתוך הביטוי $f(g(y))$, ולכן לא קיים MGU!
+                                </div>
+                            </div>
+
+                            <p class="text-xs text-slate-700 leading-relaxed font-bold">
+                                💡 מסקנת המודל: לא נוצרות שום פסוקיות חדשות, ואלגוריתם הרזולוציה מגיע ל<strong>רוויה (Saturation)</strong> מבלי למצוא סתירה ($\square$). 
+                                מכאן הוכח סופית כי <strong>$KB \not\models Q$</strong> – הטענה שקיים מקום שכולם נמצאים בו אינה נובעת מן ההנחות!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Section 6: Simulation 7.5 Container -->
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <h3 class="text-2xl font-black text-slate-900 flex items-center gap-2.5">
                             <span class="w-2.5 h-7 bg-cyan-500 rounded-full inline-block"></span>
-                            5. סימולציה אינטראקטיבית 7.5: מנוע האחדה ועץ רזולוציה ב-FOL
+                            6. סימולציה אינטראקטיבית 7.5: מנוע האחדה ועץ רזולוציה ב-FOL
                         </h3>
                     </div>
                     <!-- Target Simulation Container -->
@@ -2680,12 +3055,84 @@
                     </div>
                 </div>
 
-                <!-- Section 3: Comprehensive Hebrew-English Glossary -->
+                <!-- Section 3: Theoretical Master Exercise - Nir Adar 7.1.6 (Disjointness Analysis) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-8 bg-indigo-600 rounded-full inline-block"></span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                                3. שאלת מבחן תיאורטית: ניתוח זרות קבוצות ברזולוציה (משפט 7.1.6)
+                            </h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-200">
+                            קלאסיקה של בחינות OpenU
+                        </span>
+                    </div>
+
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        נניח שנתונה קבוצת אקסיומות עולם $P$, ואנו מעוניינים להוכיח בעזרת רזולוציה בשלילה כי המשפט $T$ נובע מ-$P$ ($P \models T$).
+                        לשם כך אנו מפעילים רזולוציה על הקבוצה המאוחדת $P \cup \{\neg T\}$ ומייצרים עץ גזירה של פסוקיות עד לקבלת הפסוקית הריקה ($\square$).
+                        נסמן ב-$A$ את קבוצת כל הפסוקיות שהשתתפו בפועל בעץ ההוכחה של הפסוקית הריקה.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Question A -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                    <span>❓</span>
+                                    <span>שאלה א': האם ייתכן ש-$P$ ו-$T$ זרות בהוכחה ($A \cap T = \emptyset$)?</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                כלומר, האם ייתכן שעץ הרזולוציה שמפיק סתירה ($\square$) <strong>אינו משתמש באף פסוקית משלילת המשפט $\neg T$</strong>, אלא רק בפסוקיות מתוך $P$?
+                            </p>
+                            <div class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1.5">
+                                <span class="font-bold text-emerald-950 text-xs block">תשובה ונימוק מתמטי מלא:</span>
+                                <p class="text-xs text-emerald-900 leading-relaxed">
+                                    <strong>כן, הדבר ייתכן!</strong> זה קורה אם ורק אם <strong>קבוצת האקסיומות $P$ בפני עצמה אינה עקבית (Inconsistent / בלתי ספיקה)</strong>.
+                                </p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    אם $P$ מכילה סתירה פנימית (למשל $\{Q, \neg Q\}$), אלגוריתם הרזולוציה יכול לגזור את הפסוקית הריקה $\square$ ישירות מתוך $P$ מבלי לגעת כלל בשאילתה $T$. לפי חוק <em>Ex Falso Quodlibet</em> ("מתוך שקר נובע כל דבר"), מבסיס ידע סותר נובע כל משפט שבעולם!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Question B -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                    <span>❓</span>
+                                    <span>שאלה ב': האם ייתכן ש-$P$ ו-$A$ זרות בהוכחה ($P \cap A = \emptyset$)?</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                כלומר, האם ייתכן שעץ הרזולוציה שמפיק את הפסוקית הריקה ($\square$) <strong>אינו משתמש באף אקסיומה מתוך $P$</strong>, אלא נגזר כולו משלילת המשפט $\neg T$ בלבד?
+                            </p>
+                            <div class="p-3.5 bg-indigo-50 rounded-xl border border-indigo-200 space-y-1.5">
+                                <span class="font-bold text-indigo-950 text-xs block">תשובה ונימוק מתמטי מלא:</span>
+                                <p class="text-xs text-indigo-900 leading-relaxed">
+                                    <strong>כן, הדבר ייתכן!</strong> זה קורה אם ורק אם <strong>המשפט $T$ הוא טאוטולוגיה (אמת לוגית אוניברסלית / Valid Formula)</strong>.
+                                </p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    אם המשפט $T$ הוא טאוטולוגיה (למשל $P \lor \neg P$), אזי שלילתו $\neg T$ היא סתירה לוגית בפני עצמה (Unsatisfiable). במקרה זה, הרזולוציה על $\neg T$ לבדה מייצרת את הפסוקית הריקה $\square$ ללא שום צורך באקסיומות $P$ או בעובדות על העולם!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed font-medium">
+                        💡 <strong>טיפ זהב למבחן:</strong> בשאלות "נכון/לא נכון" על רזולוציה, בדקו תמיד שני מקרי קצה: (1) האם ה-$KB$ סותר בפני עצמו? (2) האם השאילתה היא טאוטולוגיה? שני מקרים אלו מספקים לעיתים קרובות את התשובה לחידות זרות ושלימות!
+                    </div>
+                </div>
+
+
+                <!-- Section 4: Comprehensive Hebrew-English Glossary -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
                         <span class="w-2.5 h-8 bg-blue-600 rounded-full inline-block"></span>
                         <h3 class="text-xl md:text-2xl font-black text-slate-900">
-                            3. מילון מונחים מקצועי: לוגיקה והסקה אוטומטית (Glossary)
+                            4. מילון מונחים מקצועי: לוגיקה והסקה אוטומטית (Glossary)
                         </h3>
                     </div>
 
@@ -2729,7 +3176,7 @@
                     </div>
                 </div>
 
-                <!-- Section 4: Bridge to Chapter 8 - Classical Planning -->
+                <!-- Section 5: Bridge to Chapter 8 - Classical Planning -->
                 <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 md:p-8 border border-indigo-800/40 shadow-xl space-y-4">
                     <div class="flex items-center gap-3 border-b border-indigo-900/60 pb-3">
                         <span class="text-2xl">🚀</span>
@@ -3631,7 +4078,7 @@
             <!-- Open Q 2.4 -->
             <details class="bg-slate-50 border border-slate-200/80 rounded-2xl overflow-hidden transition-all">
                 <summary class="p-5 font-bold text-slate-800 flex items-center justify-between hover:bg-slate-100/60 cursor-pointer">
-                    <span class="text-sm md:text-base">שאלה 2.4: כיצד ניתן למדל בעיות בחירה יומיומיות (כגון חידת העדפות המרק בעמוד 4) כבעיית סיפוק אילוצים (SAT/CSP), וכיצד מנוע הסקה מוצא את הפתרון היחיד?</span>
+                    <span class="text-sm md:text-base">שאלה 2.4: כיצד ניתן למדל בעיות בחירה יומיומיות (כגון חידת העדפות המרק) כבעיית סיפוק אילוצים (SAT/CSP), וכיצד מנוע הסקה מוצא את הפתרון היחיד?</span>
                     <span class="accordion-chevron font-mono text-slate-400">▼</span>
                 </summary>
                 <div class="p-6 bg-white border-t border-slate-200/80 space-y-4 text-xs md:text-sm text-slate-700 leading-relaxed">
@@ -4012,7 +4459,7 @@
                     <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-xs">הצרנה</span>
                 </div>
                 <p class="text-xs md:text-sm text-slate-700 font-medium leading-relaxed">
-                    בחידת העדפות המרק (עמוד 4), כיצד יש להצרין במדויק את דרישתה של הילה: "רוצה אטריות (N) רק אם יש כופתאות (D)"?
+                    בחידת העדפות המרק, כיצד יש להצרין במדויק את דרישתה של הילה: "רוצה אטריות (N) רק אם יש כופתאות (D)"?
                 </p>
                 <div class="space-y-2">
                     <button onclick="handleOptionClick(this, false, 'mcq-2-5')" class="mcq-option-btn">

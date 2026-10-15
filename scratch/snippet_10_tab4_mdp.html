@@ -1,0 +1,212 @@
+                <!-- Case Study 6: 4-State Stochastic Decision MDP (Dvir Lesson 10) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 text-lg font-black">🎯</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 6: מערכת 4 המצבים הסטוכסטית ($A, B, C, D$) – משוואות בלמן והרצת Value Iteration
+                            </h3>
+                            <p class="text-xs text-slate-500">שאלת דגל ממבחני הקורס (דביר שיעור 10) – בחירת פעולות תחת מקסימום, מקדם היוון $\gamma=0.8$, טבלת איטרציות מלאה והתכנסות אנליטית</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            נתונה מערכת תהליכי החלטה מרקוביים (MDP) בעלת 4 מצבים בדידים: $S = \{A, B, C, D\}$.<br>
+                            מקדם ההיוון הוא $\mathbf{\gamma = 0.8}$.<br>
+                            במערכת זו קיימים תגמולים מיידיים (Rewards) בעת קבלת החלטה או הגעה למצב:
+                            $$R(A) = 0, \quad R(B) = 10, \quad R(C) = 15, \quad R(D) = 20$$
+                        </p>
+
+                        <!-- SVG Diagram of 4-State MDP -->
+                        <div class="my-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-xs">
+                            <div class="text-xs font-bold text-slate-600 mb-2">תרשים גרף המעברים וההסתברויות של מערכת 4 המצבים:</div>
+                            <svg viewBox="0 0 850 220" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+                                <defs>
+                                    <marker id="arrow104" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                                    </marker>
+                                    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                                    </marker>
+                                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- State A (Node 1) -->
+                                <circle cx="100" cy="110" r="32" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+                                <text x="100" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#1e3a8a">A (1)</text>
+                                <text x="100" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#3b82f6">R=0</text>
+                                <!-- Loop on A (0.7) -->
+                                <path d="M 85 82 C 60 30, 140 30, 115 82" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowBlue)"/>
+                                <text x="100" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">p=0.7</text>
+
+                                <!-- Edge A -> B (0.3) -->
+                                <line x1="132" y1="110" x2="278" y2="110" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+                                <text x="205" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">p=0.3</text>
+
+                                <!-- State B (Node 2) -->
+                                <circle cx="310" cy="110" r="32" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+                                <text x="310" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#14532d">B (2)</text>
+                                <text x="310" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#16a34a">R=10</text>
+                                <!-- Loop on B (0.8) -->
+                                <path d="M 295 82 C 270 30, 350 30, 325 82" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow104)"/>
+                                <text x="310" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">p=0.8</text>
+                                <!-- Edge B -> A (Return to A for $10) -->
+                                <path d="M 290 135 C 230 180, 180 180, 120 135" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+                                <rect x="180" y="165" width="55" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                                <text x="207" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">+10 (A-ל)</text>
+
+                                <!-- Edge B -> C (0.2) -->
+                                <line x1="342" y1="110" x2="488" y2="110" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <text x="415" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">p=0.2</text>
+
+                                <!-- State C (Node 3) -->
+                                <circle cx="520" cy="110" r="32" fill="#faf5ff" stroke="#9333ea" stroke-width="3"/>
+                                <text x="520" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#581c87">C (3)</text>
+                                <text x="520" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#9333ea">R=15</text>
+                                <!-- Loop on C (0.9) -->
+                                <path d="M 505 82 C 480 30, 560 30, 535 82" fill="none" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow104)"/>
+                                <text x="520" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#7e22ce">p=0.9</text>
+                                <!-- Edge C -> A (Return to A for $15) -->
+                                <path d="M 505 138 C 400 210, 220 210, 115 138" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+                                <rect x="285" y="195" width="55" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                                <text x="312" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">+15 (A-ל)</text>
+
+                                <!-- Edge C -> D (0.1) -->
+                                <line x1="552" y1="110" x2="698" y2="110" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <text x="625" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">p=0.1</text>
+
+                                <!-- State D (Node 4) -->
+                                <circle cx="730" cy="110" r="32" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
+                                <text x="730" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#881337">D (4)</text>
+                                <text x="730" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#e11d48">R=20</text>
+                                <!-- Edge D -> A (Return to A for $20) -->
+                                <path d="M 720 140 C 580 230, 250 230, 105 142" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <rect x="390" y="215" width="55" height="22" rx="4" fill="#ffe4e6" stroke="#fb7185"/>
+                                <text x="417" y="230" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">+20 (A-ל)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Formal Bellman System -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 space-y-3 border border-amber-200/90 shadow-md">
+                            <div class="text-amber-800 font-bold text-sm">מערכת 4 משוואות בלמן האופטימליות למודל:</div>
+                            <div class="font-mono text-xs md:text-sm space-y-2">
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב A (מעבר פסיבי יחיד):</strong><br>
+                                    $$V(A) = 0 + 0.8 \cdot \big[ 0.7 V(A) + 0.3 V(B) \big] = 0.56 V(A) + 0.24 V(B)$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב B (החלטה: חזרה ל-A או המשך סטוכסטי):</strong><br>
+                                    $$V(B) = \max \Big\{ \underbrace{10 + 0.8 V(A)}_{\text{חזרה ל-A עם תגמול 10}}, \; \underbrace{0 + 0.8 \cdot [0.8 V(B) + 0.2 V(C)]}_{\text{המשך שהייה ב-B והתקדמות ל-C}} \Big\}$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב C (החלטה: חזרה ל-A או המשך סטוכסטי):</strong><br>
+                                    $$V(C) = \max \Big\{ \underbrace{15 + 0.8 V(A)}_{\text{חזרה ל-A עם תגמול 15}}, \; \underbrace{0 + 0.8 \cdot [0.9 V(C) + 0.1 V(D)]}_{\text{המשך שהייה ב-C והתקדמות ל-D}} \Big\}$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב D (חזרה דטרמיניסטית ל-A):</strong><br>
+                                    $$V(D) = 20 + 0.8 V(A)$$
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Value Iteration Table -->
+                        <div class="space-y-2">
+                            <span class="font-black text-slate-900 block text-sm">טבלת מעקב צעד-אחר-צעד: הרצת Value Iteration החל מ-$V_0 = (0, 0, 0, 0)$:</span>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs md:text-sm text-right border-collapse rounded-2xl overflow-hidden shadow-xs border border-slate-200">
+                                    <thead class="bg-slate-800 text-white font-bold">
+                                        <tr>
+                                            <th class="p-3 border-b border-slate-700">איטרציה $k$</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(A)$</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(B)$ והחלטה</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(C)$ והחלטה</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(D)$</th>
+                                            <th class="p-3 border-b border-slate-700">הערות ומשמעות</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 bg-white text-slate-800 font-mono">
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-slate-900">$k=0$ (אתחול)</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-500">אתחול כל התועלות באפס</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-blue-700">$k=1$</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3 text-emerald-700 font-bold">10.000 (A)</td>
+                                            <td class="p-3 text-emerald-700 font-bold">15.000 (A)</td>
+                                            <td class="p-3">20.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">התגמולים המיידיים מתגלים: ב-B עדיף $\max(10, 0)=10$, ב-C עדיף $\max(15, 0)=15$</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-blue-700">$k=2$</td>
+                                            <td class="p-3 text-blue-700 font-bold">2.400</td>
+                                            <td class="p-3 font-bold">10.000 (A)</td>
+                                            <td class="p-3 font-bold">15.000 (A)</td>
+                                            <td class="p-3">20.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">$V_2(A) = 0.24 \times 10 = 2.4$. ב-B: $\max(10, 0.64(10)+0.16(15)=8.8)=10$. ב-C: $\max(15, 12.4)=15$</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-indigo-700">$k=3$</td>
+                                            <td class="p-3 text-blue-700 font-bold">3.744</td>
+                                            <td class="p-3 text-emerald-700 font-bold">11.920 (A)</td>
+                                            <td class="p-3 text-emerald-700 font-bold">16.920 (A)</td>
+                                            <td class="p-3 text-purple-700 font-bold">21.920</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">עליית $V(A)$ מקפיצה את שווי החזרה ל-A: $10+0.8(2.4)=11.92 > 8.8$. החלטה יציבה: חזרה ל-A</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-indigo-700">$k=4$</td>
+                                            <td class="p-3 text-blue-700 font-bold">4.957</td>
+                                            <td class="p-3 font-bold">12.995 (A)</td>
+                                            <td class="p-3 font-bold">17.995 (A)</td>
+                                            <td class="p-3">22.995</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">התקדמות מונוטונית יציבה לעבר נקודת השבת האופטימלית</td>
+                                        </tr>
+                                        <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                            <td class="p-3">$k \to \infty$ ($V^*$)</td>
+                                            <td class="p-3 text-blue-800 font-black">9.677</td>
+                                            <td class="p-3 text-emerald-800 font-black">17.742 (A)</td>
+                                            <td class="p-3 text-purple-800 font-black">22.742 (A)</td>
+                                            <td class="p-3 text-rose-800 font-black">27.742</td>
+                                            <td class="p-3 font-sans text-xs text-emerald-800">התכנסות אנליטית שלמה: $\pi^* = \{\text{Advance}, \text{Go to A}, \text{Go to A}, \text{Go to A}\}$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Analytical Solution Box -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+                            <span class="font-black text-emerald-900 block text-sm">🔬 פיתוח הפתרון האנליטי המדויק (Exact Closed-Form Solution):</span>
+                            <p>
+                                מכיוון שבכל האיטרציות החל מ-$k=1$ הפעולה האופטימלית ב-$B$ וב-$C$ היא <strong>חזרה ל-$A$</strong> (גריפת הפרס המיידי), המדיניות האופטימלית היא דטרמיניסטית ואינה משתנה: $\pi^*(B) = A, \pi^*(C) = A, \pi^*(D) = A$.
+                            </p>
+                            <p>
+                                תחת מדיניות זו, מערכת משוואות בלמן הופכת למערכת ליניארית פשוטה של משתנה בודד:
+                                $$V^*(B) = 10 + 0.8 V^*(A)$$
+                                נציב במשוואה של $V^*(A)$:
+                                $$V^*(A) = 0.56 V^*(A) + 0.24 \cdot \big[ 10 + 0.8 V^*(A) \big]$$
+                                $$V^*(A) = 0.56 V^*(A) + 2.4 + 0.192 V^*(A) = 0.752 V^*(A) + 2.4$$
+                                $$(1 - 0.752) V^*(A) = 2.4 \implies 0.248 V^*(A) = 2.4 \implies V^*(A) = \frac{2.4}{0.248} = \frac{2400}{248} \approx \mathbf{9.677}$$
+                            </p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 text-center font-mono">
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(A):</strong> 9.68</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(B):</strong> 17.74</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(C):</strong> 22.74</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(D):</strong> 27.74</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white border border-emerald-300 text-slate-700 text-xs mt-2">
+                                <strong>💡 בדיקת נאותות: האם היה משתלם ל-C להמשיך ל-D במקום לחזור ל-A?</strong><br>
+                                תועלת המשך מ-C ל-D: $0.8 \cdot [0.9(22.742) + 0.1(27.742)] = 0.8 \cdot [20.468 + 2.774] = 0.8 \cdot 23.242 = \mathbf{18.59}$.<br>
+                                תועלת חזרה ל-A עם תגמול 15: $15 + 0.8(9.677) = \mathbf{22.742}$.<br>
+                                מאחר ש-$22.742 > 18.59$, החלטת החזרה ל-$A$ מנצחת בהפרש ניכר, והמדיניות אופטימלית באופן מוחלט!
+                            </div>
+                        </div>
+                    </div>
+                </div>

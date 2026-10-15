@@ -1,0 +1,220 @@
+                    <!-- 4. Comprehensive Exam Problem: Complete 31-Leaf Alpha-Beta Tree Trace -->
+                    <div class="my-10 pt-8 border-t-2 border-slate-200">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800 border border-purple-300">שאלת דגל ממבחני הקורס</span>
+                            <span class="text-xs text-slate-500 font-bold">מעקב חישוב אלפא-בטא מלא ומדויק</span>
+                        </div>
+                        <h3 class="text-2xl font-black text-slate-900 mb-4 tracking-tight flex items-center gap-2">
+                            <span>🌳</span>
+                            <span>מעקב שלב-אחר-שלב: עץ משחק שלם בן 31 עלים, 18 נבדקים ו-13 נגזמים</span>
+                        </h3>
+
+                        <p class="text-slate-700 leading-relaxed text-sm md:text-base mb-6">
+                            נתון עץ משחק אדברסרי מלא בעומק 3.
+                            השורש הוא צומת <strong>MAX (צומת A)</strong>. מ-A יוצאים 3 ענפים לצמתי <strong>MIN (צמתים B, C, D)</strong>.
+                            מתחת לכל צומת MIN נמצאים צמתי <strong>MAX</strong>, ומתחתם עלי תועלת סופיים.
+                            בסך הכל, עץ המשחק השלם מכיל <strong>31 עלי תועלת</strong> (משמאל לימין).
+                            <br>
+                            אלגוריתם גיזום אלפא-בטא סורק את העץ בסדר <strong>עומק משמאל לימין (DFS)</strong>, תוך עדכון חסמי $[\alpha, \beta]$.
+                            בסיום הסריקה, <strong>נבדקים בדיוק 18 עלים ונחתכים 13 עלים</strong> באמצעות 4 אירועי גיזום (2 גיזומי אלפא ו-2 גיזומי ביתא)!
+                        </p>
+
+                        <!-- High-Level Statistics Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 font-mono text-center">
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 shadow-xs">
+                                <span class="text-xs text-slate-500 font-sans block mb-1">סה"כ עלים בעץ מלא</span>
+                                <span class="text-2xl font-black text-slate-800">31</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 shadow-xs">
+                                <span class="text-xs text-emerald-800 font-sans block mb-1">עלים שנבדקו בפועל</span>
+                                <span class="text-2xl font-black text-emerald-900">18</span>
+                                <span class="text-[10px] text-emerald-700 font-sans block">(58% מהעץ)</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200 shadow-xs">
+                                <span class="text-xs text-rose-800 font-sans block mb-1">עלים שנחתכו (נגזמו)</span>
+                                <span class="text-2xl font-black text-rose-900">13</span>
+                                <span class="text-[10px] text-rose-700 font-sans block">(42% חיסכון!)</span>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 shadow-xs">
+                                <span class="text-xs text-blue-800 font-sans block mb-1">ערך המינימקס בשורש A</span>
+                                <span class="text-2xl font-black text-blue-900">V = 6</span>
+                                <span class="text-[10px] text-blue-700 font-sans block">ענף נבחר: B</span>
+                            </div>
+                        </div>
+
+                        <!-- Topological Tree Layout Visualizer -->
+                        <div class="p-6 rounded-3xl bg-slate-900 text-white border border-slate-800 my-8 shadow-xl overflow-x-auto">
+                            <div class="flex items-center justify-between mb-4 border-b border-slate-800 pb-3">
+                                <span class="font-extrabold text-sm text-emerald-400">שרטוט טופולוגי: מבנה עץ המשחק ומוקדי הגיזום</span>
+                                <span class="text-xs bg-slate-800 text-slate-300 px-2.5 py-1 rounded font-mono font-bold">3 Branches: B (Left), C (Center), D (Right)</span>
+                            </div>
+
+                            <!-- Visual ASCII/Box Layout -->
+                            <div class="min-w-[700px] space-y-6 text-center font-mono text-xs">
+                                <!-- Root A -->
+                                <div class="inline-block p-3 rounded-2xl bg-blue-600 text-white font-black text-sm border-2 border-blue-400 shadow-lg">
+                                    [MAX] שורש A: [α = 6, β = +∞] ⟵ מקבל ערך 6 מענף B
+                                </div>
+
+                                <!-- Level 1: MIN Nodes B, C, D -->
+                                <div class="grid grid-cols-3 gap-6 pt-2">
+                                    <!-- Branch B -->
+                                    <div class="p-4 rounded-2xl bg-slate-800/90 border border-blue-500/50 space-y-2">
+                                        <div class="font-bold text-sky-400 text-sm">[MIN] צומת B: β = 6</div>
+                                        <div class="text-slate-300 text-[11px]">בנים: MAX1, MAX2</div>
+                                        <div class="p-2 bg-slate-900/80 rounded-xl border border-slate-700 text-left text-[11px] space-y-1">
+                                            <div>• MAX1: עלים [5, 6, 2] ⟹ v = 6</div>
+                                            <div>• MAX2: עלים [7, 4, 8, 3] ⟹ עלה ראשון 7 $\ge \beta=6$</div>
+                                            <div class="text-rose-400 font-bold">✂️ גיזום ביתא! נחתכים 3 עלים: [4, 8, 3]</div>
+                                        </div>
+                                        <div class="text-emerald-400 text-[11px] font-bold">נבדקו: 4 | נגזמו: 3</div>
+                                    </div>
+
+                                    <!-- Branch C -->
+                                    <div class="p-4 rounded-2xl bg-slate-800/90 border border-amber-500/50 space-y-2">
+                                        <div class="font-bold text-amber-400 text-sm">[MIN] צומת C: α = 6</div>
+                                        <div class="text-slate-300 text-[11px]">בנים: MAX3, MAX4, MAX5</div>
+                                        <div class="p-2 bg-slate-900/80 rounded-xl border border-slate-700 text-left text-[11px] space-y-1">
+                                            <div>• MAX3: עלים [3, 4, 1, 2] ⟹ v = 4</div>
+                                            <div>• מכיוון ש-v = 4 $\le \alpha = 6$:</div>
+                                            <div class="text-rose-400 font-bold">✂️ גיזום אלפא! נחתכים ענפי MAX4 ו-MAX5</div>
+                                            <div class="text-slate-400 text-[10px]">נחתכים 6 עלים של MAX4 ו-MAX5</div>
+                                        </div>
+                                        <div class="text-emerald-400 text-[11px] font-bold">נבדקו: 4 | נגזמו: 6</div>
+                                    </div>
+
+                                    <!-- Branch D -->
+                                    <div class="p-4 rounded-2xl bg-slate-800/90 border border-purple-500/50 space-y-2">
+                                        <div class="font-bold text-purple-400 text-sm">[MIN] צומת D: α = 6</div>
+                                        <div class="text-slate-300 text-[11px]">בנים: MAX6, MAX7</div>
+                                        <div class="p-2 bg-slate-900/80 rounded-xl border border-slate-700 text-left text-[11px] space-y-1">
+                                            <div>• MAX6: עלים [2, 5, 4, 3, 1] ⟹ v = 5</div>
+                                            <div>• מכיוון ש-v = 5 $\le \alpha = 6$:</div>
+                                            <div class="text-rose-400 font-bold">✂️ גיזום אלפא! נחתך ענף MAX7 (4 עלים)</div>
+                                            <div>• במקום 14 עלים נבדקים 10 בלבד בענף הימני</div>
+                                        </div>
+                                        <div class="text-emerald-400 text-[11px] font-bold">נבדקו: 10 | נגזמו: 4</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Complete Trace Table -->
+                        <div class="overflow-x-auto my-6">
+                            <table class="w-full text-xs text-right border-collapse rounded-2xl overflow-hidden shadow-sm">
+                                <thead>
+                                    <tr class="bg-amber-100/90 text-stone-900 font-bold border-b border-amber-300 text-center">
+                                        <th class="p-3 border border-amber-200/80 w-12">צעד</th>
+                                        <th class="p-3 border border-amber-200/80 w-28">צומת / עלה</th>
+                                        <th class="p-3 border border-amber-200/80 w-20">סוג צומת</th>
+                                        <th class="p-3 border border-amber-200/80 w-24 font-mono">ערך מחושב</th>
+                                        <th class="p-3 border border-amber-200/80 w-36 font-mono">חלון [α, β]</th>
+                                        <th class="p-3 border border-amber-200/80 text-right">פעולה אלגוריתמית, עדכון חסמים וגיזום</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200 font-sans">
+                                    <tr class="bg-white">
+                                        <td class="p-3 text-center font-mono font-bold text-slate-500">1-3</td>
+                                        <td class="p-3 font-bold text-slate-900">MAX1 (עלים 1, 2, 3)</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-emerald-700">v = 6</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[-∞, +∞]</td>
+                                        <td class="p-3 text-slate-700 leading-relaxed">נבדקים עלים 5, 6, 2. המקסימום הוא 6. ערך 6 מוחזר לצומת האב MIN ב-B.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 text-center font-mono font-bold text-slate-500">4</td>
+                                        <td class="p-3 font-bold text-blue-900">עדכון צומת B</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">MIN</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-amber-700">β = 6</td>
+                                        <td class="p-3 text-center font-mono font-bold text-blue-800">[-∞, 6]</td>
+                                        <td class="p-3 text-slate-700 leading-relaxed">צומת B מעדכן את חסם ביתא: $\beta = \min(+\infty, 6) = 6$. החלון מועבר לבן הבא MAX2.</td>
+                                    </tr>
+                                    <tr class="bg-rose-50/50">
+                                        <td class="p-3 text-center font-mono font-bold text-rose-600">5</td>
+                                        <td class="p-3 font-bold text-rose-950">MAX2 (עלה 4)</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-rose-700">v = 7</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[-∞, 6]</td>
+                                        <td class="p-3 text-rose-900 font-medium leading-relaxed">
+                                            <strong>אירוע גיזום 1 (Beta Cutoff):</strong> נבדק עלה ראשון בעל ערך 7. מאחר ש-$v = 7 \ge \beta = 6$, מתקיים תנאי גיזום ביתא!
+                                            <span class="text-rose-700 font-bold block mt-0.5">✂️ 3 עלים נגזמים מיד ב-MAX2 [עלים 5, 6, 7]!</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="p-3 text-center font-mono font-bold text-slate-500">6</td>
+                                        <td class="p-3 font-bold text-emerald-950">עדכון שורש A</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-emerald-700">α = 6</td>
+                                        <td class="p-3 text-center font-mono font-bold text-emerald-800">[6, +∞]</td>
+                                        <td class="p-3 text-slate-700 leading-relaxed">ענף B סיים והחזיר 6 לשורש A. שורש A מעדכן את חסם אלפא שלו: $\alpha = \max(-\infty, 6) = 6$.</td>
+                                    </tr>
+                                    <tr class="bg-slate-50/60">
+                                        <td class="p-3 text-center font-mono font-bold text-slate-500">7-10</td>
+                                        <td class="p-3 font-bold text-slate-900">ענף C: MAX3</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-slate-800">v = 4</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[6, +∞]</td>
+                                        <td class="p-3 text-slate-700 leading-relaxed">נבדקים 4 עלים מתחת ל-MAX3 שערכיהם [3, 4, 1, 2]. ערך המקסימום המוחזר הוא 4.</td>
+                                    </tr>
+                                    <tr class="bg-rose-50/50">
+                                        <td class="p-3 text-center font-mono font-bold text-rose-600">11</td>
+                                        <td class="p-3 font-bold text-rose-950">בדיקת צומת C</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">MIN</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-rose-700">v = 4</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[6, +∞]</td>
+                                        <td class="p-3 text-rose-900 font-medium leading-relaxed">
+                                            <strong>אירוע גיזום 2 (Alpha Cutoff):</strong> צומת C מקבל ערך 4 ומעדכן $\beta = \min(+\infty, 4) = 4$.
+                                            כעת מתקיים $\beta = 4 \le \alpha = 6$!
+                                            <span class="text-rose-700 font-bold block mt-0.5">✂️ גיזום אלפא ענקי! נחתכים כל שאר בניו של C (הצמתים MAX4 ו-MAX5 המכילים 6 עלים)!</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="p-3 text-center font-mono font-bold text-slate-500">12-16</td>
+                                        <td class="p-3 font-bold text-slate-900">ענף D: MAX6</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-slate-800">v = 5</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[6, +∞]</td>
+                                        <td class="p-3 text-slate-700 leading-relaxed">נבדקים 5 עלים מתחת ל-MAX6: [2, 5, 4, 3, 1]. ערך המקסימום הוא 5.</td>
+                                    </tr>
+                                    <tr class="bg-rose-50/50">
+                                        <td class="p-3 text-center font-mono font-bold text-rose-600">17-18</td>
+                                        <td class="p-3 font-bold text-rose-950">בדיקת צומת D</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">MIN</span></td>
+                                        <td class="p-3 text-center font-mono font-bold text-rose-700">v = 5</td>
+                                        <td class="p-3 text-center font-mono text-slate-600">[6, +∞]</td>
+                                        <td class="p-3 text-rose-900 font-medium leading-relaxed">
+                                            <strong>אירוע גיזום 3 (Alpha Cutoff):</strong> צומת D מעדכן $\beta = \min(+\infty, 5) = 5$.
+                                            מתקיים שוב $\beta = 5 \le \alpha = 6$!
+                                            <span class="text-rose-700 font-bold block mt-0.5">✂️ גיזום אלפא! נחתך הבן MAX7 (המכיל 4 עלים נוספים)!</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bg-emerald-100/70 font-bold text-slate-900">
+                                        <td class="p-3 text-center font-mono text-emerald-800">סיום</td>
+                                        <td class="p-3 font-black text-emerald-950">הכרעת שורש A</td>
+                                        <td class="p-3 text-center"><span class="px-2 py-0.5 rounded bg-blue-600 text-white text-[11px] font-bold">MAX</span></td>
+                                        <td class="p-3 text-center font-mono text-emerald-900 font-black">V = 6</td>
+                                        <td class="p-3 text-center font-mono text-emerald-900">[6, 6]</td>
+                                        <td class="p-3 text-emerald-950 leading-relaxed">
+                                            <strong>החלטת MAX:</strong> מהלך שמאלה אל צומת B!
+                                            ערך התועלת המובטח לשחקן MAX הוא לפחות 6.
+                                            נבדקו בסך הכל: 3+1+4+5+5 = <strong>18 עלים בלבד</strong>. נגזמו: 3+6+4 = <strong>13 עלים</strong>.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pedagogical Takeaway Box -->
+                        <div class="concept-box p-5 rounded-2xl bg-amber-500/10 border border-amber-300 text-xs md:text-sm text-amber-950 space-y-2">
+                            <h4 class="font-bold flex items-center gap-2">
+                                <span>💡</span>
+                                <span>תובנות מפתח לפתרון שאלות גיזום אלפא-בטא במבחן:</span>
+                            </h4>
+                            <ul class="list-disc list-inside space-y-1 mr-2 text-slate-800">
+                                <li><strong>העברת חסמים כלפי מטה:</strong> כאשר יורדים לצומת בן, הוא תמיד <strong>יורש במדויק את חלון $[\alpha, \beta]$</strong> של האב שהוליד אותו.</li>
+                                <li><strong>חזרת ערכים כלפי מעלה:</strong> צומת MAX מעדכן אך ורק את החסם $\alpha = \max(\alpha, v)$. צומת MIN מעדכן אך ורק את החסם $\beta = \min(\beta, v)$.</li>
+                                <li><strong>זיהוי מידי של גיזום:</strong> בכל צומת (MAX או MIN), ברגע שמתקיים $\alpha \ge \beta$, <strong>עוצרים מיד</strong> את בדיקת שאר הבנים וגוזמים את התת-עץ כולו!</li>
+                                <li><strong>עלים שלא נבדקו:</strong> ערכם המספרי של העלים הנגזמים אינו ידוע ואינו רלוונטי כלל – אפילו אם בעלה הנגזם היה רשום $+1,000,000$, היריב (או אנחנו) לעולם לא היינו מגיעים לשם!</li>
+                            </ul>
+                        </div>
+                    </div>

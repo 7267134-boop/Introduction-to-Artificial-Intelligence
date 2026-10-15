@@ -1,0 +1,140 @@
+<!-- 2. Move Ordering Impact -->
+                        <div class="pt-6 border-t border-slate-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+                                    <span>⚡</span>
+                                    <span>2. השפעת סדר פתיחת הבנים (Move Ordering): מכפיל העומק וגורם הסיעוף האפקטיבי</span>
+                                </h3>
+                                <span
+                                    class="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800 border border-purple-200 font-mono">$O(b^{d/2})$</span>
+                            </div>
+
+                            <p class="text-slate-700 leading-relaxed text-sm md:text-base mb-4">
+                                יעילות הגיזום תלויה באופן דרמטי בסדר שבו אנו סורקים את מהלכי הבנים בכל צומת:
+                            </p>
+
+                            <!-- Perfect vs Worst Ordering Comparison -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                                <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-black text-emerald-950 text-sm">סדר אופטימלי (Perfect Ordering)
+                                        </h4>
+                                        <span
+                                            class="text-xs font-mono font-bold text-emerald-800 bg-white px-2 py-0.5 rounded border border-emerald-200">$O(b^{d/2})$</span>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                        בצמתי MAX אנו בודקים קודם את המהלכים הטובים ביותר ל-MAX, ובצמתי MIN אנו בודקים
+                                        קודם את המהלכים הטובים ביותר ל-MIN.
+                                        <br>
+                                        <strong>התוצאה:</strong> החסמים מתהדקים בשיא המהירות, ורוב הענפים המיותרים
+                                        נגזמים מיד. סיבוכיות הזמן יורדת בחצי במעריך!
+                                        <br>
+                                        💡 <strong>המשמעות המעשית:</strong> המחשב מסוגל לחקור <strong>עמוק פי
+                                            שניים</strong> באותו תקציב זמן ריצה! (למשל, עומק 12 במקום עומק 6 בשחמט!).
+                                    </p>
+                                </div>
+
+                                <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-black text-rose-950 text-sm">סדר גרוע ביותר (Worst Ordering)
+                                        </h4>
+                                        <span
+                                            class="text-xs font-mono font-bold text-rose-800 bg-white px-2 py-0.5 rounded border border-rose-200">$O(b^d)$</span>
+                                    </div>
+                                    <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                        אנו בודקים תמיד את המהלכים הגרועים ביותר תחילה.
+                                        <br>
+                                        <strong>התוצאה:</strong> תנאי הגיזום לעולם אינם מתקיימים! האלגוריתם נאלץ לסרוק
+                                        את כל העלים בעץ המשחק, בדיוק כמו מינימקס נאיבי ללא שום חיסכון.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Mathematical Derivation Box -->
+                            <div class="theory-box p-5 rounded-2xl bg-slate-50 border border-slate-200 my-6 space-y-3">
+                                <h4 class="text-sm md:text-base font-black text-slate-900 flex items-center gap-2">
+                                    <span>📐</span>
+                                    <span>הניתוח המתמטי של מספר העלים וגורם הסיעוף האפקטיבי</span>
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs font-mono">
+                                    <div class="p-3 bg-white rounded-xl border border-emerald-300 space-y-1">
+                                        <span class="text-emerald-900 font-bold block">1. סדר בנים אידיאלי</span>
+                                        <div class="text-slate-800 text-xs">
+                                            $$N_{leaves} = b^{\lceil d/2 \rceil} + b^{\lfloor d/2 \rfloor} - 1 \approx 2 \cdot b^{d/2}$$
+                                            $$b_{eff} = \sqrt{b}, \quad O(b^{d/2})$$
+                                        </div>
+                                        <span class="text-[11px] text-slate-500 font-sans block">במקום $b$ בנים, כאילו לכל צומת יש רק $\sqrt{b}$ בנים!</span>
+                                    </div>
+                                    <div class="p-3 bg-white rounded-xl border border-amber-300 space-y-1">
+                                        <span class="text-amber-900 font-bold block">2. סדר בנים אקראי (ממוצע)</span>
+                                        <div class="text-slate-800 text-xs">
+                                            $$O\left( \left(\frac{b}{\ln b}\right)^d \right)$$
+                                            $$b_{eff} \approx \frac{b}{\ln b}$$
+                                        </div>
+                                        <span class="text-[11px] text-slate-500 font-sans block">שיפור משמעותי גם ללא יוריסטיקה מושלמת.</span>
+                                    </div>
+                                    <div class="p-3 bg-white rounded-xl border border-rose-300 space-y-1">
+                                        <span class="text-rose-900 font-bold block">3. סדר בנים גרוע ביותר</span>
+                                        <div class="text-slate-800 text-xs">
+                                            $$N_{leaves} = b^d$$
+                                            $$b_{eff} = b, \quad O(b^d)$$
+                                        </div>
+                                        <span class="text-[11px] text-slate-500 font-sans block">אין שום גיזום, שקול למינימקס מלא.</span>
+                                    </div>
+                                </div>
+                                <div class="p-3 bg-amber-50/80 rounded-xl border border-amber-200 text-xs text-amber-950 font-sans leading-relaxed">
+                                    <strong>המחשה מספרית לשחמט ($b \approx 35, d = 10$):</strong><br>
+                                    • במינימקס מלא נדרש לחשב $35^{10} \approx 2.75 \times 10^{15}$ צמתים.<br>
+                                    • באלפא-בטא אידיאלי גורם הסיעוף צונח ל-$\sqrt{35} \approx 5.91$, ומספר העלים הצפוי הוא רק $2 \cdot 35^5 \approx 105,000,000$ צמתים – <strong>חיסכון בלתי נתפס של פי $26,000,000$ בזמן הריצה!</strong>
+                                </div>
+                            </div>
+
+                            <!-- Practical Move Ordering Heuristics for Board Games -->
+                            <div class="concept-box p-5 rounded-2xl bg-white border border-blue-200/80 my-6 space-y-3">
+                                <h4 class="text-sm md:text-base font-black text-blue-950 flex items-center gap-2">
+                                    <span>🎯</span>
+                                    <span>חמש היוריסטיקות מעשיות לסידור מסעים במשחקי לוח (Move Ordering Hierarchy)</span>
+                                </h4>
+                                <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                    בפועל אין לנו "אורקל" שיודע מראש איזה מהלך הוא הטוב ביותר. לכן מנועי שחמט ודמקה מתקדמים משתמשים בהיררכיית עדיפויות יוריסטית:
+                                </p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">1. לכידות כלים (MVV-LVA)</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            <em>Most Valuable Victim - Least Valuable Attacker</em>: מכה של כלי בעל ערך גבוה עם כלי זול (למשל רגלי מכה מלכה) נבדקת ראשונה, לפני הכאת רגלי עם צריח.
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">2. שח ואיומים טקטיים ישירים</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            מהלכי שח כופים על היריב תגובות מוגבלות מאוד, ולכן מצמצמים את ענפי התגובה ומאיצים חיתוכי אלפא וביתא חדים.
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">3. טבלאות טרנספוזיציה (TT)</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            מטמון (Hash Table) הזוכר עמדות שכבר נותחו בענף קודם. אם העמדה נראתה, המהלך הטוב ביותר שנרשם נבדק ראשון מיד.
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">4. היוריסטיקת מהלכי רוצח (Killer Move)</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            מהלך שקט (לא לכידה) שגרם לגיזום ביתא בעומק $d$ בענף שכן זוכה לעדיפות בדיקה ראשונה בכל שאר הצמתים באותו עומק.
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">5. היוריסטיקת היסטוריה (History Heuristic)</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            שמירת מונה הצלחות לכל צמד משבצות $(from, to)$. מהלכים שיצרו גיזומים תכופים בכל רחבי העץ נבדקים מוקדם.
+                                        </p>
+                                    </div>
+                                    <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+                                        <strong class="text-blue-900 block font-bold">6. העמקה איטרטיבית (Iterative Deepening)</strong>
+                                        <p class="text-slate-600 leading-relaxed">
+                                            הרצת חיפוש לעומק $1, 2, 3 \dots$ תוך שימוש בסדר המהלכים המנצח של איטרציה $k-1$ כסדר הבדיקה הראשי של איטרציה $k$.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>

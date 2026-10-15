@@ -1,0 +1,71 @@
+                <!-- Section 3: Theoretical Master Exercise - Nir Adar 7.1.6 (Disjointness Analysis) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center justify-between flex-wrap gap-2 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-2.5 h-8 bg-indigo-600 rounded-full inline-block"></span>
+                            <h3 class="text-xl md:text-2xl font-black text-slate-900">
+                                3. שאלת מבחן תיאורטית: ניתוח זרות קבוצות ברזולוציה (תרגיל 7.1.6 ניר אדר)
+                            </h3>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs border border-indigo-200">
+                            קלאסיקה של בחינות OpenU
+                        </span>
+                    </div>
+
+                    <p class="text-slate-700 text-sm md:text-base leading-relaxed">
+                        נניח שנתונה קבוצת אקסיומות עולם $P$, ואנו מעוניינים להוכיח בעזרת רזולוציה בשלילה כי המשפט $T$ נובע מ-$P$ ($P \models T$).
+                        לשם כך אנו מפעילים רזולוציה על הקבוצה המאוחדת $P \cup \{\neg T\}$ ומייצרים עץ גזירה של פסוקיות עד לקבלת הפסוקית הריקה ($\square$).
+                        נסמן ב-$A$ את קבוצת כל הפסוקיות שהשתתפו בפועל בעץ ההוכחה של הפסוקית הריקה.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Question A -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                    <span>❓</span>
+                                    <span>שאלה א': האם ייתכן ש-$P$ ו-$T$ זרות בהוכחה ($A \cap T = \emptyset$)?</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                כלומר, האם ייתכן שעץ הרזולוציה שמפיק סתירה ($\square$) <strong>אינו משתמש באף פסוקית משלילת המשפט $\neg T$</strong>, אלא רק בפסוקיות מתוך $P$?
+                            </p>
+                            <div class="p-3.5 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1.5">
+                                <span class="font-bold text-emerald-950 text-xs block">תשובה ונימוק מתמטי מלא:</span>
+                                <p class="text-xs text-emerald-900 leading-relaxed">
+                                    <strong>כן, הדבר ייתכן!</strong> זה קורה אם ורק אם <strong>קבוצת האקסיומות $P$ בפני עצמה אינה עקבית (Inconsistent / בלתי ספיקה)</strong>.
+                                </p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    אם $P$ מכילה סתירה פנימית (למשל $\{Q, \neg Q\}$), אלגוריתם הרזולוציה יכול לגזור את הפסוקית הריקה $\square$ ישירות מתוך $P$ מבלי לגעת כלל בשאילתה $T$. לפי חוק <em>Ex Falso Quodlibet</em> ("מתוך שקר נובע כל דבר"), מבסיס ידע סותר נובע כל משפט שבעולם!
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Question B -->
+                        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-sm text-slate-900 flex items-center gap-2">
+                                    <span>❓</span>
+                                    <span>שאלה ב': האם ייתכן ש-$P$ ו-$A$ זרות בהוכחה ($P \cap A = \emptyset$)?</span>
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                כלומר, האם ייתכן שעץ הרזולוציה שמפיק את הפסוקית הריקה ($\square$) <strong>אינו משתמש באף אקסיומה מתוך $P$</strong>, אלא נגזר כולו משלילת המשפט $\neg T$ בלבד?
+                            </p>
+                            <div class="p-3.5 bg-indigo-50 rounded-xl border border-indigo-200 space-y-1.5">
+                                <span class="font-bold text-indigo-950 text-xs block">תשובה ונימוק מתמטי מלא:</span>
+                                <p class="text-xs text-indigo-900 leading-relaxed">
+                                    <strong>כן, הדבר ייתכן!</strong> זה קורה אם ורק אם <strong>המשפט $T$ הוא טאוטולוגיה (אמת לוגית אוניברסלית / Valid Formula)</strong>.
+                                </p>
+                                <p class="text-[11px] text-slate-600 leading-relaxed">
+                                    אם המשפט $T$ הוא טאוטולוגיה (למשל $P \lor \neg P$), אזי שלילתו $\neg T$ היא סתירה לוגית בפני עצמה (Unsatisfiable). במקרה זה, הרזולוציה על $\neg T$ לבדה מייצרת את הפסוקית הריקה $\square$ ללא שום צורך באקסיומות $P$ או בעובדות על העולם!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs leading-relaxed font-medium">
+                        💡 <strong>טיפ זהב למבחן:</strong> בשאלות "נכון/לא נכון" על רזולוציה, בדקו תמיד שני מקרי קצה: (1) האם ה-$KB$ סותר בפני עצמו? (2) האם השאילתה היא טאוטולוגיה? שני מקרים אלו מספקים לעיתים קרובות את התשובה לחידות זרות ושלימות!
+                    </div>
+                </div>
+

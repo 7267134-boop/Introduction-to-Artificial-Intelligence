@@ -1,0 +1,1 @@
+﻿מבוא לבינה מלאכותית\\20551 - מבוא לבינה מלאכותית\\סיכום","WaitMsBeforeAsync":5000,"toolAction":"Run PDDL scan","toolSummary":"Run scan_pddl.ps1"}}]}

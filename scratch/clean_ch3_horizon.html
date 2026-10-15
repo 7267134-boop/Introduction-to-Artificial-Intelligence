@@ -1,0 +1,32 @@
+<!-- Horizon Effect & Quiescence Search -->
+                                <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-50/70 to-rose-50/70 border border-amber-200 space-y-4 shadow-sm">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xl">🦤</span>
+                                        <strong class="text-sm md:text-base font-black text-amber-950 block">ב. אפקט האופק ("תופעת בת-היענה" - The Horizon Effect) וחיפוש השקט (Quiescence Search)</strong>
+                                    </div>
+
+                                    <div class="space-y-3 text-xs md:text-sm text-slate-700 leading-relaxed">
+                                        <div class="p-3.5 bg-white rounded-xl border border-rose-200 text-rose-950 space-y-1.5">
+                                            <strong class="text-rose-900 font-bold block text-sm">תופעת בת-היענה (The Ostrich Effect):</strong>
+                                            <p>
+                                                בת-היענה טומנת ראשה בחול מתוך אשליית שווא שאם אינה רואה את הסכנה – הסכנה אינה קיימת!
+                                                באופן דומה, כאשר אסון טקטי בלתי-נמנע (כגון לכידת מלכה על ידי היריב) עומד להתרחש בדיוק צעד אחד מעבר לעומק החיתוך $D$ ($d = D+1$), אלגוריתם חיתוך עיוור אינו "רואה" את האסון.
+                                            </p>
+                                            <p class="font-semibold text-rose-900">
+                                                <strong>מלכודת מהלכי ההשהיה:</strong> האלגוריתם מגלה שאם יבצע מהלכי סרק חסרי ערך – כגון מתן סדרת שחים חסרי תוחלת או הקרבת רגלים ופרשים – הוא יכול <em>לדחות</em> את לכידת המלכה אל מעבר לאופק החיתוך (לעומק $D+2$). כתוצאה מכך, בעומק $D$ המלכה עדיין על הלוח, והאלגוריתם "שמח" ובוחר במסלול ההרסני שבו בזבז את כל כליו, במקום להשלים עם לכידת המלכה מוקדם ולשמור על שאר צבאו!
+                                            </p>
+                                        </div>
+
+                                        <div class="p-3.5 bg-white rounded-xl border border-emerald-200 text-emerald-950 space-y-1.5">
+                                            <strong class="text-emerald-900 font-bold block text-sm">הפתרון: חיפוש השקט (Waiting for Quiescence / Quiescence Search):</strong>
+                                            <p>
+                                                במקום לחתוך את העץ באופן נוקשה ושרירותי בעומק $D$, האלגוריתם בודק האם המצב בעומק $D$ הוא <strong>מצב סוער (Turbulent State)</strong> – למשל: קיים שח פעיל, כלי יקר מאוים, או בעיצומה של החלפת כלים (שרשרת לכידות).
+                                            </p>
+                                            <ul class="list-disc list-inside space-y-1 mr-2 text-slate-700">
+                                                <li>אם המצב אינו שקט ($\text{Quiescent}(s) = \text{False}$), האלגוריתם <strong>מרחיב באופן דינמי את עומק החיפוש</strong>.</li>
+                                                <li>במהלך חיפוש השקט נחקרים <em>אך ורק מהלכים טקטיים</em> (לכידות כלים ושחים), ללא הרחבת מהלכים עיוורים.</li>
+                                                <li>רק כאשר מגיעים ל<strong>מצב שקט ויציב</strong> שבו אין לכידות פעילות, מופעלת פונקציית ההערכה היוריסטית $h(s)$ ומחזירה ציון אמין המשקף שיווי משקל אמיתי על הלוח.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>

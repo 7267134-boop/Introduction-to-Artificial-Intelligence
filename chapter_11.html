@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 
 <head>
@@ -1313,57 +1313,150 @@
                             3
                         </div>
                         <div>
-                            <h3 class="text-xl font-bold text-slate-900">הפסאודו-קוד של DTL ושלושת תנאי העצירה</h3>
-                            <p class="text-xs text-slate-500">Recursive Partitioning and Essential Termination Criteria</p>
+                            <h3 class="text-xl font-bold text-slate-900">הפסאודו-קוד של DTL וארבעת מצבי הפיצול והעצירה</h3>
+                            <p class="text-xs text-slate-500">Recursive Partitioning, The 4 Core Conditions, and Multi-Valued Attributes</p>
                         </div>
                     </div>
 
                     <!-- Code Box -->
                     <div class="rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 p-5 border border-amber-200/90 text-stone-900 font-mono text-xs md:text-sm overflow-x-auto shadow-md">
-                        <div class="text-slate-400 mb-3 pb-2 border-b border-slate-800 flex items-center justify-between">
-                            <span><i class="fa-solid fa-code text-blue-400 mr-2"></i>DTL(examples, attributes, default)</span>
-                            <span class="text-[11px] text-slate-500">ID3 Pseudo-Code</span>
+                        <div class="text-slate-500 mb-3 pb-2 border-b border-amber-200/80 flex items-center justify-between">
+                            <span><i class="fa-solid fa-code text-blue-600 mr-2"></i>DTL(examples, attributes, parent_examples)</span>
+                            <span class="text-[11px] text-slate-500">Russell & Norvig (4th Ed. p. 678) / ID3</span>
                         </div>
-<pre class="leading-relaxed"><code><span class="text-purple-400 font-bold">function</span> <span class="text-blue-400 font-bold">DTL</span>(examples, attributes, default) <span class="text-purple-400 font-bold">returns</span> a decision tree
-  <span class="text-amber-400">// תנאי עצירה 1: אין דוגמאות שהגיעו לענף זה</span>
-  <span class="text-purple-400 font-bold">if</span> examples is empty <span class="text-purple-400 font-bold">then return</span> default
+<pre class="leading-relaxed"><code><span class="text-purple-700 font-bold">function</span> <span class="text-blue-700 font-bold">DTL</span>(examples, attributes, parent_examples) <span class="text-purple-700 font-bold">returns</span> a decision tree
+  <span class="text-amber-800">// תנאי 1: לא הגיעו דוגמאות אימון לענף זה (ענף ריק)</span>
+  <span class="text-purple-700 font-bold">if</span> examples is empty <span class="text-purple-700 font-bold">then return</span> <span class="text-cyan-700 font-bold">PLURALITY-VALUE</span>(parent_examples)
 
-  <span class="text-amber-400">// תנאי עצירה 2: כל הדוגמאות חולקות את אותו הסיווג (עלה טהור)</span>
-  <span class="text-purple-400 font-bold">else if</span> all examples have the same classification <span class="text-purple-400 font-bold">then return</span> the classification
+  <span class="text-amber-800">// תנאי 2: כל הדוגמאות חולקות את אותו הסיווג בדיוק (עלה טהור)</span>
+  <span class="text-purple-700 font-bold">else if</span> all examples have the same classification <span class="text-purple-700 font-bold">then return</span> the classification
 
-  <span class="text-amber-400">// תנאי עצירה 3: התרוקנו התכונות הזמינות לפיצול אך הדוגמאות מעורבות</span>
-  <span class="text-purple-400 font-bold">else if</span> attributes is empty <span class="text-purple-400 font-bold">then return</span> <span class="text-cyan-400 font-bold">MODE</span>(examples)
+  <span class="text-amber-800">// תנאי 3: רשימת התכונות התרוקנה אך יש סיווגים סותרים (רעש / מחסור בתכונות)</span>
+  <span class="text-purple-700 font-bold">else if</span> attributes is empty <span class="text-purple-700 font-bold">then return</span> <span class="text-cyan-700 font-bold">PLURALITY-VALUE</span>(examples)
 
-  <span class="text-amber-400">// שלב הבחירה החמדנית והפיצול הרקורסיבי</span>
-  <span class="text-purple-400 font-bold">else</span>
-    best &larr; <span class="text-emerald-800 font-bold">CHOOSE-ATTRIBUTE</span>(attributes, examples)
+  <span class="text-amber-800">// תנאי 4: שלב הפיצול הרקורסיבי החמדני (בחירת התכונה הטובה ביותר)</span>
+  <span class="text-purple-700 font-bold">else</span>
+    best &larr; <span class="text-emerald-700 font-bold">CHOOSE-ATTRIBUTE</span>(attributes, examples)
     tree &larr; a new decision tree with root test best
-    <span class="text-purple-400 font-bold">for each</span> value <span class="text-yellow-300">v_i</span> of best <span class="text-purple-400 font-bold">do</span>
-      examples_i &larr; {elements of examples with best = <span class="text-yellow-300">v_i</span>}
-      subtree &larr; <span class="text-blue-400 font-bold">DTL</span>(examples_i, attributes - best, <span class="text-cyan-400 font-bold">MODE</span>(examples))
-      add a branch to tree with label <span class="text-yellow-300">v_i</span> and subtree subtree
-    <span class="text-purple-400 font-bold">return</span> tree</code></pre>
+    <span class="text-purple-700 font-bold">for each</span> value <span class="text-amber-700">v_i</span> of best <span class="text-purple-700 font-bold">do</span>
+      examples_i &larr; {e : e &in; examples and e.best = <span class="text-amber-700">v_i</span>}
+      subtree &larr; <span class="text-blue-700 font-bold">DTL</span>(examples_i, attributes - best, examples)
+      add a branch to tree with label <span class="text-amber-700">v_i</span> and subtree subtree
+    <span class="text-purple-700 font-bold">return</span> tree</code></pre>
                     </div>
 
-                    <!-- Termination Conditions Deep Dive -->
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                            <div class="font-bold text-xs text-amber-700">תנאי עצירה 1: דוגמאות ריקות</div>
+                    <!-- 4 Conditions Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-2">
+                            <div class="font-bold text-xs text-amber-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-amber-200 text-amber-900 flex items-center justify-center text-[10px] font-black">1</span>
+                                <span>ענף ריק (No Examples)</span>
+                            </div>
                             <p class="text-xs text-slate-600 leading-relaxed">
-                                מתרחש כאשר לאף דוגמה בקבוצת האימון לא היה הערך $v_i$ של התכונה. האלגוריתם מחזיר כברירת מחדל את סיווג הרוב של קבוצת האב (`default = MODE(parent_examples)`).
+                                לאף דוגמת אימון לא היה הערך $v_i$. מייצרים עלה עם <strong>רוב צומת האב</strong> (<code>parent_examples</code>) המשמש כ-Prior הסתברותי עבור דוגמאות מבחן עתידיות שיגיעו לענף זה.
                             </p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                            <div class="font-bold text-xs text-emerald-700">תנאי עצירה 2: עלה טהור (Pure Leaf)</div>
+                        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-2">
+                            <div class="font-bold text-xs text-emerald-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-emerald-200 text-emerald-900 flex items-center justify-center text-[10px] font-black">2</span>
+                                <span>עלה טהור (Pure Leaf)</span>
+                            </div>
                             <p class="text-xs text-slate-600 leading-relaxed">
-                                מתרחש כאשר כל הדוגמאות בתת-הקבוצה שייכות לאותה מחלקה בדיוק (למשל 100% "כן"). הרקורסיה נעצרת ומייצרת עלה סופי עם סיווג זה.
+                                כל הדוגמאות שהגיעו שייכות לתווית אחת (למשל 100% "כן" או 100% "לא"). האנטרופיה היא $H=0$. העצירה מיידית והעלה מסווג לפלח זה.
                             </p>
                         </div>
-                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-                            <div class="font-bold text-xs text-rose-700">תנאי עצירה 3: התרוקנות תכונות</div>
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-2">
+                            <div class="font-bold text-xs text-rose-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-rose-200 text-rose-900 flex items-center justify-center text-[10px] font-black">3</span>
+                                <span>התרוקנות תכונות (Noise)</span>
+                            </div>
                             <p class="text-xs text-slate-600 leading-relaxed">
-                                מוצו כל השאלות האפשריות, אך נותרו דוגמאות בעלות סיווגים סותרים. הדבר מעיד על <strong>רעש בנתונים (Noise)</strong> או על <strong>מחסור בתכונות</strong>. הפתרון: הכרעה לפי רוב (`MODE`).
+                                נותרו דוגמאות אך נגמרו כל התכונות לבדיקה, והסיווגים סותרים (מעיד על רעש או אי-דטרמיניזם). הסיווג נקבע לפי <strong>רוב הדוגמאות המקומיות הנוכחיות</strong> (<code>examples</code>).
                             </p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2">
+                            <div class="font-bold text-xs text-blue-800 flex items-center gap-1.5">
+                                <span class="w-5 h-5 rounded-full bg-blue-200 text-blue-900 flex items-center justify-center text-[10px] font-black">4</span>
+                                <span>פיצול רקורסיבי (Split)</span>
+                            </div>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                נותרו דוגמאות מגוונות ותכונות פנויות. נבחרת התכונה הממקסמת את רווח המידע $Gain(A)$, ונוצרים ענפים עבור כל ערך אפשרי $v_i \in Values(A)$.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Exam Trap: Condition 1 vs Condition 3 Deep Dive -->
+                    <div class="p-5 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-100/30 to-amber-500/10 border-2 border-amber-300 space-y-3">
+                        <div class="flex items-center gap-2 font-black text-amber-950 text-sm md:text-base">
+                            <span class="text-lg">🎯</span>
+                            <span>שאלת מלכודת קלאסית בבחינה: הבחנה בין תנאי עצירה 1 לתנאי עצירה 3</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            מרצים במבחנים מרבים לבחון האם התלמיד מבין <strong>מאיזה מאגר נלקח רוב הקולות</strong> בכל תרחיש עצירה:
+                        </p>
+                        <div class="overflow-x-auto rounded-xl border border-amber-200 bg-white">
+                            <table class="w-full text-right text-xs">
+                                <thead class="bg-amber-100/70 text-amber-900 font-bold border-b border-amber-200">
+                                    <tr>
+                                        <th class="p-2.5">מאפיין ההשוואה</th>
+                                        <th class="p-2.5 text-amber-800">תנאי 1: ענף ריק (examples is empty)</th>
+                                        <th class="p-2.5 text-rose-800">תנאי 3: התרוקנות תכונות (attributes is empty)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-700">
+                                    <tr>
+                                        <td class="p-2.5 font-bold">מצב הדוגמאות</td>
+                                        <td class="p-2.5 text-amber-900 font-semibold">אפס דוגמאות הגיעו לענף ($|examples| = 0$)</td>
+                                        <td class="p-2.5 text-rose-900 font-semibold">ישנן דוגמאות בענף, אך סיווגיהן סותרים</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">מצב התכונות</td>
+                                        <td class="p-2.5">ייתכן שנותרו עוד תכונות רבות שלא נבדקו</td>
+                                        <td class="p-2.5">כל התכונות נבדקו במסלול מהשורש ונוצלו ($|attributes| = 0$)</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">מקור קביעת הסיווג</td>
+                                        <td class="p-2.5 font-mono font-bold text-amber-800">PLURALITY(parent_examples) - צומת האב!</td>
+                                        <td class="p-2.5 font-mono font-bold text-rose-800">PLURALITY(examples) - הדוגמאות המקומיות הנוכחיות!</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2.5 font-bold">משמעות תיאורטית</td>
+                                        <td class="p-2.5">חוסר כיסוי בסט האימון. אומדן בייסיאני אפרופו האב.</td>
+                                        <td class="p-2.5">רעש בנתונים (Noise) או שתי דוגמאות זהות בתכונות אך שונות בתיוג.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Multi-valued / 3-Valued Attributes Recipe Box -->
+                    <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">מתכון חישוב מהיר למבחן</span>
+                            <h4 class="font-bold text-slate-900 text-sm md:text-base">חישוב אנטרופיה ורווח מידע לתכונה בעלת 3 ערכים (או יותר)</h4>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                            כאשר תכונה $A$ מקבלת 3 ערכים אפשריים $\{v_1, v_2, v_3\}$ (למשל: <code>Patrons &isin; {None, Some, Full}</code> או <code>Temp &isin; {Cool, Mild, Hot}</code>), נוסחת האנטרופיה השיורית ($Remainder$) מתפצלת ל-3 איברים משוקללים:
+                        </p>
+                        <div class="p-3 bg-slate-50 rounded-xl font-mono text-xs text-slate-800 border border-slate-200 text-center overflow-x-auto">
+                            $$Remainder(A) = \frac{|S_{v_1}|}{|S|} B\left(\frac{p_1}{p_1+n_1}\right) + \frac{|S_{v_2}|}{|S|} B\left(\frac{p_2}{p_2+n_2}\right) + \frac{|S_{v_3}|}{|S|} B\left(\frac{p_3}{p_3+n_3}\right)$$
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200 text-xs text-slate-700 space-y-2">
+                            <div class="font-bold text-emerald-950">דוגמה מספרית מלאה ומודל חישוב קצר:</div>
+                            <div>נניח קבוצה $S$ עם 12 דוגמאות (6 חיוביות, 6 שליליות &larr; $H(S) = B(6/12) = 1$).</div>
+                            <div>נבדוק תכונה $A$ בעלת 3 ערכים:</div>
+                            <ul class="list-disc list-inside space-y-1 pr-2">
+                                <li><strong>ערך $v_1$ (4 דוגמאות):</strong> 2 חיוביות, 2 שליליות &larr; $B(2/4) = 1.0$. משקל: $4/12 = 1/3$.</li>
+                                <li><strong>ערך $v_2$ (4 דוגמאות):</strong> 4 חיוביות, 0 שליליות &larr; $B(4/4) = 0$ (עלה טהור!). משקל: $4/12 = 1/3$.</li>
+                                <li><strong>ערך $v_3$ (4 דוגמאות):</strong> 0 חיוביות, 4 שליליות &larr; $B(0/4) = 0$ (עלה טהור!). משקל: $4/12 = 1/3$.</li>
+                            </ul>
+                            <div class="p-2.5 bg-white rounded-lg border border-emerald-300 font-mono text-emerald-950 font-bold">
+                                $$Remainder(A) = \frac{1}{3} \cdot 1.0 + \frac{1}{3} \cdot 0 + \frac{1}{3} \cdot 0 = \frac{1}{3} \approx 0.333$$
+                                $$Gain(S, A) = H(S) - Remainder(A) = 1.0 - \frac{1}{3} = \frac{2}{3} \approx 0.667 \text{ bits}$$
+                            </div>
+                            <div class="text-[11px] text-slate-500">
+                                <strong>טיפ פסיכומטרי למבחן:</strong> ברגע שרואים ענף טהור (כל הדוגמאות באותה מחלקה), ערך ה-$B$ שלו הוא 0, ואינו תורם כלל ל-$Remainder$! מחשבים רק את הענפים המעורבים.
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1422,6 +1515,110 @@
                         עבור <code>Full</code> (6 דוגמאות) ישנן 2 חיוביות ו-4 שליליות, ולכן הענף מצריך פיצול נוסף (תכונת רעב Hungry).
                     </div>
                 </div>
+
+                                <!-- Section 5: Practical Challenges in Decision Tree Learning (Nir Adar 8.3) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">חמשת האתגרים המעשיים המרכזיים בלמידת עצי החלטה</h3>
+                            <p class="text-xs text-slate-500">חמשת האתגרים המעשיים המרכזיים: רעש, מחסור בדוגמאות, תכונות רציפות, מחיר בדיקות וערכים חסרים</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            בעולם האקדמי והמעשי, אלגוריתם ID3 הבסיסי נתקל במגבלות כאשר הנתונים אינם אידיאליים. להלן ניתוח 5 אתגרים קריטיים ופתרונם האלגוריתמי המלא:
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
+                            <!-- Challenge 1: Noise -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-rose-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-rose-100 text-rose-800 font-mono text-xs">8.3.1</span>
+                                    <span>רעש בדוגמאות (Noise & Misclassification)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> דוגמאות אימון שגויות, או דוגמאות בעלות ערכי תכונות זהים לחלוטין אך סיווגים סותרים (למשל אחת "חיובית" ואחת "שלילית"). בעץ נוצר מצב שבו לא ניתן לפצל עוד את הצומת (מוצו כל התכונות), אך הדוגמאות בעלה אינן טהורות.
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-rose-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> קביעת ערך העלה לפי <strong>רוב הדוגמאות שבו (Majority Voting / Mode)</strong>. לחלופין, זריקת הדוגמאות הבעייתיות מראש אם הן מזוהות כחריגות קיצוניות.
+                                </div>
+                            </div>
+
+                            <!-- Challenge 2: Missing Examples / Empty Leaves -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-amber-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-amber-100 text-amber-800 font-mono text-xs">8.3.2</span>
+                                    <span>אין מספיק דוגמאות / עלים ריקים (Empty Leaves)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> תכונה מסוימת כוללת ערך אפשרי (למשל צבע "צהוב"), אך בקבוצת האימון הנוכחית של הצומת לא הגיעה אף דוגמה עם ערך זה ($|Examples| = 0$).
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> קביעת סיווג ברירת מחדל (Default Class) לפי <strong>הסיווג הדומיננטי (רוב הדוגמאות) של צומת האב</strong> שממנו התפצל הענף הריק.
+                                </div>
+                            </div>
+
+                            <!-- Challenge 3: Continuous Attributes -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-blue-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-blue-100 text-blue-800 font-mono text-xs">8.3.3</span>
+                                    <span>תחומים רציפים של תכונות (Continuous Attributes)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> אלגוריתם ID3 המקורי מתאים רק לתכונות בדידות (דיסקרטיות). מה עושים עם תכונה מספרית רציפה כמו משקל, גובה או טמפרטורה?
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-blue-200 text-slate-800 text-xs space-y-1">
+                                    <strong>הפתרון: דיסקרטיזציה של התחום:</strong>
+                                    <ul class="list-disc list-inside space-y-0.5 text-slate-600 text-xs">
+                                        <li><strong>דיסקרטיזציה סטטית:</strong> חלוקה מוגדרת מראש לתחומים קבועים (למשל: נמוך, בינוני, גבוה).</li>
+                                        <li><strong>דיסקרטיזציה דינמית:</strong> מציאת סף חיתוך אופטימלי $t$ הממקסם את רווח המידע $IG(A > t)$ מתוך הערכים שמופיעים בדוגמאות האימון.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Challenge 4: Unequal Test Costs -->
+                            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+                                <div class="font-bold text-emerald-700 flex items-center gap-2">
+                                    <span class="p-1 rounded bg-emerald-100 text-emerald-800 font-mono text-xs">8.3.4</span>
+                                    <span>מחירים שונים למבחנים/תכונות (Different Test Costs)</span>
+                                </div>
+                                <p class="text-slate-600 leading-relaxed text-xs">
+                                    <strong>הבעיה:</strong> בעולם האמיתי (למשל בדיקות רפואיות), מדידת דופק עולה 10 שקלים ואינה פולשנית, בעוד בדיקת MRI עולה 5,000 שקלים. בחירה עיוורת לפי $IG$ בלבד עלולה לשלוח מטופלים לבדיקות יקרות ומיותרות.
+                                </p>
+                                <div class="p-2.5 rounded-xl bg-white border border-emerald-200 text-slate-800 text-xs font-semibold">
+                                    <strong>הפתרון:</strong> שקלול פונקציית מחיר התכונה יחד עם ה-$Gain$, למשל באמצעות מדדים מנורמלים כגון $\frac{Gain^2(A)}{Cost(A)}$ או $\frac{2^{Gain(A)} - 1}{Cost(A) + 1}$, המעדיפים תכונות זולות ויעילות.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Challenge 5: Missing Values -->
+                        <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-200 text-xs md:text-sm text-purple-950 space-y-2">
+                            <span class="font-bold text-purple-900 block text-sm">8.3.5 ערכים חסרים בדוגמאות (Missing Values):</span>
+                            <p class="leading-relaxed">
+                                כאשר בדוגמת אימון מסוימת ערך התכונה חסר ("לא ידוע"):
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1 font-sans">
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">1. השלמה לפי השכיח:</strong>
+                                    הצבת הערך הנפוץ ביותר של התכונה בכלל הדוגמאות, או בכלל הדוגמאות בעלות אותו סיווג מטרה.
+                                </div>
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">2. חלוקה שברית (Fractional):</strong>
+                                    פיצול הדוגמה לכל ענפי התכונה עם משקל יחסי לפי שכיחות כל ערך (כפי שמבוצע באלגוריתם C4.5 של Quinlan).
+                                </div>
+                                <div class="p-2.5 bg-white border border-purple-200 rounded-xl">
+                                    <strong class="text-purple-800 block">3. טיפול כערך מיוחד:</strong>
+                                    הגדרת "חסר" כערך חוקי נוסף בעל ענף ייעודי בעץ ההחלטה.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Simulation Container 11.2 -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl space-y-6">
@@ -1789,6 +1986,127 @@
                         </div>
                     </div>
                 </div>
+
+                                <!-- Section 5: The Dairy Dessert Exam Exercise (Dvir Lesson 11) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg">
+                            5
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">תרגיל מפתח מהבחינה: מערכת לניבוי "האם אני אוהב מעדן חלב?"</h3>
+                            <p class="text-xs text-slate-500">שאלת דגל ממבחני הקורס – 14 דוגמאות, 5 תכונות, חישוב אנטרופיית שורש I(10, 4) וחישוב Gain לתכונת הטעם</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            נתונה טבלת נתונים אמיתית של 14 מעדני חלב (מסומנים $A$ עד $N$) המתוארים על ידי 5 תכונות:
+                            <strong>אחוזי שומן</strong> (עד 3%, עד 10%, מעל 10%), <strong>טעם</strong> (וניל, שוקולד, פירות, אחר), <strong>קצפת</strong> (יש/אין), <strong>כמות סוכר</strong> (נמוך/גבוה), ו<strong>חתיכות ותוספות</strong> (יש/אין). משתנה המטרה הוא <strong>"אוהב?"</strong> ($כן / לא$).
+                        </p>
+
+                        <!-- 14-Sample Data Table -->
+                        <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-xs">
+                            <table class="w-full text-right text-xs">
+                                <thead class="bg-slate-800 text-white font-bold">
+                                    <tr>
+                                        <th class="p-2.5">מעדן</th>
+                                        <th class="p-2.5">אחוזי שומן</th>
+                                        <th class="p-2.5 text-amber-300">טעם (Taste)</th>
+                                        <th class="p-2.5">קצפת</th>
+                                        <th class="p-2.5">כמות סוכר</th>
+                                        <th class="p-2.5">תוספות וחתיכות</th>
+                                        <th class="p-2.5 text-emerald-400">אוהב? (מטרה)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 bg-white text-slate-700 font-mono">
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">A</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">וניל</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">B</td><td class="p-2 font-sans">עד 10% (בינוני)</td><td class="p-2 font-bold text-amber-700">שוקו</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">C</td><td class="p-2 font-sans">עד 3% (נמוך)</td><td class="p-2 font-bold text-amber-700">וניל</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">D</td><td class="p-2 font-sans">עד 3% (נמוך)</td><td class="p-2 font-bold text-amber-700">פירות</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">E</td><td class="p-2 font-sans">עד 10% (בינוני)</td><td class="p-2 font-bold text-amber-700">אחר</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">F</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">אחר</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">G</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">וניל</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">H</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">שוקו</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-emerald-600 bg-emerald-50/50">כן</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">I</td><td class="p-2 font-sans">עד 10% (בינוני)</td><td class="p-2 font-bold text-amber-700">וניל</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">J</td><td class="p-2 font-sans">עד 3% (נמוך)</td><td class="p-2 font-bold text-amber-700">אחר</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">K</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">אחר</td><td class="p-2 font-sans">יש</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">עם</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">L</td><td class="p-2 font-sans">מעל 10% (גבוה)</td><td class="p-2 font-bold text-amber-700">שוקו</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">M</td><td class="p-2 font-sans">עד 3% (נמוך)</td><td class="p-2 font-bold text-amber-700">פירות</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">גבוה</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                    <tr class="hover:bg-slate-50"><td class="p-2 font-bold text-slate-900">N</td><td class="p-2 font-sans">עד 10% (בינוני)</td><td class="p-2 font-bold text-amber-700">פירות</td><td class="p-2 font-sans">אין</td><td class="p-2 font-sans">נמוך</td><td class="p-2 font-sans">בלי</td><td class="p-2 font-bold text-rose-600 bg-rose-50/50">לא</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Step 1: Root Entropy Calculation -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3 text-xs md:text-sm">
+                            <span class="font-black text-slate-900 block text-sm">שלב 1: חישוב אנטרופיית שורש הנתונים $H(\text{Root}) = I(10, 4)$</span>
+                            <p class="text-slate-700">
+                                מתוך 14 מעדנים: 10 חיוביים ($p=10$, "כן") ו-4 שליליים ($n=4$, "לא"):
+                            </p>
+                            <div class="p-4 rounded-xl bg-white border border-slate-200 font-mono text-center text-sm md:text-base font-bold text-blue-900">
+                                $$I(10, 4) = -\frac{10}{14} \log_2\left(\frac{10}{14}\right) - \frac{4}{14} \log_2\left(\frac{4}{14}\right)$$
+                                $$I(10, 4) = -0.7143 \cdot (-0.4854) - 0.2857 \cdot (-1.8074) = 0.3467 + 0.5164 \approx \mathbf{0.8631 \text{ bits}}$$
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Gain Calculation for Taste -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 shadow-sm text-xs md:text-sm">
+                            <span class="font-black text-stone-900 block text-sm flex items-center gap-2">
+                                <span class="text-amber-600">🍦</span>
+                                <span>שלב 2: פיצול לפי תכונת הטעם (Taste) וחישוב אנטרופיות הבנים</span>
+                            </span>
+                            <p class="text-slate-700">
+                                תכונת הטעם מפצלת את 14 הדוגמאות ל-4 ענפים:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block">ענף וניל (4 דוגמאות):</strong>
+                                    דוגמאות: A, C, G (כן), I (לא).<br>
+                                    3 חיוביות, 1 שלילית.<br>
+                                    <span class="font-mono font-bold text-blue-700">I(3, 1) = 0.8113 bits</span>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block">ענף שוקו (3 דוגמאות):</strong>
+                                    דוגמאות: B, H (כן), L (לא).<br>
+                                    2 חיוביות, 1 שלילית.<br>
+                                    <span class="font-mono font-bold text-blue-700">I(2, 1) = 0.9183 bits</span>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block">ענף פירות (3 דוגמאות):</strong>
+                                    דוגמאות: D (כן), M, N (לא).<br>
+                                    1 חיובית, 2 שליליות.<br>
+                                    <span class="font-mono font-bold text-blue-700">I(1, 2) = 0.9183 bits</span>
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block">ענף אחר (4 דוגמאות):</strong>
+                                    דוגמאות: E, F (כן), J, K (לא).<br>
+                                    2 חיוביות, 2 שליליות.<br>
+                                    <span class="font-mono font-bold text-blue-700">I(2, 2) = 1.0000 bit</span>
+                                </div>
+                            </div>
+
+                            <!-- Remainder & Gain Formula -->
+                            <div class="p-4 rounded-2xl bg-white border border-amber-300 space-y-2 font-mono">
+                                <div class="text-slate-800 text-xs">
+                                    $$\text{remainder}(\text{Taste}) = \frac{4}{14} I(3, 1) + \frac{3}{14} I(2, 1) + \frac{3}{14} I(1, 2) + \frac{4}{14} I(2, 2)$$
+                                    $$\text{remainder}(\text{Taste}) = \frac{4}{14}(0.8113) + \frac{3}{14}(0.9183) + \frac{3}{14}(0.9183) + \frac{4}{14}(1.0) \approx \mathbf{0.911 \text{ bits}}$$
+                                </div>
+                                <div class="text-emerald-700 font-bold text-sm">
+                                    $$\text{Gain}(\text{Taste}) = I(10, 4) - \text{remainder}(\text{Taste}) = 0.8631 - 0.911 \dots$$
+                                </div>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-xs space-y-1">
+                                <strong class="font-bold block">💡 תובנת מפתח מניתוח עץ ההחלטה:</strong>
+                                <p>
+                                    בהשוואה בין כל חמש התכונות של מעדן החלב, תכונת <strong>הטעם (Taste)</strong> היא זו שהניבה את האנטרופיה המשוקללת הנמוכה ביותר ביחס לשאר התכונות (אחוזי שומן, קצפת, סוכר ותוספות), ולכן <strong>היא זו שנבחרה לפתוח את שורש עץ ההחלטה!</strong> לאחר מכן, בכל תת-עץ (וניל, שוקו, פירות, אחר) חוזרים רקורסיבית על התהליך עם התכונות הנותרות עד לקבלת עלים טהורים.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Simulation Container 11.3 -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl space-y-6">
@@ -2501,6 +2819,165 @@
                         </div>
                     </div>
                 </div>
+
+                                <!-- Case Study 6: Instance-Based Learning (IBL), 1-NN & The Complete IB3 Algorithm (Nir Adar 8.4) -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <div class="w-10 h-10 rounded-2xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold text-lg">
+                            6
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-900">סיווג מבוסס דוגמאות (IBL), השכן הקרוב ביותר (1-NN) ואלגוריתם IB3 המלא</h3>
+                            <p class="text-xs text-slate-500">למידה עצלה (Lazy Learning), פונקציית מרחק משולבת, מסנן למידה ומבחני מובהקות סטטיסטית</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 text-slate-700 text-sm md:text-base leading-relaxed">
+                        <p>
+                            בניגוד לעצי החלטה המבצעים <strong>למידה קדחתנית (Eager Learning)</strong> — שבה בונים מראש מודל הכללה גלובלי ויקר על פני כל הדוגמאות — פרדיגמת <strong>סיווג מבוסס דוגמאות (Instance-Based Learning - IBL)</strong> שייכת למשפחת ה<strong>למידה העצלה (Lazy Learning)</strong>: המערכת שומרת את דוגמאות האימון, ודוחה את כל מאמץ ההכללה והחישוב עד לרגע שבו מגיעה שאילתת סיווג חדשה.
+                        </p>
+
+                        <!-- 1-NN Fundamentals & Combined Metric -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-black text-slate-900 block text-base flex items-center gap-2">
+                                <span class="text-blue-600">📏</span>
+                                <span>8.4.1 סיווג השכן הקרוב ביותר (Nearest Neighbor - 1-NN) ופונקציית המרחק</span>
+                            </span>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                                <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                                    <strong class="text-blue-700 block">עקרון הסיווג:</strong>
+                                    בהינתן דוגמה חדשה $x$, מחשבים את המרחק בינה לבין כל דוגמאות האימון השמורות, ומעניקים ל-$x$ את הסיווג של <strong>הדוגמה הקרובה ביותר אליה במרחב</strong>.
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-slate-200 space-y-1">
+                                    <strong class="text-indigo-700 block">פונקציית מרחק משולבת לתכונות נומריות ונומינליות:</strong>
+                                    מדד המרחק האוקלידי הכללי בין שתי דוגמאות $x, y$:
+                                    $$d(x, y) = \sqrt{\sum_{i=1}^n \Big(h(a_i(x), a_i(y))\Big)^2}$$
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-xl bg-white border border-slate-200 space-y-2 text-xs">
+                                <strong>הגדרת פונקציית ההפרש $h(a_i(x), a_i(y))$ לפי סוג התכונה:</strong>
+                                <ul class="list-disc list-inside space-y-1 text-slate-600">
+                                    <li><strong>לתכונות מספריות רציפות:</strong> הפרש ערכים פשוט: $h(a_i(x), a_i(y)) = a_i(x) - a_i(y)$ (לרוב מנורמל לתחום $[0,1]$).</li>
+                                    <li><strong>לתכונות קטגוריות / בדידות:</strong> מרחק בינארי:
+                                        $$h(a_i(x), a_i(y)) = \begin{cases} 0 & a_i(x) = a_i(y) \quad (\text{ערכים זהים}) \\ 1 & a_i(x) \neq a_i(y) \quad (\text{ערכים שונים}) \end{cases}$$
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Full IB3 Algorithm -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 shadow-sm">
+                            <div class="flex items-center gap-2 border-b border-amber-200 pb-2">
+                                <span class="text-xl">⚙️</span>
+                                <strong class="text-stone-900 text-sm md:text-base">8.4.2 אלגוריתם IB3 המלא (Aha, Kibler, & Albert, 1991)</strong>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                החיסרון הגדול של 1-NN קלאסי הוא <strong>בזבוז זיכרון עצום</strong> (שומר את כל הדוגמאות לעד) ו<strong>רגישות קיצונית לרעש</strong> (דוגמה רועשת בודדת תטה את הסיווג בסביבתה). אלגוריתם IB3 פותר בעיות אלו באמצעות מנגנון סינון ומבחני מובהקות:
+                            </p>
+
+                            <!-- 3 Pillars of IB3 -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block font-bold">1. מסנן למידה (Learning Filter):</strong>
+                                    רק דוגמאות <strong>שעליהן המסווג הנוכחי טעה בסיווג</strong> מתווספות למאגר הדוגמאות השמורות! דוגמאות שהמסווג צדק בהן נזרקות.
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block font-bold">2. היסטוריית הצלחה:</strong>
+                                    לכל דוגמה במאגר נשמר מונה: כמה פעמים סיווגה נכון דוגמאות עתידיות, וכמה פעמים סיווגה שגוי.
+                                </div>
+                                <div class="p-3 bg-white rounded-xl border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 block font-bold">3. רווחי סמך סטטיסטיים:</strong>
+                                    שימוש ברווחי סמך בינומיים לבדיקת מובהקות הדיוק של כל דוגמה מול שכיחות המחלקה באוכלוסייה.
+                                </div>
+                            </div>
+
+                            <!-- 3 Status Categories -->
+                            <div class="space-y-2 text-xs md:text-sm">
+                                <strong class="text-stone-900 block text-xs font-bold">שלושת הסטטוסים של דוגמה במאגר IB3:</strong>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                                    <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 space-y-1">
+                                        <span class="font-bold text-emerald-800 block text-xs">✅ קבילה (Acceptable)</span>
+                                        <p class="text-xs">הדיוק שלה <strong>גבוה באופן מובהק</strong> מתדירות הסיווג במאגר. הדוגמה משתתפת באופן פעיל בסיווג דוגמאות חדשות כנציגה אמינה ומדויקת.</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 space-y-1">
+                                        <span class="font-bold text-rose-800 block text-xs">❌ בלתי קבילה (Unacceptable)</span>
+                                        <p class="text-xs">הדיוק שלה <strong>נמוך באופן מובהק</strong>. הדוגמה מסומנת כדוגמה רועשת או מטעה, ו<strong>נמחקת לחלוטין ממאגר הנתונים</strong> (Pruning)!</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-blue-50 border border-blue-300 text-blue-950 space-y-1">
+                                        <span class="font-bold text-blue-800 block text-xs">⏳ על תנאי (Probationary)</span>
+                                        <p class="text-xs">דוגמה חדשה שטרם צברה מובהקות. <strong>אינה משתתפת בסיווג</strong>, אך אם היא קרובה לדוגמה חדשה יותר מהקבילים, מעדכנים את מונה ההצלחה שלה עד להכרעה.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- IB3 System Architecture SVG Diagram -->
+                            <div class="my-3 bg-white rounded-2xl p-4 border border-amber-200 shadow-xs">
+                                <div class="text-xs font-bold text-slate-700 mb-2">תרשים זרימת הנתונים והארכיטקטורה של אלגוריתם IB3 (מבוסס שקפי הקורס):</div>
+                                <svg viewBox="0 0 800 240" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+                                    <defs>
+                                        <marker id="ib3Arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                                        </marker>
+                                        <marker id="ib3Green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+                                        </marker>
+                                        <marker id="ib3Red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+                                        </marker>
+                                    </defs>
+
+                                    <!-- Incoming Example -->
+                                    <circle cx="90" cy="120" r="45" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+                                    <text x="90" y="115" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">Example</text>
+                                    <text x="90" y="132" text-anchor="middle" font-size="10" fill="#e0f2fe">דוגמת קלט</text>
+
+                                    <!-- Arrow Example -> Learner -->
+                                    <line x1="135" y1="120" x2="200" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#ib3Arrow)"/>
+
+                                    <!-- Learner Box -->
+                                    <rect x="210" y="90" width="110" height="60" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+                                    <text x="265" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Learner</text>
+                                    <text x="265" y="135" text-anchor="middle" font-size="10" fill="#64748b">(מסנן למידה)</text>
+
+                                    <!-- Filter Gate -->
+                                    <line x1="320" y1="120" x2="385" y2="120" stroke="#475569" stroke-width="2" marker-end="url(#ib3Arrow)"/>
+                                    <text x="352" y="110" text-anchor="middle" font-size="9" font-weight="bold" fill="#2563eb">שמירה רק אם טעה</text>
+
+                                    <!-- Stored Examples Reservoir -->
+                                    <rect x="395" y="85" width="150" height="70" rx="12" fill="#0284c7" stroke="#0369a1" stroke-width="2"/>
+                                    <text x="470" y="115" text-anchor="middle" font-size="14" font-weight="900" fill="#ffffff">Stored Examples</text>
+                                    <text x="470" y="135" text-anchor="middle" font-size="10" fill="#bae6fd">מאגר דוגמאות שמורות</text>
+
+                                    <!-- Top Branch: Remove significantly bad -->
+                                    <path d="M 470 85 L 470 35 L 590 35" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,3" marker-end="url(#ib3Red)"/>
+                                    <rect x="595" y="20" width="170" height="32" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+                                    <text x="680" y="40" text-anchor="middle" font-size="11" font-weight="bold" fill="#b91c1c">מחיקת דוגמאות רועשות</text>
+
+                                    <!-- Bottom Branch: Utilize only acceptable -->
+                                    <path d="M 470 155 L 470 195 L 590 195" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#ib3Green)"/>
+                                    <rect x="595" y="175" width="170" height="40" rx="8" fill="#ecfdf5" stroke="#86efac"/>
+                                    <text x="680" y="193" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">NN Classifier</text>
+                                    <text x="680" y="207" text-anchor="middle" font-size="9" fill="#166534">שימוש רק בדוגמאות קבילות</text>
+
+                                    <!-- Text Tag on green line -->
+                                    <rect x="480" y="180" width="105" height="18" rx="4" fill="#dcfce7"/>
+                                    <text x="532" y="193" text-anchor="middle" font-size="9" font-weight="bold" fill="#166534">Acceptable Only</text>
+                                </svg>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-white border border-amber-300 text-slate-800 text-xs">
+                                <strong>🏆 יתרונות IB3 על פני 1-NN רגיל:</strong>
+                                <ul class="list-disc list-inside space-y-0.5 text-slate-600 mt-1">
+                                    <li><strong>חיסכון דרמטי בזיכרון:</strong> המאגר מכיל רק שבריר קטן מסך הדוגמאות (במקום לשמור את כל מיליוני הדוגמאות).</li>
+                                    <li><strong>עמידות גבוהה לרעש:</strong> דוגמאות רועשות או שגויות נמחקות מהר מאוד מהמאגר עקב דיוק סטטיסטי ירוד.</li>
+                                    <li><strong>ביצועים עדיפים:</strong> בבדיקות אמפיריות אלגוריתם IB3 מציג דיוק סיווג גבוה יותר מ-NN קלאסי תוך שימוש בפחות משאבי מחשוב.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Simulation Container 11.5 -->
                 <div class="bg-white rounded-3xl p-6 md:p-8 border border-slate-200 shadow-xl space-y-6">
@@ -3363,6 +3840,20 @@
                         <p>כאשר תכונת השורש משתנה, מרחב הנתונים כולו מתפצל לתתי-קבוצות אחרות לחלוטין. בכל תת-קבוצה חדשה כזו, התכונות הבאות שייבחרו יהיו שונות לחלוטין. נוצר אפקט דומינו היררכי שמשנה את כל המבנה הטופולוגי, העומק והעלים של העץ. זו הסיבה שבתעשייה משתמשים ביערות אקראיים (Random Forests) הממצעים מאות עצים כדי למגר אי-יציבות זו.</p>
                     </div>
                 </details>
+
+                <details class="open-q-item group p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <summary class="font-bold text-sm text-slate-800 cursor-pointer flex items-center justify-between">
+                        <span>שאלה 2.6 (מבחן): מה ההבדל בין תנאי עצירה 1 לתנאי עצירה 3 ב-DTL, וכיצד מסווגת דוגמת מבחן חדשה הנופלת לענף ריק?</span>
+                        <i class="fa-solid fa-chevron-down text-slate-400 accordion-chevron"></i>
+                    </summary>
+                    <div class="mt-3 pt-3 border-t border-slate-200 text-xs md:text-sm text-slate-700 leading-relaxed space-y-2">
+                        <p><strong>1. הגדרת המקרה והשאלה המלאה:</strong> באלגוריתם DTL מוגדרים תנאי עצירה שונים המחזירים החלטת רוב. נתחו את ההבדל המהותי בין תנאי 1 (ענף ריק ללא דוגמאות אימון) לבין תנאי 3 (התרוקנות רשימת התכונות לבדיקה). מאיזה מאגר נתונים נלקח הרוב בכל אחד מהמקרים? כיצד יסווג העץ דוגמת מבחן חדשה לחלוטין שמקבלת ערך תכונה שלא נצפה כלל באימון באותו ענף?</p>
+                        <p><strong>2. ניתוח תנאי עצירה 1 (ענף ריק):</strong> נוצר כאשר לתכונה הנבחרת יש ערך חוקי $v_i$, אך בסט האימון הנוכחי שהגיע לצומת אין אף דוגמה בעלת ערך זה ($|examples| = 0$). במצב זה לא ניתן לחשב רוב מתוך הדוגמאות המקומיות, ולכן האלגוריתם מחזיר עלה המכיל את <code>PLURALITY-VALUE(parent_examples)</code> – סיווג הרוב של צומת האב!</p>
+                        <p><strong>3. ניתוח תנאי עצירה 3 (התרוקנות תכונות / רעש):</strong> נוצר כאשר ישנן דוגמאות שהגיעו לענף ($|examples| > 0$), אך הן בעלות סיווגים סותרים (למשל חלקן חיוביות וחלקן שליליות), ורשימת התכונות הפנויות לפיצול התרוקנה ($|attributes| = 0$). במצב זה האלגוריתם מחזיר עלה המכיל את <code>PLURALITY-VALUE(examples)</code> – רוב מתוך הדוגמאות המקומיות שהגיעו לצומת זה.</p>
+                        <p><strong>4. סיווג דוגמת מבחן חדשה:</strong> כאשר מגיעה דוגמת מבחן (Test Instance) עם ערך תכונה שלא נצפה באימון, היא מנותבת לאותו עלה ריק שנוצר בתנאי 1, ומקבלת אוטומטית את סיווג ברירת המחדל של צומת האב. זוהי התנהגות בייסיאנית המשתמשת ב-Prior של האב כאשר ה-Likelihood המקומי נעדר.</p>
+                        <p><strong>5. תובנה פדגוגית למבחן:</strong> שגיאה נפוצה בבחינות היא לחשוב שבתנאי 3 משתמשים ברוב של צומת האב. חובה לזכור: בתנאי 3 יש לנו דוגמאות מקומיות, ולכן משתמשים ברובן המקומי. רק בתנאי 1, כשאין לנו דוגמאות כלל, נסוגים לרוב של צומת האב.</p>
+                    </div>
+                </details>
             </div>
         </div>
 
@@ -3490,6 +3981,36 @@
                     <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
                         <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
                         <p><strong>התשובה הנכונה היא ב'.</strong> כאשר שתי דוגמאות חולקות בדיוק את אותם ערכי תכונות אך בעלות תיוג שונה, הנתונים רועשים או חסרי תכונות מפרידות. הפתרון האופטימלי מבחינת תוחלת שגיאה הוא לחזות את סיווג הרוב (Majority Vote).</p>
+                    </details>
+                </div>
+
+                <!-- MCQ 2.6 -->
+                <div class="mcq-card p-5 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-4">
+                    <div class="font-bold text-sm text-slate-900">
+                        שאלה 6 (חישוב תלת-ערכי במבחן): נתונה קבוצת אימון בת 12 דוגמאות (6 חיוביות, 6 שליליות). תכונה $A$ מקבלת 3 ערכים אפשריים: עבור $v_1$ יש 4 דוגמאות (2 חיוביות, 2 שליליות); עבור $v_2$ יש 4 דוגמאות (4 חיוביות, 0 שליליות); עבור $v_3$ יש 4 דוגמאות (0 חיוביות, 4 שליליות). מהו רווח המידע $Gain(S, A)$?
+                    </div>
+                    <div class="space-y-2">
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.6')">
+                            <span>א. $0 \text{ bits}$</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.6')">
+                            <span>ב. $0.333 \text{ bits}$</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="true" onclick="handleOptionClick(this, true, '2.6')">
+                            <span>ג. $0.667 \text{ bits}$ (או שבר של $2/3$)</span>
+                        </button>
+                        <button class="mcq-option-btn" data-correct="false" onclick="handleOptionClick(this, false, '2.6')">
+                            <span>ד. $1.0 \text{ bit}$</span>
+                        </button>
+                    </div>
+                    <details class="mcq-explanation p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs md:text-sm text-slate-700 space-y-2">
+                        <summary class="font-bold text-blue-700 cursor-pointer">הסבר מפורט לפתרון</summary>
+                        <p><strong>התשובה הנכונה היא ג'.</strong></p>
+                        <p>אנטרופיית השורש: $H(S) = B(6/12) = B(0.5) = 1.0$.</p>
+                        <p>חישוב השארית המשוקללת לשלושת הערכים:
+                        $$Remainder(A) = \frac{4}{12} B(2/4) + \frac{4}{12} B(4/4) + \frac{4}{12} B(0/4) = \frac{1}{3} \cdot 1.0 + \frac{1}{3} \cdot 0 + \frac{1}{3} \cdot 0 = \frac{1}{3}$$</p>
+                        <p>לכן רווח המידע הוא:
+                        $$Gain(S, A) = 1.0 - \frac{1}{3} = \frac{2}{3} \approx 0.667 \text{ bits}$$</p>
                     </details>
                 </div>
             </div>

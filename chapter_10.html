@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 
 <head>
@@ -2268,6 +2268,220 @@
                     </div>
                 </div>
 
+                                <!-- Case Study 6: 4-State Stochastic Decision MDP (Dvir Lesson 10) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-amber-50 text-amber-600 text-lg font-black">🎯</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                תרגיל מודרך 6: מערכת 4 המצבים הסטוכסטית ($A, B, C, D$) – משוואות בלמן והרצת Value Iteration
+                            </h3>
+                            <p class="text-xs text-slate-500">שאלת דגל ממבחני הקורס – בחירת פעולות תחת מקסימום, מקדם היוון $\gamma=0.8$, טבלת איטרציות מלאה והתכנסות אנליטית</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-4">
+                        <p>
+                            נתונה מערכת תהליכי החלטה מרקוביים (MDP) בעלת 4 מצבים בדידים: $S = \{A, B, C, D\}$.<br>
+                            מקדם ההיוון הוא $\mathbf{\gamma = 0.8}$.<br>
+                            במערכת זו קיימים תגמולים מיידיים (Rewards) בעת קבלת החלטה או הגעה למצב:
+                            $$R(A) = 0, \quad R(B) = 10, \quad R(C) = 15, \quad R(D) = 20$$
+                        </p>
+
+                        <!-- SVG Diagram of 4-State MDP -->
+                        <div class="my-4 bg-slate-50 rounded-2xl p-4 border border-slate-200 shadow-xs">
+                            <div class="text-xs font-bold text-slate-600 mb-2">תרשים גרף המעברים וההסתברויות של מערכת 4 המצבים:</div>
+                            <svg viewBox="0 0 850 220" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+                                <defs>
+                                    <marker id="arrow104" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+                                    </marker>
+                                    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+                                    </marker>
+                                    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+                                    </marker>
+                                </defs>
+
+                                <!-- State A (Node 1) -->
+                                <circle cx="100" cy="110" r="32" fill="#eff6ff" stroke="#3b82f6" stroke-width="3"/>
+                                <text x="100" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#1e3a8a">A (1)</text>
+                                <text x="100" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#3b82f6">R=0</text>
+                                <!-- Loop on A (0.7) -->
+                                <path d="M 85 82 C 60 30, 140 30, 115 82" fill="none" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowBlue)"/>
+                                <text x="100" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">p=0.7</text>
+
+                                <!-- Edge A -> B (0.3) -->
+                                <line x1="132" y1="110" x2="278" y2="110" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+                                <text x="205" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#1d4ed8">p=0.3</text>
+
+                                <!-- State B (Node 2) -->
+                                <circle cx="310" cy="110" r="32" fill="#f0fdf4" stroke="#16a34a" stroke-width="3"/>
+                                <text x="310" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#14532d">B (2)</text>
+                                <text x="310" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#16a34a">R=10</text>
+                                <!-- Loop on B (0.8) -->
+                                <path d="M 295 82 C 270 30, 350 30, 325 82" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow104)"/>
+                                <text x="310" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#15803d">p=0.8</text>
+                                <!-- Edge B -> A (Return to A for $10) -->
+                                <path d="M 290 135 C 230 180, 180 180, 120 135" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+                                <rect x="180" y="165" width="55" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                                <text x="207" y="180" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">+10 (A-ל)</text>
+
+                                <!-- Edge B -> C (0.2) -->
+                                <line x1="342" y1="110" x2="488" y2="110" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <text x="415" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">p=0.2</text>
+
+                                <!-- State C (Node 3) -->
+                                <circle cx="520" cy="110" r="32" fill="#faf5ff" stroke="#9333ea" stroke-width="3"/>
+                                <text x="520" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#581c87">C (3)</text>
+                                <text x="520" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#9333ea">R=15</text>
+                                <!-- Loop on C (0.9) -->
+                                <path d="M 505 82 C 480 30, 560 30, 535 82" fill="none" stroke="#9333ea" stroke-width="2" marker-end="url(#arrow104)"/>
+                                <text x="520" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#7e22ce">p=0.9</text>
+                                <!-- Edge C -> A (Return to A for $15) -->
+                                <path d="M 505 138 C 400 210, 220 210, 115 138" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="4,3" marker-end="url(#arrowAmber)"/>
+                                <rect x="285" y="195" width="55" height="22" rx="4" fill="#fef3c7" stroke="#f59e0b"/>
+                                <text x="312" y="210" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">+15 (A-ל)</text>
+
+                                <!-- Edge C -> D (0.1) -->
+                                <line x1="552" y1="110" x2="698" y2="110" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <text x="625" y="100" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">p=0.1</text>
+
+                                <!-- State D (Node 4) -->
+                                <circle cx="730" cy="110" r="32" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
+                                <text x="730" y="105" text-anchor="middle" font-size="16" font-weight="900" fill="#881337">D (4)</text>
+                                <text x="730" y="125" text-anchor="middle" font-size="11" font-weight="bold" fill="#e11d48">R=20</text>
+                                <!-- Edge D -> A (Return to A for $20) -->
+                                <path d="M 720 140 C 580 230, 250 230, 105 142" fill="none" stroke="#e11d48" stroke-width="2.5" marker-end="url(#arrow104)"/>
+                                <rect x="390" y="215" width="55" height="22" rx="4" fill="#ffe4e6" stroke="#fb7185"/>
+                                <text x="417" y="230" text-anchor="middle" font-size="11" font-weight="bold" fill="#9f1239">+20 (A-ל)</text>
+                            </svg>
+                        </div>
+
+                        <!-- Formal Bellman System -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 text-stone-900 space-y-3 border border-amber-200/90 shadow-md">
+                            <div class="text-amber-800 font-bold text-sm">מערכת 4 משוואות בלמן האופטימליות למודל:</div>
+                            <div class="font-mono text-xs md:text-sm space-y-2">
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב A (מעבר פסיבי יחיד):</strong><br>
+                                    $$V(A) = 0 + 0.8 \cdot \big[ 0.7 V(A) + 0.3 V(B) \big] = 0.56 V(A) + 0.24 V(B)$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב B (החלטה: חזרה ל-A או המשך סטוכסטי):</strong><br>
+                                    $$V(B) = \max \Big\{ \underbrace{10 + 0.8 V(A)}_{\text{חזרה ל-A עם תגמול 10}}, \; \underbrace{0 + 0.8 \cdot [0.8 V(B) + 0.2 V(C)]}_{\text{המשך שהייה ב-B והתקדמות ל-C}} \Big\}$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב C (החלטה: חזרה ל-A או המשך סטוכסטי):</strong><br>
+                                    $$V(C) = \max \Big\{ \underbrace{15 + 0.8 V(A)}_{\text{חזרה ל-A עם תגמול 15}}, \; \underbrace{0 + 0.8 \cdot [0.9 V(C) + 0.1 V(D)]}_{\text{המשך שהייה ב-C והתקדמות ל-D}} \Big\}$$
+                                </div>
+                                <div class="p-2.5 rounded-xl bg-white border border-amber-200">
+                                    <strong>מצב D (חזרה דטרמיניסטית ל-A):</strong><br>
+                                    $$V(D) = 20 + 0.8 V(A)$$
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step-by-Step Value Iteration Table -->
+                        <div class="space-y-2">
+                            <span class="font-black text-slate-900 block text-sm">טבלת מעקב צעד-אחר-צעד: הרצת Value Iteration החל מ-$V_0 = (0, 0, 0, 0)$:</span>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-xs md:text-sm text-right border-collapse rounded-2xl overflow-hidden shadow-xs border border-slate-200">
+                                    <thead class="bg-slate-800 text-white font-bold">
+                                        <tr>
+                                            <th class="p-3 border-b border-slate-700">איטרציה $k$</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(A)$</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(B)$ והחלטה</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(C)$ והחלטה</th>
+                                            <th class="p-3 border-b border-slate-700">$V_k(D)$</th>
+                                            <th class="p-3 border-b border-slate-700">הערות ומשמעות</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 bg-white text-slate-800 font-mono">
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-slate-900">$k=0$ (אתחול)</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-500">אתחול כל התועלות באפס</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-blue-700">$k=1$</td>
+                                            <td class="p-3">0.000</td>
+                                            <td class="p-3 text-emerald-700 font-bold">10.000 (A)</td>
+                                            <td class="p-3 text-emerald-700 font-bold">15.000 (A)</td>
+                                            <td class="p-3">20.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">התגמולים המיידיים מתגלים: ב-B עדיף $\max(10, 0)=10$, ב-C עדיף $\max(15, 0)=15$</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-blue-700">$k=2$</td>
+                                            <td class="p-3 text-blue-700 font-bold">2.400</td>
+                                            <td class="p-3 font-bold">10.000 (A)</td>
+                                            <td class="p-3 font-bold">15.000 (A)</td>
+                                            <td class="p-3">20.000</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">$V_2(A) = 0.24 \times 10 = 2.4$. ב-B: $\max(10, 0.64(10)+0.16(15)=8.8)=10$. ב-C: $\max(15, 12.4)=15$</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3 font-bold text-indigo-700">$k=3$</td>
+                                            <td class="p-3 text-blue-700 font-bold">3.744</td>
+                                            <td class="p-3 text-emerald-700 font-bold">11.920 (A)</td>
+                                            <td class="p-3 text-emerald-700 font-bold">16.920 (A)</td>
+                                            <td class="p-3 text-purple-700 font-bold">21.920</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">עליית $V(A)$ מקפיצה את שווי החזרה ל-A: $10+0.8(2.4)=11.92 > 8.8$. החלטה יציבה: חזרה ל-A</td>
+                                        </tr>
+                                        <tr class="bg-slate-50/60">
+                                            <td class="p-3 font-bold text-indigo-700">$k=4$</td>
+                                            <td class="p-3 text-blue-700 font-bold">4.957</td>
+                                            <td class="p-3 font-bold">12.995 (A)</td>
+                                            <td class="p-3 font-bold">17.995 (A)</td>
+                                            <td class="p-3">22.995</td>
+                                            <td class="p-3 font-sans text-xs text-slate-600">התקדמות מונוטונית יציבה לעבר נקודת השבת האופטימלית</td>
+                                        </tr>
+                                        <tr class="bg-emerald-50 text-emerald-950 font-bold">
+                                            <td class="p-3">$k \to \infty$ ($V^*$)</td>
+                                            <td class="p-3 text-blue-800 font-black">9.677</td>
+                                            <td class="p-3 text-emerald-800 font-black">17.742 (A)</td>
+                                            <td class="p-3 text-purple-800 font-black">22.742 (A)</td>
+                                            <td class="p-3 text-rose-800 font-black">27.742</td>
+                                            <td class="p-3 font-sans text-xs text-emerald-800">התכנסות אנליטית שלמה: $\pi^* = \{\text{Advance}, \text{Go to A}, \text{Go to A}, \text{Go to A}\}$</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Analytical Solution Box -->
+                        <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 text-xs md:text-sm text-emerald-950 space-y-2">
+                            <span class="font-black text-emerald-900 block text-sm">🔬 פיתוח הפתרון האנליטי המדויק (Exact Closed-Form Solution):</span>
+                            <p>
+                                מכיוון שבכל האיטרציות החל מ-$k=1$ הפעולה האופטימלית ב-$B$ וב-$C$ היא <strong>חזרה ל-$A$</strong> (גריפת הפרס המיידי), המדיניות האופטימלית היא דטרמיניסטית ואינה משתנה: $\pi^*(B) = A, \pi^*(C) = A, \pi^*(D) = A$.
+                            </p>
+                            <p>
+                                תחת מדיניות זו, מערכת משוואות בלמן הופכת למערכת ליניארית פשוטה של משתנה בודד:
+                                $$V^*(B) = 10 + 0.8 V^*(A)$$
+                                נציב במשוואה של $V^*(A)$:
+                                $$V^*(A) = 0.56 V^*(A) + 0.24 \cdot \big[ 10 + 0.8 V^*(A) \big]$$
+                                $$V^*(A) = 0.56 V^*(A) + 2.4 + 0.192 V^*(A) = 0.752 V^*(A) + 2.4$$
+                                $$(1 - 0.752) V^*(A) = 2.4 \implies 0.248 V^*(A) = 2.4 \implies V^*(A) = \frac{2.4}{0.248} = \frac{2400}{248} \approx \mathbf{9.677}$$
+                            </p>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 pt-2 text-center font-mono">
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(A):</strong> 9.68</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(B):</strong> 17.74</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(C):</strong> 22.74</div>
+                                <div class="p-2 rounded-xl bg-white border border-emerald-300"><strong>V*(D):</strong> 27.74</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-white border border-emerald-300 text-slate-700 text-xs mt-2">
+                                <strong>💡 בדיקת נאותות: האם היה משתלם ל-C להמשיך ל-D במקום לחזור ל-A?</strong><br>
+                                תועלת המשך מ-C ל-D: $0.8 \cdot [0.9(22.742) + 0.1(27.742)] = 0.8 \cdot [20.468 + 2.774] = 0.8 \cdot 23.242 = \mathbf{18.59}$.<br>
+                                תועלת חזרה ל-A עם תגמול 15: $15 + 0.8(9.677) = \mathbf{22.742}$.<br>
+                                מאחר ש-$22.742 > 18.59$, החלטת החזרה ל-$A$ מנצחת בהפרש ניכר, והמדיניות אופטימלית באופן מוחלט!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
                 <!-- Instructional Box for Simulation 10.4 -->
                 <div class="bg-gradient-to-r from-cyan-900/40 via-blue-900/40 to-slate-900/40 border-2 border-cyan-500/40 p-6 rounded-3xl shadow-xl space-y-4">
                     <div class="flex items-center gap-3">
@@ -2574,11 +2788,299 @@
                                     כל האיברים מתבטלים אלו עם אלו! הסוכן אינו יכול לצבור שום רווח נטו מסיבובים במקום, ולכן הוא נאלץ להתקדם ישירות אל היעד הסופי.
                                 </p>
                             </div>
+
+                            <!-- Full Mathematical Proof from Russell & Norvig 4th ed., pp. 559-560 -->
+                            <div class="p-4 rounded-xl bg-slate-50 border border-slate-300 text-slate-800 space-y-3 font-sans">
+                                <strong class="text-indigo-950 font-black text-sm block flex items-center gap-2">
+                                    <span>🔬</span>
+                                    <span>ההוכחה המתמטית הפורמלית המלאה (Russell & Norvig, מהדורה 4, עמ' 559–560):</span>
+                                </strong>
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    נגדיר את ה-MDP המעוצב $M' = \langle S, A, P, R', \gamma \rangle$ שבו $R'(s, a, s') = R(s, a, s') + \gamma \Phi(s') - \Phi(s)$.
+                                    נוכיח כי מתקיים במדויק:
+                                    $$Q'_{M'}(s, a) = Q_M(s, a) - \Phi(s)$$
+                                    ומכאן נסיק ש-$\arg\max_a Q'_{M'}(s, a) = \arg\max_a Q_M(s, a)$ ולכן המדיניות האופטימלית $\pi^*$ אינה משתנה.
+                                </p>
+                                <div class="p-3 bg-white rounded-lg border border-slate-200 font-mono text-xs space-y-2">
+                                    <div><strong>שלב 1:</strong> נבחן את פונקציית העזר $\hat{Q}(s, a) = Q_M(s, a) - \Phi(s)$ ונציב אותה באגף ימין של משוואת בלמן של $M'$:</div>
+                                    <div class="text-indigo-900">
+                                        $$\text{RHS} = \sum_{s'} P(s'|s,a) [R(s,a,s') + \gamma \Phi(s') - \Phi(s)] + \gamma \sum_{s'} P(s'|s,a) \max_{a'} \hat{Q}(s', a')$$
+                                    </div>
+                                    <div><strong>שלב 2:</strong> נציב $\hat{Q}(s', a') = Q_M(s', a') - \Phi(s')$. מאחר ש-$\Phi(s')$ אינו תלוי ב-$a'$, ניתן להוציאו מחוץ ל-$\max$:</div>
+                                    <div class="text-indigo-900">
+                                        $$\max_{a'} [Q_M(s', a') - \Phi(s')] = \max_{a'} Q_M(s', a') - \Phi(s')$$
+                                    </div>
+                                    <div><strong>שלב 3:</strong> נכנס את האיברים תחת הסיגמה $\sum_{s'} P(s'|s,a)$:</div>
+                                    <div class="text-slate-800">
+                                        $$\text{RHS} = R(s,a) - \Phi(s) + \gamma \sum_{s'} P(s'|s,a) \Phi(s') + \gamma \sum_{s'} P(s'|s,a) \max_{a'} Q_M(s', a') - \gamma \sum_{s'} P(s'|s,a) \Phi(s')$$
+                                    </div>
+                                    <div class="p-2 bg-emerald-50 rounded border border-emerald-300 text-emerald-950 font-bold">
+                                        שימו לב: האיברים $+\gamma \sum P \Phi(s')$ ו-$-\gamma \sum P \Phi(s')$ <strong>מתבטלים זה עם זה בדיוק!</strong>
+                                    </div>
+                                    <div><strong>שלב 4:</strong> נותרנו עם:</div>
+                                    <div class="text-indigo-900 font-bold">
+                                        $$\text{RHS} = \left[ R(s,a) + \gamma \sum_{s'} P(s'|s,a) \max_{a'} Q_M(s', a') \right] - \Phi(s) = Q_M(s,a) - \Phi(s) = \hat{Q}(s,a)$$
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-700 leading-relaxed">
+                                    <strong>מסקנה:</strong> מאחר שפתרון משוואת בלמן הוא יחיד, מתקיים $Q'_{M'}(s, a) = Q_M(s, a) - \Phi(s)$.
+                                    מכיוון ש-$\Phi(s)$ תלוי רק במצב $s$ ואינו תלוי בפעולה $a$, חיסורו אינו משנה את סדר הגדלים בין הפעולות:
+                                    $$\pi^{*}_{M'}(s) = \arg\max_a Q'_{M'}(s, a) = \arg\max_a [Q_M(s, a) - \Phi(s)] = \arg\max_a Q_M(s, a) = \pi^{*}_M(s) \quad \blacksquare$$
+                                </p>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- 4. Instructional Box for Simulation 10.5 -->
+                                <!-- 4. Classical Planning, PDDL & Planning Graphs (Dvir Lesson 8) -->
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-slate-200/80 shadow-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
+                        <span class="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600 text-lg font-black">🗺️</span>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-black text-slate-900">
+                                4. תכנון פעולות קלאסי (Classical Planning), שפת PDDL וגרפי תכנון (Planning Graphs)
+                            </h3>
+                            <p class="text-xs text-slate-500">מידול בעיות תכנון מורכבות, אופרטורים ב-PDDL, גרפי תכנון רב-שכבתיים ו-4 קשרי ה-Mutex הפורמליים</p>
+                        </div>
+                    </div>
+
+                    <div class="text-slate-700 leading-relaxed text-sm md:text-base space-y-5">
+                        <p>
+                            עד כה עסקנו בחיפוש במרחב מצבים שבו המצבים היו "קופסאות שחורות" (Black-Box States) ללא מבנה פנימי גלוי. 
+                            ב<strong>תכנון פעולות (Planning)</strong>, אנו פותחים את הקופסה: אנו מייצגים את המצבים והפעולות באמצעות <strong>שפה לוגית מובנית</strong>, המאפשרת לאלגוריתם להבין <em>אילו</em> רכיבים בעולם מושפעים מכל פעולה, ולחשב יוריסטיקות עוצמתיות ללא צורך בסימולציה עיוורת של כל המצבים האפשריים.
+                        </p>
+
+                        <!-- PDDL Formal Architecture -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-black text-slate-900 block text-base flex items-center gap-2">
+                                <span class="text-blue-600">📜</span>
+                                <span>שפת PDDL (Planning Domain Definition Language) ומבנה המודל</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                שפת PDDL (התפתחות של שפת STRIPS ההיסטורית) מגדירה תחום תכנון באמצעות המרכיבים הפורמליים הבאים:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+                                    <strong class="text-blue-700 block">1. ייצוג מצב (State Representation):</strong>
+                                    מצב בעולם מיוצג על ידי <strong>קוניונקציה של ליטרלים חיוביים נטולי משתנים (Positive Ground Literals)</strong>.<br>
+                                    <strong>הנחת עולם סגור (Closed World Assumption - CWA):</strong> כל ליטרל שאינו מופיע במפורש ברשימת המצב נחשב כ-<strong>שקרי (False)</strong>.
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-1">
+                                    <strong class="text-indigo-700 block">2. ייצוג פעולה (Action Representation):</strong>
+                                    כל פעולה מוגדרת על ידי:
+                                    <ul class="list-disc list-inside space-y-0.5 text-slate-600">
+                                        <li><strong>שם ופרמטרים:</strong> למשל $Drive(x, y)$.</li>
+                                        <li><strong>Preconditions (תנאים מוקדמים):</strong> ליטרלים שחייבים להתקיים במצב הנוכחי כדי שניתן יהיה להפעיל את הפעולה.</li>
+                                        <li><strong>Effects (תוצאות):</strong> מחולקות ל-<strong>Add-List</strong> (ליטרלים שנוספים לעולם) ו-<strong>Delete-List</strong> (ליטרלים שנמחקים מהעולם).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Car & Key Case Study from Dvir -->
+                        <div class="p-5 rounded-3xl bg-gradient-to-br from-amber-50/90 via-[#fffdfa] to-orange-50/60 border border-amber-200/90 space-y-4 shadow-sm">
+                            <div class="flex items-center gap-2 border-b border-amber-200 pb-2">
+                                <span class="text-xl">🚗</span>
+                                <strong class="text-stone-900 text-sm md:text-base">מקרה בוחן: דוגמת הרכב, המפתח, ירושלים וים המלח</strong>
+                            </div>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                <strong>תרחיש:</strong> הרכב נמצא בירושלים ($J$), המפתח בכיס הנהג, ויש להביא את הרכב לים המלח ($DS$) כאשר בסיום המפתח חייב לחזור לכיס.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm font-mono">
+                                <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 font-sans block font-bold">מצב התחלה ומצב מטרה:</strong>
+                                    <div><strong>Init:</strong> $At(Car, J) \land InPocket(Key)$</div>
+                                    <div><strong>Goal:</strong> $At(Car, DS) \land InPocket(Key)$</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-amber-200 space-y-1">
+                                    <strong class="text-amber-800 font-sans block font-bold">התוכנית האופטימלית (Plan):</strong>
+                                    <div class="text-emerald-700 font-bold">
+                                        1. $Insert(Key)$<br>
+                                        2. $Drive(DS)$<br>
+                                        3. $Remove(Key)$
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- PDDL Actions Definition -->
+                            <div class="space-y-2 text-xs md:text-sm font-mono">
+                                <strong class="text-stone-800 font-sans block text-xs font-bold">הגדרת הפעולות ב-PDDL:</strong>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-slate-800">
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-blue-600 font-bold">Action(Insert(Key))</span><br>
+                                        <strong>PreCond:</strong> $InPocket(Key)$<br>
+                                        <strong>Effect:</strong> $InIgnition(Key) \land \neg InPocket(Key)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-blue-600 font-bold">Action(Remove(Key))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key)$<br>
+                                        <strong>Effect:</strong> $InPocket(Key) \land \neg InIgnition(Key)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-indigo-600 font-bold">Action(Drive(DS))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key) \land At(Car, J)$<br>
+                                        <strong>Effect:</strong> $At(Car, DS) \land \neg At(Car, J)$
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                                        <span class="text-indigo-600 font-bold">Action(Drive(J))</span><br>
+                                        <strong>PreCond:</strong> $InIgnition(Key) \land At(Car, DS)$<br>
+                                        <strong>Effect:</strong> $At(Car, J) \land \neg At(Car, DS)$
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Planning Graphs (Blum & Furst) -->
+                        <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <span class="font-black text-slate-900 block text-base flex items-center gap-2">
+                                <span class="text-purple-600">📊</span>
+                                <span>גרפי תכנון (Planning Graphs - אלגוריתם Graphplan)</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-slate-700 leading-relaxed">
+                                גרף תכנון הוא גרף מכוון רב-שכבתי מפוצל (Layered Directed Graph) של רמות מצב $S_i$ ורמות פעולה $A_i$:
+                                $$S_0 \longrightarrow A_0 \longrightarrow S_1 \longrightarrow A_1 \longrightarrow S_2 \longrightarrow \dots$$
+                            </p>
+                            <ul class="list-disc list-inside space-y-1 text-xs md:text-sm text-slate-600">
+                                <li><strong>רמת מצב $S_i$:</strong> מכילה את כל הליטרלים ש<em>ייתכן</em> שמתקיימים בשלב $i$.</li>
+                                <li><strong>רמת פעולה $A_i$:</strong> מכילה את כל הפעולות ש<em>ייתכן</em> שניתן להפעיל בשלב $i$ (שכל התנאים המוקדמים שלהן מופיעים ב-$S_i$ ואינם סותרים).</li>
+                                <li><strong>פעולות התמדה (Persistence / No-op):</strong> פעולות סרק המשמרות ליטרל מ-$S_i$ ישירות ל-$S_{i+1}$ (מייצגות את ההנחה שליטרל נשאר ללא שינוי אם אף פעולה לא שינתה אותו).</li>
+                            </ul>
+                        </div>
+
+                        <!-- 4 Formal Mutex Relations -->
+                        <div class="p-5 rounded-2xl bg-rose-50/70 border border-rose-200 space-y-3">
+                            <span class="font-black text-rose-950 block text-base flex items-center gap-2">
+                                <span class="text-rose-600">⚔️</span>
+                                <span>ארבעת קשרי ה-Mutex (Mutual Exclusion) הפורמליים</span>
+                            </span>
+                            <p class="text-xs md:text-sm text-rose-900 leading-relaxed">
+                                קשר <strong>Mutex</strong> (חוסר התיישבות הדדית) מסמן ששתי פעולות או שני ליטרלים <strong>אינם יכולים להתקיים בו-זמנית</strong> באותה שכבה:
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">1. תוצאות סותרות (Inconsistent Effects):</strong>
+                                    שתי פעולות שתוצאתן סותרת — פעולה אחת מוסיפה ליטרל $P$ בעוד שהשנייה מוסיפה $\neg P$ (או מוחקת את $P$).
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: $Insert(Key)$ מוסיף $InIgnition$, פעולת No-op של $\neg InIgnition$ משמרת שלילה.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">2. הפרעה (Interference):</strong>
+                                    אחת הפעולות מוחקת (מוסיפה $\neg P$) ליטרל שמהווה <em>תנאי מוקדם (Precondition)</em> של הפעולה השנייה.
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: $Drive(DS)$ דורש $At(Car, J)$, בעוד שפעולה אחרת מוחקת את $At(Car, J)$.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">3. צרכים מתחרים (Competing Needs):</strong>
+                                    לאחת הפעולות יש תנאי מוקדם $P$ ולשנייה יש תנאי מוקדם $Q$, כאשר $P$ ו-$Q$ הם ב-Mutex בשכבת המצב הקודמת $S_i$.
+                                    <div class="text-slate-500 font-mono text-xs">דוגמה: שתי פעולות הדורשות מצבים סותרים של המפתח.</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white border border-rose-200 space-y-1">
+                                    <strong class="text-rose-700 font-bold block">4. תמיכה סותרת ברמת מצב (Inconsistent Support):</strong>
+                                    שני ליטרלים ברמת מצב $S_i$ הם Mutex אם <strong>כל</strong> זוג אפשרי של פעולות ברמת הפעולות הקודמת $A_{i-1}$ שמייצר אותם הוא ב-Mutex!
+                                    <div class="text-slate-500 font-mono text-xs">זהו הקשר היחיד המוגדר בין ליטרלים (ולא בין פעולות).</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SVG Planning Graph Visualization -->
+                        <div class="my-4 bg-slate-900 rounded-2xl p-4 border border-slate-700 shadow-lg text-white">
+                            <div class="text-xs font-bold text-slate-300 mb-2 flex items-center justify-between">
+                                <span>תרשים גרף תכנון (Planning Graph) עם פעולות No-op וקשרי Mutex:</span>
+                                <span class="px-2 py-0.5 rounded-md bg-indigo-900/80 text-indigo-300 text-xs font-mono">Leveling Off</span>
+                            </div>
+                            <svg viewBox="0 0 820 250" class="w-full h-auto select-none" xmlns="http://www.w3.org/2000/svg" font-family="Heebo, sans-serif">
+                                <!-- Layer Backgrounds -->
+                                <rect x="30" y="20" width="130" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="95" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₀ (מצב התחלתי)</text>
+
+                                <rect x="190" y="20" width="140" height="210" rx="10" fill="#0f172a" stroke="#334155"/>
+                                <text x="260" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#a855f7">A₀ (פעולות)</text>
+
+                                <rect x="360" y="20" width="140" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="430" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₁ (מצב רמה 1)</text>
+
+                                <rect x="530" y="20" width="130" height="210" rx="10" fill="#0f172a" stroke="#334155"/>
+                                <text x="595" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#a855f7">A₁ (פעולות)</text>
+
+                                <rect x="690" y="20" width="100" height="210" rx="10" fill="#1e293b" stroke="#334155"/>
+                                <text x="740" y="40" text-anchor="middle" font-size="12" font-weight="900" fill="#38bdf8">S₂ (מטרה)</text>
+
+                                <!-- Literals in S0 -->
+                                <rect x="40" y="60" width="110" height="26" rx="6" fill="#0369a1"/>
+                                <text x="95" y="77" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">At(Car, J)</text>
+
+                                <rect x="40" y="100" width="110" height="26" rx="6" fill="#0369a1"/>
+                                <text x="95" y="117" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">InPocket(Key)</text>
+
+                                <rect x="40" y="140" width="110" height="26" rx="6" fill="#334155"/>
+                                <text x="95" y="157" text-anchor="middle" font-size="9" font-family="monospace" fill="#94a3b8">¬InIgnition(Key)</text>
+
+                                <rect x="40" y="180" width="110" height="26" rx="6" fill="#334155"/>
+                                <text x="95" y="197" text-anchor="middle" font-size="9" font-family="monospace" fill="#94a3b8">¬At(Car, DS)</text>
+
+                                <!-- Actions in A0 -->
+                                <rect x="200" y="60" width="120" height="26" rx="6" fill="#475569"/>
+                                <text x="260" y="77" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">No-op: At(Car,J)</text>
+
+                                <rect x="200" y="100" width="120" height="26" rx="6" fill="#7e22ce"/>
+                                <text x="260" y="117" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">Insert(Key)</text>
+
+                                <rect x="200" y="140" width="120" height="26" rx="6" fill="#475569"/>
+                                <text x="260" y="157" text-anchor="middle" font-size="9" font-family="monospace" fill="#cbd5e1">No-op: InPocket</text>
+
+                                <!-- Mutex Arc between Insert(Key) and No-op InPocket -->
+                                <path d="M 320 113 C 335 125, 335 145, 320 153" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="345" y="138" font-size="10" font-weight="bold" fill="#f43f5e">Mutex</text>
+
+                                <!-- Connectors S0 -> A0 -->
+                                <line x1="150" y1="73" x2="200" y2="73" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="150" y1="113" x2="200" y2="113" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="150" y1="113" x2="200" y2="153" stroke="#38bdf8" stroke-width="1.5"/>
+
+                                <!-- Literals in S1 -->
+                                <rect x="370" y="60" width="120" height="26" rx="6" fill="#0369a1"/>
+                                <text x="430" y="77" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">At(Car, J)</text>
+
+                                <rect x="370" y="100" width="120" height="26" rx="6" fill="#059669"/>
+                                <text x="430" y="117" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">InIgnition(Key)</text>
+
+                                <rect x="370" y="140" width="120" height="26" rx="6" fill="#0369a1"/>
+                                <text x="430" y="157" text-anchor="middle" font-size="10" font-family="monospace" fill="#ffffff">InPocket(Key)</text>
+
+                                <!-- Mutex Arc in S1 between InIgnition and InPocket (Inconsistent Support) -->
+                                <path d="M 490 113 C 505 125, 505 145, 490 153" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+                                <text x="515" y="138" font-size="10" font-weight="bold" fill="#f43f5e">Mutex</text>
+
+                                <!-- Connectors A0 -> S1 -->
+                                <line x1="320" y1="73" x2="370" y2="73" stroke="#a855f7" stroke-width="1.5"/>
+                                <line x1="320" y1="113" x2="370" y2="113" stroke="#a855f7" stroke-width="1.5"/>
+                                <line x1="320" y1="153" x2="370" y2="153" stroke="#a855f7" stroke-width="1.5"/>
+
+                                <!-- Action in A1: Drive(DS) enabled because At(Car,J) and InIgnition both present in S1! -->
+                                <rect x="540" y="80" width="110" height="30" rx="6" fill="#059669"/>
+                                <text x="595" y="100" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">Drive(DS)</text>
+                                <line x1="490" y1="73" x2="540" y2="90" stroke="#38bdf8" stroke-width="1.5"/>
+                                <line x1="490" y1="113" x2="540" y2="100" stroke="#38bdf8" stroke-width="1.5"/>
+
+                                <!-- S2 Goal -->
+                                <rect x="700" y="80" width="80" height="30" rx="6" fill="#16a34a"/>
+                                <text x="740" y="100" text-anchor="middle" font-size="10" font-family="monospace" font-weight="bold" fill="#ffffff">At(Car, DS)</text>
+                                <line x1="650" y1="95" x2="700" y2="95" stroke="#a855f7" stroke-width="2"/>
+                            </svg>
+                        </div>
+
+                        <!-- Leveling off and Plan Extraction -->
+                        <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-200 text-xs md:text-sm text-indigo-950 space-y-2">
+                            <span class="font-black text-indigo-900 block text-sm">🔄 יישור הגרף (Leveling Off) וחילוץ התוכנית:</span>
+                            <ul class="list-disc list-inside space-y-1.5 text-slate-700">
+                                <li><strong>מונוטוניות הגרף:</strong> קבוצת הליטרלים ברמות המצב וקבוצת הפעולות ברמות הפעולה הן <em>מונוטוניות עולות</em>: $S_i \subseteq S_{i+1}$ ו-$A_i \subseteq A_{i+1}$. קבוצת קשרי ה-Mutex היא <em>מונוטונית יורדת</em> (קשרי Mutex יכולים להיעלם ככל שמתווספות פעולות תומכות חדשות).</li>
+                                <li><strong>יישור (Leveling Off):</strong> קיים שלב שבו שתי רמות עוקבות $S_k$ ו-$S_{k+1}$ זהות לחלוטין (אותם ליטרלים ואותם קשרי Mutex). זהו חסם עליון — אם המטרה לא הושגה עד שלב זה, הבעיה בלתי פתירה!</li>
+                                <li><strong>חילוץ תוכנית (Plan Extraction):</strong> ברגע שכל ליטרלי המטרה מופיעים ברמת מצב מסוימת $S_k$ <strong>ואין אף קשר Mutex בין אף זוג מליטרלי המטרה</strong>, מבצעים חיפוש נסיגה (Backtracking) מ-$S_k$ אחורה עד $S_0$. בכל שלב בוחרים תת-קבוצת פעולות שאינן ב-Mutex המכסות את כל ליטרלי השלב הבא. אם החיפוש הצליח — נמצאה תוכנית תקפה ואופטימלית!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- 5. Instructional Box for Simulation 10.5 -->
                 <div class="bg-gradient-to-r from-rose-900/40 via-purple-900/40 to-slate-900/40 border-2 border-rose-500/40 p-6 rounded-3xl shadow-xl space-y-4">
                     <div class="flex items-center gap-3">
                         <span class="p-2.5 rounded-2xl bg-rose-500/20 text-rose-300 text-xl font-black">🎮</span>
