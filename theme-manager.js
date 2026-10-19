@@ -18,7 +18,7 @@
                     html {
                         filter: invert(0.9) hue-rotate(180deg);
                     }
-                    img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert, #questions-modal {
+                    img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert, #questions-modal, #ai-widget-container, #ai-quick-tooltip, #ai-quick-modal, #ai-panel {
                         filter: invert(1) hue-rotate(180deg);
                     }
                 `;
@@ -36,7 +36,7 @@
         updateThemeIcon();
     }
 
-    // 3. Update the floating button icon based on state
+    // 3. Update the floating button icon based on state (on index.html)
     function updateThemeIcon() {
         const btn = document.getElementById('theme-toggle-btn');
         if (!btn) return;
@@ -67,6 +67,22 @@
         localStorage.setItem('site-theme', currentTheme);
         applyTheme();
     };
+
+    // 5. Universal Navigation Helper to ensure all course links work reliably
+    function navigateToLocalFile(url, newTab) {
+        try {
+            if (newTab) {
+                window.open(url, '_blank', 'noopener,noreferrer');
+            } else {
+                window.location.href = url;
+            }
+        } catch (e) {
+            window.location.href = url;
+        }
+    }
+    window.navigateToLocalFile = navigateToLocalFile;
+    window.navigateExternal = navigateToLocalFile;
+    window.navigateCourseFile = navigateToLocalFile;
 
     // Apply initially upon load
     if (document.readyState === 'loading') {
