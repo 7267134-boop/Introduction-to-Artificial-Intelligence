@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יחידה 0: מבוא לקורס, לאתר ולבחינה | 20551 מבוא לבינה מלאכותית</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+            },
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            font-family: 'Heebo', sans-serif;
+            overflow-x: hidden;
+            color: #292524;
+        }
+
+        /* Harmonized Amber / Honey Sidebar Palette (matching 1.html) */
+        .sidebar-animated-mesh {
+            background: linear-gradient(135deg, #fffdfa 0%, #fef8ed 30%, #fef3c7 70%, #fde68a 100%);
+            background-size: 200% 200%;
+            animation: warmMeshFlow 14s ease infinite;
+        }
+
+        @keyframes warmMeshFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .silver-waves-bg {
+            background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.7) 0%, transparent 60%),
+                        linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(245, 158, 11, 0.08) 100%);
+        }
+
+        .warm-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .warm-scroll::-webkit-scrollbar-track {
+            background: rgba(254, 243, 199, 0.5);
+        }
+        .warm-scroll::-webkit-scrollbar-thumb {
+            background: #f59e0b;
+            border-radius: 9999px;
+        }
+
+        .nav-btn {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            text-align: right;
+            padding: 0.65rem 0.85rem;
+            border-radius: 0.875rem;
+            font-size: 0.825rem;
+            font-weight: 800;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1.5px solid rgba(245, 158, 11, 0.35);
+            color: #78350f;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(180, 83, 9, 0.06);
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: #f59e0b;
+            color: #451a03;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.15);
+        }
+
+        .nav-btn.active-nav {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            border-color: #b45309;
+            color: #ffffff !important;
+            font-weight: 900;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+        }
+
+        .nav-btn.active-nav::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            animation: silverWave 3s infinite;
+        }
+
+        @keyframes silverWave {
+            100% { transform: translateX(100%); }
+        }
+
+        .nav-group-header {
+            margin-top: 0.75rem;
+            margin-bottom: 0.4rem;
+            padding: 0 0.5rem;
+        }
+
+        .nav-group-title {
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #92400e;
+        }
+
+        .nav-group-desc {
+            font-size: 0.65rem;
+            color: #78350f;
+            opacity: 0.8;
+            margin-top: 1px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(251, 191, 36, 0.4);
+            box-shadow: 0 4px 16px -2px rgba(180, 83, 9, 0.08);
+        }
+
+        .gold-pill {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 1px solid #f59e0b;
+            color: #78350f;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row antialiased select-text">
+
+    <!-- Mobile Top Navigation Header -->
+    <header class="md:hidden bg-white/95 backdrop-blur-md border-b border-amber-200 p-3.5 flex items-center justify-between sticky top-0 z-40 shadow-xs">
+        <div class="flex items-center gap-2">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-orange-500 text-white font-black text-sm flex items-center justify-center shadow-xs">0</span>
+            <span class="font-black text-stone-900 text-sm">יחידה 0: מבוא לקורס, לאתר ולבחינה</span>
+        </div>
+        <button onclick="toggleSidebar()" class="px-3 py-1.5 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 font-bold text-xs flex items-center gap-1.5 shadow-xs">
+            <span>☰</span>
+            <span>תפריט</span>
+        </button>
+    </header>
+
+    <!-- Unified Collapsible Sidebar (Strict Amber Theme matching 1.html) -->
+    <aside id="sidebar" class="sidebar-animated-mesh w-full md:w-[21rem] text-stone-700 flex flex-col h-auto md:h-screen md:sticky md:top-0 shadow-2xl z-40 flex-shrink-0 border-l border-amber-200/80 relative overflow-hidden transition-all duration-300">
+        <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-30 z-0"></div>
+
+        <!-- Sidebar Header -->
+        <div class="relative z-10 p-4 border-b border-amber-200/70 bg-white/55 backdrop-blur-md flex items-start justify-between gap-2">
+            <div>
+                <h1 class="text-xl font-black text-stone-900 tracking-tight leading-tight whitespace-nowrap">
+                    מבוא לבינה <span class="bg-gradient-to-r from-amber-600 to-orange-500 bg-clip-text text-transparent">מלאכותית</span>
+                </h1>
+                <div class="flex items-center gap-2 mt-2">
+                    <span class="w-6 h-6 rounded-md bg-gradient-to-br from-amber-500 to-orange-500 text-white font-black text-xs flex items-center justify-center shadow-xs">
+                        0
+                    </span>
+                    <strong class="text-amber-950 font-black text-xs">יחידת פתיחה ומבוא לקורס</strong>
+                </div>
+                <p class="text-[11px] text-stone-600 mt-1 font-medium leading-relaxed">
+                    שער הכניסה לקורס 20551, לפלטפורמת הלמידה האינטראקטיבית ולבחינת הגמר.
+                </p>
+            </div>
+            <button class="md:hidden w-8 h-8 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 flex items-center justify-center font-bold text-lg shrink-0 cursor-pointer border border-amber-300" onclick="toggleSidebar()" title="סגור תפריט">×</button>
+        </div>
+
+        <!-- Navigation: STRICTLY the 3 Main Tabs (No Extra Junk) -->
+        <div class="relative z-10 flex-1 overflow-y-auto warm-scroll p-3 space-y-2">
+            <div class="nav-group-header">
+                <div class="nav-group-title">שלושת עמודי התווך של יחידת המבוא</div>
+                <div class="nav-group-desc">בחרו לשונית לסקירה מלאה וממוקדת</div>
+            </div>
+
+            <div class="space-y-2">
+                <button id="btn-tab-course" class="nav-btn active-nav" onclick="showTab('tab-course')">
+                    <span>🧭 1. קצת על הקורס</span>
+                    <span class="text-xs font-mono">←</span>
+                </button>
+                <button id="btn-tab-site" class="nav-btn" onclick="showTab('tab-site')">
+                    <span>💻 2. קצת על האתר</span>
+                    <span class="text-xs font-mono">←</span>
+                </button>
+                <button id="btn-tab-exam" class="nav-btn" onclick="showTab('tab-exam')">
+                    <span>🎯 3. קצת על הבחינה</span>
+                    <span class="text-xs font-mono">←</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sidebar Footer Navigation -->
+        <div class="relative z-10 p-3 border-t border-amber-200/70 bg-white/55 backdrop-blur-md space-y-2 mt-auto">
+            <button class="relative overflow-hidden w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-xs shadow-sm hover:shadow-emerald-500/30 transition-all flex items-center justify-center gap-2 group border border-emerald-500 text-center cursor-pointer" onclick="navigateToLocalFile('1.html', false)">
+                <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-30"></div>
+                <span class="relative z-10">כניסה לפרק 1: יסודות וחיפוש עיוור</span>
+                <span class="relative z-10 transform group-hover:-translate-x-1 transition-transform font-mono text-sm">←</span>
+            </button>
+            <button class="relative overflow-hidden w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-amber-100 via-yellow-50 to-orange-100 hover:from-amber-200 hover:to-orange-200 text-amber-950 font-bold text-xs shadow-xs hover:shadow-amber-400/20 transition-all flex items-center justify-center gap-1.5 border border-amber-300 text-center cursor-pointer" onclick="navigateToLocalFile('index.html', false)">
+                <div class="absolute inset-0 silver-waves-bg pointer-events-none opacity-40"></div>
+                <span>⌂</span>
+                <span class="relative z-10">בחזרה לתפריט הראשי של הקורס</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 p-4 sm:p-6 md:p-8 lg:p-10 max-w-5xl mx-auto w-full">
+
+        <!-- ================= TAB 1: קצת על הקורס ================= -->
+        <div id="tab-course" class="tab-content space-y-6">
+
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 border-2 border-amber-300 relative overflow-hidden bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-pill text-xs font-black mb-3">
+                            <span>🧭</span>
+                            <span>שער הכניסה לקורס 20551</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight leading-snug">
+                            1. קצת על הקורס: המסע לעולם הסוכן הרציונלי
+                        </h2>
+                        <p class="text-stone-600 text-sm sm:text-base mt-2 font-medium leading-relaxed max-w-3xl">
+                            מהי באמת "בינה מלאכותית"? כיצד מתמודדים עם המתח המכריע בין הבנה תיאורטית אינטואיטיבית לבין דרישות הפורמליזם המתמטי הקפדני בבחינה, וכיצד 11 פרקי הקורס יוצרים רצף פדגוגי שלם ומושלם?
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Insight 1: What is AI (The Rational Agent Paradigm) -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>🚀</span>
+                    <span>תפיסת היסוד: מהי בינה מלאכותית לפי Russell & Norvig?</span>
+                </h3>
+                <p class="text-stone-700 text-sm md:text-base leading-relaxed mb-4">
+                    הגישה המרכזית והמובילה בקורס 20551 מבוססת על ספר הלימוד הקלאסי של <strong>Stuart Russell & Peter Norvig</strong>: הגדרת בינה מלאכותית באמצעות <strong>הסוכן הרציונלי (Rational Agent)</strong>. בניגוד לגישות המנסות לחקות חשיבה או התנהגות אנושית (שכוללות הטיות, כשלים לוגיים ומגבלות זיכרון), הסוכן הרציונלי שואף לפעול תמיד כדי <strong>להשיג את התוצאה הטובה ביותר האפשרית</strong> (או בתוחלת, בתנאי אי-ודאות).
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                        <strong class="text-amber-900 font-bold block mb-1">🎯 Performance (ביצוע)</strong>
+                        <span class="text-stone-600">הקריטריון האובייקטיבי שעל-פיו נמדדת מידת הצלחתו של הסוכן בעולם.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                        <strong class="text-amber-900 font-bold block mb-1">🌍 Environment (סביבה)</strong>
+                        <span class="text-stone-600">עולם הפעולה: האם הוא נצפה במלואו, דטרמיניסטי, סטטי, בדיד, ובעל סוכן יחיד?</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                        <strong class="text-amber-900 font-bold block mb-1">⚡ Actuators (אקטואטורים)</strong>
+                        <span class="text-stone-600">המנגנונים והפעולות שבאמצעותם הסוכן משפיע על הסביבה ומשנה את מצבה.</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between">
+                        <strong class="text-amber-900 font-bold block mb-1">👁️ Sensors (חיישנים)</strong>
+                        <span class="text-stone-600">הקלט והתפיסות (Percepts) שבאמצעותם הסוכן קולט את מצב העולם בכל רגע נתון.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Insight 2: Theoretical vs. Formal (Crucial Exam Concept) -->
+            <div class="glass-card rounded-2xl p-6 border-amber-300 bg-gradient-to-br from-amber-50/60 to-orange-50/40">
+                <div class="flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white font-black text-xl flex items-center justify-center shrink-0 shadow-xs">
+                        ⚖️
+                    </div>
+                    <div>
+                        <h3 class="text-lg md:text-xl font-black text-amber-950 mb-1.5">
+                            המתח המרכזי בקורס: הבנה אינטואיטיבית מול פורמליזם מתמטי קפדני
+                        </h3>
+                        <p class="text-stone-700 text-sm md:text-base leading-relaxed">
+                            המלכודת הגדולה ביותר של סטודנטים בקורס 20551 היא אשליית ה-<em>"הבנתי את הרעיון"</em>. אלגוריתמים כמו $A^*$, אלפא-בטא, AC-3 או d-Separation נשמעים אינטואיטיביים מאוד כשקוראים אותם ברפרוף. <strong>אבל בחינת הגמר אינה מסתפקת בהבנה אינטואיטיבית כללית!</strong>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-5">
+                    <div class="p-4 rounded-xl bg-white border border-rose-200 shadow-xs">
+                        <div class="flex items-center gap-2 text-rose-800 font-black text-sm mb-2">
+                            <span>❌</span>
+                            <span>ההבנה השטחית (שמובילה לאיבוד נקודות)</span>
+                        </div>
+                        <ul class="text-xs text-stone-600 space-y-2 leading-relaxed">
+                            <li>• "אלגוריתם $A^*$ הולך תמיד לצומת שנראה הכי מבטיח וזול".</li>
+                            <li>• "באלפא-בטא אנחנו לא בודקים ענפים שלא משנים את התוצאה".</li>
+                            <li>• "קוליידר ברשת בייסיאנית חוסם את זרימת המידע".</li>
+                            <li>• "ב-MDP אנחנו פשוט לוקחים את הפעולה עם התגמול הכי גבוה".</li>
+                        </ul>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white border border-emerald-300 shadow-xs">
+                        <div class="flex items-center gap-2 text-emerald-800 font-black text-sm mb-2">
+                            <span>✅</span>
+                            <span>הדרישה הפורמלית בבחינה (שמבטיחה 100)</span>
+                        </div>
+                        <ul class="text-xs text-stone-700 space-y-2 leading-relaxed font-medium">
+                            <li>• הוכחת קבילות היוריסטיקה ($h(n) \le h^*(n)$) ועקביות ($h(n) \le c(n,a,n') + h(n')$).</li>
+                            <li>• בדיקת אי-שוויון הגיזום הפורמלי $\alpha \ge \beta$ וסיבוכיות מיטבית $O(b^{d/2})$.</li>
+                            <li>• חסימת קוליידר $X \to C \leftarrow Y$ מתקיימת רק כאשר $C \notin E$ וגם $\text{Desc}(C) \cap E = \emptyset$.</li>
+                            <li>• משוואת בלמן מדויקת: $V^*(s) = R(s) + \gamma \max_{a} \sum_{s'} P(s' \mid s, a) V^*(s')$.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Core Insight 3: The 11 Chapters Continuum -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>🗺️</span>
+                    <span>מפת המסע: 11 פרקי הקורס בחמישה שערים רעיוניים</span>
+                </h3>
+                <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-4">
+                    סילבוס הקורס מובנה בצורה הדרגתית, שבה כל שער מרחיב את יכולות הסוכן מסביבה פשוטה ודטרמיניסטית לעולם מורכב, רועש ורב-סוכני:
+                </p>
+
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <!-- Gate 1 -->
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <div class="flex items-center justify-between gap-2 font-black text-amber-900 mb-1">
+                            <span>שער 1: פתרון בעיות וחיפוש במרחב מצבים (פרקים 1–3)</span>
+                            <span class="text-[11px] bg-amber-200/80 px-2 py-0.5 rounded text-amber-900 font-bold">סביבה קלאסית</span>
+                        </div>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            הסוכן פועל בעולם דטרמיניסטי וידוע. מתחילים מחיפוש עיוור (BFS, DFS, UCS, DLS, IDS), עוברים לחיפוש מיודע מונחה היוריסטיקות ($A^*$, Greedy Best-First), ומסיימים בחיפוש מקומי מבוסס שיפור מתמיד (Hill Climbing, Simulated Annealing, Local Beam ואלגוריתמים גנטיים).
+                        </p>
+                    </div>
+
+                    <!-- Gate 2 -->
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <div class="flex items-center justify-between gap-2 font-black text-amber-900 mb-1">
+                            <span>שער 2: משחקים יריבותיים וסיפוק אילוצים (פרקים 4–5)</span>
+                            <span class="text-[11px] bg-amber-200/80 px-2 py-0.5 rounded text-amber-900 font-bold">סביבה תחרותית ומוגבלת</span>
+                        </div>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            מעבר מסביבה מבודדת לסביבה עם יריב רציונלי (Minimax, גיזום אלפא-בטא, ומשחקי סיכוי Expectiminimax), ולאחר מכן ניסוח בעיות כרשת אילוצים קשיחה (CSPs) באמצעות עקביות קשתות (AC-3), Forward Checking והיוריסטיקות MRV ו-LCV.
+                        </p>
+                    </div>
+
+                    <!-- Gate 3 -->
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <div class="flex items-center justify-between gap-2 font-black text-amber-900 mb-1">
+                            <span>שער 3: לוגיקה, ייצוג ידע והיסק אוטומטי (פרקים 6–7)</span>
+                            <span class="text-[11px] bg-amber-200/80 px-2 py-0.5 rounded text-amber-900 font-bold">סוכנים מבוססי ידע</span>
+                        </div>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            סוכנים המסוגלים להסיק עובדות חדשות שלא נצפו ישירות. מחישוב פסוקי, עולם הוומפוס ואלגוריתם הרזולוציה (פרק 6), ועד ללוגיקה מסדר ראשון (FOL), כמתים, איחוד תחשיבי (MGU), סקולמיזציה והוכחות פורמליות (פרק 7).
+                        </p>
+                    </div>
+
+                    <!-- Gate 4 -->
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <div class="flex items-center justify-between gap-2 font-black text-amber-900 mb-1">
+                            <span>שער 4: כימות אי-ודאות ומודלים בייסיאניים (פרקים 8–9)</span>
+                            <span class="text-[11px] bg-amber-200/80 px-2 py-0.5 rounded text-amber-900 font-bold">סביבה רועשת והסתברותית</span>
+                        </div>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            העולם האמיתי אינו דטרמיניסטי. אנו לומדים כימות אי-ודאות באמצעות אקסיומות ההסתברות ומשפט בייס (פרק 8), ומשם לרשתות בייסיאניות (פרק 9) המאפשרות ייצוג קומפקטי של התפלגות משותפת באמצעות גרף מכוון ללא מעגלים (DAG), בדיקת d-Separation והסקה מדויקת ומקורבת.
+                        </p>
+                    </div>
+
+                    <!-- Gate 5 -->
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <div class="flex items-center justify-between gap-2 font-black text-amber-900 mb-1">
+                            <span>שער 5: קבלת החלטות ברצף ולמידת מכונה (פרקים 10–11)</span>
+                            <span class="text-[11px] bg-amber-200/80 px-2 py-0.5 rounded text-amber-900 font-bold">החלטות ולמידה</span>
+                        </div>
+                        <p class="text-stone-600 text-xs leading-relaxed">
+                            פסגת הקורס: תהליכי החלטה מרקוביים (MDP), שבהם פעולות הסוכן משפיעות על העתיד בתנאי אי-ודאות (משוואות בלמן ואיטרציית ערכים), ולבסוף למידה מבוססת תצפיות (עצי החלטה, אנטרופיה ורווח מידע Information Gain) המהווה את הגשר לעולם ה-Machine Learning המודרני.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= TAB 2: קצת על האתר ================= -->
+        <div id="tab-site" class="tab-content hidden space-y-6">
+
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 border-2 border-amber-300 relative overflow-hidden bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-pill text-xs font-black mb-3">
+                    <span>💻</span>
+                    <span>ארכיטקטורת הפלטפורמה</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight leading-snug">
+                    2. קצת על האתר: מערכת למידה אינטראקטיבית מקיפה
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2 font-medium leading-relaxed max-w-3xl">
+                    האתר נבנה מהיסוד כדי לספק פתרון למידה הוליסטי, עצמאי ומדויק לכל חומר הקורס, תוך התאמה מושלמת לקצב הלמידה האישי באמצעות שלושה מצבי עיון נפרדים וסימולציות חיות.
+                </p>
+            </div>
+
+            <!-- 100% Curriculum Coverage -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <div class="flex items-center gap-3 mb-3">
+                    <span class="text-2xl">📚</span>
+                    <h3 class="text-lg md:text-xl font-black text-amber-950">
+                        כיסוי מלא של 100% מסילבוס הקורס
+                    </h3>
+                </div>
+                <p class="text-stone-700 text-sm md:text-base leading-relaxed">
+                    בניגוד לסיכומים חלקיים המרפרפים על פני הנושאים, האתר כולל <strong>כיסוי מלא וממצה של כל המושגים, ההגדרות, האלגוריתמים וההוכחות</strong> של קורס 20551. כל יחידה נבנתה בהתאמה מדויקת למדריך הלמידה הרשמי של האוניברסיטה הפתוחה, לספר הלימוד הבינלאומי (AIMA) ולמצגות העדכניות ביותר.
+                </p>
+            </div>
+
+            <!-- The 3 Study Modes (Detailed Pedagogical Rationale) -->
+            <div class="glass-card rounded-2xl p-6 border-amber-300 bg-amber-50/30">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-2">
+                    <span>🎛️</span>
+                    <span>שלושת מצבי הלימוד באתר: התאמה לכל שלב במסע</span>
+                </h3>
+                <p class="text-stone-600 text-xs sm:text-sm leading-relaxed mb-5">
+                    בראש כל פרק תמצאו כפתור בורר המאפשר מעבר מיידי ודינמי בין שלושת מצבי הלימוד:
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Deep Mode -->
+                    <div class="p-5 rounded-2xl bg-white border-2 border-amber-300 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-amber-100">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-white font-black text-xs shadow-xs">
+                                    מצב מעמיק
+                                </span>
+                                <span class="text-[11px] font-bold text-amber-800">ללימוד ראשוני</span>
+                            </div>
+                            <h4 class="text-sm font-black text-stone-900 mb-2">לימוד ראשוני ומעמיק</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed space-y-1.5">
+                                כולל הרחבה פדגוגית עשירה, הסברים אינטואיטיביים לכל מושג, דוגמאות מפורטות "מאחורי הקלעים", תרשימי זרימה מלאים ומעבדות סימולציה אינטראקטיביות. מומלץ למפגש ראשון עם כל פרק כדי להבין את ה"למה" לפני ה"איך".
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-amber-100 text-[11px] font-bold text-amber-900">
+                            💡 <em>אידיאלי: תחילת הסמסטר ולימוד עצמאי מאפס</em>
+                        </div>
+                    </div>
+
+                    <!-- Basic Mode -->
+                    <div class="p-5 rounded-2xl bg-white border-2 border-sky-300 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-sky-100">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-black text-xs shadow-xs">
+                                    מצב בסיסי
+                                </span>
+                                <span class="text-[11px] font-bold text-sky-800">בצמוד להרצאות</span>
+                            </div>
+                            <h4 class="text-sm font-black text-stone-900 mb-2">לימוד ממוקד בשילוב הרצאות</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed space-y-1.5">
+                                מציג את תמצית העקרונות, הנוסחאות המדויקות והאלגוריתמים המרכזיים בצורה נקייה ומסודרת ללא מלל עודף. מותאם במיוחד למעקב ורישום הערות תוך כדי צפייה בהרצאות הקורס או קריאת המדריך.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-sky-100 text-[11px] font-bold text-sky-900">
+                            🎓 <em>אידיאלי: ליווי המפגשים השבועיים והמצגות</em>
+                        </div>
+                    </div>
+
+                    <!-- Fast Mode -->
+                    <div class="p-5 rounded-2xl bg-white border-2 border-emerald-300 shadow-xs flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3 pb-2 border-b border-emerald-100">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-black text-xs shadow-xs">
+                                    מצב מהיר
+                                </span>
+                                <span class="text-[11px] font-bold text-emerald-800">חזרה מרוכזת</span>
+                            </div>
+                            <h4 class="text-sm font-black text-stone-900 mb-2">חזרה מהירה וריענון נוסחאות</h4>
+                            <p class="text-xs text-stone-600 leading-relaxed space-y-1.5">
+                                צ'יט-שיטים מרוכזים, טבלאות סיבוכיות, נוסחאות מפתח ומשפטי סף לתזכורת מהירה. מיועד לרענון ממוקד של הזיכרון רגע לפני פתרון מטלת מנחה (ממ"ן) או שעות ספורות לפני הכניסה למבחן.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-emerald-100 text-[11px] font-bold text-emerald-900">
+                            ⚡ <em>אידיאלי: פתרון ממ"נים ומרתון חזרות למבחן</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The 3-Part Chapter Architecture -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>🏛️</span>
+                    <span>המבנה הפנימי המשולש של כל פרק באתר</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <div class="font-black text-amber-900 text-sm mb-1.5 flex items-center gap-1.5">
+                            <span>🎮</span>
+                            <span>חלק א': אינטואיציה וסימולציות</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            הסבר רעיוני בהיר בגובה העיניים, המלווה במעבדות סימולציה אינטראקטיביות חיות (כפתורים עגולים צפים) המאפשרות להריץ את האלגוריתם צעד-אחר-צעד, לבדוק מקרי קצה ולראות את התוצאות בעיניים.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <div class="font-black text-amber-900 text-sm mb-1.5 flex items-center gap-1.5">
+                            <span>📐</span>
+                            <span>חלק ב': פורמליזם ונוסחאות</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            הגדרות מתמטיות קפדניות הנאמנות לחלוטין לשפת הקורס. כולל פירוק הוכחות שלב-אחר-שלב, אי-שוויונות, ניתוחי סיבוכיות זמן ומקום, והצגת כל התנאים הפורמליים הנדרשים לבחינה.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+                        <div class="font-black text-amber-900 text-sm mb-1.5 flex items-center gap-1.5">
+                            <span>📝</span>
+                            <span>חלק ג': תרגילים ומעקבים</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            מאגר תרגול מקיף עם מעקבי ריצה ידניים (Tracing), שאלות מנחות לחידוד ההבנה בסרגל הצד, ושאלות רבות-ברירה (אמריקאיות) הכוללות נימוק מעמיק מדוע כל מסיח נכון או שגוי.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Surrounding Study Hubs -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200 bg-white">
+                <h3 class="text-lg md:text-xl font-black text-stone-900 flex items-center gap-2 mb-3">
+                    <span>🌟</span>
+                    <span>מרכזי הלמידה המשלימים באתר</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/40 border border-amber-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <strong class="text-sm font-black text-amber-950 flex items-center gap-1.5">
+                                <span>📜</span>
+                                <span>סיכום הקורס הכולל (summary.html)</span>
+                            </strong>
+                            <span class="text-[10px] bg-amber-200 text-amber-900 font-bold px-2 py-0.5 rounded">צ'יט-שיט מרוכז</span>
+                        </div>
+                        <p class="text-xs text-stone-600 leading-relaxed">
+                            סיכום שלם ומקיף של כל 11 הפרקים בעמוד יחיד. כולל טבלאות השוואת סיבוכיות מרוכזות, נוסחאות מפתח ומתכוני פתרון שלב-אחר-שלב למעבר מהיר לפני בחינה.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-gradient-to-br from-amber-50 to-orange-50/40 border border-amber-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <strong class="text-sm font-black text-amber-950 flex items-center gap-1.5">
+                                <span>🏆</span>
+                                <span>מאגר הבחינות והפתרונות (exams.html)</span>
+                            </strong>
+                            <span class="text-[10px] bg-emerald-200 text-emerald-900 font-bold px-2 py-0.5 rounded">מאות שאלות</span>
+                        </div>
+                        <p class="text-xs text-stone-600 leading-relaxed">
+                            סימולטור בחינות מלא עם שאלות אותנטיות ממבחני עבר אמיתיים (מסווגות לפי נושאים), בדיקה אינטראקטיבית, רמזים מודורגים ופתרונות מודל מלאים.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- ================= TAB 3: קצת על הבחינה ================= -->
+        <div id="tab-exam" class="tab-content hidden space-y-6">
+
+            <!-- Hero Banner -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 border-2 border-amber-300 relative overflow-hidden bg-gradient-to-br from-white via-amber-50/40 to-orange-50/30">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full gold-pill text-xs font-black mb-3">
+                    <span>🎯</span>
+                    <span>ארכיטקטורת מבחן הגמר</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight leading-snug">
+                    3. קצת על הבחינה: מבט-על, נושאי ליבה וסגנון השאלות
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base mt-2 font-medium leading-relaxed max-w-3xl">
+                    סקירה מקיפה "מלמעלה" של מבנה בחינת הגמר בקורס 20551: אילו נושאים מופיעים באופן עקבי, מהם סגנונות השאלות הטיפוסיים, ומהם עקרונות הברזל הפורמליים שמבטיחים ציון 100.
+                </p>
+            </div>
+
+            <!-- High Level Exam Overview -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>📋</span>
+                    <span>מבנה הבחינה מלמעלה: עקרונות הארכיטקטורה</span>
+                </h3>
+                <p class="text-stone-700 text-sm md:text-base leading-relaxed mb-4">
+                    הבחינה בקורס 20551 מורכבת מ-<strong>100 נקודות</strong> ובדרך כלל כוללת <strong>4 עד 5 שאלות רב-סעיפיות גדולות</strong> (או שילוב של שאלות פתוחות ושאלות בחירה מנומקות). הבחינה נועדה לבדוק שילוב של הבנה תיאורטית עמוקה, יכולת מעקב ידני מדויק (Tracing) אחר אלגוריתמים, וכישורי הצרנה ופורמליזם מתמטי.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
+                        <div class="text-amber-800 font-bold text-xs">משך הבחינה</div>
+                        <div class="text-stone-900 font-black text-base mt-1">3 שעות</div>
+                        <div class="text-stone-500 text-[11px] mt-0.5">ניהול זמן מוקפד לפי ניקוד</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
+                        <div class="text-amber-800 font-bold text-xs">מבנה הניקוד</div>
+                        <div class="text-stone-900 font-black text-base mt-1">100 נקודות</div>
+                        <div class="text-stone-500 text-[11px] mt-0.5">4–5 שאלות מודולריות</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 text-center">
+                        <div class="text-amber-800 font-bold text-xs">חומר עזר</div>
+                        <div class="text-stone-900 font-black text-base mt-1">דף נוסחאות מורחב</div>
+                        <div class="text-stone-500 text-[11px] mt-0.5">בהתאם להנחיות הסמסטר</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The 5 Core Topic Domains -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>🏛️</span>
+                    <span>חמשת גושי הנושאים המרכזיים בבחינה</span>
+                </h3>
+                <div class="space-y-3 text-xs sm:text-sm">
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <strong class="text-amber-950 font-black block mb-1">1. חיפוש במרחב מצבים ומשחקים יריבותיים (פרקים 1, 2, 4):</strong>
+                        <span class="text-stone-600 leading-relaxed">
+                            הרצת אלגוריתמי חיפוש עיוור ומיודע ($A^*$, UCS, IDS), הוכחת קבילות ועקביות של היוריסטיקות, וניתוח עצי משחק Minimax וגיזום אלפא-בטא (מעקב ערכי $\alpha,\beta$ וזיהוי מדויק של ענפים שנגזמו).
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <strong class="text-amber-950 font-black block mb-1">2. בעיות סיפוק אילוצים - CSP (פרק 5):</strong>
+                        <span class="text-stone-600 leading-relaxed">
+                            הרצת אלגוריתם עקביות קשתות (AC-3), מעקב Forward Checking, ובחירת סדר משתנים וערכים בעזרת היוריסטיקות MRV, Degree ו-LCV.
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <strong class="text-amber-950 font-black block mb-1">3. לוגיקה פסוקית ולוגיקה מסדר ראשון (פרקים 6, 7):</strong>
+                        <span class="text-stone-600 leading-relaxed">
+                            הצרנת משפטים בעברית לפסוקי FOL, המרת פסוקים לצורת CNF לפי מתכון ששת השלבים (כולל סקולמיזציה זהירה!), איחוד תחשיבי (MGU), והוכחת נביעה באמצעות שלילת המטרה ואלגוריתם הרזולוציה.
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <strong class="text-amber-950 font-black block mb-1">4. אי-ודאות ורשתות בייסיאניות (פרקים 8, 9):</strong>
+                        <span class="text-stone-600 leading-relaxed">
+                            חישובי הסתברות מותנית וחוק בייס, קריאת טבלאות CPT וחישוב התפלגויות משותפות, ובדיקת אי-תלות ואי-תלות מותנית באמצעות d-Separation (חסימת קוליידרים ושרשראות).
+                        </span>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200">
+                        <strong class="text-amber-950 font-black block mb-1">5. תהליכי החלטה מרקוביים ועצי החלטה (פרקים 10, 11):</strong>
+                        <span class="text-stone-600 leading-relaxed">
+                            כתיבת משוואות בלמן במצבי MDP, איטרציית ערכים, השפעת מקדם הדיסקאונט $\gamma$ ותגמולי המצב $R(s)$; בניית עצי החלטה בעזרת חישובי אנטרופיה ורווח מידע (Information Gain).
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Styles -->
+            <div class="glass-card rounded-2xl p-6 border-amber-200">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>💡</span>
+                    <span>ארבעת סגנונות השאלות הטיפוסיים בבחינה</span>
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="p-4 rounded-xl bg-white border border-amber-200 shadow-xs">
+                        <div class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                            <span>👣</span>
+                            <span>1. שאלות מעקב והרצה ידנית (Tracing)</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            הרצת אלגוריתם על קלט קונקרטי (עץ חיפוש, גרף CSP, עץ משחק או רשת בייסיאנית). נדרש מעקב מסודר אחר תוכן התור הפתוח/הסגור, ערכי האלפא והבטא, או עדכון התחומים של המשתנים.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white border border-amber-200 shadow-xs">
+                        <div class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                            <span>📐</span>
+                            <span>2. שאלות פורמליזם והוכחות מתמטיות</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            הוכחה פורמלית שהיוריסטיקה נתונה היא קבילה או עקבית, הוכחת שקילות לוגית, אימות נאותות ושלמות של אלגוריתם, או גזירת תנאי אי-שוויון על פרמטרים של MDP.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white border border-amber-200 shadow-xs">
+                        <div class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                            <span>⚖️</span>
+                            <span>3. שאלות הבנה קונספטואלית והשוואה</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            שאלות "נכון / לא נכון נמק", השוואה בין אלגוריתמים שונים (למשל חיפוש-עץ מול חיפוש-גרף במרחבים עם מעגלים), וניתוח תרחישי קצה כאשר משנים פרמטר במערכת.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-white border border-amber-200 shadow-xs">
+                        <div class="font-black text-amber-900 mb-1 flex items-center gap-1.5">
+                            <span>✍️</span>
+                            <span>4. שאלות הצרנה ומידול בעיות (Formulation)</span>
+                        </div>
+                        <p class="text-stone-600 leading-relaxed">
+                            תרגום בעיה מהעולם האמיתי לפורמליזם מתמטי מדויק: הגדרת מרחב מצבים, פעולות ועלויות, הצרנת משפטים לשפת תחשיב היחסים (FOL), או מידול בעיית שיבוץ כ-CSP.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Golden Rules for Exam Success -->
+            <div class="glass-card rounded-2xl p-6 border-amber-300 bg-gradient-to-br from-amber-50/50 via-white to-orange-50/30">
+                <h3 class="text-lg md:text-xl font-black text-amber-950 flex items-center gap-2 mb-3">
+                    <span>🏆</span>
+                    <span>עקרונות הברזל להצלחה בבחינה</span>
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-white border border-amber-200">
+                        <strong class="text-amber-900 font-bold block mb-0.5">בדיקת מטרה בשליפה:</strong>
+                        <span class="text-stone-600">ב-$A^*$ וב-UCS בודקים האם צומת הוא מטרה אך ורק כששולפים אותו מהתור, ולא בעת הוספתו!</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-amber-200">
+                        <strong class="text-amber-900 font-bold block mb-0.5">חסימת קוליידר ב-d-Separation:</strong>
+                        <span class="text-stone-600">קוליידר ($X \to C \leftarrow Y$) חוסם את המסלול כשאין עדות עליו ועל צאצאיו. עדות על $C$ פותחת את המסלול!</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-amber-200">
+                        <strong class="text-amber-900 font-bold block mb-0.5">סקולמיזציה תלויה:</strong>
+                        <span class="text-stone-600">אם כמת קיום $\exists$ מופיע בטווח של כמת כולל $\forall$, חובה להחליפו בפונקציית סקולם $f(x)$ ולא בקבוע!</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white border border-amber-200">
+                        <strong class="text-amber-900 font-bold block mb-0.5">היוון בלמן בדיסקאונט:</strong>
+                        <span class="text-stone-600">במשוואת בלמן של MDP, איבר תוחלת הערך העתידי תמיד מוכפל במקדם הפליית העתיד $\gamma$.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Global Application Logic & Tab Switching -->
+    <script>
+        function showTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+
+            // Show selected tab content
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) {
+                activeTab.classList.remove('hidden');
+            }
+
+            // Update sidebar nav buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active-nav'));
+
+            let btnId = '';
+            if (tabId === 'tab-course') btnId = 'btn-tab-course';
+            else if (tabId === 'tab-site') btnId = 'btn-tab-site';
+            else if (tabId === 'tab-exam') btnId = 'btn-tab-exam';
+
+            const activeBtn = document.getElementById(btnId);
+            if (activeBtn) {
+                activeBtn.classList.add('active-nav');
+            }
+
+            // Scroll to top of page smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Typeset MathJax if available
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise();
+            }
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            if (sb) {
+                sb.classList.toggle('hidden');
+            }
+        }
+
+        function navigateToLocalFile(url, newTab) {
+            if (newTab) {
+                window.open(url, '_blank');
+            } else {
+                window.location.href = url;
+            }
+        }
+    </script>
+</body>
+</html>
