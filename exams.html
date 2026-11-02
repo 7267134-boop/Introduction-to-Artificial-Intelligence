@@ -125,6 +125,37 @@
             box-shadow: 0 12px 28px -6px rgba(37, 99, 235, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
         }
 
+        /* 3-State Exam Study Status Styles */
+        .exam-square-card.exam-card-not-learned {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(255, 241, 242, 0.70) 100%);
+            border-color: rgba(244, 63, 94, 0.24);
+        }
+        .exam-square-card.exam-card-not-learned:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 228, 230, 0.82) 100%);
+            border-color: rgba(244, 63, 94, 0.45);
+            box-shadow: 0 12px 28px -6px rgba(244, 63, 94, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+        }
+
+        .exam-square-card.exam-card-review {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(254, 243, 199, 0.70) 100%);
+            border-color: rgba(245, 158, 11, 0.38);
+        }
+        .exam-square-card.exam-card-review:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(254, 240, 138, 0.85) 100%);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 12px 28px -6px rgba(245, 158, 11, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+        }
+
+        .exam-square-card.exam-card-learned {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.90) 0%, rgba(236, 253, 245, 0.70) 100%);
+            border-color: rgba(16, 185, 129, 0.36);
+        }
+        .exam-square-card.exam-card-learned:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(209, 250, 229, 0.85) 100%);
+            border-color: rgba(16, 185, 129, 0.55);
+            box-shadow: 0 12px 28px -6px rgba(16, 185, 129, 0.16), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+        }
+
         .glass-card {
             background: rgba(255, 255, 255, 0.78);
             backdrop-filter: blur(14px);
@@ -263,6 +294,21 @@
             background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
             color: #ffffff !important;
             border-color: #9f1239;
+        }
+        .rect-pill.active-status-not-learned {
+            background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+            color: #ffffff !important;
+            border-color: #9f1239;
+        }
+        .rect-pill.active-status-review {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            color: #ffffff !important;
+            border-color: #92400e;
+        }
+        .rect-pill.active-status-learned {
+            background: linear-gradient(135deg, #059669 0%, #047857 100%);
+            color: #ffffff !important;
+            border-color: #065f46;
         }
 
         .option-btn {
@@ -404,6 +450,32 @@
                             class="w-full pl-8 pr-9 py-2 text-xs font-semibold rounded-xl border border-slate-300 focus:outline-none focus:border-blue-600 bg-white">
                         <button id="btn-clear-search" onclick="clearGlobalSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">
                             <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Row: Exam Study Status Filter -->
+                <div>
+                    <div class="text-xs font-extrabold text-slate-600 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-rose-600"></i>
+                        <span>סטטוס לימוד ומעקב אישי:</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button onclick="setExamStatusFilter('all')" id="exam-status-pill-all" class="rect-pill active-pill justify-between !py-2 !px-3 text-xs">
+                            <span>כל הבחינות</span>
+                            <span id="count-exam-status-all" class="text-[10px] bg-white/25 px-1.5 py-0.5 rounded font-extrabold"></span>
+                        </button>
+                        <button onclick="setExamStatusFilter('not_learned')" id="exam-status-pill-not_learned" class="rect-pill justify-between !py-2 !px-3 text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-dot text-rose-500"></i>עוד לא נלמד</span>
+                            <span id="count-exam-status-not_learned" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold"></span>
+                        </button>
+                        <button onclick="setExamStatusFilter('review')" id="exam-status-pill-review" class="rect-pill justify-between !py-2 !px-3 text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-star text-amber-500"></i>לחזרה בהמשך</span>
+                            <span id="count-exam-status-review" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold"></span>
+                        </button>
+                        <button onclick="setExamStatusFilter('learned')" id="exam-status-pill-learned" class="rect-pill justify-between !py-2 !px-3 text-xs">
+                            <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i>נלמד</span>
+                            <span id="count-exam-status-learned" class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold"></span>
                         </button>
                     </div>
                 </div>
@@ -700,6 +772,7 @@
         let isFiltersDrawerOpen = false;
         let activeExamType = 'all';         // 'all' | 'official' | 'sample'
         let activeExamDifficulty = 'all';   // 'all' | 'easy' | 'medium' | 'hard'
+        let activeExamStatusFilter = 'all'; // 'all' | 'not_learned' | 'review' | 'learned'
         let activeDifficulty = 'all';       // 'all' | 'easy' | 'medium' | 'hard'
         let activeQuestionType = 'all';     // 'all' | 'trace_calc' | 'proof_tf' | 'modeling' | 'concept_match'
         let activeTopic = 'all';            // 'all' | topicKey
@@ -719,6 +792,147 @@
             2: { text: "מופעל - בלחיצה", icon: "fa-hand-pointer", color: "text-accent" },
             3: { text: "מופעל - בריחוף", icon: "fa-mouse-pointer", color: "text-primary" }
         };
+
+        // ==================================================================
+        // 3-STATE EXAM STUDY STATUS SYSTEM (LocalStorage & UI Model)
+        // ==================================================================
+        const COURSE_EXAM_STATUS_STORAGE_KEY = '20551_exam_study_status';
+
+        const EXAM_STUDY_STATES = {
+            not_learned: {
+                key: 'not_learned',
+                next: 'review',
+                label: 'עוד לא נלמד',
+                icon: 'fa-solid fa-circle-dot text-rose-500',
+                cardClass: 'exam-card-not-learned',
+                cardBtnClass: 'bg-rose-50/90 border-rose-200/90 hover:bg-rose-100 hover:border-rose-300 text-rose-500',
+                readerBtnClass: 'bg-rose-50 hover:bg-rose-100 text-rose-800 border-rose-300',
+                emoji: '🔴',
+                title: 'עוד לא נלמד (לחץ לשינוי סטטוס)'
+            },
+            review: {
+                key: 'review',
+                next: 'learned',
+                label: 'לחזרה בהמשך',
+                icon: 'fa-solid fa-star text-amber-500',
+                cardClass: 'exam-card-review',
+                cardBtnClass: 'bg-amber-50/90 border-amber-200/90 hover:bg-amber-100 hover:border-amber-300 text-amber-500',
+                readerBtnClass: 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-300',
+                emoji: '⭐',
+                title: 'לחזרה בהמשך (לחץ לשינוי סטטוס)'
+            },
+            learned: {
+                key: 'learned',
+                next: 'not_learned',
+                label: 'נלמד',
+                icon: 'fa-solid fa-circle-check text-emerald-600',
+                cardClass: 'exam-card-learned',
+                cardBtnClass: 'bg-emerald-50/90 border-emerald-200/90 hover:bg-emerald-100 hover:border-emerald-300 text-emerald-600',
+                readerBtnClass: 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-300',
+                emoji: '✅',
+                title: 'נלמד (לחץ לשינוי סטטוס)'
+            }
+        };
+
+        function getExamStudyStatuses() {
+            try {
+                const raw = localStorage.getItem(COURSE_EXAM_STATUS_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function getExamStudyStatus(examId) {
+            if (!examId) return 'not_learned';
+            const map = getExamStudyStatuses();
+            return map[examId] || 'not_learned';
+        }
+
+        function setExamStudyStatus(examId, statusKey) {
+            if (!examId) return;
+            const map = getExamStudyStatuses();
+            map[examId] = statusKey;
+            try {
+                localStorage.setItem(COURSE_EXAM_STATUS_STORAGE_KEY, JSON.stringify(map));
+            } catch (e) {}
+        }
+
+        function getExamStatusEmoji(examId) {
+            const st = getExamStudyStatus(examId);
+            return EXAM_STUDY_STATES[st]?.emoji || '🔴';
+        }
+
+        function setExamStatusFilter(statusKey) {
+            activeExamStatusFilter = statusKey;
+            renderFilterBar();
+            renderPortalBody();
+        }
+
+        function updateExamCardStatusUI(examId, statusKey) {
+            const stInfo = EXAM_STUDY_STATES[statusKey] || EXAM_STUDY_STATES.not_learned;
+            document.querySelectorAll(`[data-exam-id="${examId}"]`).forEach(card => {
+                card.classList.remove('exam-card-not-learned', 'exam-card-review', 'exam-card-learned');
+                card.classList.add(stInfo.cardClass);
+            });
+            document.querySelectorAll(`#card-status-btn-${examId}`).forEach(btn => {
+                btn.className = `w-7 h-7 rounded-lg border flex items-center justify-center transition-all shadow-xs ${stInfo.cardBtnClass}`;
+                btn.title = stInfo.title;
+                btn.innerHTML = `<i class="${stInfo.icon} text-xs pointer-events-none"></i>`;
+            });
+        }
+
+        function updateReaderStatusBtnUI(examId, statusKey) {
+            const btn = document.getElementById('reader-status-btn');
+            if (!btn) return;
+            const stInfo = EXAM_STUDY_STATES[statusKey] || EXAM_STUDY_STATES.not_learned;
+            btn.className = `px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-2 shadow-xs border ${stInfo.readerBtnClass}`;
+            btn.title = stInfo.title;
+            btn.innerHTML = `
+                <i class="${stInfo.icon}"></i>
+                <span class="status-label">${stInfo.label}</span>
+                <span class="text-[11px] opacity-60">⇄</span>
+            `;
+        }
+
+        function updateReaderSelectStatusOptions() {
+            const selectEl = document.getElementById('reader-exam-select');
+            if (!selectEl) return;
+            Array.from(selectEl.options).forEach(opt => {
+                const exId = opt.value;
+                const exam = EXAMS_DATA.find(e => e.id === exId);
+                if (exam) {
+                    const emoji = getExamStatusEmoji(exId);
+                    opt.textContent = `${emoji} ${exam.title}`;
+                }
+            });
+        }
+
+        function cycleExamStudyStatus(examId, event = null) {
+            if (event) {
+                event.stopPropagation();
+            }
+            const current = getExamStudyStatus(examId);
+            const next = EXAM_STUDY_STATES[current]?.next || 'review';
+            setExamStudyStatus(examId, next);
+
+            // 1. Update the external card(s)
+            updateExamCardStatusUI(examId, next);
+
+            // 2. Update reader view button if open and matches
+            if (currentExamId === examId) {
+                updateReaderStatusBtnUI(examId, next);
+            }
+
+            // 3. Update reader-exam-select options
+            updateReaderSelectStatusOptions();
+
+            // 4. Update filter bar counters & if status filter active, re-filter gallery
+            renderFilterBar();
+            if (activeExamStatusFilter !== 'all') {
+                renderPortalBody();
+            }
+        }
 
         function questionMatchesTopic(q, topicKey) {
             if (topicKey === 'all') return true;
@@ -815,6 +1029,7 @@
         function resetAllFilters() {
             activeExamType = 'all';
             activeExamDifficulty = 'all';
+            activeExamStatusFilter = 'all';
             activeDifficulty = 'all';
             activeQuestionType = 'all';
             activeTopic = 'all';
@@ -832,6 +1047,10 @@
                 if (activeExamType === 'official' && ex.is_sample) return false;
                 if (activeExamType === 'sample' && !ex.is_sample) return false;
                 if (activeExamDifficulty !== 'all' && ex.diff_meta?.key !== activeExamDifficulty) return false;
+                if (activeExamStatusFilter !== 'all') {
+                    const st = getExamStudyStatus(ex.id);
+                    if (st !== activeExamStatusFilter) return false;
+                }
                 return true;
             });
         }
@@ -872,6 +1091,45 @@
                 const el = document.getElementById('exam-type-pill-' + k);
                 if (el) el.className = 'rect-pill !py-1.5 !px-3 text-xs ' + (activeExamType === k ? 'active-pill' : '');
             });
+
+            // Exam Study Status Filter Counters & UI
+            const stAll = typeFilteredExams.length;
+            const stNotLearned = typeFilteredExams.filter(e => getExamStudyStatus(e.id) === 'not_learned').length;
+            const stReview = typeFilteredExams.filter(e => getExamStudyStatus(e.id) === 'review').length;
+            const stLearned = typeFilteredExams.filter(e => getExamStudyStatus(e.id) === 'learned').length;
+
+            const stBase = 'rect-pill justify-between !py-2 !px-3 text-xs w-full ';
+            const elStAll = document.getElementById('exam-status-pill-all');
+            const elStNot = document.getElementById('exam-status-pill-not_learned');
+            const elStRev = document.getElementById('exam-status-pill-review');
+            const elStLrn = document.getElementById('exam-status-pill-learned');
+
+            if (elStAll) elStAll.className = stBase + (activeExamStatusFilter === 'all' ? 'active-pill' : '');
+            if (elStNot) elStNot.className = stBase + (activeExamStatusFilter === 'not_learned' ? 'active-status-not-learned' : '');
+            if (elStRev) elStRev.className = stBase + (activeExamStatusFilter === 'review' ? 'active-status-review' : '');
+            if (elStLrn) elStLrn.className = stBase + (activeExamStatusFilter === 'learned' ? 'active-status-learned' : '');
+
+            const cntStAll = document.getElementById('count-exam-status-all');
+            const cntStNot = document.getElementById('count-exam-status-not_learned');
+            const cntStRev = document.getElementById('count-exam-status-review');
+            const cntStLrn = document.getElementById('count-exam-status-learned');
+
+            if (cntStAll) {
+                cntStAll.textContent = `${stAll}`;
+                cntStAll.className = `text-[10px] px-1.5 py-0.5 rounded font-extrabold ${activeExamStatusFilter === 'all' ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}`;
+            }
+            if (cntStNot) {
+                cntStNot.textContent = `${stNotLearned}`;
+                cntStNot.className = `text-[10px] px-1.5 py-0.5 rounded font-extrabold ${activeExamStatusFilter === 'not_learned' ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}`;
+            }
+            if (cntStRev) {
+                cntStRev.textContent = `${stReview}`;
+                cntStRev.className = `text-[10px] px-1.5 py-0.5 rounded font-extrabold ${activeExamStatusFilter === 'review' ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}`;
+            }
+            if (cntStLrn) {
+                cntStLrn.textContent = `${stLearned}`;
+                cntStLrn.className = `text-[10px] px-1.5 py-0.5 rounded font-extrabold ${activeExamStatusFilter === 'learned' ? 'bg-white/25 text-white' : 'bg-slate-100 text-slate-600'}`;
+            }
 
             const exEasy = typeFilteredExams.filter(e => e.diff_meta?.key === 'easy').length;
             const exMed = typeFilteredExams.filter(e => e.diff_meta?.key === 'medium').length;
@@ -961,7 +1219,7 @@
             });
             topicContainer.innerHTML = topicHtml;
 
-            const hasActiveFilter = activeExamType !== 'all' || activeExamDifficulty !== 'all' || activeDifficulty !== 'all' || activeQuestionType !== 'all' || activeTopic !== 'all' || activeSearchQuery !== '';
+            const hasActiveFilter = activeExamType !== 'all' || activeExamDifficulty !== 'all' || activeExamStatusFilter !== 'all' || activeDifficulty !== 'all' || activeQuestionType !== 'all' || activeTopic !== 'all' || activeSearchQuery !== '';
             const resetBtn = document.getElementById('btn-reset-filters');
             if (resetBtn) {
                 if (hasActiveFilter) {
@@ -976,18 +1234,25 @@
 
         function renderExamCardHTML(ex) {
             const isSample = !!ex.is_sample;
-            const iconCls = isSample ? 'fa-layer-group text-indigo-500' : 'fa-robot text-blue-600';
             const badgeBg = isSample ? 'bg-indigo-50/80 text-indigo-800 border-indigo-200/70' : 'bg-blue-50/80 text-blue-800 border-blue-200/70';
+            const statusKey = getExamStudyStatus(ex.id);
+            const stInfo = EXAM_STUDY_STATES[statusKey] || EXAM_STUDY_STATES.not_learned;
 
             return `
-                <div onclick="openExamReader('${ex.id}', null, true)"
-                    class="exam-square-card rounded-2xl p-4 flex flex-col justify-between cursor-pointer group min-h-[138px]">
+                <div id="exam-card-${ex.id}" data-exam-id="${ex.id}" onclick="openExamReader('${ex.id}', null, true)"
+                    class="exam-square-card ${stInfo.cardClass} rounded-2xl p-4 flex flex-col justify-between cursor-pointer group min-h-[138px]">
                     <div>
                         <div class="flex items-center justify-between gap-1.5 mb-2">
                             <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg border ${badgeBg} truncate">
                                 ${ex.semester || ex.year}
                             </span>
-                            <i class="fa-solid ${iconCls} text-xs opacity-75 group-hover:scale-110 transition-transform"></i>
+                            <button type="button"
+                                id="card-status-btn-${ex.id}"
+                                onclick="cycleExamStudyStatus('${ex.id}', event)"
+                                class="w-7 h-7 rounded-lg border flex items-center justify-center transition-all shadow-xs ${stInfo.cardBtnClass}"
+                                title="${stInfo.title}">
+                                <i class="${stInfo.icon} text-xs pointer-events-none"></i>
+                            </button>
                         </div>
                         <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-600 transition-colors leading-snug line-clamp-2">
                             ${ex.title}
@@ -1218,10 +1483,10 @@
                 const sampleExams = EXAMS_DATA.filter(e => !!e.is_sample);
                 selectEl.innerHTML = `
                     <optgroup label="מבחני אמת רשמיים 2012–2026 (${officialExams.length})">
-                        ${officialExams.map(e => `<option value="${e.id}" ${e.id === exam.id ? 'selected' : ''}>${e.title}</option>`).join('')}
+                        ${officialExams.map(e => `<option value="${e.id}" ${e.id === exam.id ? 'selected' : ''}>${getExamStatusEmoji(e.id)} ${e.title}</option>`).join('')}
                     </optgroup>
                     <optgroup label="מאגרים נושאיים וסימולציה (${sampleExams.length})">
-                        ${sampleExams.map(e => `<option value="${e.id}" ${e.id === exam.id ? 'selected' : ''}>${e.title}</option>`).join('')}
+                        ${sampleExams.map(e => `<option value="${e.id}" ${e.id === exam.id ? 'selected' : ''}>${getExamStatusEmoji(e.id)} ${e.title}</option>`).join('')}
                     </optgroup>
                 `;
             }
@@ -1319,6 +1584,9 @@
             const hasPrevQ = activeIdx > 0;
             const hasNextQ = activeIdx < exam.questions.length - 1;
 
+            const statusKey = getExamStudyStatus(exam.id);
+            const stInfo = EXAM_STUDY_STATES[statusKey] || EXAM_STUDY_STATES.not_learned;
+
             const sidebarContainer = document.getElementById('reader-sidebar-questions');
             if (sidebarContainer) {
                 sidebarContainer.innerHTML = exam.questions.map((q, idx) => {
@@ -1366,6 +1634,13 @@
                     </div>
 
                     <div class="flex items-center gap-2">
+                        <button id="reader-status-btn" onclick="cycleExamStudyStatus('${exam.id}')"
+                            class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-2 shadow-xs border ${stInfo.readerBtnClass}"
+                            title="${stInfo.title}">
+                            <i class="${stInfo.icon}"></i>
+                            <span class="status-label">${stInfo.label}</span>
+                            <span class="text-[11px] opacity-60">⇄</span>
+                        </button>
                         <button onclick="toggleFocusMode()"
                             class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all flex items-center gap-1.5 shadow-xs ${isFocusMode ? 'bg-slate-900 hover:bg-slate-800 text-white' : 'bg-indigo-600 hover:bg-indigo-700 text-white'}">
                             <i class="fa-solid ${isFocusMode ? 'fa-bars' : 'fa-bullseye text-amber-300'}"></i>
