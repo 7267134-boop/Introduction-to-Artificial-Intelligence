@@ -1,0 +1,2340 @@
+﻿<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+    <script src="theme-manager.js"></script>
+    <script src="ai_widget.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="ai-document-summary" content="סיכום קורס מקיף: מבוא לבינה מלאכותית (20551) - האוניברסיטה הפתוחה. כולל סוכנים וסביבות (פרק 1), חיפוש עיוור (פרק 2), חיפוש מיודע ו-A* (פרק 3), חיפוש מקומי (פרק 4), סיפוק אילוצים CSP (פרק 5), משחקים וגיזום אלפא-בטא (פרק 6), לוגיקה פסוקית (פרק 7), לוגיקה מסדר ראשון FOL (פרק 8), תכנון קלאסי ו-GraphPlan (פרק 9), תהליכי מרקוב MDP ולמידת חיזוק (פרק 10), ולמידת מכונה, עצי החלטה ורשתות בייסיאניות (פרק 11).">
+    <title>סיכום קורס: מבוא לבינה מלאכותית (20551)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <script>
+        window.MathJax = {
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  },
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <style>
+        body {
+            background-color: #fdfbf7;
+            background-image:
+                linear-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+            background-size: 20px 20px;
+            background-position: 0 0;
+            font-family: 'Assistant', sans-serif;
+            color: #1e293b;
+            line-height: 1.8;
+            font-size: 1.15rem;
+            position: relative;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.dark-mode {
+            background-color: #0f172a;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .notebook-page {
+            background-color: rgba(15, 23, 42, 0.96);
+            color: #e2e8f0;
+        }
+
+        body.dark-mode #sidebar {
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-left-color: #334155;
+        }
+
+        body.dark-mode .hand-drawn-box {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: #64748b;
+            box-shadow: 4px 4px 0px #334155;
+            color: #e2e8f0;
+        }
+
+        body.dark-mode .note-box-blue,
+        body.dark-mode .note-box-green,
+        body.dark-mode .note-box-orange,
+        body.dark-mode .note-box-purple,
+        body.dark-mode .warning-box {
+            background: rgba(30, 41, 59, 0.85);
+            color: #f1f5f9;
+        }
+
+        body.dark-mode table,
+        body.dark-mode td,
+        body.dark-mode tr {
+            background-color: #1e293b !important;
+            color: #e2e8f0 !important;
+            border-color: #475569 !important;
+        }
+
+        h1, h2, h3, h4, .font-heading {
+            font-family: 'Rubik', sans-serif;
+        }
+
+        /* פס שוליים אדום כמו במחברת שורות קלאסית */
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 52px;
+            bottom: 0;
+            width: 2px;
+            background-color: rgba(220, 38, 38, 0.35);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .notebook-page::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 57px;
+            bottom: 0;
+            width: 1px;
+            background-color: rgba(220, 38, 38, 0.15);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .notebook-page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 75px 60px 45px;
+            background-color: rgba(253, 251, 247, 0.95);
+            position: relative;
+        }
+
+        @media (max-width: 640px) {
+            .notebook-page {
+                padding: 24px 28px 40px 20px;
+            }
+            .notebook-page::before { right: 16px; }
+            .notebook-page::after { right: 20px; }
+        }
+
+        .title-teal {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(153, 246, 228, 0) 0.9%, rgba(153, 246, 228, 0.7) 2.4%, rgba(153, 246, 228, 0.5) 5.8%, rgba(153, 246, 228, 0.55) 50%, rgba(153, 246, 228, 0.4) 93%, rgba(153, 246, 228, 0.6) 96%, rgba(153, 246, 228, 0) 98%);
+            padding: 4px 18px;
+            margin: 0 -4px;
+            color: #0f766e;
+            font-weight: 700;
+            font-size: 1.45rem;
+            border-radius: 3px 5px 3px 5px;
+            display: inline-block;
+            transform: rotate(-0.4deg);
+        }
+
+        body.dark-mode .title-teal {
+            color: #5eead4;
+            background-image: linear-gradient(104deg, rgba(15, 118, 110, 0) 0.9%, rgba(15, 118, 110, 0.45) 2.4%, rgba(15, 118, 110, 0.35) 93%, rgba(15, 118, 110, 0) 98%);
+        }
+
+        .hand-drawn-box {
+            border: 2px solid #334155;
+            border-radius: 4px 255px 5px 25px / 255px 7px 225px 5px;
+            padding: 1.4rem;
+            margin: 1.35rem 0;
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 4px 4px 0px #94a3b8;
+        }
+
+        .warning-box {
+            border: 2px solid #dc2626;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            padding: 1.2rem;
+            margin: 1.35rem 0;
+            background: rgba(254, 226, 226, 0.5);
+            color: #7f1d1d;
+        }
+
+        .note-box-blue {
+            border: 2px solid #2563eb;
+            border-radius: 20px 15px 30px 10px / 10px 25px 12px 20px;
+            padding: 1.25rem;
+            margin: 1.35rem 0;
+            background: rgba(239, 246, 255, 0.6);
+            color: #1e3a8a;
+        }
+
+        .note-box-green {
+            border: 2px solid #16a34a;
+            border-radius: 15px 25px 10px 30px / 20px 10px 25px 12px;
+            padding: 1.25rem;
+            margin: 1.35rem 0;
+            background: rgba(240, 253, 250, 0.65);
+            color: #14532d;
+        }
+
+        .note-box-orange {
+            border: 2px solid #ea580c;
+            border-radius: 25px 10px 20px 15px / 12px 20px 10px 25px;
+            padding: 1.25rem;
+            margin: 1.35rem 0;
+            background: rgba(255, 247, 237, 0.65);
+            color: #7c2d12;
+        }
+
+        .note-box-purple {
+            border: 2px solid #9333ea;
+            border-radius: 18px 22px 15px 25px / 15px 12px 22px 18px;
+            padding: 1.25rem;
+            margin: 1.35rem 0;
+            background: rgba(250, 245, 255, 0.65);
+            color: #581c87;
+        }
+
+        /* מרקרים מציאותיים */
+        .marker-yellow {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(253, 224, 71, 0) 0.9%, rgba(253, 224, 71, 0.65) 2.4%, rgba(253, 224, 71, 0.45) 5.8%, rgba(253, 224, 71, 0.5) 50%, rgba(253, 224, 71, 0.35) 93%, rgba(253, 224, 71, 0.55) 96%, rgba(253, 224, 71, 0) 98%);
+            padding: 2px 0.5em;
+            margin: 0 -0.15em;
+            font-weight: 700;
+            color: inherit;
+            border-radius: 3px 5px 3px 5px;
+            display: inline;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .marker-orange {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(253, 186, 116, 0) 0.9%, rgba(253, 186, 116, 0.65) 2.4%, rgba(253, 186, 116, 0.45) 5.8%, rgba(253, 186, 116, 0.5) 50%, rgba(253, 186, 116, 0.35) 93%, rgba(253, 186, 116, 0.55) 96%, rgba(253, 186, 116, 0) 98%);
+            padding: 2px 0.5em;
+            margin: 0 -0.15em;
+            font-weight: 700;
+            color: inherit;
+            border-radius: 3px 5px 3px 5px;
+            display: inline;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+        }
+
+        .marker-green {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(134, 239, 172, 0) 0.9%, rgba(134, 239, 172, 0.65) 2.4%, rgba(134, 239, 172, 0.5) 5.8%, rgba(134, 239, 172, 0.3) 93%, rgba(134, 239, 172, 0.65) 96%, rgba(134, 239, 172, 0) 98%);
+            padding: 2px 0.5em;
+            margin: 0 -0.15em;
+            font-weight: 700;
+            color: inherit;
+            border-radius: 3px;
+            display: inline;
+        }
+
+        .marker-blue {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(147, 197, 253, 0) 0.9%, rgba(147, 197, 253, 0.65) 2.4%, rgba(147, 197, 253, 0.5) 5.8%, rgba(147, 197, 253, 0.3) 93%, rgba(147, 197, 253, 0.65) 96%, rgba(147, 197, 253, 0) 98%);
+            padding: 2px 0.5em;
+            margin: 0 -0.15em;
+            font-weight: 700;
+            color: inherit;
+            border-radius: 3px;
+            display: inline;
+        }
+
+        .marker-red {
+            background-color: transparent;
+            background-image: linear-gradient(104deg, rgba(254, 202, 202, 0) 0.9%, rgba(254, 202, 202, 0.7) 2.4%, rgba(254, 202, 202, 0.55) 5.8%, rgba(254, 202, 202, 0.35) 93%, rgba(254, 202, 202, 0.7) 96%, rgba(254, 202, 202, 0) 98%);
+            padding: 2px 0.5em;
+            margin: 0 -0.15em;
+            font-weight: 700;
+            color: inherit;
+            border-radius: 3px;
+            display: inline;
+        }
+
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+            color: #be185d;
+            font-weight: 700;
+            background-color: rgba(15, 23, 42, 0.06);
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-size: 0.88em;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        body.dark-mode code {
+            color: #f472b6;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        pre {
+            background: #1e293b;
+            color: #f8fafc;
+            border-right: 4px solid #3b82f6;
+            padding: 1.15rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15);
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        pre code {
+            background: transparent;
+            color: #f8fafc;
+            padding: 0;
+            font-weight: normal;
+            display: block;
+        }
+
+        .list-bullet {
+            position: relative;
+            padding-right: 1.5rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .list-bullet::before {
+            content: '■';
+            position: absolute;
+            right: 0;
+            font-size: 0.75em;
+            top: 0.25em;
+        }
+
+        .list-bullet-orange::before { color: #c2410c; }
+        .list-bullet-red::before { color: #b91c1c; }
+        .list-bullet-blue::before { color: #1d4ed8; }
+        .list-bullet-teal::before { color: #0f766e; }
+        .list-bullet-purple::before { color: #6d28d9; }
+        .list-bullet-green::before { color: #15803d; }
+        .list-bullet-pink::before { color: #be185d; }
+        .list-bullet-rose::before { color: #e11d48; }
+        .list-bullet-cyan::before { color: #0891b2; }
+        .list-bullet-indigo::before { color: #4338ca; }
+        .list-bullet-amber::before { color: #b45309; }
+        .list-bullet-emerald::before { color: #047857; }
+
+        .sidebar-nav {
+            scrollbar-width: thin;
+            scrollbar-color: #94a3b8 transparent;
+        }
+
+        .sidebar-nav::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-amber-50/20 min-h-screen text-slate-800 font-sans relative antialiased flex">
+
+    <!-- כפתור החלפת מצב תצוגה (בהיר/כהה) -->
+    
+
+    <!-- כפתור פתיחת תפריט ניווט (מוצג כשהתפריט מוסתר) -->
+    <button id="toggle-sidebar-open" onclick="showSidebar()"
+        class="fixed right-4 top-4 z-30 bg-[#fdfbf7] text-slate-700 hover:text-amber-700 hover:bg-amber-50 border border-amber-300 shadow-lg rounded-full p-3 transition duration-300 ease-in-out hidden cursor-pointer"
+        title="הצג תפריט ניווט">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+    </button>
+
+    <!-- רקע כהה לתפריט הצידי במובייל -->
+    <div id="sidebar-backdrop"
+        class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-10 transition-opacity duration-300 hidden lg:hidden">
+    </div>
+
+    <!-- סרגל ניווט צידי -->
+    <aside id="sidebar"
+        class="w-80 max-w-[85vw] bg-[#fdfbf7] text-slate-800 fixed right-0 top-0 bottom-0 z-20 flex flex-col shadow-[-4px_0_24px_rgba(0,0,0,0.06)] border-l border-amber-200/80 transition-transform duration-300 ease-in-out transform translate-x-0">
+        <div class="py-4 pr-5 pl-10 border-b border-amber-200/80 bg-[#fbf9f3] relative">
+            <h2 class="text-xl font-bold font-heading text-slate-900 flex items-center gap-2">
+                <span>🧠</span> תוכן העניינים (20551)
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">לחץ על סעיף כדי לעבור אליו ישירות</p>
+            <button id="toggle-sidebar-close" onclick="hideSidebar()"
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-amber-100/80 hover:bg-amber-200 text-amber-900 flex items-center justify-center transition border border-amber-300 shadow-xs cursor-pointer"
+                title="הסתר תפריט (סגירת סיידבר)">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- חיפוש מהיר בסיידבר -->
+        <div class="p-3 border-b border-slate-200/70 bg-amber-50/30">
+            <input id="sidebar-search" type="text" placeholder="🔍 סינון מהיר של נושא או אלגוריתם..."
+                class="w-full px-3 py-1.5 text-sm rounded-lg border border-amber-300/80 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+
+        <nav id="sidebar-links" class="flex-1 p-5 space-y-5 overflow-y-auto sidebar-nav text-sm">
+
+            <!-- פרק 1 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-orange-700 mb-1 border-b border-orange-200/80 pb-1">פרק 1: מבוא לבינה מלאכותית</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-1-1" class="text-slate-700 hover:text-orange-700 hover:bg-orange-50/50 block rounded px-2 py-0.5 transition font-medium">1.1 מהי בינה מלאכותית? (4 הגישות)</a></li>
+                    <li><a href="#sec-1-2" class="text-slate-700 hover:text-orange-700 hover:bg-orange-50/50 block rounded px-2 py-0.5 transition font-medium">1.2 דיסציפלינות והישגים בולטים</a></li>
+                    <li><a href="#sec-1-3" class="text-slate-700 hover:text-orange-700 hover:bg-orange-50/50 block rounded px-2 py-0.5 transition font-medium">1.3 תחומי מחקר ותיאוריית הבר-למידה</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 2 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-red-700 mb-1 border-b border-red-200/80 pb-1">פרק 2: סוכנים חכמים</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-2-1" class="text-slate-700 hover:text-red-700 hover:bg-red-50/50 block rounded px-2 py-0.5 transition font-medium">2.1 סוכנים, סביבות ופונקציית הסוכן</a></li>
+                    <li><a href="#sec-2-2" class="text-slate-700 hover:text-red-700 hover:bg-red-50/50 block rounded px-2 py-0.5 transition font-medium">2.2 רציונליות, ידיעת-כל ואוטונומיות</a></li>
+                    <li><a href="#sec-2-3" class="text-slate-700 hover:text-red-700 hover:bg-red-50/50 block rounded px-2 py-0.5 transition font-medium">2.3 מודל PEAS ו-7 תכונות הסביבה</a></li>
+                    <li><a href="#sec-2-4" class="text-slate-700 hover:text-red-700 hover:bg-red-50/50 block rounded px-2 py-0.5 transition font-medium">2.4 ארכיטקטורות סוכנים וייצוג מצבים</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 3 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-blue-700 mb-1 border-b border-blue-200/80 pb-1">פרק 3: פתרון בעיות בחיפוש</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-3-1" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.1 ניסוח בעיות, הפשטה ודוגמאות</a></li>
+                    <li><a href="#sec-3-2" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.2 עץ מול גרף ו-4 מדדי הערכה</a></li>
+                    <li><a href="#sec-3-3" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.3 חיפוש עיוור (BFS, UCS, DFS, IDS)</a></li>
+                    <li><a href="#sec-3-4" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.4 חיפוש מיודע: Greedy ו-A*</a></li>
+                    <li><a href="#sec-3-5" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.5 ★ קבילות, עקביות והוכחת A*</a></li>
+                    <li><a href="#sec-3-6" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.6 חיפוש חסום בזיכרון (IDA*, RBFS, SMA*)</a></li>
+                    <li><a href="#sec-3-7" class="text-slate-700 hover:text-blue-700 hover:bg-blue-50/50 block rounded px-2 py-0.5 transition font-medium">3.7 בניית יוריסטיקות, בעיות מוחלשות ו-PDB</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 4 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-teal-700 mb-1 border-b border-teal-200/80 pb-1">פרק 4: חיפוש מקומי ואופטימיזציה</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-4-1" class="text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 block rounded px-2 py-0.5 transition font-medium">4.1 עקרונות חיפוש מקומי ותמונת הנוף</a></li>
+                    <li><a href="#sec-4-2" class="text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 block rounded px-2 py-0.5 transition font-medium">4.2 טיפוס גבעה (Hill-Climbing) ווריאנטים</a></li>
+                    <li><a href="#sec-4-3" class="text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 block rounded px-2 py-0.5 transition font-medium">4.3 הדמיית חישול וחיפוש קרן (Beam)</a></li>
+                    <li><a href="#sec-4-4" class="text-slate-700 hover:text-teal-700 hover:bg-teal-50/50 block rounded px-2 py-0.5 transition font-medium">4.4 אלגוריתמים גנטיים (GA) וסכמות</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 5 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-purple-700 mb-1 border-b border-purple-200/80 pb-1">פרק 5: חיפוש בתנאי יריבות (משחקים)</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-5-1" class="text-slate-700 hover:text-purple-700 hover:bg-purple-50/50 block rounded px-2 py-0.5 transition font-medium">5.1 משחקים ואלגוריתם Minimax</a></li>
+                    <li><a href="#sec-5-2" class="text-slate-700 hover:text-purple-700 hover:bg-purple-50/50 block rounded px-2 py-0.5 transition font-medium">5.2 ★ גיזום אלפא-ביתא ושיטת המעקב</a></li>
+                    <li><a href="#sec-5-3" class="text-slate-700 hover:text-purple-700 hover:bg-purple-50/50 block rounded px-2 py-0.5 transition font-medium">5.3 פונקציית הערכה, אפקט האופק ו-Quiescence</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 6 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-green-700 mb-1 border-b border-green-200/80 pb-1">פרק 6: בעיות סיפוק אילוצים (CSP)</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-6-1" class="text-slate-700 hover:text-green-700 hover:bg-green-50/50 block rounded px-2 py-0.5 transition font-medium">6.1 הגדרת CSP וסוגי אילוצים</a></li>
+                    <li><a href="#sec-6-2" class="text-slate-700 hover:text-green-700 hover:bg-green-50/50 block rounded px-2 py-0.5 transition font-medium">6.2 ★ עקביות קשת ואלגוריתם AC-3</a></li>
+                    <li><a href="#sec-6-3" class="text-slate-700 hover:text-green-700 hover:bg-green-50/50 block rounded px-2 py-0.5 transition font-medium">6.3 Backtracking ויוריסטיקות (MRV, Degree, LCV)</a></li>
+                    <li><a href="#sec-6-4" class="text-slate-700 hover:text-green-700 hover:bg-green-50/50 block rounded px-2 py-0.5 transition font-medium">6.4 בדיקה קדימה (FC) וחיפוש מקומי (Min-Conflicts)</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 7 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-pink-700 mb-1 border-b border-pink-200/80 pb-1">פרק 7: סוכנים לוגיים ותחשיב הפסוקים</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-7-1" class="text-slate-700 hover:text-pink-700 hover:bg-pink-50/50 block rounded px-2 py-0.5 transition font-medium">7.1 בסיס ידע, נביעה לוגית, נאותות ושלמות</a></li>
+                    <li><a href="#sec-7-2" class="text-slate-700 hover:text-pink-700 hover:bg-pink-50/50 block rounded px-2 py-0.5 transition font-medium">7.2 תחשיב הפסוקים, CNF ורזולוציה</a></li>
+                    <li><a href="#sec-7-3" class="text-slate-700 hover:text-pink-700 hover:bg-pink-50/50 block rounded px-2 py-0.5 transition font-medium">7.3 פסוקיות Horn, שרשור קדימה (FC) ואחורה (BC)</a></li>
+                    <li><a href="#sec-7-4" class="text-slate-700 hover:text-pink-700 hover:bg-pink-50/50 block rounded px-2 py-0.5 transition font-medium">7.4 בדיקת מודלים יעילה (DPLL, WalkSAT) ובעיית המסגרת</a></li>
+                </ul>
+            </div>
+
+            <!-- פרקים 8-9 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-rose-700 mb-1 border-b border-rose-200/80 pb-1">פרקים 8–9: לוגיקה מסדר ראשון (FOL) והיסק</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-8-1" class="text-slate-700 hover:text-rose-700 hover:bg-rose-50/50 block rounded px-2 py-0.5 transition font-medium">8.1 תחביר, סמנטיקה והצרנה ב-FOL</a></li>
+                    <li><a href="#sec-9-1" class="text-slate-700 hover:text-rose-700 hover:bg-rose-50/50 block rounded px-2 py-0.5 transition font-medium">9.1 כללי הצבה (UI, EI), האחדה ו-MGU</a></li>
+                    <li><a href="#sec-9-2" class="text-slate-700 hover:text-rose-700 hover:bg-rose-50/50 block rounded px-2 py-0.5 transition font-medium">9.2 ★ 6 שלבי המרה ל-CNF וסקולמיזציה</a></li>
+                    <li><a href="#sec-9-3" class="text-slate-700 hover:text-rose-700 hover:bg-rose-50/50 block rounded px-2 py-0.5 transition font-medium">9.3 ★ רזולוציה ב-FOL ואסטרטגיות (Set of Support)</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 10 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-cyan-700 mb-1 border-b border-cyan-200/80 pb-1">פרק 10: תכנון קלאסי (Classical Planning)</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-10-1" class="text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/50 block rounded px-2 py-0.5 transition font-medium">10.1 שפת PDDL (Precond, Add/Del Lists)</a></li>
+                    <li><a href="#sec-10-2" class="text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/50 block rounded px-2 py-0.5 transition font-medium">10.2 חיפוש קדימה/אחורה (Regression) ויוריסטיקות</a></li>
+                    <li><a href="#sec-10-3" class="text-slate-700 hover:text-cyan-700 hover:bg-cyan-50/50 block rounded px-2 py-0.5 transition font-medium">10.3 ★ גרפי תכנון, יחסי Mutex ו-GRAPHPLAN</a></li>
+                </ul>
+            </div>
+
+            <!-- פרקים 13-14 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-indigo-700 mb-1 border-b border-indigo-200/80 pb-1">פרקים 13–14: אי-ודאות ורשתות בייסיאניות</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-13-1" class="text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/50 block rounded px-2 py-0.5 transition font-medium">13.1 הסתברות, אי-תלות מותנה ועקרון MEU</a></li>
+                    <li><a href="#sec-14-1" class="text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/50 block rounded px-2 py-0.5 transition font-medium">14.1 מבנה רשת בייסיאנית, CPTs וקומפקטיות</a></li>
+                    <li><a href="#sec-14-2" class="text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/50 block rounded px-2 py-0.5 transition font-medium">14.2 ★ אלגוריתם d-separation ומורליזציה</a></li>
+                    <li><a href="#sec-14-3" class="text-slate-700 hover:text-indigo-700 hover:bg-indigo-50/50 block rounded px-2 py-0.5 transition font-medium">14.3 ★ חישוב הסתברויות ברשת בייסיאנית</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 17 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-amber-700 mb-1 border-b border-amber-200/80 pb-1">פרק 17: קבלת החלטות מורכבות (MDP)</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-17-1" class="text-slate-700 hover:text-amber-700 hover:bg-amber-50/50 block rounded px-2 py-0.5 transition font-medium">17.1 הגדרת MDP, מדיניות ($\pi$) והפליית עתיד ($\gamma$)</a></li>
+                    <li><a href="#sec-17-2" class="text-slate-700 hover:text-amber-700 hover:bg-amber-50/50 block rounded px-2 py-0.5 transition font-medium">17.2 ★ נוסחת בלמן ו-Value Iteration (VI)</a></li>
+                    <li><a href="#sec-17-3" class="text-slate-700 hover:text-amber-700 hover:bg-amber-50/50 block rounded px-2 py-0.5 transition font-medium">17.3 Policy Iteration (PI) והשוואה מול VI</a></li>
+                </ul>
+            </div>
+
+            <!-- פרק 18 -->
+            <div class="nav-group">
+                <h3 class="font-bold text-emerald-700 mb-1 border-b border-emerald-200/80 pb-1">פרק 18: למידה מדוגמאות (Machine Learning)</h3>
+                <ul class="space-y-1 pr-2 list-none">
+                    <li><a href="#sec-18-1" class="text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/50 block rounded px-2 py-0.5 transition font-medium">18.1 סוגי למידה, סיווג, רגרסיה והתער של אוקם</a></li>
+                    <li><a href="#sec-18-2" class="text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/50 block rounded px-2 py-0.5 transition font-medium">18.2 ★ עצי החלטה (DTL / ID3), אנטרופיה ו-Gain</a></li>
+                    <li><a href="#sec-18-3" class="text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/50 block rounded px-2 py-0.5 transition font-medium">18.3 התאמת יתר (Overfitting), גיזום ו-Cross-Validation</a></li>
+                    <li><a href="#sec-18-4" class="text-slate-700 hover:text-emerald-700 hover:bg-emerald-50/50 block rounded px-2 py-0.5 transition font-medium">18.4 סיווג מבוסס דוגמאות: שכן קרוב (NN) ו-IB3</a></li>
+                </ul>
+            </div>
+
+        </nav>
+
+        <div class="p-3.5 border-t border-amber-200/80 bg-[#fbf9f3] space-y-2">
+            <button onclick="navigateToLocalFile('index.html', false)"
+                class="relative overflow-hidden w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer border border-amber-600/30">
+                <span class="text-sm">⌂</span>
+                <span>בחזרה לתפריט הראשי (אינדקס)</span>
+            </button>
+            <div class="text-center text-[11px] text-slate-500 font-medium">
+                סיכום קורס מלא • מבוא לבינה מלאכותית (20551)
+            </div>
+        </div>
+    </aside>
+
+    <!-- אזור התוכן הראשי (מחברת) -->
+    <main id="main-content"
+        class="flex-1 notebook-container relative transition-all duration-300 ease-in-out lg:mr-80 pb-12">
+        <div class="notebook-page min-h-screen">
+
+            <!-- כותרת ראשית -->
+            <div class="mb-12 text-center mt-4">
+                <span class="text-xs font-bold text-amber-700 tracking-widest uppercase block mb-2">האוניברסיטה הפתוחה • קורס 20551</span>
+                <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight mb-3 relative inline-block font-heading">
+                    סיכום קורס: מבוא לבינה מלאכותית
+                    <svg class="absolute -bottom-3 left-0 w-full h-3" viewBox="0 0 200 10" preserveAspectRatio="none">
+                        <path d="M0,5 Q100,10 200,2" stroke="#dc2626" stroke-width="4" fill="none" stroke-linecap="round" />
+                    </svg>
+                </h1>
+                <p class="text-slate-600 font-semibold mt-4 text-base md:text-lg">
+                    סיכום מקיף למבחן: תיאוריה, אלגוריתמים, נוסחאות ושיטות פתרון מעשיות
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs font-bold">
+                    <span class="px-3 py-1 rounded-full bg-orange-100 text-orange-800 border border-orange-200">סוכנים וחיפוש (פרקים 1–4)</span>
+                    <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 border border-purple-200">משחקים ו-CSP (פרקים 5–6)</span>
+                    <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200">לוגיקה ותכנון (פרקים 7–10)</span>
+                    <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200">הסתברות, MDP ולמידה (פרקים 13, 14, 17, 18)</span>
+                </div>
+            </div>
+
+            <!-- ================= פרק 1 ================= -->
+            <div class="border-b-4 border-orange-400 pb-3 mb-8 mt-10">
+                <h2 class="text-2xl font-black text-orange-800 font-heading">פרק 1: מבוא לבינה מלאכותית (Introduction)</h2>
+                <p class="text-sm text-slate-600">הגדרת התחום, 4 הגישות המרכזיות, מבחן טיורינג ותחומי המחקר ב-AI.</p>
+            </div>
+
+            <section id="sec-1-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">1.1 מהי בינה מלאכותית? (4 הגישות)</span></h3>
+                <p class="mb-4">
+                    <strong class="marker-orange">בינה מלאכותית (AI)</strong> היא תחום מחקר במדעי המחשב שמטרתו פיתוח אלגוריתמים לתפישה, להסקת מסקנות וללמידה כדי לפתור בעיות מורכבות ולבנות ישויות אינטליגנטיות. נהוג לחלק את הגישות לתחום לפי שני צירים: <strong>חשיבה מול התנהגות</strong>, ו<strong>חיקוי בני אדם מול רציונליות אידיאלית</strong>:
+                </p>
+
+                <div class="overflow-x-auto my-5">
+                    <table class="w-full text-right border-collapse bg-white border border-slate-300 shadow-sm text-sm">
+                        <thead>
+                            <tr class="bg-orange-50 text-orange-900 font-bold">
+                                <th class="p-3 border border-slate-300">ציר הערכה</th>
+                                <th class="p-3 border border-slate-300">דמיון לבני אדם (Human-like)</th>
+                                <th class="p-3 border border-slate-300">רציונליות אידיאלית (Rationality)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold bg-slate-50">חשיבה (Thinking)</td>
+                                <td class="p-3 border border-slate-300">
+                                    <strong class="text-orange-800">1. חושב כמו אדם (המודל הקוגניטיבי):</strong><br>
+                                    חקר אופן החשיבה האנושי באמצעות: (א) התבוננות עצמית, (ב) ניסויים פסיכולוגיים, (ג) הדמיה מוחית (fMRI).
+                                </td>
+                                <td class="p-3 border border-slate-300">
+                                    <strong class="text-orange-800">2. חושב רציונלי (חוקי החשיבה / לוגיקה):</strong><br>
+                                    ניסוח פסוקים וכללי היסק לוגיים. <em>קשיים:</em> קשה לנסח ידע לא ודאי בפורמליזם לוגי, ופער עצום בין פתרון תיאורטי לסיבוכיות החישובית בפועל.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 border border-slate-300 font-bold bg-slate-50">התנהגות (Acting)</td>
+                                <td class="p-3 border border-slate-300">
+                                    <strong class="text-orange-800">3. פועל כמו אדם (גישת מבחן טיורינג):</strong><br>
+                                    מכונה נחשבת אינטליגנטית אם בוחן אנושי המנהל מולה שיחה כתובה אינו יכול להבחין אם התשובות ניתנו ע"י אדם או מחשב.
+                                </td>
+                                <td class="p-3 border border-slate-300 bg-amber-50/60">
+                                    <strong class="text-red-700">4. פועל רציונלי (גישת הסוכן החכם - גישת הקורס!):</strong><br>
+                                    סוכן הפועל להשגת התוצאה הטובה ביותר (או תוחלת התוצאה הטובה ביותר בתנאי אי-ודאות).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="hand-drawn-box">
+                    <h4 class="font-bold text-orange-800 text-lg mb-2">🔍 מיקוד: מבחן טיורינג מול גישת הסוכן הרציונלי</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="list-bullet list-bullet-orange">
+                            <strong class="marker-yellow">4 היכולות הנדרשות למבחן טיורינג הסטנדרטי:</strong> (1) עיבוד שפה טבעית (NLP), (2) ייצוג ידע (Knowledge Representation), (3) הסקה אוטומטית (Automated Reasoning), (4) למידה חישובית (Machine Learning). <em>שימו לב: מבחן זה אינו כולל אינטראקציה פיזית!</em>
+                        </li>
+                        <li class="list-bullet list-bullet-orange">
+                            <strong class="marker-yellow">מבחן טיורינג טוטאלי (Total Turing Test):</strong> מוסיף אינטראקציה פיזית באמצעות וידאו והעברת עצמים, ולכן דורש 2 יכולות נוספות: <strong>ראייה ממוחשבת (Computer Vision)</strong> ו<strong>רובוטיקה (Robotics)</strong>.
+                        </li>
+                        <li class="list-bullet list-bullet-orange">
+                            <strong class="marker-orange">למה הקורס מתמקד ב"פועל רציונלי" ולא במבחן טיורינג?</strong> משתי סיבות: (1) <strong>כלליות</strong> – הסקה לוגית היא רק מנגנון אחד מתוך רבים להשגת רציונליות (למשל תגובה רפלקסיבית להרחקת יד מאש), (2) <strong>תאימות מדעית והנדסית</strong> – בניית מטוסים הצליחה כשלמדו חוקי אווירודינמיקה במקום לנסות לחקות נפנוף כנפי ציפורים.
+                        </li>
+                        <li class="list-bullet list-bullet-orange">
+                            <strong class="marker-orange">רציונליות מוגבלת (Bounded Rationality):</strong> בסביבות מורכבות לא ניתן לחשב רציונליות מושלמת בזמן סביר, ולכן נדרש לפעול בצורה מיטבית תחת מגבלות הזמן והזיכרון (נדון בפרקים 5 ו-17).
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sec-1-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">1.2 דיסציפלינות תורמות והישגים בולטים</span></h3>
+                <ul class="space-y-3">
+                    <li class="list-bullet list-bullet-orange">
+                        <strong class="marker-orange">8 הדיסציפלינות שתרמו ל-AI:</strong> פילוסופיה (לוגיקה ורציונליות), מתמטיקה (חישוביות, לוגיקה והסתברות), כלכלה (תורת התועלת, תורת המשחקים ו-MDP), חקר העצבים (רשתות נוירונים), פסיכולוגיה (מדעי הקוגניציה), הנדסת מחשבים (חומרה), תורת הבקרה וקיברנטיקה, ובלשנות (ייצוג ידע ודקדוק).
+                    </li>
+                    <li class="list-bullet list-bullet-orange">
+                        <strong class="marker-orange">אבני דרך והישגים היסטוריים במדריך הלמידה:</strong>
+                        תוכנת <code>Remote Agent</code> של נאס"א שניהלה את החללית Deep Space 1; מחשב השחמט <code>Deep Blue</code> של IBM שניצח את גארי קספרוב (1997); רכבים אוטונומיים (ALVINN / DARPA); מערכות דיאגנוסטיקה רפואית ברשתות הסתברותיות; רובוט הניתוחים <code>HipNav</code>; מערכת התכנון הלוגיסטי <code>DART</code> במלחמת המפרץ (שהחזירה את כל השקעת משרד ההגנה האמריקאי ב-AI ב-30 שנה); סינון ספאם בלמידה מדוגמאות; <code>Watson</code> של IBM שניצח ב-Jeopardy (2010); והעוזרת האישית <code>Siri</code> (פרויקט CALO).
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-1-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">1.3 תחומי מחקר ותיאוריית הבר-למידה (Valiant)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">1. ראייה ממוחשבת (Computer Vision)</strong>
+                        <strong>קלט:</strong> תמונה כמטריצת פיקסלים.<br>
+                        <strong>פלט:</strong> תיאור האובייקטים הפיזיקליים בתמונה ומיקומם במרחב.
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">2. הבנת שפה טבעית (NLU)</strong>
+                        <strong>קלט:</strong> משפט או סדרת משפטים.<br>
+                        <strong>פלט:</strong> ייצוג משמעות המשפט בצורה פורמלית.
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">3. פתרון בעיות (Problem Solving)</strong>
+                        <strong>קלט:</strong> מצב העולם, מטרת הסוכן וידע על אפקט הפעולות.<br>
+                        <strong>פלט:</strong> פעולה או סדרת פעולות להתקדמות למטרה.
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">4. רובוטיקה (Robotics)</strong>
+                        <strong>קלט:</strong> פעולה שהסוכן החליט לבצע.<br>
+                        <strong>פלט:</strong> סדרת פקודות למנועים המפעילים את הזרוע/החומרה.
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">5. למידה חישובית (Machine Learning)</strong>
+                        <strong>קלט:</strong> אוסף התנסויות (דוגמאות).<br>
+                        <strong>פלט:</strong> תוספות או שינויים לבסיס הידע של הסוכן לשיפור ביצועיו.
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="marker-yellow block w-fit mb-1">6. מערכות מרובות סוכנים (MAS)</strong>
+                        אינטראקציה בין מספר סוכנים באותה סביבה: שיתוף פעולה (מטרות משותפות) או תחרות (מטרות מנוגדות).
+                    </div>
+                </div>
+
+                <div class="note-box-blue text-sm mt-4">
+                    <strong>💡 תיאוריית הבר-למידה (A Theory of the Learnable - פרופ' לסלי וליאנט, 1984):</strong>
+                    מעבר ממצה על כל האפשרויות כדי להגיע לתוצאה מדויקת ב-100% יגרום ל"התפוצצות" זמן החישוב. הפתרון של וליאנט (PAC Learning - Probably Approximately Correct) הוא שילוב חכם של <strong class="marker-yellow">חישוב מקורב וחישוב הסתברותי</strong> — הגעה לתוצאה מקורבת טובה בהסתברות גבוהה ובזמן פולינומיאלי.
+                </div>
+            </section>
+
+            <!-- ================= פרק 2 ================= -->
+            <div class="border-b-4 border-red-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-red-800 font-heading">פרק 2: סוכנים חכמים (Intelligent Agents)</h2>
+                <p class="text-sm text-slate-600">מושג הרציונליות, אפיון סביבות משימה (PEAS), סוגי סוכנים ורמות ייצוג.</p>
+            </div>
+
+            <section id="sec-2-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">2.1 סוכנים, סביבות ופונקציית הסוכן</span></h3>
+                <ul class="space-y-3">
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">סוכן (Agent):</strong> כל ישות הבוחנת את סביבתה באמצעות <strong>חיישנים (Sensors)</strong> ופועלת עליה באמצעות <strong>אמצעי פעולה (Actuators)</strong>.
+                        $$\text{Agent} = \text{Architecture (חומרה/פלטפורמה)} + \text{Program (תכנית)}$$
+                    </li>
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">תחושה (Percept) מול היסטוריית תחושות (Percept Sequence):</strong> תחושה היא קלט החיישנים ברגע נתון; היסטוריית התחושות היא הסדרה המלאה של כל מה שהסוכן קלט מאז תחילת פעולתו.
+                    </li>
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">פונקציית הסוכן מול תכנית הסוכן:</strong> פונקציית הסוכן היא תיאור מתמטי מופשט הממפה כל סדרת תחושות לפעולה ($f: P^* \to A$). תכנית הסוכן היא המימוש הקונקרטי שרץ על הארכיטקטורה.
+                        <br><em>מדוע לא לממש סוכן כטבלת חיפוש (Lookup Table)?</em> אם $P$ היא קבוצת התחושות האפשריות ו-$T$ אורך חיי הסוכן, גודל הטבלה הוא $\sum_{k=1}^T |P|^k$ — גודל אקספוננציאלי בלתי אפשרי בזיכרון!
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-2-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">2.2 רציונליות, ידיעת-כל ואוטונומיות</span></h3>
+                <div class="hand-drawn-box">
+                    <h4 class="font-bold text-red-800 text-lg mb-2">הגדרת הסוכן הרציונלי ו-4 הגורמים הקובעים רציונליות</h4>
+                    <p class="text-sm mb-3">
+                        <strong>סוכן רציונלי:</strong> לכל סדרת תחושות אפשרית, יבחר בפעולה ש<strong class="marker-yellow">תמקסם את תוחלת מדד הביצועים שלו</strong>, בהינתן הידע המוקדם שלו ומה שנובע מסדרת התחושות. רציונליות ברגע נתון תלויה ב-<strong>4 גורמים</strong>:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1 text-sm font-semibold pr-2">
+                        <li><strong>מדד הביצועים (Performance Measure)</strong> שמגדיר מהי הצלחה.</li>
+                        <li><strong>הידע המוקדם (Prior Knowledge)</strong> של הסוכן על הסביבה.</li>
+                        <li><strong>הפעולות (Actions)</strong> שהסוכן מסוגל לבצע.</li>
+                        <li><strong>סדרת התחושות (Percept Sequence)</strong> שהסוכן קלט עד עתה.</li>
+                    </ol>
+                </div>
+
+                <div class="warning-box text-sm">
+                    <strong>⚠️ כלל זהב בניסוח מדד ביצועים:</strong> יש להגדיר את מדד הביצועים לפי <strong>מה שאנו רוצים שיקרה בסביבה</strong> (למשל: נקודה על כל מרצפת נקייה בכל יחידת זמן, פחות קנס על צריכת חשמל ורעש), ולא לפי איך שאנו חושבים שהסוכן צריך להתנהג (אם ניתן ציון לפי "כמות האבק שנשאבה", סוכן רציונלי ישאב אבק, ישפוך אותו חזרה על הרצפה וישאב שוב לנצח!).
+                </div>
+
+                <ul class="space-y-3 text-sm mt-4">
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">רציונליות $\neq$ ידיעת-כל (Omniscience):</strong> סוכן יודע-כל יודע מראש את התוצאה הוודאית של פעולותיו (בלתי אפשרי במציאות). סוכן רציונלי ממקסם את <strong>תוחלת</strong> הביצועים לפי המידע שברשותו.
+                    </li>
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">איסוף מידע (Information Gathering) ולמידה:</strong> פעולות שנועדו לשפר תצפיות עתידיות (כמו להסתכל ימינה ושמאלה לפני חציית כביש) הן חלק הכרחי מהתנהגות רציונלית.
+                    </li>
+                    <li class="list-bullet list-bullet-red">
+                        <strong class="marker-orange">אוטונומיות (Autonomy):</strong> סוכן המסתמך רק על הידע המוקדם של מתכננו ומתעלם מתחושותיו חסר אוטונומיות. סוכן אוטונומי לומד מניסיונו כדי לפצות על ידע מוקדם חלקי או שגוי.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-2-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">2.3 מודל PEAS ו-7 תכונות סביבת העבודה</span></h3>
+                <p class="mb-3 text-sm">הצעד הראשון בתכנון סוכן הוא הגדרת סביבת המשימה באמצעות ראשי התיבות <strong>PEAS</strong> (דוגמת נהג מונית אוטונומי):</p>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm mb-6">
+                    <div class="p-3 bg-white border border-red-200 rounded-lg shadow-sm">
+                        <strong class="text-red-700 block">P - Performance</strong>
+                        בטיחות, הגעה מהירה, חוקיות, נוחות נוסעים, רווחיות.
+                    </div>
+                    <div class="p-3 bg-white border border-red-200 rounded-lg shadow-sm">
+                        <strong class="text-red-700 block">E - Environment</strong>
+                        כבישים, כלי רכב אחרים, הולכי רגל, תמרורים, מזג אוויר.
+                    </div>
+                    <div class="p-3 bg-white border border-red-200 rounded-lg shadow-sm">
+                        <strong class="text-red-700 block">A - Actuators</strong>
+                        הגה, דוושת גז, בלמים, איתות, צופר, מסך תצוגה.
+                    </div>
+                    <div class="p-3 bg-white border border-red-200 rounded-lg shadow-sm">
+                        <strong class="text-red-700 block">S - Sensors</strong>
+                        מצלמות, רדאר/לידאר, מד מהירות, GPS, חיישני מנוע, מקלדת.
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse bg-white border border-slate-300 shadow-sm text-sm">
+                        <thead>
+                            <tr class="bg-red-50 text-red-900 font-bold">
+                                <th class="p-2.5 border border-slate-300">תכונת הסביבה</th>
+                                <th class="p-2.5 border border-slate-300">הגדרה והשפעה על הסוכן</th>
+                                <th class="p-2.5 border border-slate-300">דוגמאות קלאסיות</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">1. נראית במלואה מול נראית חלקית</td>
+                                <td class="p-2.5 border border-slate-300">האם החיישנים חושפים את כל מצב הסביבה הרלוונטי בכל רגע? בנראות חלקית הסוכן חייב לשמור מצב פנימי (זיכרון).</td>
+                                <td class="p-2.5 border border-slate-300">שחמט (מלאה) מול נהג מונית / פוקר (חלקית).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">2. סוכן יחיד מול ריבוי סוכנים</td>
+                                <td class="p-2.5 border border-slate-300">האם יש ישויות אחרות שפועלות לפי מדד ביצועים משלהן (תחרותית או שיתופית)?</td>
+                                <td class="p-2.5 border border-slate-300">פתרון תשבץ (יחיד) מול שחמט (תחרותית) ונהיגה.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">3. דטרמיניסטית מול סטוכסטית</td>
+                                <td class="p-2.5 border border-slate-300">האם המצב הבא נקבע לחלוטין ע"י המצב הנוכחי ופעולת הסוכן? (אם יש אי-ודאות רק בגלל סוכנים אחרים – נקראת <em>אסטרטגית</em>).</td>
+                                <td class="p-2.5 border border-slate-300">שחמט / 8-פאזל (דטרמיניסטית) מול שש-בש / מונית (סטוכסטית).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">4. מקוטעת (אפיזודית) מול מתמשכת</td>
+                                <td class="p-2.5 border border-slate-300">במקוטעת כל תחושה-פעולה היא אפיזודה בלתי תלויה בבאות אחריה. במתמשכת (סדרתית) כל החלטה משפיעה על העתיד.</td>
+                                <td class="p-2.5 border border-slate-300">זיהוי חלקים פגומים בפס ייצור (מקוטעת) מול שחמט/נהיגה (מתמשכת).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">5. סטטית מול דינמית</td>
+                                <td class="p-2.5 border border-slate-300">האם הסביבה משתנה בזמן שהסוכן חושב? (אם הסביבה לא משתנה אך הציון יורד עם הזמן כמו שחמט עם שעון – <em>חצי-דינמית</em>).</td>
+                                <td class="p-2.5 border border-slate-300">תשבץ (סטטית) מול נהיגה במונית (דינמית).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">6. בדידה מול רציפה</td>
+                                <td class="p-2.5 border border-slate-300">מתייחס למצבי הסביבה, לזמן, לתחושות ולפעולות של הסוכן.</td>
+                                <td class="p-2.5 border border-slate-300">שחמט (בדידה) מול היגוי ומהירות במונית (רציפה).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">7. ידועה מול לא ידועה</td>
+                                <td class="p-2.5 border border-slate-300">מתייחס ל<strong>ידע של הסוכן על חוקי הפיזיקה/המעברים של הסביבה</strong> (תוצאות והסתברויות הפעולות).</td>
+                                <td class="p-2.5 border border-slate-300">סוליטר (ידועה אך נראית חלקית!) מול משחק וידאו חדש (לא ידועה אך נראית במלואה!).</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="sec-2-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">2.4 ארכיטקטורות סוכנים ו-3 רמות ייצוג מצבים</span></h3>
+                <div class="space-y-3 text-sm">
+                    <div class="p-3.5 bg-white border-r-4 border-red-500 rounded shadow-sm">
+                        <strong class="text-red-800 text-base">1. סוכן תגובה פשוטה (Simple Reflex Agent):</strong>
+                        בוחר פעולה רק על סמך התחושה הנוכחית באמצעות <strong>כללי תנאי-פעולה (Condition-Action Rules)</strong>. מצליח רק אם הסביבה נראית במלואה (בנראות חלקית עלול להיתקע בלולאה אינסופית; בחירה אקראית עשויה לחלץ אותו).
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-orange-500 rounded shadow-sm">
+                        <strong class="text-orange-800 text-base">2. סוכן מבוסס-מודל (Model-Based Reflex Agent):</strong>
+                        מתמודד עם נראות חלקית ע"י שמירת <strong>מצב פנימי (Internal State)</strong> שמתעדכן באמצעות `UPDATE-STATE` הדורשת: (א) מודל של התפתחות העולם עצמאית, (ב) מודל מעברים של השפעת פעולות הסוכן.
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-blue-500 rounded shadow-sm">
+                        <strong class="text-blue-800 text-base">3. סוכן מבוסס-מטרה (Goal-Based Agent):</strong>
+                        משלב את המודל הפנימי עם מידע על <strong>מטרה (Goal)</strong> רצויה, ומשתמש ב<strong>חיפוש (Search)</strong> ו<strong>תכנון (Planning)</strong> כדי לבחור פעולות שיובילו למטרה.
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-purple-500 rounded shadow-sm">
+                        <strong class="text-purple-800 text-base">4. סוכן מבוסס-תועלת (Utility-Based Agent):</strong>
+                        כאשר יש מספר דרכים להשיג מטרה או מטרות מתנגשות (כמו מהירות מול בטיחות) ואי-ודאות, הסוכן משתמש ב<strong>פונקציית תועלת</strong> הממפה כל מצב למספר ממשי, ובוחר בפעולה שממקסמת את תוחלת התועלת.
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-emerald-500 rounded shadow-sm">
+                        <strong class="text-emerald-800 text-base">5. סוכן לומד (Learning Agent):</strong>
+                        מורכב מ-4 רכיבים: (1) <strong>אלמנט מבצע</strong> (בוחר פעולות), (2) <strong>מבקר (Critic)</strong> (מעריך את ביצועי הסוכן ביחס למדד הביצועים ומעביר משוב), (3) <strong>אלמנט לומד</strong> (מעדכן ומשפר את האלמנט המבצע), (4) <strong>מייצר בעיות (Problem Generator)</strong> (מציע פעולות חקר להתנסויות חדשות).
+                    </div>
+                </div>
+
+                <div class="hand-drawn-box mt-5">
+                    <h4 class="font-bold text-slate-900 mb-2">📊 3 רמות לייצוג מצבי הסביבה (איור 2.16):</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <strong class="marker-yellow block w-fit mb-1">1. ייצוג אטומי (Atomic)</strong>
+                            כל מצב הוא "קופסה שחורה" ללא מבנה פנימי (רק שם/מזהה).<br>
+                            <em>שימוש:</em> חיפוש (פרקים 3–5), תהליכי החלטה מרקוביים MDP (פרק 17).
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <strong class="marker-orange block w-fit mb-1">2. מחולק לגורמים (Factored)</strong>
+                            מצב מיוצג כווקטור קבוע של משתנים/תכונות וערכיהם.<br>
+                            <em>שימוש:</em> CSP (פרק 6), תחשיב הפסוקים (פרק 7), תכנון (פרק 10), רשתות בייסיאניות (13–14), למידה (18).
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <strong class="marker-blue block w-fit mb-1">3. ייצוג מובנה (Structured)</strong>
+                            מצב כולל אובייקטים מרובים, תכונותיהם ומערכת יחסים מורכבת ביניהם.<br>
+                            <em>שימוש:</em> לוגיקה מסדר ראשון (פרקים 8–9) והבנת שפה טבעית.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= פרק 3 ================= -->
+            <div class="border-b-4 border-blue-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-blue-800 font-heading">פרק 3: פתרון בעיות באמצעות חיפוש (Search)</h2>
+                <p class="text-sm text-slate-600">ניסוח פורמלי של בעיות, אלגוריתמי חיפוש עיוור, חיפוש מיודע ($A^*$), קבילות ועקביות.</p>
+            </div>
+
+            <section id="sec-3-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.1 ניסוח בעיות, הפשטה ודוגמאות</span></h3>
+                <p class="mb-3 text-sm">
+                    בסביבה <strong>נראית במלואה, בדידה, ידועה ודטרמיניסטית</strong>, פתרון לכל בעיה הוא <strong>סדרה קבועה של פעולות</strong>. הסוכן פועל בשלושה שלבים: <strong>נסח (Formulate) $\to$ חפש (Search) $\to$ בצע (Execute)</strong>.
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-blue-900 text-base mb-2">5 הרכיבים להגדרה פורמלית של בעיית חיפוש:</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 font-semibold">
+                        <li><strong class="marker-yellow">מצב התחלתי ($S_0$):</strong> המצב שממנו מתחיל הסוכן.</li>
+                        <li><strong class="marker-yellow">פעולות אפשריות ($\text{ACTIONS}(s)$):</strong> קבוצת הפעולות החוקיות במצב $s$.</li>
+                        <li><strong class="marker-yellow">מודל המעברים ($\text{RESULT}(s,a)$):</strong> המצב המתקבל מביצוע פעולה $a$ במצב $s$ (3 הרכיבים הראשונים מגדירים את <strong>מרחב המצבים</strong> כגרף מכוון).</li>
+                        <li><strong class="marker-yellow">מבחן המטרה ($\text{Goal-Test}$):</strong> פונקציה בוליאנית הבודקת אם מצב נתון הוא מצב מטרה.</li>
+                        <li><strong class="marker-yellow">פונקציית מחיר מסלול ($g(n)$):</strong> סכום מחירי הצעדים $c(s,a,s')$ לאורך המסלול. <strong>פתרון אופטימלי</strong> הוא מסלול ממצב ההתחלה למצב מטרה בעל מחיר מינימלי.</li>
+                    </ol>
+                </div>
+
+                <ul class="space-y-2 text-sm mt-3">
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">הפשטה (Abstraction):</strong> הסרת פרטים לא רלוונטיים מייצוג המצבים והפעולות. הפשטה היא <strong>תקפה (Valid)</strong> אם ניתן להרחיב כל פתרון מופשט לפתרון בעולם המפורט, והיא <strong>מועילה (Useful)</strong> אם ביצוע כל פעולה מופשטת קל יותר מפתרון הבעיה המקורית.
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">חשיבות ניסוח הבעיה (דוגמת 8 המלכות):</strong> בניסוח נאיבי (הצבת 8 מלכות בכל משבצת בלוח) יש $\approx 1.8 \times 10^{14}$ מצבים. בניסוח חכם (הצבת מלכה בעמודה השמאלית הריקה ביותר כך שאינה מאוימת ע"י הקודמות) מרחב המצבים צונח ל-<strong>2,057 מצבים בלבד</strong>!
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-3-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.2 עץ חיפוש מול גרף ו-4 מדדי הערכה</span></h3>
+                <div class="warning-box text-sm">
+                    <strong>⚠️ הבחנה קריטית למבחן – מצב (State) מול צומת (Node):</strong><br>
+                    • <strong>מצב (State):</strong> קונפיגורציה של העולם הפיזי/הלוגי (למשל "הסוכן בעיר Arad").<br>
+                    • <strong>צומת (Node):</strong> מבנה נתונים בעץ החיפוש השומר 4 שדות: <code>[state, parent, action, path-cost g(n)]</code>.<br>
+                    שני צמתים שונים בעץ החיפוש יכולים לייצג את אותו מצב אם הגענו אליו במסלולים שונים! במפת רומניה יש רק 20 מצבים, אך עץ החיפוש ללא סינון מעגלים הוא אינסופי.
+                </div>
+
+                <ul class="space-y-2 text-sm mt-3">
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">חיפוש-עץ (`TREE-SEARCH`) מול חיפוש-גרף (`GRAPH-SEARCH`):</strong> בחיפוש-עץ שומרים רק את קבוצת העלים הפתוחים לפיתוח הנקראת <strong>החזית (`OPEN` / `frontier`)</strong>. בחיפוש-גרף מוסיפים <strong>רשימה סגורה (`CLOSE` / `explored set`)</strong> (ממומשת כטבלת גיבוב ב-$O(1)$) הזוכרת כל מצב שכבר פותח כדי למנוע לולאות אינסופיות ועבודה כפולה.
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">4 תכונות להערכת אלגוריתם חיפוש:</strong>
+                        <strong>(1) שלמות</strong> (האם מובטח שימצא פתרון כשקיים כזה?),
+                        <strong>(2) אופטימליות</strong> (האם מובטח שימצא את הפתרון הזול ביותר?),
+                        <strong>(3) סיבוכיות זמן</strong> (מספר הצמתים שנוצרים),
+                        <strong>(4) סיבוכיות מקום/זיכרון</strong> (מקסימום צמתים בזיכרון בו-זמנית).
+                        <br><em>הפרמטרים:</em> $b$ = מקדם הסתעפות מקסימלי, $d$ = עומק המטרה הרדודה ביותר, $m$ = אורך המסלול המקסימלי במרחב המצבים.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-3-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.3 אסטרטגיות חיפוש חסרות ידע (עיוורות - Uninformed Search)</span></h3>
+                <div class="overflow-x-auto my-4">
+                    <table class="w-full text-right border-collapse bg-white border border-slate-300 shadow-sm text-sm">
+                        <thead>
+                            <tr class="bg-blue-900 text-white">
+                                <th class="p-2.5 border border-blue-800">אלגוריתם</th>
+                                <th class="p-2.5 border border-blue-800">מבנה החזית</th>
+                                <th class="p-2.5 border border-blue-800">שלמות</th>
+                                <th class="p-2.5 border border-blue-800">אופטימליות</th>
+                                <th class="p-2.5 border border-blue-800">סיבוכיות זמן</th>
+                                <th class="p-2.5 border border-blue-800">סיבוכיות מקום</th>
+                            </tr>
+                        </thead>
+                        <tbody class="font-medium">
+                            <tr class="border-b">
+                                <td class="p-2.5 border border-slate-300 font-bold bg-slate-50">BFS (לרוחב)</td>
+                                <td class="p-2.5 border border-slate-300">תור FIFO</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700">כן (אם $b$ סופי)</td>
+                                <td class="p-2.5 border border-slate-300">כן, אם מחיר כל צעד זהה</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^d)$</td>
+                                <td class="p-2.5 border border-slate-300 text-red-700 font-bold" dir="ltr">$O(b^d)$ (בעייתי!)</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2.5 border border-slate-300 font-bold bg-slate-50">UCS (מונחה-מחיר)</td>
+                                <td class="p-2.5 border border-slate-300">תור קדימויות לפי $g(n)$</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700">כן (אם מחיר צעד $\ge \epsilon \gt  0$)</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold">כן (תמיד!)</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td>
+                                <td class="p-2.5 border border-slate-300 text-red-700" dir="ltr">$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2.5 border border-slate-300 font-bold bg-slate-50">DFS (לעומק - עץ)</td>
+                                <td class="p-2.5 border border-slate-300">מחסנית LIFO</td>
+                                <td class="p-2.5 border border-slate-300 text-red-600">לא (לולאות/ענף אינסופי)</td>
+                                <td class="p-2.5 border border-slate-300 text-red-600">לא</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^m)$</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold" dir="ltr">$O(b \cdot m)$ לינארי!</td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-2.5 border border-slate-300 font-bold bg-slate-50">DLS (לעומק מוגבל $\ell$)</td>
+                                <td class="p-2.5 border border-slate-300">מחסנית LIFO עד $\ell$</td>
+                                <td class="p-2.5 border border-slate-300">לא (אם $\ell \lt  d$)</td>
+                                <td class="p-2.5 border border-slate-300 text-red-600">לא</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^\ell)$</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700" dir="ltr">$O(b \cdot \ell)$</td>
+                            </tr>
+                            <tr class="border-b bg-emerald-50/40">
+                                <td class="p-2.5 border border-slate-300 font-bold">IDS (לעומק הולך וגדל)</td>
+                                <td class="p-2.5 border border-slate-300">סדרת DLS ($\ell=0,1,2\dots$)</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold">כן (אם $b$ סופי)</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700">כן (במחיר צעד זהה)</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^d)$</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold" dir="ltr">$O(b \cdot d)$ לינארי!</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold bg-slate-50">דו-כיווני (Bidirectional)</td>
+                                <td class="p-2.5 border border-slate-300">2 תורי BFS מקבילים</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700">כן (אם שניהם BFS)</td>
+                                <td class="p-2.5 border border-slate-300">כן (במחיר צעד זהה)</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold" dir="ltr">$O(b^{d/2})$</td>
+                                <td class="p-2.5 border border-slate-300" dir="ltr">$O(b^{d/2})$</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-box-blue text-sm">
+                    <strong>📌 דגשים קריטיים לשאלות הבנה במבחן על חיפוש עיוור:</strong>
+                    <ul class="list-disc list-inside space-y-1 mt-1">
+                        <li><strong>מתי בודקים את מבחן המטרה?</strong> ב-<strong>BFS</strong> בודקים אם צומת הוא מטרה <strong>ברגע שהוא נוצר</strong> (חוסך פיתוח רמה נוספת $O(b^{d+1})$). לעומת זאת, ב-<strong>UCS</strong> וב-<strong>$A^*$</strong> חייבים לבדוק מבחן מטרה <strong>רק כאשר הצומת נשלף מהתור לפיתוח</strong>, כי המסלול הראשון שיוצר צומת מטרה עלול להיות יקר ולא אופטימלי!</li>
+                        <li><strong>למה IDS הוא החיפוש העיוור המועדף כשעומק הפתרון לא ידוע?</strong> כי הוא נהנה מסיבוכיות זיכרון לינארית $O(b \cdot d)$ כמו DFS, יחד עם שלמות ואופטימליות וזמן $O(b^d)$ כמו BFS (העלות החוזרת של פיתוח הרמות העליונות זניחה כי רוב הצמתים בעץ נמצאים ברמה האחרונה $d$: $(d)b + (d-1)b^2 + \dots + 1\cdot b^d = O(b^d)$).</li>
+                        <li><strong>Backtracking מול DFS רגיל:</strong> ב-Backtracking מייצרים רק בן עוקב אחד בכל פעם במקום את כל $b$ הבנים, מה שמקטין את הזיכרון מ-$O(b \cdot m)$ ל-$O(m)$ בלבד!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sec-3-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.4 חיפוש מיודע (Informed Search): Greedy ו-A*</span></h3>
+                <p class="mb-3 text-sm">
+                    חיפוש מיודע משתמש בידע ספציפי על הבעיה באמצעות <strong>פונקציה יוריסטית $h(n)$</strong> — אומדן (מחיר משוער) של המסלול הזול ביותר ממצב הצומת $n$ ועד למצב מטרה. תמיד מתקיים $h(n) \ge 0$ ולכל מצב מטרה $G$: $h(G) = 0$.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-blue-800 text-base block mb-1">1. חיפוש חמדני (Greedy Best-First Search)</strong>
+                        פונקציית ההערכה מתחשבת <strong>רק בעתיד</strong>:
+                        $$f(n) = h(n)$$
+                        מפתח תמיד את הצומת שנראה הכי קרוב למטרה.
+                        <br>• <strong>חסרונות:</strong> אינו אופטימלי, ואינו שלם בחיפוש-עץ (עלול להיתקע במבוי סתום/לולאה). זמן ומקום במקרה הגרוע: $O(b^m)$.
+                    </div>
+                    <div class="hand-drawn-box !my-1 border-blue-600">
+                        <strong class="text-blue-900 text-base block mb-1">2. אלגוריתם החיפוש $A^*$ (כוכבית)</strong>
+                        משלב את העלות המדויקת מהשורש עד כה $g(n)$ (כמו UCS) עם העלות המשוערת למטרה $h(n)$ (כמו Greedy):
+                        $$f(n) = g(n) + h(n)$$
+                        אומד את המחיר הכולל של המסלול הזול ביותר העובר דרך $n$. מפתח צמתים בסדר עולה של $f(n)$.
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-3-5" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.5 ★ קבילות, עקביות והוכחת האופטימליות של A*</span></h3>
+                <div class="hand-drawn-box">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                        <div class="border-l border-slate-200 pl-4">
+                            <h4 class="font-bold text-blue-800 text-base mb-1">1. קבילות (Admissibility) $\leftarrow$ חיפוש-עץ</h4>
+                            <p class="mb-2">יוריסטיקה $h(n)$ נקראת <strong>קבילה</strong> אם לכל צומת $n$ היא אינה מפריזה לעולם בהערכת המחיר האמיתי $h^*(n)$:</p>
+                            $$0 \le h(n) \le h^*(n)$$
+                            <p class="text-xs text-slate-600">דוגמה: מרחק אווירי בקו ישר הוא קביל כי הקו הישר הוא הקצר ביותר בין שתי נקודות. <strong>קבילות מבטיחה ש-$A^*$ אופטימלי בחיפוש-עץ!</strong></p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-emerald-800 text-base mb-1">2. עקביות / מונוטוניות (Consistency) $\leftarrow$ חיפוש-גרף</h4>
+                            <p class="mb-2">יוריסטיקה $h(n)$ נקראת <strong>עקבית</strong> אם לכל צומת $n$ ולכל בן עוקב $n'$ (בפעולה $a$) מתקיים אי-שוויון המשולש:</p>
+                            $$h(n) \le c(n, a, n') + h(n') \iff h(n) - h(n') \le c(n,a,n')$$
+                            <p class="text-xs text-slate-600">משמעות: ערכי $f(n)$ לאורך כל מסלול הם סדרה לא-יורדת ($f(n') \ge f(n)$). <strong>עקביות מבטיחה ש-$A^*$ אופטימלי בחיפוש-גרף ללא צורך לפתח מחדש צמתים מ-CLOSE!</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-200 bg-amber-50/70 p-3 rounded text-sm">
+                        <strong class="text-amber-900 block mb-1">🎯 טקטיקה חשובה למבחן:</strong>
+                        <strong>עקביות $\implies$ קבילות!</strong> (כל פונקציה עקבית היא בהכרח גם קבילה, בעוד ההפך לא תמיד נכון).<br>
+                        לכן, כשמבקשים במבחן להוכיח שיוריסטיקה היא גם עקבית וגם קבילה, <strong>תמיד התחילו מהוכחת עקביות!</strong>
+                        <br><em>דוגמה בבעיית האריחים (8-פאזל):</em> עבור $h(n) =$ מספר האריחים שאינם במקומם, בכל צעד חוקי ($c=1$) מזיזים אריח אחד בלבד ולכן לכל היותר אריח אחד חוזר למקומו. מכאן: $h(n) - h(n') \le 1 \implies h(n) \le 1 + h(n')$. הוכחנו ש-$h$ עקבית, ומכך נובע מיידית שהיא גם קבילה!
+                    </div>
+                </div>
+
+                <div class="note-box-purple text-sm">
+                    <h4 class="font-bold text-purple-900 mb-1">📐 הוכחת האופטימליות של $A^*$ בחיפוש-עץ (9 שלבים):</h4>
+                    נניח בשלילה ש-$G$ הוא מטרה אופטימלית ($f(G)=g(G)=C^*$) ו-$G_2$ הוא צומת מטרה לא-אופטימלי שמופיע בחזית ועומד להיבחר לפיתוח לפני צומת $n$ שנמצא בחזית על המסלול האופטימלי ל-$G$:
+                    <ol class="list-decimal list-inside space-y-0.5 mt-1 text-xs font-mono" dir="ltr">
+                        <li>f(G2) = g(G2) &nbsp;&nbsp;[since h(G2) = 0]</li>
+                        <li>C* = f(G) = g(G) &nbsp;&nbsp;[since h(G) = 0]</li>
+                        <li>g(G2) > g(G) &nbsp;&nbsp;[G2 is suboptimal]</li>
+                        <li>f(G2) > C* &nbsp;&nbsp;[from 1, 2, 3]</li>
+                        <li>h(n) &le; h*(n) &nbsp;&nbsp;[since h is admissible]</li>
+                        <li>g(n) + h(n) &le; g(n) + h*(n)</li>
+                        <li>f(n) &le; C* &nbsp;&nbsp;[since n is on optimal path to G]</li>
+                        <li>f(n) &ge; f(G2) &nbsp;&nbsp;[assumption: A* chose G2 over n]</li>
+                        <li>f(n) > C* &nbsp;&nbsp;[from 4 and 8 — Contradiction to 7!]</li>
+                    </ol>
+                </div>
+
+                <div class="p-4 bg-white border border-slate-200 rounded-lg shadow-sm text-sm mt-4">
+                    <strong class="text-slate-900 block mb-1">החלשת דרישת האופטימליות ומשקלות דינמיים:</strong>
+                    כדי להאיץ את $A^*$ על חשבון אופטימליות מוחלטת, ניתן להגדיר:
+                    $$f_w(n) = (1-w)g(n) + w \cdot h(n), \quad 0 \le w \le 1$$
+                    עבור $w=0$ נקבל UCS, עבור $w=0.5$ נקבל $A^*$ רגיל, ועבור $w=1$ נקבל Greedy Best-First. הפונקציה קבילה עבור $0 \le w \le 0.5$.<br>
+                    <strong>אלגוריתם $\epsilon$-קביל</strong> (מחזיר מסלול שעלותו לכל היותר $(1+\epsilon)C^*$) מתקבל ע"י משקלות דינמיים: $f_{dw}(n) = g(n) + h(n) + \epsilon\left(1 - \frac{d(n)}{N}\right)h(n)$, כאשר $N$ חסם עליון על עומק הפתרון.
+                </div>
+            </section>
+
+            <section id="sec-3-6" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.6 חיפוש יוריסטי חסום בזיכרון (IDA*, RBFS, SMA*)</span></h3>
+                <p class="mb-3 text-sm">החיסרון הגדול של $A^*$ הוא צריכת הזיכרון האקספוננציאלית שלו. שלושת האלגוריתמים הבאים פותרים זאת:</p>
+                <div class="space-y-3 text-sm">
+                    <div class="p-3.5 bg-white border-r-4 border-blue-500 rounded shadow-sm">
+                        <strong class="text-blue-800 text-base">1. אלגוריתם $IDA^*$ (Iterative-Deepening $A^*$):</strong>
+                        משלב את IDS עם $A^*$. במקום חסם עומק $\ell$, משתמשים ב<strong>חסם על ערך $f(n)$</strong>:
+                        <br>• החסם ההתחלתי נקבע ל-$h(\text{start})$.
+                        <br>• בכל איטרציה מבצעים סריקת DFS וגוזמים כל ענף שבו $f(n) \gt  \text{f-limit}$.
+                        <br>• אם לא נמצא פתרון, החסם באיטרציה הבאה מתעדכן ל<strong>ערך ה-$f$ המינימלי מבין הצמתים שחרגו מהחסם הקודם</strong>!
+                        <br>• <strong>יתרון:</strong> זיכרון לינארי! שלם ואופטימלי (כש-$h$ קבילה).
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-indigo-500 rounded shadow-sm">
+                        <strong class="text-indigo-800 text-base">2. אלגוריתם RBFS (Recursive Best-First Search):</strong>
+                        אלגוריתם רקורסיבי בזיכרון לינארי $O(b \cdot d)$. שומר בכל שלב את ערך ה-$f$ של המסלול החלופי הטוב ביותר מכל האבות הקדמונים. אם הצומת הנוכחי חורג מהגבול החלופי, האלגוריתם נסוג לאחור (Backtrack) למסילה החלופית תוך שהוא <strong>מגבה אצל ההורה את ערך ה-$f$ הטוב ביותר בתת-העץ שננטש</strong> (למקרה שנרצה לחזור אליו בהמשך).
+                    </div>
+                    <div class="p-3.5 bg-white border-r-4 border-teal-500 rounded shadow-sm">
+                        <strong class="text-teal-800 text-base">3. אלגוריתם $SMA^*$ (Simplified Memory-Bounded $A^*$):</strong>
+                        מנצל את כל הזיכרון הפנוי (במקום להסתפק בזיכרון לינארי קטן). מתקדם כמו $A^*$ עד שהזיכרון מתמלא.
+                        כשאין מקום: <strong>מוחק ("שוכח") את העלה הגרוע ביותר (בעל ה-$f$ הגבוה ביותר, ובמקרה של שוויון – הישן ביותר)</strong> ומגבה את ערכו אצל הוריו; ומפתח את העלה הטוב ביותר (בעל ה-$f$ הנמוך ביותר, ובשוויון – החדש ביותר). שלם ואופטימלי אם עומק הפתרון $d$ קטן מגודל הזיכרון הזמין.
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-3-7" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">3.7 בניית פונקציות יוריסטיות, שליטה ובעיות מוחלשות</span></h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">שליטה / דומיננטיות (Dominance):</strong> בהינתן שתי יוריסטיקות קבילות $h_1, h_2$, נאמר ש-$h_2$ שולטת על $h_1$ אם לכל צומת $n$: $h_2(n) \ge h_1(n)$ (למשל ב-8-פאזל: מרחק מנהטן $h_2$ שולט על מספר האריחים שלא במקומם $h_1$).
+                        <br><strong>כלל ברזל:</strong> תמיד נעדיף יוריסטיקה קבילה עם ערכים גבוהים ככל האפשר (קרובים ל-$h^*$), כי כל צומת עם $f(n) \lt  C^* \iff h(n) \lt  C^* - g(n)$ מפותח ע"י $A^*$, ולכן $h$ גבוהה יותר מפתחת פחות צמתים!
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">שילוב מספר יוריסטיקות קבילות:</strong> אם $h_1, \dots, h_m$ כולן קבילות (ועקביות), אזי הפונקציה:
+                        $$h(n) = \max\{h_1(n), \dots, h_m(n)\}$$
+                        היא <strong>בהכרח קבילה, עקבית, ושולטת על כולן!</strong> (זהירות: חיבור שלהן $h_1 + h_2$ אינו קביל באופן כללי כי הוא עלול לעבור את $h^*$).
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">דרגת הסיעוף האפקטיבית ($b^*$):</strong> מדד לאיכות היוריסטיקה. אם $A^*$ יצר $N$ צמתים למציאת פתרון בעומק $d$, אז $N+1 = 1 + b^* + (b^*)^2 + \dots + (b^*)^d$. ככל ש-$b^*$ קרוב ל-<strong>1</strong>, היוריסטיקה טובה יותר.
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">בעיות מוחלשות (Relaxed Problems):</strong> בעיה שמתקבלת מהבעיה המקורית ע"י הסרת חלק מהתנאים המקדימים (האילוצים) של הפעולות. מכיוון שרק הוספנו קשתות לגרף מרחב המצבים, <strong>המחיר של פתרון אופטימלי לבעיה המוחלשת הוא תמיד יוריסטיקה קבילה ועקבית לבעיה המקורית!</strong>
+                        <br><em>ב-8-פאזל:</em> (1) אם מותר להזיז אריח לכל משבצת סמוכה אפילו אם תפוסה $\leftarrow$ מקבלים את $h_2$ (מרחק מנהטן). (2) אם מותר להזיז אריח לכל מקום בלוח בצעד אחד $\leftarrow$ מקבלים את $h_1$ (מספר אריחים שלא במקומם).
+                    </li>
+                    <li class="list-bullet list-bullet-blue">
+                        <strong class="marker-orange">מסדי נתונים של תבניות (Pattern Databases - PDBs):</strong> פותרים מראש בחיפוש לאחור תת-בעיות (למשל רק את האריחים 1-2-3-4) ושומרים את המרחקים בטבלת Lookup. ב<strong>מסדי נתונים זרים של תבניות (Disjoint PDBs)</strong> מחלקים את האריחים לקבוצות זרות וסופרים בכל תת-בעיה רק הזזות של אריחי אותה קבוצה — ואז מותר <strong>לחבר</strong> את הערכים ולקבל יוריסטיקה קבילה ומדויקת להפליא!
+                    </li>
+                </ul>
+            </section>
+            <!-- ================= פרק 4 ================= -->
+            <div class="border-b-4 border-teal-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-teal-800 font-heading">פרק 4: חיפוש מקומי ובעיות אופטימיזציה (Local Search)</h2>
+                <p class="text-sm text-slate-600">טיפוס גבעה (Hill-Climbing), הדמיית חישול (Simulated Annealing), חיפוש קרן ואלגוריתמים גנטיים.</p>
+            </div>
+
+            <section id="sec-4-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">4.1 עקרונות החיפוש המקומי ותמונת הנוף</span></h3>
+                <p class="mb-3 text-sm">
+                    אלגוריתמי חיפוש מקומי מיועדים לבעיות שבהן <strong>המסלול למטרה אינו חשוב כלל, אלא רק מצב המטרה הסופי</strong> (כמו בעיית 8 המלכות, תכנון מעגלים משולבים, שיבוץ ותזמון).
+                    במקום לשמור עץ חיפוש, הם משתמשים ב<strong class="marker-yellow">ניסוח מצב מלא (Complete-State Formulation)</strong> (למשל ב-8 מלכות: כל 8 המלכות נמצאות על הלוח, אחת בכל עמודה, וכל צעד מזיז מלכה לשורה אחרת בעמודה שלה — $8 \times 7 = 56$ שכנים לכל מצב), ושומרים <strong>מצב נוכחי יחיד</strong> בזיכרון.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="note-box-green !my-1">
+                        <strong class="block mb-1">✅ שני יתרונות בולטים של חיפוש מקומי:</strong>
+                        1. צריכת זיכרון זעירה וקבועה $O(1)$ (לא שומרים עץ ולא מסלול).<br>
+                        2. מוצאים פתרונות סבירים במהירות גם במרחבי מצבים עצומים או אינסופיים שבהם חיפוש שיטתי קורס.
+                    </div>
+                    <div class="warning-box !my-1">
+                        <strong class="block mb-1">❌ שלושת המכשולים ב"תמונת הנוף" (Landscape):</strong>
+                        1. <strong>מקסימום מקומי (Local Maximum):</strong> פסגה נמוכה מהמקסימום הגלובלי שבה כל שכן גרוע מהמצב הנוכחי.<br>
+                        2. <strong>רכסים (Ridges):</strong> סדרת פסגות מקומיות שקשה לנווט בהן בצעדים בודדים.<br>
+                        3. <strong>שטחים מישוריים (Plateaux):</strong> אזור שטוח שבו לכל השכנים ערך זהה (עלול להיות <em>מישור סופי</em> או <em>כתף - Shoulder</em> שממנה ניתן להמשיך לעלות).
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-4-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">4.2 טיפוס גבעה (Hill-Climbing) ווריאנטים</span></h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="list-bullet list-bullet-teal">
+                        <strong class="marker-orange">טיפוס גבעה בסיסי (Steepest-Ascent Hill-Climbing):</strong> אלגוריתם חמדני מקומי. בכל שלב מפתח את כל השכנים של המצב הנוכחי ובוחר בשכן בעל הערך הטוב ביותר (במינימיזציה: $h(n)$ הקטן ביותר, כמו מספר זוגות המלכות המאיימות זו על זו). עוצר כאשר אין שכן שמשפר את המצב הנוכחי.
+                        <br><em>הוספת צעדים הצידה (Sideways Moves):</em> מתירים מעבר לשכן בעל ערך שווה למצב הנוכחי עד חסם קבוע (למשל עד 100 צעדים רצופים הצידה כדי לא להיתקע בלולאה אינסופית אם זה מקסימום מקומי שטוח ולא כתף). ב-8 מלכות זה מקפיץ את אחוז ההצלחה מ-<strong>14% ל-94%</strong>!
+                    </li>
+                    <li class="list-bullet list-bullet-teal">
+                        <strong class="marker-orange">טיפוס גבעה סטוכסטי (Stochastic Hill-Climbing):</strong> בוחר באקראי מבין הצעדים המשפרים, כאשר ההסתברות לבחירת צעד פרופורציונית לתלילות השיפור שלו. מתכנס לאט יותר אך לעיתים מוצא מקסימום טוב יותר.
+                    </li>
+                    <li class="list-bullet list-bullet-teal">
+                        <strong class="marker-orange">טיפוס גבעה עם בחירה ראשונה (First-Choice Hill-Climbing):</strong> כאשר מספר השכנים עצום (אלפים), במקום לחשב את כל השכנים, מגרילים שכנים אקראית בזה אחר זה ועוברים ל<strong>שכן הראשון שמשפר</strong> את המצב הנוכחי.
+                    </li>
+                    <li class="list-bullet list-bullet-teal">
+                        <strong class="marker-orange">טיפוס גבעה חוזר עם אתחול אקראי (Random-Restart Hill-Climbing):</strong> מריץ סדרה של חיפושי טיפוס גבעה ממצבים התחלתיים אקראיים עד למציאת מצב מטרה ("אם לא תצליח – נסה שוב").
+                        <br>• האלגוריתם <strong>שלם בהסתברות ששואפת ל-1</strong>!
+                        <br>• אם ההסתברות להצלחה בריצה בודדת היא $p$, תוחלת מספר הריצות היא $1/p$ (ב-8 מלכות ללא צעדים הצידה: $p \approx 0.14 \implies \approx 7$ ריצות), ותוחלת מספר הצעדים הכוללת היא:
+                        $$E[\text{steps}] = \text{Cost(success)} + \frac{1-p}{p} \cdot \text{Cost(failure)}$$
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-4-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">4.3 הדמיית חישול (Simulated Annealing) וחיפוש קרן (Beam Search)</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-teal-800 text-base block mb-1">1. הדמיית חישול (Simulated Annealing)</strong>
+                        משלב טיפוס גבעה (יעילות) עם הילוך אקראי (שלמות) בהשראת קירור מתכות ("ניעור כדור פינג-פונג החוצה מגומה מקומית"):
+                        <ul class="list-disc list-inside space-y-1 mt-2">
+                            <li>בכל שלב בוחרים שכן <strong>אקראי</strong> (לאו דווקא הטוב ביותר!).</li>
+                            <li>אם הצעד משפר את המצב ($\Delta E \gt  0$) $\leftarrow$ מבצעים אותו תמיד (בהסתברות 1).</li>
+                            <li>אם הצעד מרע את המצב ($\Delta E \lt  0$) $\leftarrow$ מבצעים אותו בהסתברות:
+                                $$P = e^{\Delta E / T}$$
+                            </li>
+                            <li>הטמפרטורה $T$ מתחילה גבוהה ויורדת בהדרגה לפי פונקציית `SCHEDULE(t)`. אם $T$ יורדת לאט מספיק, האלגוריתם ימצא אופטימום גלובלי בהסתברות השואפת ל-1. (אם $T_0 \approx 0$, יתנהג כמו טיפוס גבעה ויתקע במינימום המקומי הראשון).</li>
+                        </ul>
+                    </div>
+
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-teal-800 text-base block mb-1">2. חיפוש קרן מקומי (Local Beam Search)</strong>
+                        שומר בזיכרון $k$ מצבים במקביל במקום מצב בודד:
+                        <ul class="list-disc list-inside space-y-1 mt-2">
+                            <li>מתחיל מ-$k$ מצבים אקראיים.</li>
+                            <li>בכל צעד מייצר את <strong>כל העוקבים של כל $k$ המצבים יחד</strong>, ובוחר מתוך המאגר המשותף את <strong>$k$ הטובים ביותר</strong>.</li>
+                            <li><strong>במה הוא שונה מ-$k$ הרצות Random-Restart במקביל?</strong> בחיפוש קרן עובר מידע בין ההרצות! אם מצב אחד מגיע לאזור פורה, שאר הקרניים נוטשות אזורים גרועים ומצטרפות לאזור המוצלח.</li>
+                            <li><em>חיסרון ופתרון:</em> עלול לאבד שונות (כל $k$ המצבים מתרכזים באותו אזור). הפתרון: <strong>חיפוש קרן סטוכסטי (Stochastic Beam Search)</strong> שבוחרים $k$ עוקבים בהסתברות פרופורציונית לערכם.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-4-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">4.4 אלגוריתמים גנטיים (Genetic Algorithms - GA)</span></h3>
+                <p class="mb-3 text-sm">
+                    וריאנט של חיפוש קרן סטוכסטי שבו מצבים חדשים נוצרים מ<strong>שילוב (זיווג) של שני הורים</strong> ולא משינוי של הורה יחיד.
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-teal-900 mb-2">שלבי האלגוריתם הגנטי:</h4>
+                    <ol class="list-decimal list-inside space-y-1.5 font-semibold">
+                        <li><strong>אוכלוסייה התחלתית:</strong> $k$ מצבים ("פרטים") המיוצגים כמחרוזות מעל אלפבית סופי (למשל ב-8 מלכות: מחרוזת של 8 ספרות מ-1 עד 8 כמו <code>24748552</code>).</li>
+                        <li><strong>פונקציית התאמה (Fitness Function):</strong> מדרגת כל פרט (ערכים גבוהים למצבים טובים). ב-8 מלכות: מספר זוגות המלכות <strong>שאינן מאיימות זו על זו</strong> (עבור פתרון מושלם: $\frac{8 \times 7}{2} = 28$).</li>
+                        <li><strong>בחירה (Selection):</strong> בחירת זוגות הורים לרבייה בהסתברות יחסית ל-Fitness שלהם: $P(i) = \frac{\text{Fitness}(i)}{\sum_j \text{Fitness}(j)}$.</li>
+                        <li><strong>הצלבה (Crossover):</strong> בחירת נקודת חיתוך אקראית במחרוזת ויצירת צאצאים המשלבים את החלק הראשון מהורה א' והחלק השני מהורה ב'. (בהתחלה עושה צעדים גדולים במרחב, ובהמשך צעדים קטנים כשהאוכלוסייה מתכנסת).</li>
+                        <li><strong>מוטציה (Mutation):</strong> שינוי אקראי של ספרה במחרוזת בהסתברות קטנה מאוד. <strong>תפקיד המוטציה קריטי למניעת היתקעות במקסימום מקומי!</strong></li>
+                    </ol>
+                    <p class="mt-2 text-xs text-slate-600 border-t pt-2">
+                        <strong>מושג הסכמה (Schema):</strong> תת-מחרוזת שבה חלק מהמיקומים קבועים והשאר גמישים (למשל <code>246*****</code>). הצלבה יעילה כאשר ה-Schema מתאימה לרכיבים בעלי משמעות הקרובים זה לזה במחרוזת.
+                    </p>
+                </div>
+            </section>
+
+            <!-- ================= פרק 5 ================= -->
+            <div class="border-b-4 border-purple-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-purple-800 font-heading">פרק 5: חיפוש בתנאי יריבות – משחקים (Adversarial Search)</h2>
+                <p class="text-sm text-slate-600">אלגוריתם Minimax, גיזום אלפא-ביתא ($\alpha-\beta$ Pruning), פונקציות הערכה ואפקט האופק.</p>
+            </div>
+
+            <section id="sec-5-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">5.1 הגדרת משחק ואלגוריתם Minimax</span></h3>
+                <p class="mb-3 text-sm">
+                    בפרק זה אנו עוסקים במשחקי שני שחקנים (השחקן הפותח <strong>MAX</strong> ויריבו <strong>MIN</strong>) המשחקים לסירוגין בסביבה <strong>דטרמיניסטית, נראית במלואה (Perfect Information) ובסכום אפס (Zero-Sum)</strong> — כלומר מה שאחד מרוויח השני מפסיד.
+                </p>
+                <ul class="space-y-2 text-sm">
+                    <li class="list-bullet list-bullet-purple">
+                        <strong class="marker-orange">הגדרה פורמלית של משחק:</strong> מצב התחלתי $S_0$, פונקציית תור $\text{Player}(s)$, מהלכים חוקיים $\text{Actions}(s)$, מודל מעברים $\text{Result}(s,a)$, מבחן סיום $\text{Terminal-Test}(s)$, ו<strong>פונקציית תועלת $\text{Utility}(s,p)$</strong> הנותנת ציון מספרי למצבי הסיום (העלים).
+                    </li>
+                    <li class="list-bullet list-bullet-purple">
+                        <strong class="marker-orange">אלגוריתם Minimax:</strong> מבצע סריקת <strong>DFS מלאה</strong> של עץ המשחק ומפעפע ערכים מהעלים כלפי מעלה עד לשורש:
+                        $$\text{Minimax}(s) = \begin{cases} \text{Utility}(s) & \text{if Terminal-Test}(s) \\ \max_{a \in \text{Actions}(s)} \text{Minimax}(\text{Result}(s,a)) & \text{if Player}(s) = \text{MAX} \\ \min_{a \in \text{Actions}(s)} \text{Minimax}(\text{Result}(s,a)) & \text{if Player}(s) = \text{MIN} \end{cases}$$
+                    </li>
+                    <li class="list-bullet list-bullet-purple">
+                        <strong class="marker-orange">תכונות Minimax:</strong> שלם (בעצים סופיים), אופטימלי מול יריב אופטימלי (אם MIN טועה ולא משחק אופטימלית, MAX ישיג תוצאה טובה <strong>לפחות</strong> כמו ערך המינימקס ואף יותר!). סיבוכיות מקום: $O(b \cdot m)$ (בגלל סריקת DFS), אך סיבוכיות הזמן היא $O(b^m)$ אקספוננציאלית (בשחמט $35^{100}$ – בלתי אפשרי ללא גיזום וחיתוך!).
+                    </li>
+                    <li class="list-bullet list-bullet-purple">
+                        <strong class="marker-orange">הרחבה למשחקים מרובי שחקנים (Multiplayer):</strong> במקום ערך בודד, בכל צומת שומרים <strong>וקטור של ערכים</strong> $(v_A, v_B, v_C)$, ובכל תור השחקן שמשחק בוחר את המהלך שממקסם את הרכיב שלו בווקטור.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-5-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">5.2 ★ גיזום אלפא-ביתא ($\alpha-\beta$ Pruning) ושיטת המעקב</span></h3>
+                <p class="mb-3 text-sm">
+                    גיזום אלפא-ביתא מוותר על פיתוח תת-עצים שלמים שאינם יכולים בשום אופן להשפיע על ההחלטה הסופית בשורש. <strong>הגיזום מחזיר תמיד בדיוק את אותו מהלך וערך כמו Minimax המלא!</strong>
+                </p>
+
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-purple-900 text-base mb-2">משמעות הפרמטרים $\alpha$ ו-$\beta$ ותנאי הגיזום:</h4>
+                    <ul class="space-y-2 mb-3">
+                        <li><strong class="marker-yellow">$\alpha$ (חסם תחתון של MAX):</strong> הערך הטוב ביותר (הגבוה ביותר) שנמצא עד כה בנקודת בחירה כלשהי של <strong>MAX</strong> לאורך המסלול מהשורש. מאותחל בשורש ל-$\alpha = -\infty$. <strong>רק צומת MAX רשאי לעדכן את $\alpha$!</strong></li>
+                        <li><strong class="marker-blue">$\beta$ (חסם עליון של MIN):</strong> הערך הטוב ביותר (הנמוך ביותר) שנמצא עד כה בנקודת בחירה כלשהי של <strong>MIN</strong> לאורך המסלול מהשורש. מאותחל בשורש ל-$\beta = +\infty$. <strong>רק צומת MIN רשאי לעדכן את $\beta$!</strong></li>
+                    </ul>
+                    <div class="p-3 bg-purple-50 border border-purple-200 rounded font-bold text-purple-950 text-center">
+                        ✂️ חוק הגיזום: ברגע שבצומת כלשהו מתקיים $\alpha \ge \beta$ (או בצומת MAX: $v \ge \beta$, ובצומת MIN: $v \le \alpha$) $\leftarrow$ מפסיקים מיד לפתח את שאר הבנים של הצומת הנוכחי (גוזמים אותם) וחוזרים להורה!
+                    </div>
+                </div>
+
+                <div class="note-box-orange text-sm">
+                    <h4 class="font-bold text-orange-950 text-base mb-2">✍️ מתכון עבודה לפתרון תרגיל גיזום $\alpha-\beta$ במבחן:</h4>
+                    <ol class="list-decimal list-inside space-y-1.5">
+                        <li><strong>ירידה בעץ (שכפול חסמים):</strong> מתחילים בשורש עם $\alpha = -\infty, \beta = +\infty$. בכל פעם שיורדים מצומת הורה לבן שלו (בסדר DFS משמאל לימין), <strong>הבן יורש את ערכי $\alpha$ ו-$\beta$ הנוכחיים של אביו</strong>.</li>
+                        <li><strong>בצומת מינימום ($\nabla$ MIN):</strong> כשחוזר ערך $v$ מבן, מעדכנים את ערך הצומת אם $v$ קטן יותר. בודקים: <strong>האם $v \le \alpha$?</strong>
+                            <br>• אם <strong>כן</strong> $\leftarrow$ <strong>גוזמים את שאר הבנים הימניים של צומת זה!</strong> (כי האב MAX כבר מובטח לו לפחות $\alpha$ בענף אחר, ו-MIN כאן ייתן לו לכל היותר $v \le \alpha$).
+                            <br>• אם <strong>לא</strong> $\leftarrow$ מעדכנים $\beta = \min(\beta, v)$ וממשיכים לבן הבא מימין.</li>
+                        <li><strong>בצומת מקסימום ($\triangle$ MAX):</strong> כשחוזר ערך $v$ מבן, מעדכנים את ערך הצומת אם $v$ גדול יותר. בודקים: <strong>האם $v \ge \beta$?</strong>
+                            <br>• אם <strong>כן</strong> $\leftarrow$ <strong>גוזמים את שאר הבנים הימניים של צומת זה!</strong> (כי האב MIN כבר מובטח לו לכל היותר $\beta$ בענף אחר, ו-MAX כאן ידרוש לפחות $v \ge \beta$).
+                            <br>• אם <strong>לא</strong> $\leftarrow$ מעדכנים $\alpha = \max(\alpha, v)$ וממשיכים לבן הבא מימין.</li>
+                    </ol>
+                </div>
+
+                <pre><code>function ALPHA-BETA-SEARCH(state) returns an action
+    v := MAX-VALUE(state, -∞, +∞)
+    return the action in ACTIONS(state) with value v
+
+function MAX-VALUE(state, α, β) returns a utility value
+    if TERMINAL-TEST(state) then return UTILITY(state)
+    v := -∞
+    for each a in ACTIONS(state) do
+        v := MAX(v, MIN-VALUE(RESULT(state, a), α, β))
+        if v ≥ β then return v   // Beta cutoff (pruning!)
+        α := MAX(α, v)
+    return v
+
+function MIN-VALUE(state, α, β) returns a utility value
+    if TERMINAL-TEST(state) then return UTILITY(state)
+    v := +∞
+    for each a in ACTIONS(state) do
+        v := MIN(v, MAX-VALUE(RESULT(state, a), α, β))
+        if v ≤ α then return v   // Alpha cutoff (pruning!)
+        β := MIN(β, v)
+    return v</code></pre>
+
+                <ul class="space-y-2 text-sm mt-4">
+                    <li class="list-bullet list-bullet-purple">
+                        <strong class="marker-orange">השפעת סדר פיתוח הבנים על סיבוכיות $\alpha-\beta$:</strong>
+                        <ul class="list-circle list-inside ms-5 mt-1 space-y-1">
+                            <li><strong>בסידור אופטימלי ("סידור מושלם" – המהלך הטוב ביותר לכל שחקן נבחן ראשון):</strong> סיבוכיות הזמן צונחת מ-$O(b^m)$ ל-<strong class="marker-green">$O(b^{m/2})$</strong>! משמעות הדבר היא שדרגת הסיעוף האפקטיבית יורדת מ-$b$ ל-$\sqrt{b}$, ולכן <strong>ניתן להכפיל את עומק החיפוש באותו זמן חישוב!</strong></li>
+                            <li><strong>בסידור אקראי:</strong> סיבוכיות הזמן היא $O(b^{3m/4})$.</li>
+                            <li><strong>בסידור הגרוע ביותר (אין גיזומים כלל):</strong> סיבוכיות הזמן נשארת $O(b^m)$.</li>
+                            <li><strong>כיצד מסדרים בנים בפועל (סידור יוריסטי)?</strong> בוחנים בשחמט קודם לקיחות/הכאות, אח"כ איומים (שח), אח"כ מהלכים קדימה ולבסוף אחורה; או נעזרים בתוצאות האיטרציה הקודמת של Iterative Deepening וב<strong>טבלאות טרנספוזיציה (Transposition Tables)</strong> השומרות הערכות של מצבים חוזרים.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-5-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">5.3 החלטות זמן-אמת: פונקציית הערכה, אפקט האופק ו-Quiescence</span></h3>
+                <p class="mb-3 text-sm">
+                    מכיוון שלא ניתן לרדת עד העלים במשחקים אמיתיים, קלוד שאנון (Shannon) הציע שני שינויים באלגוריתם אלפא-ביתא:
+                    (1) החלפת `TERMINAL-TEST` ב<strong>מבחן חיתוך (`CUTOFF-TEST`)</strong> הקובע מתי לעצור את העמקת החיפוש,
+                    (2) החלפת `UTILITY` ב<strong>פונקציית הערכה יוריסטית (`EVAL(s)`)</strong> האומדת את סיכויי הניצחון ממצב ביניים.
+                </p>
+                <div class="hand-drawn-box text-sm space-y-2">
+                    <div>
+                        <strong class="marker-yellow">תכנון פונקציית הערכה (`EVAL`):</strong> לרוב מנוסחת כסכום לינארי ממושקל של תכונות (Features):
+                        $$\text{EVAL}(s) = w_1 f_1(s) + w_2 f_2(s) + \dots + w_n f_n(s)$$
+                        (למשל בשחמט: חייל=1, פרש/רץ=3, צריח=5, מלכה=9; או ב-Tic-Tac-Toe: מספר השורות/עמודות/אלכסונים הפתוחים ל-MAX פחות אלו הפתוחים ל-MIN).
+                    </div>
+                    <div>
+                        <strong class="marker-orange">חיפוש עד רגיעה (Quiescence Search):</strong> אם נעצור בעומק קבוע באמצע סדרת הכאות של כלים, `EVAL` תיתן הערכה שגויה לחלוטין. לכן מפעילים את `EVAL` רק ב<strong>מצבים שקטים/יציבים (Quiescent)</strong>, ובמצבים סוערים ממשיכים לפתח לעומק עד שהמצב מתייצב.
+                    </div>
+                    <div>
+                        <strong class="marker-red">אפקט האופק (The Horizon Effect - "תופעת בת היענה"):</strong> מצב שבו נזק חמור ובלתי נמנע (כמו אובדן מלכה) עומד להתרחש, והמחשב מבצע מהלכי השהיה חסרי תועלת (כמו הקרבת חיילים לשח רגעי) רק כדי לדחות את האסון מעבר לאופק עומק החיפוש $d$, מתוך אשליה שאם הנזק מעבר לאופק – הוא נעלם!
+                    </div>
+                    <div>
+                        <strong class="marker-blue">גיזום קדימה (Forward Pruning) ו-ProbCut:</strong> גיזום ענפים שנראים חלשים עוד לפני פיתוחם (חיפוש קרן של $n$ המהלכים הטובים ביותר, או `ProbCut` שגוזם ענפים שבהסתברות גבוהה לפי סטטיסטיקות עבר ייפלו מחוץ לחלון $(\alpha, \beta)$).
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= פרק 6 ================= -->
+            <div class="border-b-4 border-green-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-green-800 font-heading">פרק 6: בעיות סיפוק אילוצים (CSPs)</h2>
+                <p class="text-sm text-slate-600">ניסוח פורמלי, הפצת אילוצים ואלגוריתם AC-3, חיפוש Backtracking ויוריסטיקות MRV, Degree ו-LCV.</p>
+            </div>
+
+            <section id="sec-6-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">6.1 הגדרת CSP וסוגי אילוצים</span></h3>
+                <p class="mb-3 text-sm">
+                    בניגוד לחיפוש בפרקים 3–5 שהתייחס לכל מצב כ"קופסה שחורה" אטומית, בבעיות סיפוק אילוצים (CSP) אנו מנצלים את <strong>הייצוג המחולק לגורמים (Factored)</strong> כדי לפסול חלקים עצומים ממרחב החיפוש מיד כשמזהים הפרת אילוץ, באמצעות יוריסטיקות כלליות שאינן תלויות בבעיה ספציפית.
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-green-900 mb-2">ניסוח פורמלי של CSP כשלשה $\{X, D, C\}$:</h4>
+                    <ul class="space-y-1.5">
+                        <li><strong>$X = \{X_1, X_2, \dots, X_n\}$:</strong> קבוצת המשתנים (למשל שמות האזורים במפת אוסטרליה, או 8 עמודות המלכות $Q_1\dots Q_8$).</li>
+                        <li><strong>$D = \{D_1, D_2, \dots, D_n\}$:</strong> קבוצת תחומי הערכים (Domains) האפשריים לכל משתנה (למשל $\{\text{Red, Green, Blue}\}$).</li>
+                        <li><strong>$C = \{C_1, C_2, \dots, C_m\}$:</strong> קבוצת האילוצים המגדירה אילו צירופי ערכים מותרים לתתי-קבוצות של משתנים.</li>
+                    </ul>
+                    <p class="mt-2 pt-2 border-t text-xs text-slate-700">
+                        • <strong>השמה עקבית (חוקית):</strong> השמה שאינה מפרה אף אילוץ. &nbsp;|&nbsp;
+                        <strong>השמה שלמה:</strong> השמה שבה כל המשתנים קיבלו ערך. &nbsp;|&nbsp;
+                        <strong>פתרון ל-CSP:</strong> השמה שהיא גם <strong>שלמה</strong> וגם <strong>עקבית</strong>.
+                    </p>
+                </div>
+
+                <ul class="space-y-2 text-sm">
+                    <li class="list-bullet list-bullet-green">
+                        <strong class="marker-orange">סוגי אילוצים:</strong>
+                        <ul class="list-circle list-inside ms-5 mt-1 space-y-1">
+                            <li><strong>אילוץ אונרי (Unary):</strong> מגביל משתנה יחיד (למשל $SA \neq \text{Green}$). מטופל מיד ע"י מחיקת הערך מה-Domain של אותו משתנה (<em>עקביות צומת - Node Consistency</em>).</li>
+                            <li><strong>אילוץ בינארי (Binary):</strong> מתייחס לזוג משתנים (למשל $SA \neq NSW$, או ב-8 מלכות $Q_i \neq Q_j \land |Q_i - Q_j| \neq |i - j|$). ניתן לייצוג כ<strong>גרף אילוצים</strong>.</li>
+                            <li><strong>אילוץ גלובלי ($n$-ary):</strong> מערב מספר שרירותי של משתנים, והנפוץ ביותר הוא <strong><code>Alldiff</code></strong> (כל המשתנים בקבוצה חייבים לקבל ערכים שונים זה מזה, כמו בשורה/עמודה/ריבוע בסודוקו). <em>הערה: כל אילוץ מסדר גבוה מעל תחומים סופיים ניתן להמרה לאילוצים בינאריים בעזרת משתני עזר!</em></li>
+                            <li><strong>אילוצי קדימות (Preference Constraints):</strong> אילוצים "רכים" המגדירים אילו פתרונות עדיפים (בעיות אופטימיזציה תחת אילוצים - COP).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-6-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">6.2 ★ עקביות קשת ואלגוריתם AC-3</span></h3>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-green-900 text-base mb-2">הגדרת עקביות קשת (Arc Consistency - AC):</h4>
+                    <p class="mb-2">
+                        קשת מכוונת $X_i \to X_j$ היא <strong>עקבית-קשת</strong> אם ורק אם <strong class="marker-yellow">לכל ערך $x \in D_i$ קיים לפחות ערך חוקי אחד $y \in D_j$</strong> שמקיים את האילוץ הבינארי בין $X_i$ ל-$X_j$.
+                        <br>אם קיים ערך $x \in D_i$ שאין לו אף "בן זוג" חוקי ב-$D_j$, <strong>מוחקים את $x$ מהתחום $D_i$!</strong>
+                    </p>
+                </div>
+
+                <div class="note-box-green text-sm">
+                    <h4 class="font-bold text-green-950 text-base mb-2">✍️ איך מריצים את אלגוריתם AC-3 במבחן (שלב-אחר-שלב):</h4>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li><strong>שלב 1 – טיפול באילוצים אונריים (עקביות צומת):</strong> עוברים על כל האילוצים של משתנה יחיד ומצמצמים מיד את ה-Domains ההתחלתיים ($D_A, D_B, \dots$).</li>
+                        <li><strong>שלב 2 – רישום האילוצים הבינאריים והכנסת כל הקשתות לתור:</strong> לכל קשר בין שני משתנים (למשל $A$ ו-$B$) מכניסים לתור <strong>שתי קשתות מכוונות</strong>: גם $A \to B$ וגם $B \to A$!</li>
+                        <li><strong>שלב 3 – לולאת AC-3:</strong> שולפים מראש התור קשת $X_i \to X_j$ ובודקים רק את הערכים ב-$D_i$:
+                            <br>• אם לא נמחק אף ערך מ-$D_i$ $\leftarrow$ ממשיכים לקשת הבאה בתור.
+                            <br>• <strong>אם נמחק ערך אחד או יותר מ-$D_i$</strong> $\leftarrow$ <strong>חובה להוסיף לסוף התור את כל הקשתות ההפוכות $(X_k \to X_i)$ של כל השכנים $X_k$ שקשורים ל-$X_i$</strong> (כי ייתכן שערכים ב-$X_k$ שהסתמכו על הערך שנמחק מ-$D_i$ איבדו כעת את תמיכתם!).
+                            <br>• <strong>אם תחום $D_i$ התרוקן לחלוטין ($D_i = \emptyset$)</strong> $\leftarrow$ האלגוריתם עוצר מיד ומכריז ש<strong>אין פתרון לבעיה!</strong></li>
+                        <li><strong>שלב 4 – סיבוכיות AC-3:</strong> אם יש $c$ קשתות (אילוצים בינאריים) וגודל התחום המקסימלי הוא $d$, בדיקת קשת בודדת לוקחת $O(d^2)$, וכל קשת יכולה להיכנס לתור לכל היותר $d$ פעמים, ולכן סה"כ סיבוכיות הזמן היא:
+                            $$O(c \cdot d^3)$$
+                        </li>
+                    </ol>
+                </div>
+
+                <ul class="space-y-2 text-sm mt-4">
+                    <li class="list-bullet list-bullet-green">
+                        <strong class="marker-orange">מתי AC-3 אינו מספיק? (עקביות מסלול ו-$k$-עקביות):</strong> במשולש של 3 מדינות סמוכות (כמו $WA, NT, SA$) עם 2 צבעים בלבד $\{R, B\}$, כל הקשתות עקביות לפי AC-3 למרות שאין פתרון!
+                        <br>• <strong>עקביות מסלול (Path Consistency / 3-consistency):</strong> בודקת שלכל זוג ערכים עקבי ב-$\{X_i, X_j\}$ קיים ערך מתאים במשתנה שלישי $X_m$.
+                        <br>• <strong>גרף $k$-עקבי חזק (Strongly $k$-consistent):</strong> אם הוא $k$-עקבי, $(k-1)$-עקבי וכו' עד $1$-עקבי. אם גרף בעל $n$ משתנים הוא $n$-עקבי חזק, ניתן לפתור אותו <strong>ללא נסיגות כלל (Backtrack-free)</strong> בזמן $O(n^2 d)$, אך אכיפת $n$-עקביות דורשת זמן ומקום אקספוננציאליים ב-$n$.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-6-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">6.3 חיפוש Backtracking ויוריסטיקות כלליות (MRV, Degree, LCV)</span></h3>
+                <p class="mb-3 text-sm">
+                    כאשר הפצת אילוצים (AC-3) מסתיימת ועדיין נותרו משתנים עם יותר מערך אחד ב-Domain שלהם, אנו מפעילים חיפוש לעומק עם נסיגה (<strong>Backtracking Search</strong>). בגלל ש-CSP היא <strong>קומוטטיבית</strong> (סדר הצבת המשתנים אינו משנה את התוצאה), בכל רמה בעץ בוחרים משתנה אחד בלבד להשמה, מה שמקטין את מספר העלים מ-$n! \cdot d^n$ ל-$d^n$.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm my-4">
+                    <div class="hand-drawn-box !my-1 border-green-600">
+                        <strong class="text-green-900 text-base block mb-1">1. יוריסטיקת MRV (בחירת משתנה)</strong>
+                        <em>Minimum Remaining Values</em> (נקראת גם Most Constrained Variable):<br>
+                        בוחרים להציב במשתנה שנותרו לו <strong>הכי מעט ערכים חוקיים ב-Domain</strong> שלו.<br>
+                        <span class="marker-yellow text-xs">היגיון: "Fail-First" – אם יש משתנה שיוביל לכישלון, כדאי לגלות זאת מיד ולגזום את תת-העץ!</span>
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-green-900 text-base block mb-1">2. יוריסטיקת הדרגה (Degree Heuristic)</strong>
+                        משמשת כ<strong>שובר שוויון עבור MRV</strong> (במיוחד בתחילת הריצה כשכל ה-Domains באותו גודל):<br>
+                        בוחרים במשתנה שמעורב ב<strong>הכי הרבה אילוצים עם משתנים אחרים שטרם הושמו</strong> (דרגה מקסימלית בגרף האילוצים).
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-green-900 text-base block mb-1">3. יוריסטיקת LCV (בחירת ערך)</strong>
+                        <em>Least Constraining Value</em> (הערך הכי פחות מאלץ):<br>
+                        לאחר שבחרנו משתנה, נבחר לנסות קודם את הערך ש<strong>פוסל הכי מעט ערכים מה-Domains של השכנים שלו</strong>.<br>
+                        <span class="marker-green text-xs">היגיון: להשאיר מקסימום גמישות להשמות הבאות כדי להצליח מהר!</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-6-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">6.4 בדיקה קדימה (Forward Checking) וחיפוש מקומי (Min-Conflicts)</span></h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="list-bullet list-bullet-green">
+                        <strong class="marker-orange">בדיקה קדימה (Forward Checking - FC) מול AC-3 (MAC):</strong>
+                        <br>• ב-<strong>Forward Checking</strong>, בכל פעם שמציבים ערך במשתנה $X$, עוברים <strong>רק על השכנים הישירים</strong> של $X$ שטרם הושמו ומוחקים מה-Domains שלהם ערכים שסותרים את ההשמה של $X$. זוהי בדיקה מהירה שמספקת את המידע הדרוש ליוריסטיקת MRV, אך היא <em>לא מסתכלת מעבר לשכנים הישירים</em> (ולכן לא תזהה ששני שכנים של $X$ נותרו שניהם עם אותו צבע יחיד בלבד!).
+                        <br>• ב-<strong>MAC (Maintaining Arc Consistency)</strong> מריצים את אלגוריתם <strong>AC-3 המלא</strong> אחרי כל השמה בחיפוש, וכך מזהים חוסר עקביות מוקדם הרבה יותר.
+                    </li>
+                    <li class="list-bullet list-bullet-green">
+                        <strong class="marker-orange">חיפוש מקומי ל-CSP – יוריסטיקת מינימום סתירות (Min-Conflicts):</strong>
+                        מתחילים מהשמה שלמה לכל המשתנים (אפילו שהיא מפרה אילוצים). בכל צעד בוחרים אקראית משתנה שמעורב בסתירה, ומשנים את ערכו לערך שיוצר <strong>הכי מעט התנגשויות (סתירות)</strong> עם שאר המשתנים.
+                        <br>• <em>ביצועים מדהימים:</em> פותר את בעיית $n$-המלכות (אפילו עבור $n = 1,000,000$ מלכות!) בזמן ריצה שהוא כמעט קבוע ובלתי תלוי ב-$n$! בנוסף, מצוין לבעיות דינמיות כמו שיבוץ טיסות שהשתבש ודורש תיקון מינימלי מהלוח הקיים.
+                    </li>
+                </ul>
+            </section>
+            <!-- ================= פרק 7 ================= -->
+            <div class="border-b-4 border-pink-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-pink-800 font-heading">פרק 7: סוכנים לוגיים ותחשיב הפסוקים (Logical Agents)</h2>
+                <p class="text-sm text-slate-600">בסיס ידע (KB), נביעה לוגית ($\models$), הוכחה ברזולוציה, פסוקיות Horn, שרשור קדימה/אחורה, DPLL ו-WalkSAT.</p>
+            </div>
+
+            <section id="sec-7-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">7.1 בסיס ידע, נביעה לוגית, נאותות ושלמות</span></h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">סוכן מבוסס-ידע (Knowledge-Based Agent):</strong> מורכב מ<strong>בסיס ידע (KB - Knowledge Base)</strong> המאחסן פסוקים בשפה פורמלית, ומ<strong>מנגנון היסק (Inference Engine)</strong>. ממשק הסוכן מבוסס על שתי פעולות: <code>TELL</code> (הוספת עובדה/פסוק ל-KB) ו-<code>ASK</code> (שליפת מסקנה/פעולה הנובעת מה-KB).
+                    </li>
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">תחביר (Syntax) מול סמנטיקה (Semantics):</strong> התחביר מגדיר אילו רצפי סימנים הם פסוקים חוקיים בשפה; הסמנטיקה מגדירה את ערך האמת (True/False) של כל פסוק ביחס לכל <strong>מודל (Model - עולם אפשרי $m$)</strong>.
+                    </li>
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">נביעה לוגית (Entailment — $\text{KB} \models \alpha$):</strong> פסוק $\alpha$ נובע לוגית מ-$\text{KB}$ אם ורק אם <strong>בכל מודל שבו $\text{KB}$ אמיתי, גם $\alpha$ אמיתי</strong> (כלומר $M(\text{KB}) \subseteq M(\alpha)$).
+                    </li>
+                </ul>
+
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-pink-900 mb-2">היסק לוגי ($\text{KB} \vdash_i \alpha$): נאותות מול שלמות (הגדרות חובה למבחן!)</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 bg-pink-50/50 rounded border border-pink-200">
+                            <strong class="text-pink-900 block mb-1">1. נאותות (Soundness / משמר אמת)</strong>
+                            אלגוריתם היסק הוא <strong>נאות</strong> אם כל פסוק שהוא מוכיח אכן נובע לוגית מבסיס הידע ("אינו ממציא שקרים"):
+                            $$\text{If } \text{KB} \vdash \alpha \text{ then } \text{KB} \models \alpha$$
+                        </div>
+                        <div class="p-3 bg-pink-50/50 rounded border border-pink-200">
+                            <strong class="text-pink-900 block mb-1">2. שלמות (Completeness)</strong>
+                            אלגוריתם היסק הוא <strong>שלם</strong> אם הוא מסוגל להוכיח כל פסוק שנובע לוגית מבסיס הידע ("לא מפספס אף אמת"):
+                            $$\text{If } \text{KB} \models \alpha \text{ then } \text{KB} \vdash \alpha$$
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-7-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">7.2 תחשיב הפסוקים, CNF והוכחה ברזולוציה</span></h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">בדיקת מודלים באמצעות טבלת אמת (`TT-ENTAILS?`):</strong> עוברת על כל $2^n$ השורות בטבלת האמת (עבור $n$ סימבולים) ובודקת שבכל שורה שבה $\text{KB}=\text{True}$, גם $\alpha=\text{True}$. האלגוריתם נאות ושלם, סיבוכיות מקום $O(n)$, אך סיבוכיות זמן $O(2^n)$.
+                    </li>
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">תקפות (Validity) מול ספיקות (Satisfiability - SAT):</strong>
+                        <br>• פסוק הוא <strong>תקף (Valid / טאוטולוגיה)</strong> אם הוא אמיתי ב<strong>כל</strong> המודלים. (משפט הדדוקציה: $\alpha \models \beta \iff (\alpha \Rightarrow \beta)$ תקף).
+                        <br>• פסוק הוא <strong>ספיק (Satisfiable)</strong> אם קיים <strong>לפחות מודל אחד</strong> שבו הוא אמיתי.
+                        <br>• <strong>הקשר הדואלי והוכחה בדרך השלילה (Refutation):</strong> $\alpha$ תקף $\iff \neg \alpha$ אינו ספיק. לכן:
+                        $$\text{KB} \models \alpha \iff (\text{KB} \land \neg \alpha) \text{ is Unsatisfiable (סתירה!)}$$
+                    </li>
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">צורה קוניונקטיבית נורמלית (CNF - Conjunctive Normal Form):</strong> פסוק הכתוב כקוניונקציה ($\land$) של פסוקיות (Clauses), כאשר כל פסוקית היא דיסיונקציה ($\lor$) של ליטרלים: $(L_{1,1} \lor L_{1,2}) \land (L_{2,1} \lor \neg L_{2,2})$.
+                    </li>
+                    <li class="list-bullet list-bullet-pink">
+                        <strong class="marker-orange">כלל הרזולוציה ואלגוריתם הרזולוציה (`PL-RESOLUTION`):</strong>
+                        בהינתן שתי פסוקיות המכילות ליטרל משלים (אחת עם $\ell$ והשנייה עם $\neg \ell$), ניתן לגזור פסוקית חדשה (Resolvant) המכילה את איחוד כל שאר הליטרלים משתי הפסוקיות ללא הזוג המשלים:
+                        $$\frac{(\alpha \lor \ell), \quad (\beta \lor \neg \ell)}{\alpha \lor \beta}$$
+                        כדי להוכיח $\text{KB} \models \alpha$, ממירים את $(\text{KB} \land \neg \alpha)$ ל-CNF ומפעילים רזולוציה עד שמתקבלת <strong>הפסוקית הריקה ($\emptyset$ / $\{\}$)</strong> המעידה על סתירה (ולכן המשפט הוכח!), או עד שלא ניתן לגזור פסוקיות חדשות (ואז $\alpha$ אינו נובע). אלגוריתם הרזולוציה הוא <strong>נאות ושלם</strong>!
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-7-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">7.3 פסוקיות Horn, שרשור קדימה (FC) ושרשור אחורה (BC)</span></h3>
+                <div class="hand-drawn-box text-sm">
+                    <p class="mb-2">
+                        <strong class="marker-yellow">פסוקית Horn:</strong> דיסיונקציה של ליטרלים שלכל היותר <strong>אחד מהם הוא חיובי</strong> (למשל $\neg A \lor \neg B \lor C$, השקול לגרירה $A \land B \Rightarrow C$).<br>
+                        <strong class="marker-orange">פסוקית מוחלטת (Definite Clause):</strong> פסוקית Horn עם <strong>בדיוק ליטרל חיובי אחד</strong>. היא מהווה או <strong>עובדה</strong> (ליטרל יחיד $A$) או <strong>כלל</strong> ($A_1 \land A_2 \Rightarrow B$).
+                    </p>
+                    <p class="text-xs text-slate-700 mb-3">יתרון עצום: היסק עם פסוקיות Horn באמצעות שרשור קדימה או אחורה רץ ב<strong>זמן לינארי $O(n)$</strong> בגודל בסיס הידע!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <strong class="text-pink-800 block mb-1">1. שרשור קדימה (Forward Chaining - FC)</strong>
+                            • <strong>הנמקה מונחית-מידע (Data-Driven):</strong> מתחילים מהעובדות הידועות ב-KB.<br>
+                            • בכל פעם שכל ההנחות באגף שמאל של כלל מתקיימות, מוסיפים את המסקנה שבאגף ימין לרשימת העובדות הידועות, עד שמגיעים לשאילתה $q$ או שאין עובדות חדשות.<br>
+                            • <em>חיסרון:</em> עלול לגזור עובדות רבות שאינן רלוונטיות למטרה.
+                        </div>
+                        <div class="p-3 bg-slate-50 rounded border border-slate-200">
+                            <strong class="text-pink-800 block mb-1">2. שרשור אחורה (Backward Chaining - BC)</strong>
+                            • <strong>הנמקה מונחית-מטרה (Goal-Directed):</strong> מתחילים מהשאילתה $q$ שאנו רוצים להוכיח.<br>
+                            • אם $q$ אינה עובדה ידועה, מחפשים כללים שמסקנתם היא $q$ ומנסים להוכיח רקורסיבית את תתי-המטרות שבאגף שמאל שלהם.<br>
+                            • <em>יתרון:</em> בוחן רק עובדות רלוונטיות למטרה, ולכן לרוב מהיר בהרבה מלינארי!
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-7-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">7.4 בדיקת מודלים יעילה (DPLL, WalkSAT) ובעיית המסגרת</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-pink-900 text-base block mb-1">1. אלגוריתם DPLL (שלם, מבוסס Backtracking)</strong>
+                        בודק ספיקות של נוסחת CNF באמצעות חיפוש לעומק עם 3 שיפורים מכריעים:
+                        <ul class="list-disc list-inside space-y-1 mt-1">
+                            <li><strong>עצירה מוקדמת (Early Termination):</strong> פסוקית אמיתית ברגע שליטרל אחד בה אמיתי; הפסוק כולו שקרי ברגע שפסוקית אחת התרוקנה.</li>
+                            <li><strong>יוריסטיקת הליטרל הטהור (Pure Symbol):</strong> סימבול שמופיע בכל הפסוקיות שנותרו <strong>באותו סימן בלבד</strong> (רק חיובי או רק שלילי) מקבל מיד את הערך שהופך אותו ל-True!</li>
+                            <li><strong>פסוקית היחידה (Unit Clause) והפצת יחידה:</strong> פסוקית שנותר בה ליטרל יחיד שלא הושם מחייבת להציב בליטרל זה True, ומפיצה זאת לשאר הפסוקיות.</li>
+                        </ul>
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-pink-900 text-base block mb-1">2. אלגוריתם WalkSAT (חיפוש מקומי, לא שלם)</strong>
+                        אלגוריתם חיפוש מקומי מהיר מאוד לבדיקת ספיקות (דומה ל-Min-Conflicts):
+                        <ul class="list-disc list-inside space-y-1 mt-1">
+                            <li>מתחיל מהשמת אמת/שקר אקראית לכל המשתנים.</li>
+                            <li>בכל צעד בוחר אקראית פסוקית שעדיין <strong>אינה מסופקת</strong>.</li>
+                            <li>בוחר ליטרל מתוך הפסוקית והופך את ערכו (Flip) באחת משתי דרכים (לפי הסתברות $p$): או צעד אקראי (רעש לשחרור ממינימום מקומי), או צעד חמדני הבוחר בליטרל שהיפוכו ימקסם את מספר הפסוקיות המסופקות.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="note-box-blue text-sm">
+                    <strong>🔄 בעיית המסגרת (The Frame Problem) ואקסיומות מצב עוקב:</strong>
+                    כאשר סוכן לוגי מתאר עולם המשתנה לאורך זמן באמצעות משתנים תלויי-זמן (<strong>Fluents</strong>, כגון $L_{1,1}^t$), כתיבת <em>אקסיומות תוצאה</em> מתארת רק מה שהשתנה, ושוכחת את כל מה שנשאר כשהיה. הוספת <em>אקסיומות מסגרת</em> לכל דבר שלא השתנה יוצרת פיצוץ במספר הפסוקים.
+                    <br><strong>הפתרון (אקסיומות מצב עוקב - Successor-State Axioms):</strong> כותבים אקסיומה אחת לכל Fluent (במקום לכל פעולה):
+                    $$\text{Fluent is True at } t+1 \iff [\text{Action at } t \text{ caused it}] \lor [\text{It was True at } t \land \text{Action at } t \text{ did not undo it}]$$
+                </div>
+            </section>
+
+            <!-- ================= פרקים 8-9 ================= -->
+            <div class="border-b-4 border-rose-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-rose-800 font-heading">פרקים 8–9: לוגיקה מסדר ראשון (FOL) והיסק לוגי</h2>
+                <p class="text-sm text-slate-600">הצרנה ב-FOL, האחדה (Unification / MGU), 6 שלבי המרה ל-CNF, סקולמיזציה ורזולוציה עם Set of Support.</p>
+            </div>
+
+            <section id="sec-8-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">8.1 תחביר, סמנטיקה והצרנה בלוגיקה מסדר ראשון (FOL)</span></h3>
+                <p class="mb-3 text-sm">
+                    בעוד תחשיב הפסוקים מניח שהעולם מורכב מעובדות אטומיות בלבד, <strong>לוגיקה מסדר ראשון (FOL)</strong> מניחה שהעולם מורכב מ-3 אלמנטים: <strong>אובייקטים (עצמים)</strong>, <strong>יחסים/פרדיקטים (מחזירים True/False)</strong>, ו<strong>פונקציות (מחזירות אובייקט!)</strong>.
+                </p>
+
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-rose-900 mb-2">כללי ברזל להצרנה ב-FOL:</h4>
+                    <ul class="space-y-2">
+                        <li><strong class="marker-yellow">1. כמת כולל ($\forall$ - "לכל") הולך תמיד עם גרירה ($\Rightarrow$):</strong>
+                            <br>"כל ספניאל הוא כלב טוב": $\forall x \, (\text{Spaniel}(x) \Rightarrow \text{GoodDog}(x))$.
+                            <br><em>מלכודת:</em> לעולם אל תכתבו $\forall x (\text{Spaniel}(x) \land \text{GoodDog}(x))$ כי משמעותו שכל איבר ביקום הוא גם ספניאל וגם כלב טוב!
+                        </li>
+                        <li><strong class="marker-green">2. כמת ישי ($\exists$ - "קיים") הולך תמיד עם קוניונקציה ($\land$):</strong>
+                            <br>"ליעל יש כלב": $\exists x \, (\text{Dog}(x) \land \text{Has}(\text{Yael}, x))$.
+                            <br><em>מלכודת:</em> אל תכתבו $\exists x (\text{Dog}(x) \Rightarrow \text{Has}(\text{Yael}, x))$ כי גרירה זו תצא אמיתית באופן ריק עבור כל עצם בעולם שאינו כלב (כמו כיסא)!
+                        </li>
+                        <li><strong class="marker-blue">3. חוקי דה-מורגן לכמתים (היפוך כמתים בשלילה):</strong>
+                            $$\neg \forall x \, P(x) \equiv \exists x \, \neg P(x) \qquad \text{וגם} \qquad \neg \exists x \, P(x) \equiv \forall x \, \neg P(x)$$
+                        </li>
+                        <li><strong class="marker-orange">4. סמנטיקה של בסיסי נתונים (Database Semantics):</strong> כדי להימנע מכתיבת פסוקים מסורבלים עם אי-שוויונים, מערכות מסדי נתונים מניחות 3 הנחות: (א) <strong>הנחת שמות ייחודיים</strong> (כל קבוע מתייחס לאובייקט אחר), (ב) <strong>הנחת העולם הסגור</strong> (כל פסוק אטומי שלא ידוע כאמת נחשב לשקר), (ג) <strong>סגירות התחום</strong> (אין אובייקטים בעולם מלבד הקבועים הנתונים).</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sec-9-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">9.1 כללי הצבה לכמתים (UI, EI), האחדה ו-MGU</span></h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="list-bullet list-bullet-rose">
+                        <strong class="marker-orange">כלל ההצבה לכמת כולל (UI - Universal Instantiation):</strong> מ-$\forall v \, \alpha$ מותר להסיק את $\text{SUBST}(\{v/g\}, \alpha)$ לכל ביטוי קרקעי (ללא משתנים) $g$. ניתן להפעילו פעמים רבות.
+                    </li>
+                    <li class="list-bullet list-bullet-rose">
+                        <strong class="marker-orange">כלל ההצבה לכמת ישי (EI - Existential Instantiation):</strong> מ-$\exists v \, \alpha$ מותר להסיק את $\text{SUBST}(\{v/k\}, \alpha)$ כאשר $k$ הוא <strong>קבוע Skolem חדש לחלוטין</strong> שלא הופיע עד כה בבסיס הידע. מופעל פעם אחת בלבד.
+                    </li>
+                    <li class="list-bullet list-bullet-rose">
+                        <strong class="marker-orange">משפט הרברנד (Herbrand):</strong> אם פסוק נובע לוגית מ-KB ב-FOL, אז יש לו הוכחה סופית לאחר הצבת קבועים ומופעי פונקציות עד עומק סופי. אולם אם הפסוק <strong>אינו נובע</strong>, חיפוש ההוכחה עלול לרוץ לנצח — לכן הנביעה ב-FOL היא <strong>כריעה למחצה (Semidecidable)</strong>!
+                    </li>
+                </ul>
+
+                <div class="hand-drawn-box text-sm mt-4">
+                    <h4 class="font-bold text-rose-900 text-base mb-2">האחדה (Unification) והמאחד הכללי ביותר (MGU):</h4>
+                    <p class="mb-2">
+                        הפונקציה $\text{UNIFY}(p, q) = \theta$ מוצאת הצבת משתנים $\theta$ שהופכת את שני הביטויים $p$ ו-$q$ לזהים: $\text{SUBST}(\theta, p) = \text{SUBST}(\theta, q)$.
+                        <br>• <strong>MGU (Most General Unifier):</strong> המאחד שמטיל הכי פחות הגבלות על המשתנים. למשל עבור $\text{Knows}(\text{John}, x)$ ו-$\text{Knows}(y, z)$, ההצבה $\{y/\text{John}, x/z\}$ היא ה-MGU (היא כללית יותר מ-$\{y/\text{John}, x/\text{John}, z/\text{John}\}$).
+                        <br>• <strong class="marker-red">בדיקת הופעה (Occurs Check):</strong> לא ניתן לאחד משתנה $x$ עם ביטוי שמכיל את $x$ בתוכו! למשל, ניסיון לאחד את $P(x, x)$ עם $P(y, f(y))$ מוביל ל-$x = f(x)$, ולכן <strong>נכשל (FAIL)</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <section id="sec-9-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">9.2 ★ 6 שלבי ההמרה ל-CNF וסקולמיזציה</span></h3>
+                <div class="note-box-orange text-sm">
+                    <h4 class="font-bold text-orange-950 text-base mb-2">📋 מתכון 6 השלבים להמרת כל משפט ב-FOL לצורת CNF (חובה למבחן!):</h4>
+                    <ol class="list-decimal list-inside space-y-2.5">
+                        <li>
+                            <strong>שלב 1 – סילוק גרירות ושקילויות:</strong>
+                            מחליפים כל $\alpha \Rightarrow \beta$ ב-$(\neg \alpha \lor \beta)$, וכל $\alpha \Leftrightarrow \beta$ ב-$((\neg \alpha \lor \beta) \land (\neg \beta \lor \alpha))$.
+                        </li>
+                        <li>
+                            <strong>שלב 2 – דחיפת סימני השלילה ($\neg$) פנימה עד לאטומים:</strong>
+                            משתמשים בכללי דה-מורגן: $\neg(A \land B) \equiv (\neg A \lor \neg B)$, $\neg(A \lor B) \equiv (\neg A \land \neg B)$, $\neg\neg A \equiv A$, ובהיפוך כמתים: $\neg \forall x P \equiv \exists x \neg P$ ו-$\neg \exists x P \equiv \forall x \neg P$.
+                        </li>
+                        <li>
+                            <strong>שלב 3 – סטנדרטיזציה של שמות משתנים (Standardize Variables):</strong>
+                            אם אותו שם משתנה מופיע תחת שני כמתים שונים באותו משפט, משנים את שמו באחד מהם (למשל $\forall x P(x) \lor \exists x Q(x)$ הופך ל-$\forall x P(x) \lor \exists y Q(y)$).
+                        </li>
+                        <li>
+                            <strong class="marker-yellow">שלב 4 – סקולמיזציה (Skolemization – סילוק כמתים ישיים $\exists$):</strong>
+                            <br>• אם הכמת הישי $\exists y$ <strong>אינו נמצא</strong> בתוך הטווח של אף כמת כולל $\forall$ $\leftarrow$ מחליפים את $y$ ב<strong>קבוע סקולם חדש</strong> (למשל $A$ או $SK_1$).
+                            <br>• אם הכמת הישי $\exists y$ <strong>נמצא מימין לכמתים כוללים</strong> (למשל $\forall x \, \exists y \, \text{Loves}(x, y)$) $\leftarrow$ ה-$y$ תלוי ב-$x$! לכן חובה להחליף את $y$ ב<strong>פונקציית סקולם חדשה של המשתנים הכוללים שלפניו</strong>: $\forall x \, \text{Loves}(x, F(x))$!
+                        </li>
+                        <li>
+                            <strong>שלב 5 – השמטת כמתים כוללים ($\forall$):</strong>
+                            מוחקים את כל הכמתים הכוללים $\forall$ (כל משתנה שנותר מובן כעת כמכומת בכמת כולל).
+                        </li>
+                        <li>
+                            <strong>שלב 6 – פילוג $\lor$ מעל $\land$ ופירוק לפסוקיות:</strong>
+                            מפעילים את חוק הפילוג $A \lor (B \land C) \equiv (A \lor B) \land (A \lor C)$ עד שהפסוק הוא קוניונקציה של פסוקיות. כל מחובר $\land$ הופך לשורה (פסוקית) נפרדת בבסיס הידע, ובתוך כל שורה נותנים שמות משתנים חדשים ($x_1, x_2, \dots$).
+                        </li>
+                    </ol>
+                </div>
+            </section>
+
+            <section id="sec-9-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">9.3 ★ הוכחה ברזולוציה ב-FOL ואסטרטגיות ייעול (Set of Support)</span></h3>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-rose-900 text-base mb-2">דוגמה מלאה לתרגיל רזולוציה (פרד הכלב ובעליו סם):</h4>
+                    <p class="mb-2">נתון בבסיס הידע ב-CNF:
+                        <code>1. collie(Fred)</code>, <code>2. master(Fred, Sam)</code>, <code>3. day(Sat)</code>, <code>4. ¬warm(Sat)</code>, <code>5. trained(Fred)</code>,
+                        <code>6. ¬spaniel(a) ∨ gooddog(a)</code>, <code>7. ¬collie(b) ∨ ¬trained(b) ∨ gooddog(b)</code>,
+                        <code>8. ¬gooddog(c) ∨ ¬master(c,d) ∨ ¬loc(d,e) ∨ loc(c,e)</code>,
+                        <code>9. ¬day(Sat) ∨ ¬warm(Sat) ∨ loc(Sam, Park)</code>,
+                        <code>10. ¬day(Sat) ∨ warm(Sat) ∨ loc(Sam, Museum)</code>.
+                    </p>
+                    <p class="mb-2 font-semibold text-rose-800">שאילתה א': האם פרד במוזיאון? $\text{loc}(\text{Fred}, \text{Museum})$</p>
+                    <p class="mb-2">מוסיפים את שלילת השאילתה כקבוצת התמיכה (Set of Support): <code>11. ¬loc(Fred, Museum)</code> ומבצעים רזולוציה:</p>
+                    <pre class="text-xs"><code>11. ¬loc(Fred, Museum)                                 [Negated Goal - Set of Support]
+12. ¬gooddog(Fred) ∨ ¬master(Fred, d) ∨ ¬loc(d, Museum) [Res 11 & 8 with {c/Fred, e/Museum}]
+13. ¬collie(Fred) ∨ ¬trained(Fred) ∨ ¬master(Fred, d) ∨ ¬loc(d, Museum) [Res 12 & 7 {b/Fred}]
+14. ¬trained(Fred) ∨ ¬master(Fred, d) ∨ ¬loc(d, Museum) [Res 13 & 1]
+15. ¬master(Fred, d) ∨ ¬loc(d, Museum)                  [Res 14 & 5]
+16. ¬loc(Sam, Museum)                                   [Res 15 & 2 with {d/Sam}]
+17. ¬day(Sat) ∨ warm(Sat)                               [Res 16 & 10]
+18. ¬day(Sat)                                           [Res 17 & 4]
+19. {} (Empty Clause - Contradiction!)                  [Res 18 & 3 -> Proven!]</code></pre>
+                    <p class="mt-2 text-xs text-slate-700">
+                        <strong>שאילתה ב' (עם סקולמיזציה בשלילת המטרה):</strong> "האם יש מקום שכולם נמצאים בו?" $\exists x \forall y \, \text{loc}(y, x)$.
+                        <br>• שלילת השאילתה: $\neg \exists x \forall y \, \text{loc}(y,x) \equiv \forall x \exists y \, \neg \text{loc}(y,x)$.
+                        <br>• סקולמיזציה: מכיוון ש-$\exists y$ נמצא תחת $\forall x$, מחליפים את $y$ בפונקציית סקולם $\text{sk}(x)$ ומקבלים את הפסוקית: <code>¬loc(sk(x), x)</code>!
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-right border-collapse bg-white border border-slate-300 shadow-sm text-sm">
+                        <thead>
+                            <tr class="bg-rose-50 text-rose-900 font-bold">
+                                <th class="p-2.5 border border-slate-300">אסטרטגיית רזולוציה</th>
+                                <th class="p-2.5 border border-slate-300">כלל הפעולה</th>
+                                <th class="p-2.5 border border-slate-300">האם שלמה?</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">רזולוציית יחידה (Unit Resolution)</td>
+                                <td class="p-2.5 border border-slate-300">לפחות אחת משתי הפסוקיות בכל צעד חייבת להיות פסוקית יחידה (ליטרל בודד). מקצרת פסוקיות!</td>
+                                <td class="p-2.5 border border-slate-300 text-red-700 font-semibold">לא כללית (שלמה רק עבור בסיסי ידע מטיפוס Horn).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">קבוצת תמיכה (Set of Support - SoS)</td>
+                                <td class="p-2.5 border border-slate-300">לפחות אחת משתי הפסוקיות נלקחת מקבוצת התמיכה $S$ (שלילת המטרה וצאצאיה), והתוצר מתווסף ל-$S$.</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold">כן! בתנאי שיתר הפסוקיות ($\text{KB} - S$) הן ספיקות (עקביות).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">רזולוציית קלט (Input Resolution)</td>
+                                <td class="p-2.5 border border-slate-300">לפחות אחת משתי הפסוקיות חייבת להיות מתוך הקלט המקורי ($\text{KB}$ או $\neg\text{Goal}$).</td>
+                                <td class="p-2.5 border border-slate-300 text-red-700">לא כללית (שלמה רק עבור פסוקיות Horn).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">רזולוציה לינארית (Linear Resolution)</td>
+                                <td class="p-2.5 border border-slate-300">הרחבה של קלט: הפסוקית האחרונה שנגזרה מתאחדת עם פסוקית מהקלט המקורי או עם אב קדמון שלה.</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-bold">כן! שלמה תמיד.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">סילוק הכלות (Subsumption)</td>
+                                <td class="p-2.5 border border-slate-300">מחיקת פסוקיות שהן מקרה פרטי של פסוקית קיימת (אם קיים $P(x)$, נמחק את $P(A)$ ואת $P(A) \lor Q(B)$).</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700">משמרת שלמות ומקטינה את ה-KB.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= פרק 10 ================= -->
+            <div class="border-b-4 border-cyan-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-cyan-800 font-heading">פרק 10: תכנון קלאסי (Classical Planning)</h2>
+                <p class="text-sm text-slate-600">שפת PDDL, תכנון כחיפוש קדימה ואחורה (Regression), גרפי תכנון (Planning Graphs), קשרי Mutex ואלגוריתם GRAPHPLAN.</p>
+            </div>
+
+            <section id="sec-10-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">10.1 הגדרת תכנון קלאסי ושפת PDDL</span></h3>
+                <p class="mb-3 text-sm">
+                    תכנון קלאסי עוסק במציאת סדרת פעולות (Plan) בסביבה <strong>דטרמיניסטית, סופית, סטטית ונראית במלואה</strong>. כדי להתמודד עם מרחבי מצבים עצומים שבהם חיפוש אטומי נכשל, משתמשים בשפת הייצוג <strong>PDDL (Planning Domain Definition Language)</strong>:
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <ul class="space-y-2">
+                        <li><strong class="marker-yellow">ייצוג מצב והנחת העולם הסגור:</strong> כל מצב מיוצג כקוניונקציה של <strong>אטומים קרקעיים חיוביים בלבד</strong> (ללא משתנים, ללא שלילות וללא פונקציות!). לפי <strong>הנחת העולם הסגור (Closed-World Assumption)</strong>, כל אטום שאינו מצוין במפורש במצב נחשב ל-False.</li>
+                        <li><strong class="marker-orange">מצב מטרה:</strong> קוניונקציה של ליטרלים (חיוביים או שליליים) שאנו דורשים שיתקיימו (למשל $\text{At}(p_1, \text{JFK}) \land \neg \text{CleanHands}$).</li>
+                        <li><strong class="marker-blue">סכימת פעולה (Action Schema):</strong> מגדירה משפחת פעולות באמצעות 3 חלקים:
+                            <ol class="list-decimal list-inside ms-4 mt-1 space-y-1">
+                                <li><strong>כותרת הפעולה והפרמטרים:</strong> למשל <code>Fly(p, from, to)</code>.</li>
+                                <li><strong>התנאי המקדים (<code>PRECOND</code>):</strong> קוניונקציה של ליטרלים שחייבים להתקיים במצב $s$ כדי שהפעולה תהיה חוקית לביצוע (Applicable).</li>
+                                <li><strong>התוצאה (<code>EFFECT</code>):</strong> קוניונקציה של ליטרלים המתארת מה השתנה במצב. הליטרלים החיוביים מרכיבים את <strong>רשימת ההוספה (<code>ADD list</code>)</strong> והליטרלים השליליים מרכיבים את <strong>רשימת המחיקה (<code>DEL list</code>)</strong>:
+                                    $$\text{RESULT}(s, a) = (s - \text{DEL}(a)) \cup \text{ADD}(a)$$
+                                </li>
+                            </ol>
+                        </li>
+                    </ul>
+                </div>
+
+                <pre><code>// דוגמה לסכימת פעולה ב-PDDL (עולם הקוביות):
+Action( Stack(x, y),
+    PRECOND: Holding(x) ∧ Clear(y) ∧ Block(x) ∧ Block(y) ∧ (x ≠ y)
+    EFFECT:  On(x, y) ∧ Handempty ∧ ¬Holding(x) ∧ ¬Clear(y) )
+    // ADD(Stack) = {On(x,y), Handempty},  DEL(Stack) = {Holding(x), Clear(y)}</code></pre>
+            </section>
+
+            <section id="sec-10-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">10.2 תכנון כחיפוש: קדימה (Progression) מול אחורה (Regression) ויוריסטיקות</span></h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm mb-4">
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-cyan-900 text-base block mb-1">1. חיפוש קדימה (Forward / Progression)</strong>
+                        מתחיל במצב ההתחלתי $S_0$ ומפעיל פעולות ישימות קדימה עד למטרה.<br>
+                        • <strong>חיסרון:</strong> דרגת הסתעפות עצומה כי בוחן גם פעולות שאינן רלוונטיות למטרה.<br>
+                        • <strong>יתרון:</strong> עם יוריסטיקות אוטומטיות חזקות מ-PDDL הוא יעיל מאוד!
+                    </div>
+                    <div class="hand-drawn-box !my-1">
+                        <strong class="text-cyan-900 text-base block mb-1">2. חיפוש אחורה (Backward / Regression)</strong>
+                        מתחיל מתיאור המטרה $g$ ונסוג אחורה רק באמצעות <strong>פעולות רלוונטיות</strong> (פעולה שמוסיפה לפחות ליטרל אחד מ-$g$, ואינה מוחקת אף ליטרל מ-$g$: $\text{DEL}(a) \cap g = \emptyset$).<br>
+                        נוסחת הרגרסיה של מטרה $g$ דרך פעולה $a$:
+                        $$g' = \text{Regress}(g, a) = (g - \text{ADD}(a)) \cup \text{PRECOND}(a)$$
+                    </div>
+                </div>
+
+                <ul class="space-y-2 text-sm">
+                    <li class="list-bullet list-bullet-cyan">
+                        <strong class="marker-orange">יצירת יוריסטיקות אוטומטיות ב-PDDL (בעיות מוחלשות):</strong>
+                        <br>1. <strong>התעלמות מתנאים מקדימים (Ignore Preconditions):</strong> כל פעולה ניתנת לביצוע מיד.
+                        <br>2. <strong class="marker-yellow">התעלמות מרשימות המחיקה (Ignore Delete Lists):</strong> מוחקים את כל הליטרלים השליליים מכל ה-<code>EFFECT</code> של הפעולות. כך שום פעולה אינה מקלקלת התקדמות של פעולות אחרות! מציאת הפתרון האופטימלי לבעיה מוחלשת זו נותנת יוריסטיקה <strong>קבילה</strong> (ואת הקירוב שלה מוצאים במהירות באמצעות טיפוס גבעה).
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-10-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">10.3 ★ גרפי תכנון (Planning Graphs), יחסי Mutex ואלגוריתם GRAPHPLAN</span></h3>
+                <p class="mb-3 text-sm">
+                    <strong>גרף תכנון</strong> הוא גרף מכוון בשכבות המתחלפות בין שכבת ליטרלים $S_i$ לשכבת פעולות $A_i$: $S_0 \to A_0 \to S_1 \to A_1 \dots$.
+                    <br>• $S_0$ מכילה את הליטרלים של המצב ההתחלתי.
+                    <br>• $A_i$ מכילה את כל הפעולות שהתנאים המקדימים שלהן מופיעים ב-$S_i$ (ללא Mutex ביניהם), <strong>ובנוסף פעולות התמדה (`No-Op` / Persistence)</strong> לכל ליטרל $C \in S_i$ המעבירות אותו ללא שינוי ל-$S_{i+1}$!
+                    <br>• הגרף נבנה ב<strong>זמן ומקום פולינומיאליים</strong>: $O(n(a + l)^2)$.
+                </p>
+
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-cyan-900 text-base mb-2">⚡ יחסי מניעה הדדית (Mutex - Mutual Exclusion) בגרף התכנון (חובה למבחן!):</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-3 bg-cyan-50/50 rounded border border-cyan-200">
+                            <strong class="text-cyan-900 block mb-1">א. מתי שתי פעולות ב-$A_i$ הן Mutex? (3 מקרים):</strong>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li><strong>תוצאות סותרות (Inconsistent Effects):</strong> פעולה אחת מוסיפה ליטרל שהשנייה מוחקת (למשל $\text{Eat(Cake)}$ מוחקת $\text{Have(Cake)}$ בעוד $\text{No-Op}$ משמרת אותו).</li>
+                                <li><strong>הפרעה (Interference):</strong> תוצאה (Effect) של פעולה אחת היא השלילה של תנאי מקדים (Precondition) של השנייה.</li>
+                                <li><strong>צרכים מתחרים (Competing Needs):</strong> קיים תנאי מקדים של הפעולה הראשונה שהוא Mutex (בשכבה $S_i$) עם תנאי מקדים של הפעולה השנייה.</li>
+                            </ol>
+                        </div>
+                        <div class="p-3 bg-cyan-50/50 rounded border border-cyan-200">
+                            <strong class="text-cyan-900 block mb-1">ב. מתי שני ליטרלים ב-$S_i$ הם Mutex? (2 מקרים):</strong>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li><strong>שלילה הדדית (Negated Literals):</strong> ליטרל אחד הוא השלילה המפורשת של השני ($P$ ו-$\neg P$).</li>
+                                <li><strong>תמיכה לא עקבית (Inconsistent Support):</strong> <strong>כל</strong> זוג אפשרי של פעולות בשכבה הקודמת $A_{i-1}$ שמסוגל לייצר את שני הליטרלים הללו הוא Mutex! (מספיק שיש זוג פעולות אחד שאינו Mutex או פעולה אחת שמייצרת את שניהם – ואז הליטרלים אינם Mutex).</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note-box-blue text-sm">
+                    <h4 class="font-bold text-blue-950 mb-1">3 יוריסטיקות מגרף התכנון ואלגוריתם GRAPHPLAN:</h4>
+                    <p class="mb-2">עלות הרמה (<code>level cost</code>) של ליטרל מטרה $g_i$ היא מספר השכבה הראשונה $S_k$ שבה הוא מופיע. עבור קוניונקציית מטרות:</p>
+                    <ul class="list-disc list-inside space-y-1 mb-2">
+                        <li><strong><code>max-level</code>:</strong> לוקחת את המקסימום מבין עלויות הרמה של ליטרלי המטרה. <strong>קבילה</strong> אך לא מדויקת (נמוכה מדי).</li>
+                        <li><strong><code>level-sum</code>:</strong> מחברת את עלויות הרמה של ליטרלי המטרה. <strong>אינה קבילה</strong> אך עובדת מצוין בפועל כשמטרות בלתי תלויות.</li>
+                        <li><strong><code>set-level</code>:</strong> מספר השכבה הראשונה $S_k$ שבה <strong>כל ליטרלי המטרה מופיעים יחד ואף זוג מהם אינו Mutex</strong>! <strong>קבילה</strong> ומדויקת הרבה יותר מ-<code>max-level</code>.</li>
+                    </ul>
+                    <p class="text-xs border-t border-blue-200 pt-2">
+                        <strong>אלגוריתם GRAPHPLAN:</strong> מפתח את הגרף שכבה אחר שכבה. ברגע שכל ליטרלי המטרה מופיעים ב-$S_i$ ללא Mutex ביניהם, הוא מפעיל את `EXTRACT-SOLUTION` (חיפוש לאחור או CSP על הגרף). האלגוריתם מובטח לעצור כי כמות הליטרלים והפעולות <strong>עולה מונוטונית</strong>, וכמות ה-Mutexes וה-no-goods <strong>יורדת מונוטונית</strong> עד שהגרף מתייצב (Level-off).
+                    </p>
+                </div>
+            </section>
+            <!-- ================= פרקים 13-14 ================= -->
+            <div class="border-b-4 border-indigo-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-indigo-800 font-heading">פרקים 13–14: אי-ודאות ורשתות בייסיאניות (Bayesian Networks)</h2>
+                <p class="text-sm text-slate-600">הסתברות ותועלת (MEU), תחביר וסמנטיקה של רשת בייסיאנית, אלגוריתם d-separation (מורליזציה) וחישוב הסתברויות.</p>
+            </div>
+
+            <section id="sec-13-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">13.1 לפעול בתנאי אי-ודאות, אי-תלות מותנה ועקרון MEU</span></h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li class="list-bullet list-bullet-indigo">
+                        <strong class="marker-orange">מקורות אי-ודאות בעולם האמיתי:</strong> נראות חלקית, חיישנים רועשים, חוסר הבנה מלאה של חוקי העולם (כמו ברפואה), ומורכבות חישובית שלא מאפשרת מעקב מדויק אחר כל גורם.
+                        בניגוד ללוגיקה שבה פסוק הוא True/False, בהסתברות משייכים לכל עובדה <strong>מידת אמונה (Degree of Belief)</strong> מספרית ב-$[0,1]$ ביחס לידע של הסוכן.
+                    </li>
+                    <li class="list-bullet list-bullet-indigo">
+                        <strong class="marker-orange">תורת קבלת ההחלטות ועקרון MEU:</strong>
+                        $$\text{Decision Theory} = \text{Probability Theory (מהם הסיכויים?)} + \text{Utility Theory (מהן ההעדפות?)}$$
+                        לפי עקרון <strong class="marker-yellow">מקסימום תוחלת התועלת (MEU - Maximum Expected Utility)</strong>, סוכן הוא רציונלי אם ורק אם הוא בוחר בפעולה המניבה את תוחלת התועלת הגבוהה ביותר על פני כל התוצאות האפשריות.
+                    </li>
+                    <li class="list-bullet list-bullet-indigo">
+                        <strong class="marker-orange">התפלגות משותפת מלאה מול אי-תלות מותנה:</strong>
+                        טבלת ההתפלגות המשותפת המלאה עבור $n$ משתנים בוליאניים דורשת $2^n$ שורות (עבור $n=30$ מעל מיליארד מספרים!). הפתרון הוא ניצול <strong>אי-תלות מותנה (Conditional Independence)</strong>:
+                        <br>• <strong>אי-תלות מוחלטת:</strong> $P(X, Y) = P(X) \cdot P(Y) \iff P(X \mid Y) = P(X)$.
+                        <br>• <strong>אי-תלות מותנה ($X$ ו-$Y$ בלתי תלויים בהינתן $Z$):</strong>
+                        $$P(X, Y \mid Z) = P(X \mid Z) \cdot P(Y \mid Z) \iff P(X \mid Y, Z) = P(X \mid Z)$$
+                        (למשל: כאב שיניים `Toothache` ותפיסת מכשיר הרופא `Catch` תלויים זה בזה, אך <strong>בהינתן</strong> שאנו יודעים אם יש או אין חור בשן `Cavity`, הם הופכים לבלתי תלויים!).
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-14-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">14.1 מבנה רשת בייסיאנית, CPTs וקומפקטיות</span></h3>
+                <div class="hand-drawn-box text-sm">
+                    <h4 class="font-bold text-indigo-900 text-base mb-2">תחביר וסמנטיקה של רשת בייסיאנית (נושא שמופיע בכל בחינה!):</h4>
+                    <ul class="space-y-2">
+                        <li><strong>תחביר (Syntax):</strong> גרף מכוון חסר מעגלים (<strong>DAG</strong>) שבו:
+                            <br>1. כל צומת $X_i$ מייצג משתנה מקרי.
+                            <br>2. קשת מכוונת $X \to Y$ מייצגת השפעה ישירה ("סיבתיות"): $X$ הוא <strong>הורה</strong> של $Y$.
+                            <br>3. לכל צומת $X_i$ משויכת <strong>טבלת הסתברות מותנה (CPT - Conditional Probability Table)</strong> המגדירה את $P(X_i \mid \text{Parents}(X_i))$. אם לצומת בוליאני יש $k$ הורים בוליאניים, ה-CPT שלו מכילה <strong>$2^k$ שורות</strong> (ושורש ללא הורים מכיל שורה $2^0=1$ של ההסתברות הא-פריורית $P(X_i)$).
+                        </li>
+                        <li><strong class="marker-yellow">סמנטיקה – נוסחת המכפלה להתפלגות המשותפת (Chain Rule ברשת בייסיאנית):</strong>
+                            כל איבר בהתפלגות המשותפת המלאה מחושב כמכפלת הכניסות המתאימות בטבלאות ה-CPT של כל צמתי הרשת:
+                            $$P(x_1, x_2, \dots, x_n) = \prod_{i=1}^n P(x_i \mid \text{Parents}(X_i))$$
+                        </li>
+                        <li><strong class="marker-green">קומפקטיות (Compactness):</strong> אם לכל צומת ברשת בת $n$ צמתים יש לכל היותר $k$ הורים, גודל הרשת כולה חסום ע"י $O(n \cdot 2^k)$ (<strong>לינארי ב-$n$!</strong>) לעומת $\Omega(2^n)$ בטבלה המשותפת המלאה (למשל בדוגמת אבחון תקלות הרכב עם 6 משתנים: 28 מספרים במקום $2^6=64$, ובדוגמת הפריצה עם 5 משתנים: 10 מספרים במקום $2^5=32$).</li>
+                        <li><strong class="marker-orange">חשיבות סדר הוספת הצמתים בבניית הרשת:</strong> כדי שהרשת תהיה דלילה וקומפקטית ככל האפשר, חובה להוסיף צמתים ב<strong>סדר סיבתי (מהסיבות הראשוניות אל התוצאות)</strong>. בחירת סדר הפוך יוצרת רשת חוקית אמנם, אך מסורבלת ועמוסה בקשתות מיותרות!</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sec-14-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">14.2 ★ אלגוריתם d-separation ומורליזציה לבדיקת אי-תלות מותנה</span></h3>
+                <p class="mb-3 text-sm">
+                    שאלה קלאסית במבחן: בהינתן גרף של רשת בייסיאנית, "האם המשתנים $X$ ו-$Y$ בלתי תלויים מותנה בהינתן קבוצת המשתנים הידועים $Z$ (ה-<code>givens</code>)?" (כלומר האם $P(X \mid Y, Z) = P(X \mid Z)$?).<br>
+                    להלן <strong>אלגוריתם 5 השלבים</strong> (המבוסס על גרף אנצסטרלי ומורליזציה) שפותר כל שאלת d-separation במבחן בצורה מכנית ונטולת טעויות:
+                </p>
+
+                <div class="note-box-purple text-sm">
+                    <h4 class="font-bold text-purple-950 text-base mb-2">🛠️ אלגוריתם 5 השלבים לבדיקת אי-תלות מותנה (d-separation) במבחן:</h4>
+                    <ol class="list-decimal list-inside space-y-2.5">
+                        <li>
+                            <strong>שלב 1 – סרטוט הגרף האנצסטרלי (<code>Draw ancestral graph</code>):</strong>
+                            משאירים בגרף אך ורק את המשתנים הנשאלים ($X$ ו-$Y$), את המשתנים הנתונים ב-$Z$ (ה-<code>givens</code>), ואת <strong>כל האבות הקדמונים שלהם (Ancestors)</strong> (כל מי שיש ממנו מסלול מכוון אל $X, Y$ או $Z$). <strong>מוחקים את כל שאר הצמתים והקשתות מהגרף!</strong>
+                        </li>
+                        <li>
+                            <strong>שלב 2 – מורליזציה (<code>Moralize</code> – "נישואי הורים"):</strong>
+                            בגרף האנצסטרלי שנותר, לכל שני צמתים שהם <strong>הורים משותפים של אותו צומת בן</strong>, מותחים קשת חדשה ביניהם ("מחתנים את ההורים") אם הם עדיין אינם מחוברים.
+                        </li>
+                        <li>
+                            <strong>שלב 3 – ביטול כיווניות הקשתות (<code>Disorient</code>):</strong>
+                            מוחקים את ראשי החצים מכל הקשתות בגרף, כך שהגרף הופך לגרף <strong>לא-מכוון</strong> רגיל.
+                        </li>
+                        <li>
+                            <strong>שלב 4 – מחיקת הנתונים הידועים (<code>Delete givens</code>):</strong>
+                            מוחקים מהגרף את כל הצמתים השייכים לקבוצת הנתונים $Z$, ומוחקים יחד איתם את כל הקשתות שנוגעות בהם! (אם $Z = \emptyset$, לא מוחקים כלום בשלב זה).
+                        </li>
+                        <li>
+                            <strong>שלב 5 – קריאת התשובה מהגרף (<code>Read the answer</code>):</strong>
+                            בודקים האם נותר מסלול כלשהו שמחבר בין $X$ ל-$Y$ בגרף הסופי:
+                            <br>• אם $X$ ו-$Y$ <strong>מנותקים (אין מסלול ביניהם)</strong> $\leftarrow$ הם <strong>מופרדים (d-separated) ובלתי תלויים מותנה בוודאות! (Yes)</strong>.
+                            <br>• אם $X$ ו-$Y$ <strong>מחוברים (יש מסלול ביניהם)</strong> $\leftarrow$ הם <strong>אינם מובטחים להיות בלתי תלויים (No – תלויים)</strong>.
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="hand-drawn-box text-xs mt-3">
+                    <strong>הגדרה שקולה באמצעות מסלולים:</strong> קבוצת צמתים $Z$ מפרידה (d-separates) בין $X$ ל-$Y$ אם ורק אם <strong>בכל מסלול לא-מכוון</strong> בין $X$ ל-$Y$ מתקיים לפחות אחד משני התנאים:
+                    <br>1. קיים במסלול צומת $v \in Z$ ש<strong>לא שתי קשתות המסלול נכנסות אליו</strong> (כלומר שרשרת $A \to v \to B$ או פיצול $A \leftarrow v \to B$).
+                    <br>2. קיים במסלול צומת $v$ ש<strong>שתי קשתות המסלול נכנסות אליו</strong> ($A \to v \leftarrow B$, נקרא תופעת <em>Explaining Away / V-structure</em>), כך ש<strong>הצומת $v$ אינו ב-$Z$ וגם אף אחד מצאצאיו אינו ב-$Z$</strong>!
+                </div>
+            </section>
+
+            <section id="sec-14-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">14.3 ★ חישוב הסתברויות ברשת בייסיאנית</span></h3>
+                <div class="hand-drawn-box text-sm space-y-3">
+                    <div>
+                        <strong class="text-indigo-900">1. כאשר כל משתני הרשת מופיעים בביטוי (הסתברות משותפת מלאה):</strong>
+                        פשוט כופלים את ההסתברויות המתאימות מתוך טבלאות ה-CPT!
+                        <br>למשל ברשת שבה $A, B$ הורים של $C$, ו-$C$ הורה של $D$, ו-$A, D$ הורים של $E$:
+                        $$P(\neg a, b, c, d, e) = P(\neg a) \cdot P(b) \cdot P(c \mid \neg a, b) \cdot P(d \mid c) \cdot P(e \mid d, \neg a)$$
+                    </div>
+                    <div class="border-t pt-2">
+                        <strong class="text-indigo-900">2. כאשר חסרים חלק מהמשתנים (הסתברות שולית - Marginalization):</strong>
+                        משלימים את המשתנים החסרים על ידי פיצול לסכום של כל הצירופים הבוליאניים האפשריים שלהם:
+                        $$P(b, c, d, e) = P(a, b, c, d, e) + P(\neg a, b, c, d, e)$$
+                    </div>
+                    <div class="border-t pt-2">
+                        <strong class="text-indigo-900">3. חישוב הסתברות מותנה $P(X \mid E)$:</strong>
+                        משתמשים בנוסחת ההסתברות המותנה (ובצמצום גורמים משותפים במונה ובמכנה לפני הצבת המספרים!):
+                        $$P(e \mid d, \neg a) = \frac{P(e, d, \neg a)}{P(d, \neg a)} = \frac{P(e, d, \neg a)}{P(e, d, \neg a) + P(\neg e, d, \neg a)}$$
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================= פרק 17 ================= -->
+            <div class="border-b-4 border-amber-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-amber-800 font-heading">פרק 17: קבלת החלטות מורכבות (MDPs)</h2>
+                <p class="text-sm text-slate-600">תהליך החלטה מרקובי (MDP), מדיניות אופטימלית ($\pi^*$), נוסחת בלמן, Value Iteration ו-Policy Iteration.</p>
+            </div>
+
+            <section id="sec-17-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">17.1 הגדרת MDP, מדיניות ($\pi$) והפליית העתיד ($\gamma$)</span></h3>
+                <p class="mb-3 text-sm">
+                    בעיית קבלת סדרת החלטות בסביבה <strong>סטוכסטית ונראית במלואה</strong> עם מודל מעברים מרקובי ותגמולים מצטברים ממודלת כ-<strong>MDP (Markov Decision Process)</strong> המורכב מ-4 רכיבים:
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <ul class="space-y-1.5">
+                        <li><strong>$S$:</strong> קבוצת מצבים סופית (עם מצב התחלתי $s_0$ ומצבים סופיים Terminal states).</li>
+                        <li><strong>$\text{ACTIONS}(s)$:</strong> קבוצת הפעולות האפשריות במצב $s$ (למשל $\{\text{Up, Down, Left, Right}\}$).</li>
+                        <li><strong>מודל המעברים $P(s' \mid s, a)$:</strong> ההסתברות להגיע למצב $s'$ אם מבצעים פעולה $a$ במצב $s$. <strong class="marker-yellow">ההנחה המרקובית:</strong> ההסתברות תלויה אך ורק במצב הנוכחי $s$ ולא בהיסטוריית המצבים הקודמים! (למשל בעולם הרשת $4 \times 3$: סיכוי 0.8 לנוע לכיוון הרצוי, ו-0.1 לכל צד מאונך).</li>
+                        <li><strong>פונקציית התגמול $R(s)$:</strong> התגמול המיידי שהסוכן מקבל מעצם הימצאותו במצב $s$ (למשל $+1$ או $-1$ במצבי הסיום, ו-$-0.04$ בשאר המשבצות כדי לתמרץ הגעה מהירה למטרה).</li>
+                    </ul>
+                </div>
+
+                <ul class="space-y-2.5 text-sm mt-3">
+                    <li class="list-bullet list-bullet-amber">
+                        <strong class="marker-orange">מהו פתרון של MDP? מדיניות (Policy — $\pi$):</strong>
+                        בסביבה סטוכסטית סדרת פעולות קבועה מראש תיכשל ברגע שהסוכן יחליק למשבצת לא צפויה. לכן הפתרון ל-MDP הוא <strong>מדיניות $\pi(s)$</strong> — פונקציה המתאימה <strong>לכל מצב $s$ את הפעולה המומלצת לביצוע בו</strong>. המדיניות שממקסמת את תוחלת התועלת נקראת <strong>המדיניות האופטימלית $\pi^*(s)$</strong>.
+                    </li>
+                    <li class="list-bullet list-bullet-amber">
+                        <strong class="marker-orange">אופק סופי מול אופק אינסופי:</strong> באופק סופי (יש Deadline קבוע $N$) המדיניות האופטימלית היא <em>תלוית-זמן (Nonstationary)</em>. באופק אינסופי (אין הגבלת זמן מראש) המדיניות האופטימלית היא <strong>קבועה (Stationary)</strong>.
+                    </li>
+                    <li class="list-bullet list-bullet-amber">
+                        <strong class="marker-orange">תגמולים מהוונים ומקדם הפליית העתיד (Discount Factor — $\gamma \in [0,1)$):</strong>
+                        כדי שהתועלת של סדרת מצבים אינסופית תהיה סופית ומוגדרת היטב (ולשקף העדפה של רווח מיידי על פני רווח עתידי), מגדירים את התועלת כסכום מהוון:
+                        $$U_h([s_0, s_1, s_2, \dots]) = R(s_0) + \gamma R(s_1) + \gamma^2 R(s_2) + \dots = \sum_{t=0}^\infty \gamma^t R(s_t) \le \frac{R_{\max}}{1 - \gamma}$$
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-17-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">17.2 ★ נוסחת בלמן ואלגוריתם Value Iteration (VI)</span></h3>
+                <div class="hand-drawn-box text-sm border-amber-500">
+                    <h4 class="font-bold text-amber-900 text-base mb-2">נוסחת בלמן (Bellman Equation) – הנוסחה המרכזית בפרק 17:</h4>
+                    <p class="mb-2">התועלת $U(s)$ של מצב (בהנחה שהסוכן פועל לפי המדיניות האופטימלית) שווה לתגמול המיידי של המצב ועוד תוחלת התועלת המהוונת של המצב הבא תחת הפעולה הטובה ביותר:</p>
+                    $$U(s) = R(s) + \gamma \max_{a \in \text{Actions}(s)} \sum_{s'} P(s' \mid s, a) U(s')$$
+                    <p class="mt-2">ובהינתן התועלות $U(s)$, המדיניות האופטימלית $\pi^*(s)$ מתקבלת על ידי:</p>
+                    $$\pi^*(s) = \arg\max_{a \in \text{Actions}(s)} \sum_{s'} P(s' \mid s, a) U(s')$$
+                </div>
+
+                <div class="note-box-orange text-sm">
+                    <h4 class="font-bold text-orange-950 text-base mb-2">✍️ איך פותרים תרגיל Value Iteration (VI) במבחן:</h4>
+                    <p class="mb-2">מכיוון שבנוסחת בלמן מופיע האופרטור הלא-לינארי $\max$, לא ניתן לפתור את מערכת $n$ משוואות בלמן אלגברית ישירות. אלגוריתם <strong>Value Iteration</strong> פותר אותן איטרטיבית:</p>
+                    <ol class="list-decimal list-inside space-y-1.5">
+                        <li><strong>אתחול (איטרציה 0):</strong> מאתחלים את התועלת של כל המצבים הלא-סופיים ל-$U_0(s) = 0$ (ומצבים סופיים לערך התגמול שלהם, למשל $\pm 1$).</li>
+                        <li><strong>עדכון בלמן סימולטני (Bellman Update):</strong> בכל איטרציה $i+1$, מחשבים לכל מצב את $U_{i+1}(s)$ על סמך הערכים $U_i(s')$ מהאיטרציה הקודמת:
+                            $$U_{i+1}(s) \leftarrow R(s) + \gamma \max_{a} \sum_{s'} P(s' \mid s, a) U_i(s')$$
+                        </li>
+                        <li><strong>התכנסות:</strong> המידע "מפעפע" החוצה מהמצבים הסופיים/המתגמלים לשאר המרחב, ומובטח להתכנס לפתרון היחיד של משוואות בלמן!</li>
+                    </ol>
+                    <div class="mt-3 pt-2 border-t border-orange-200 text-xs">
+                        <strong>דוגמה להרכבת משוואת בלמן:</strong> נתונים 4 מצבים $A, B, C, D$ ומקדם $\gamma = 0.8$. במצב $B$ אפשר או לחזור ל-$A$ ברווח מיידי של 10 דולר, או להמשיך (בהסתברות $0.8$ נשאר ב-$B$ ובהסתברות $0.2$ עובר ל-$C$ ללא רווח מיידי). משוואת בלמן עבור $B$ תהיה:
+                        $$U(B) = \max\Big\{ 10 + \gamma \cdot U(A), \;\; 0 + \gamma \cdot [0.8 U(B) + 0.2 U(C)] \Big\}$$
+                    </div>
+                </div>
+            </section>
+
+            <section id="sec-17-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">17.3 אלגוריתם Policy Iteration (PI) והשוואה מול VI</span></h3>
+                <p class="mb-3 text-sm">
+                    אלגוריתם <strong>Policy Iteration (PI)</strong> מנצל את העובדה שהמדיניות $\pi$ הופכת לאופטימלית הרבה לפני שערכי ה-$U(s)$ מתכנסים לערכם המדויק. הוא מתחיל ממדיניות אקראית $\pi_0$ ומבצע לסירוגין שני צעדים:
+                </p>
+                <div class="hand-drawn-box text-sm">
+                    <ol class="list-decimal list-inside space-y-2 font-semibold">
+                        <li>
+                            <strong class="text-amber-900">צעד 1 – הערכת מדיניות (Policy Evaluation):</strong>
+                            בהינתן המדיניות הקבועה הנוכחית $\pi_i$, הפעולה בכל מצב ידועה וקבועה, ולכן <strong>אין אופרטור $\max$!</strong> פותרים מערכת של $n$ <strong>משוואות לינאריות</strong> ב-$n$ נעלמים:
+                            $$U_i(s) = R(s) + \gamma \sum_{s'} P(s' \mid s, \pi_i(s)) U_i(s')$$
+                        </li>
+                        <li>
+                            <strong class="text-amber-900">צעד 2 – שיפור מדיניות (Policy Improvement):</strong>
+                            לכל מצב $s$, בודקים האם קיימת פעולה $a$ שנותנת תוחלת תועלת גבוהה יותר לפי $U_i$ מהפעולה הנוכחית $\pi_i(s)$. אם כן – מעדכנים את $\pi_{i+1}(s)$ לפעולה הטובה ביותר.
+                            <br>• אם המדיניות לא השתנתה באף מצב ($\pi_{i+1} = \pi_i$) $\leftarrow$ <strong>עוצרים! הגענו למדיניות האופטימלית $\pi^*$!</strong>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="overflow-x-auto mt-4">
+                    <table class="w-full text-right border-collapse bg-white border border-slate-300 shadow-sm text-sm">
+                        <thead>
+                            <tr class="bg-amber-100 text-amber-950 font-bold">
+                                <th class="p-2.5 border border-slate-300">קריטריון השוואה</th>
+                                <th class="p-2.5 border border-slate-300">Value Iteration (VI)</th>
+                                <th class="p-2.5 border border-slate-300">Policy Iteration (PI)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">עלות איטרציה בודדת</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-semibold">זולה ומהירה (רק חישוב $\max$ מקומי לכל מצב).</td>
+                                <td class="p-2.5 border border-slate-300 text-red-700">יקרה ($O(n^3)$ לפתרון מערכת של $n$ משוואות לינאריות).</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">מספר איטרציות עד התכנסות</td>
+                                <td class="p-2.5 border border-slate-300">רב (מתכנס אסימפטוטית לערכי $U$).</td>
+                                <td class="p-2.5 border border-slate-300 text-emerald-700 font-semibold">מועט מאוד! מתכנס במספר קטן של צעדים.</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2.5 border border-slate-300 font-bold">מתי עדיף להשתמש?</td>
+                                <td class="p-2.5 border border-slate-300">כאשר מספר המצבים $|S|$ גדול מאוד.</td>
+                                <td class="p-2.5 border border-slate-300">כאשר $|S|$ קטן, או כאשר יש המון פעולות אפשריות בכל מצב.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ================= פרק 18 ================= -->
+            <div class="border-b-4 border-emerald-400 pb-3 mb-8 mt-12">
+                <h2 class="text-2xl font-black text-emerald-800 font-heading">פרק 18: למידה מדוגמאות (Learning from Examples)</h2>
+                <p class="text-sm text-slate-600">סוגי למידה, עצי החלטה (DTL / ID3), חישוב אנטרופיה ו-Information Gain, התאמת יתר (Overfitting) ושכן קרוב (NN / IB3).</p>
+            </div>
+
+            <section id="sec-18-1" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">18.1 אופני למידה, סיווג מול רגרסיה והתער של אוקם</span></h3>
+                <ul class="space-y-2.5 text-sm">
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">3 סוגי הלמידה העיקריים (לפי סוג המשוב):</strong>
+                        <ol class="list-decimal list-inside ms-4 mt-1 space-y-1">
+                            <li><strong>למידה לא מפוקחת (Unsupervised Learning):</strong> הסוכן מקבל קלטים ללא תוויות פלט נכונות כלל, ומגלה תבניות ואשכולות בנתונים (כמו <code>Clustering</code>).</li>
+                            <li><strong>למידה מחיזוקים (Reinforcement Learning):</strong> הסוכן לומד מסדרת תגמולים (חיזוקים חיוביים) ועונשים (חיזוקים שליליים) בעקבות פעולותיו בסביבה.</li>
+                            <li><strong>למידה מפוקחת (Supervised Learning / למידה אינדוקטיבית):</strong> הסוכן מקבל <strong>קבוצת אימון (Training Set)</strong> של זוגות קלט-פלט מתויגים $(x, f(x))$, ומחפש פונקציית השערה $h \approx f$ שתכליל היטב על דוגמאות חדשות בקבוצת הבדיקה (Test Set).</li>
+                        </ol>
+                    </li>
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">סיווג (Classification) מול רגרסיה (Regression):</strong> כאשר טווח ערכי הפלט $f(x)$ הוא <strong>בדיד/סופי</strong> (למשל כן/לא, ספאם/תקין) – הבעיה נקראת <strong>סיווג</strong>. כאשר הפלט הוא <strong>רציף</strong> (למשל חיזוי טמפרטורה או מחיר מניה) – הבעיה נקראת <strong>רגרסיה</strong>.
+                    </li>
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">התער של אוקם (Ockham's Razor):</strong> כאשר יש מספר השערות שעקביות עם קבוצת האימון (למשל קו ישר מול פולינום ממעלה 7 שעובר בכל הנקודות), נעדיף תמיד את <strong>ההשערה הפשוטה ביותר</strong> (למשל עץ ההחלטה הקטן ביותר), כי היא צפויה להכליל טוב יותר על נתונים חדשים.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-18-2" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">18.2 ★ למידת עצי החלטה (DTL / ID3), אנטרופיה ו-Information Gain</span></h3>
+                <p class="mb-3 text-sm">
+                    <strong>עץ החלטה (Decision Tree)</strong> מייצג פונקציה המקבלת וקטור של ערכי תכונות ומחזירה החלטת סיווג: כל צומת פנימי בודק תכונה $A_i$, כל קשת מייצגת ערך אפשרי של התכונה, וכל עלה מכיל את סיווג הפלט.
+                    <br>• <strong>כושר ביטוי:</strong> עצי החלטה יכולים לבטא כל פונקציה בוליאנית! עבור $n$ תכונות בוליאניות יש $2^n$ שורות בטבלת האמת ולכן <strong>$2^{2^n}$ פונקציות/עצים שונים</strong>. מסיבה זו חיפוש העץ הקטן ביותר הוא NP-קשה, ואנו משתמשים באלגוריתם חמדני של הפרד-ומשול (<strong>DTL / ID3</strong>) הבוחר בכל שלב לפצל לפי התכונה הכי אינפורמטיבית.
+                </p>
+
+                <div class="hand-drawn-box text-sm border-emerald-600">
+                    <h4 class="font-bold text-emerald-900 text-base mb-2">📐 נוסחאות האנטרופיה ותוספת האינפורמציה (חובה בכל מבחן!):</h4>
+                    <ul class="space-y-3">
+                        <li>
+                            <strong class="marker-yellow">1. אנטרופיה (Entropy – מידת ההפתעה / אי-הוודאות בצומת):</strong>
+                            $$H(V) = \text{Entropy}(S) = -\sum_{i=1}^k P(v_i) \log_2 P(v_i) = \sum_{i=1}^k P(v_i) \log_2 \left(\frac{1}{P(v_i)}\right)$$
+                            עבור סיווג בינארי עם $p$ דוגמאות חיוביות ו-$n$ דוגמאות שליליות:
+                            $$B\left(\frac{p}{p+n}\right) = -\frac{p}{p+n}\log_2\left(\frac{p}{p+n}\right) - \frac{n}{p+n}\log_2\left(\frac{n}{p+n}\right)$$
+                            • כאשר הצומת הומוגני לחלוטין (כולם חיוביים או כולם שליליים) $\leftarrow$ אין אי-ודאות: $\text{Entropy} = 0$ (עלה!).<br>
+                            • כאשר הצומת חצוי בדיוק $50\% / 50\%$ ($p=n$) $\leftarrow$ אי-ודאות מקסימלית: $\text{Entropy} = 1$.
+                        </li>
+                        <li>
+                            <strong class="marker-orange">2. שארית האנטרופיה המשוקללת ($\text{Remainder}(A)$) לאחר פיצול לפי תכונה $A$:</strong>
+                            אם תכונה $A$ מפצלת את המדגם ל-$d$ תתי-קבוצות (ובכל תת-קבוצה $k$ יש $p_k$ חיוביים ו-$n_k$ שליליים):
+                            $$\text{Remainder}(A) = \sum_{k=1}^d \frac{p_k + n_k}{p + n} \cdot B\left(\frac{p_k}{p_k + n_k}\right)$$
+                        </li>
+                        <li>
+                            <strong class="marker-green">3. תוספת האינפורמציה (Information Gain):</strong>
+                            $$\text{Gain}(A) = \text{Entropy}(S) - \text{Remainder}(A)$$
+                            האלגוריתם בוחר בשורש (ובכל תת-עץ) את התכונה $A$ בעלת ה-<strong>$\text{Gain}(A)$ המקסימלי</strong>, שזה שקול לחלוטין לבחירת התכונה בעלת ה-<strong>$\text{Remainder}(A)$ (האנטרופיה המשוקללת) המינימלי!</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="note-box-green text-sm">
+                    <h4 class="font-bold text-green-950 text-base mb-1">🍦 דוגמה חישובית לבניית עץ החלטה (סיווג מעדני חלב):</h4>
+                    נתונות 14 דוגמאות של מעדני חלב. מתבוננים בתכונה "שומן" שמחלקת את 14 הדוגמאות ל-3 ענפים:<br>
+                    • <strong>גבוה (6 דוגמאות):</strong> 4 אוהב, 2 לא אוהב $\implies H(\text{גבוה}) = -\frac{2}{6}\log_2\frac{2}{6} - \frac{4}{6}\log_2\frac{4}{6}$.<br>
+                    • <strong>בינוני (4 דוגמאות):</strong> 2 אוהב, 2 לא אוהב (חצי-חצי!) $\implies H(\text{בינוני}) = 1$.<br>
+                    • <strong>נמוך (4 דוגמאות):</strong> 2 אוהב, 2 לא אוהב (חצי-חצי!) $\implies H(\text{נמוך}) = 1$.<br>
+                    האנטרופיה המשוקללת של התכונה "שומן":
+                    $$\text{Remainder(שומן)} = \frac{6}{14}\left(-\frac{1}{3}\log_2\frac{1}{3} - \frac{2}{3}\log_2\frac{2}{3}\right) + \frac{4}{14}(1) + \frac{4}{14}(1) = 0.965$$
+                    מחשבים כך עבור כל התכונות ("טעם", "קצפת", "סוכר", "תוספות"). התכונה "טעם" מקבלת את האנטרופיה המשוקללת הנמוכה ביותר (ה-Gain הגבוה ביותר), ולכן נבחרת להיות שורש עץ ההחלטה, והטבלה מתפצלת ל-4 תתי-טבלאות לפי הטעמים (וניל, שוקו, פירות, אחר) שעליהן חוזרים רקורסיבית!
+                </div>
+            </section>
+
+            <section id="sec-18-3" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">18.3 התאמת יתר (Overfitting), גיזום ואימות צולב (Cross-Validation)</span></h3>
+                <ul class="space-y-3 text-sm">
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">בעיית התכונות מרובות הערכים ו-Overfitting:</strong>
+                        מדד תוספת האינפורמציה (Gain) נוטה להעדיף באופן מוטה תכונות שיש להן המון ערכים אפשריים שונים (למשל תכונת "תאריך" או "מספר סידורי" שבה לכל דוגמה יש ערך ייחודי – ה-Remainder שלה יהיה 0 וה-Gain מקסימלי, אך העץ שייווצר לא יכליל כלל!).
+                        <br><strong>התאמת יתר (Overfitting):</strong> מצב שבו העץ לומד את ה"רעש" הספציפי של קבוצת האימון — ככל שמספר הצמתים בעץ גדל, הדיוק על קבוצת האימון עולה ל-100%, אך הדיוק על קבוצת הבדיקה (Test Set) יורד!
+                    </li>
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">כיצד מונעים Overfitting? גיזום עץ ההחלטה (Pruning):</strong>
+                        בונים את העץ המלא בעזרת DTL, ואז עוברים מלמטה למעלה על צמתי בדיקה שכל צאצאיהם הם עלים. אם הפיצול בצומת אינו מובהק סטטיסטית (תוספת האינפורמציה שלו קרובה ל-0 והיחס $\frac{p}{p+n}$ בתתי-הקבוצות זהה ליחס בצומת האב) — <strong>גוזמים את הצומת ומחליפים אותו בעלה עם סיווג הרוב!</strong>
+                    </li>
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">מקרי קצה בעצי החלטה:</strong>
+                        <ul class="list-circle list-inside ms-5 mt-1 space-y-1">
+                            <li><strong>רעש בנתונים (שתי דוגמאות עם אותן תכונות בדיוק אך סיווג שונה):</strong> כשנגמרו התכונות לפיצול, העלה מחזיר את <strong>ערך הרוב (Majority Value)</strong> של הדוגמאות שנפלו אליו.</li>
+                            <li><strong>עלה ריק (אין בדוגמאות האימון אף מופע לערך מסוים של התכונה):</strong> העלה מחזיר כברירת מחדל את <strong>סיווג הרוב של צומת האב</strong> שלו.</li>
+                            <li><strong>תכונות רציפות:</strong> ביצוע דיסקרטיזציה (נקודות חתך, למשל $\text{Temp} \gt  25$).</li>
+                        </ul>
+                    </li>
+                    <li class="list-bullet list-bullet-emerald">
+                        <strong class="marker-orange">הערכת ביצועי השערה (Holdout ו-$k$-Fold Cross-Validation):</strong>
+                        תחת הנחת <strong>i.i.d</strong> (דוגמאות בלתי תלויות ובעלות התפלגות זהה), מודדים את שיעור השגיאה על קבוצת בדיקה נפרדת (<strong>Holdout Cross-Validation</strong>). כדי לנצל את כל הנתונים בצורה מיטבית משתמשים ב-<strong>$k$-Fold Cross-Validation</strong> (בדרך כלל $k=5$ או $k=10$): מחלקים את המדגם ל-$k$ תתי-קבוצות שוות, מריצים $k$ פעמים כשבכל פעם $\frac{1}{k}$ משמש כקבוצת בדיקה ו-$\frac{k-1}{k}$ כקבוצת אימון, וממצעים את הציון.
+                    </li>
+                </ul>
+            </section>
+
+            <section id="sec-18-4" class="mb-10 scroll-mt-6">
+                <h3 class="text-xl font-bold mt-6 mb-4"><span class="title-teal">18.4 סיווג מבוסס דוגמאות: השכן הקרוב (Nearest Neighbor) ו-IB3</span></h3>
+                <div class="hand-drawn-box text-sm">
+                    <p class="mb-2">
+                        בניגוד לעצי החלטה שבונים מראש ייצוג מופשט מכל הדוגמאות, ב<strong>למידה מבוססת דוגמאות (Instance-Based Learning)</strong> שומרים את דוגמאות האימון עצמן ומשתמשים בהן לסיווג דוגמאות חדשות:
+                    </p>
+                    <ul class="space-y-2">
+                        <li>
+                            <strong class="marker-yellow">1. סיווג השכן הקרוב ביותר (Nearest Neighbor - NN):</strong>
+                            בהינתן דוגמה חדשה $x$ שאינה מסווגת, מחשבים את המרחק שלה מכל דוגמה מתויגת $y$ במאגר במרחב התכונות:
+                            $$d(x, y) = \sqrt{\sum_{i=1}^n h(a_i(x), a_i(y))^2}$$
+                            (כאשר לתכונות מספריות $h = a_i(x) - a_i(y)$, ולתכונות בדידות/סמליות $h=0$ אם הן שוות ו-$h=1$ אם הן שונות). הדוגמה החדשה מקבלת את הסיווג של הדוגמה הקרובה אליה ביותר!
+                        </li>
+                        <li>
+                            <strong class="marker-blue">2. אלגוריתם IB3 (למידה הדרגתית וחיסכון בזיכרון):</strong>
+                            כדי לא לשמור את כל הדוגמאות בזיכרון וכדי לסנן רעש, אלגוריתם <strong>IB3</strong> שומר במאגר <strong>רק דוגמאות שעליהן המסווג הנוכחי טועה</strong>, ומנהל לכל דוגמה שמורה היסטוריית הצלחה סטטיסטית: דוגמאות שדיוקן גבוה מובהק מסומנות כ<em>קבילות</em> ומשתתפות בסיווג, ודוגמאות שדיוקן נמוך מובהק (רעש) נמחקות מהמאגר.
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- סיום -->
+            <div class="mt-16 text-center text-slate-600 font-semibold mb-6 border-t-2 border-dashed border-slate-300 pt-10">
+                <p class="text-xl text-slate-900 font-heading font-bold mb-2">בהצלחה רבה במבחן במבוא לבינה מלאכותית (20551)! 🎓🚀</p>
+                <p class="text-sm">סיכום מקיף של כל פרקי הקורס, האלגוריתמים ושיטות הפתרון למבחן.</p>
+            </div>
+
+        
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4 pb-12">
+        <script>
+        // Storage & Navigation helper functions
+        function safeGetStorage(key, fallback = null) {
+            try {
+                const val = localStorage.getItem(key);
+                return val !== null ? val : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function safeSetStorage(key, val) {
+            try {
+                localStorage.setItem(key, val);
+            } catch (e) {}
+        }
+
+        function navigateToLocalFile(url, newTab) {
+            try {
+                if (newTab) {
+                    window.open(url, '_blank', 'noopener,noreferrer');
+                } else {
+                    window.location.href = url;
+                }
+            } catch (e) {
+                window.location.href = url;
+            }
+        }
+        window.navigateToLocalFile = navigateToLocalFile;
+        window.safeGetStorage = safeGetStorage;
+        window.safeSetStorage = safeSetStorage;
+
+        // Global sidebar functions so inline onclick handlers always work
+        window.showSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('toggle-sidebar-open');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!sidebar) return;
+            sidebar.classList.remove('translate-x-full');
+            sidebar.classList.add('translate-x-0');
+            if (mainContent && window.innerWidth >= 1024) {
+                mainContent.classList.remove('lg:mr-0');
+                mainContent.classList.add('lg:mr-80');
+            } else if (backdrop) {
+                backdrop.classList.remove('hidden');
+                backdrop.classList.add('opacity-100');
+            }
+            if (openBtn) openBtn.classList.add('hidden');
+            safeSetStorage('sidebar-hidden', 'false');
+        };
+
+        window.hideSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('toggle-sidebar-open');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            if (!sidebar) return;
+            sidebar.classList.remove('translate-x-0');
+            sidebar.classList.add('translate-x-full');
+            if (mainContent && window.innerWidth >= 1024) {
+                mainContent.classList.remove('lg:mr-80');
+                mainContent.classList.add('lg:mr-0');
+            } else if (backdrop) {
+                backdrop.classList.remove('opacity-100');
+                backdrop.classList.add('hidden');
+            }
+            if (openBtn) openBtn.classList.remove('hidden');
+            safeSetStorage('sidebar-hidden', 'true');
+        };
+
+        window.toggleSidebar = function() {
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar) return;
+            if (sidebar.classList.contains('translate-x-full')) {
+                window.showSidebar();
+            } else {
+                window.hideSidebar();
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const openBtn = document.getElementById('toggle-sidebar-open');
+            const closeBtn = document.getElementById('toggle-sidebar-close');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            const searchInput = document.getElementById('sidebar-search');
+
+            // Sidebar search filter
+            if (searchInput) {
+                searchInput.addEventListener('input', (e) => {
+                    const q = e.target.value.trim().toLowerCase();
+                    const groups = document.querySelectorAll('#sidebar-links .nav-group');
+                    groups.forEach(group => {
+                        const items = group.querySelectorAll('li');
+                        let anyVisible = false;
+                        const groupTitle = group.querySelector('h3') ? group.querySelector('h3').textContent.toLowerCase() : '';
+                        items.forEach(li => {
+                            const text = li.textContent.toLowerCase();
+                            if (!q || text.includes(q) || groupTitle.includes(q)) {
+                                li.style.display = '';
+                                anyVisible = true;
+                            } else {
+                                li.style.display = 'none';
+                            }
+                        });
+                        group.style.display = anyVisible ? '' : 'none';
+                    });
+                });
+            }
+
+            if (openBtn) openBtn.addEventListener('click', window.showSidebar);
+            if (closeBtn) closeBtn.addEventListener('click', window.hideSidebar);
+            if (backdrop) backdrop.addEventListener('click', window.hideSidebar);
+
+            // Close sidebar on Escape key
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && sidebar && !sidebar.classList.contains('translate-x-full')) {
+                    window.hideSidebar();
+                }
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', () => {
+                if (!sidebar) return;
+                const isHidden = sidebar.classList.contains('translate-x-full');
+                if (window.innerWidth >= 1024) {
+                    if (backdrop) {
+                        backdrop.classList.remove('opacity-100');
+                        backdrop.classList.add('hidden');
+                    }
+                    if (mainContent) {
+                        if (isHidden) {
+                            mainContent.classList.remove('lg:mr-80');
+                            mainContent.classList.add('lg:mr-0');
+                        } else {
+                            mainContent.classList.remove('lg:mr-0');
+                            mainContent.classList.add('lg:mr-80');
+                        }
+                    }
+                } else {
+                    if (mainContent) {
+                        mainContent.classList.remove('lg:mr-80', 'lg:mr-0');
+                    }
+                    if (backdrop) {
+                        if (!isHidden) {
+                            backdrop.classList.remove('hidden');
+                            backdrop.classList.add('opacity-100');
+                        } else {
+                            backdrop.classList.remove('opacity-100');
+                            backdrop.classList.add('hidden');
+                        }
+                    }
+                }
+            });
+
+            // Initialize state based on screen size & stored preference
+            const sidebarHidden = safeGetStorage('sidebar-hidden') === 'true';
+            if (window.innerWidth < 1024 || sidebarHidden) {
+                window.hideSidebar();
+            } else {
+                window.showSidebar();
+            }
+        });
+    </script>
+</body>
+</html>
