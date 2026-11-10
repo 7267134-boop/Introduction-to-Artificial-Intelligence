@@ -1,38 +1,11 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<script>
-
-// Unified navigation helper
-function navigateToLocalFile(url, newTab) {
-  try {
-    if (newTab) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = url;
-    }
-  } catch (e) {
-    window.location.href = url;
-  }
-}
-window.navigateToLocalFile = navigateToLocalFile;
-window.navigateExternal = function(url, label) { navigateToLocalFile(url, url.indexOf('.pdf') !== -1); };
-window.navigateCourseFile = function(url, newTab) { navigateToLocalFile(url, newTab); };
-
-
-(function(){
-['theme-manager.js', 'ai_widget.js'].forEach(function(s){
-var el = document.createElement('script');
-el.src = s;
-el.async = true;
-document.head.appendChild(el);
-});
-})();
-</script>
+<script src="theme-manager.js"></script>
 <meta charset="UTF-8">
 <meta name="ai-document-summary" content="פרק 3: חיפוש מקומי ובעיות אופטימיזציה (Local Search and Optimization). ניסוח מצב מלא (Complete-State Formulation), שיפור איטרטיבי (4 ו-8 המלכות, הסוכן הנוסע TSP), תמונת הנוף של מרחב המצבים (מקסימום/מינימום גלובלי ומקומי, רכסים, מישור וכתף), שלמות ואופטימליות בחיפוש מקומי. אלגוריתם טיפוס גבעה (Hill Climbing), מהלכי צד (Sideways Moves), טיפוס גבעה סטוכסטי, בחירה ראשונה (First-Choice) ואתחול אקראי (Random-Restart) כולל נוסחת תוחלת האיטרציות 1/p ותוחלת מספר הצעדים. הדמיית חישול (Simulated Annealing) והסתברות בולצמן e^(ΔE/T), חיפוש קרן מקומי (Local Beam Search) וחיפוש קרן סטוכסטי. אלגוריתמים גנטיים (Genetic Algorithms): אוכלוסייה, כרומוזומים, פונקציית התאמה (Fitness), בחירה, הצלבה (Crossover), מוטציה (Mutation), תרשים זרימה, סכמות (Schemas) ומופעים, ותרגילי עומק (חלוקת 10 הקלפים, הצבת פרשים על לוח n×n ומקסימום מקומי בלוח 5×5, ו-4 פונקציות תועלת ל-4 אלגוריתמי חיפוש מקומי).">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>מבוא לבינה מלאכותית - פרק 3: חיפוש מקומי, אופטימיזציה ואלגוריתמים גנטיים</title>
+<title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 3: חיפוש מקומי, אופטימיזציה ואלגוריתמים גנטיים</title>
 <meta name="description" content="סיכום אינטראקטיבי, מרווח ומקיף לפרק 3 בקורס מבוא לבינה מלאכותית: חיפוש מקומי, טיפוס גבעה, הדמיית חישול, חיפוש קרן ואלגוריתמים גנטיים – מחולק ל-3 חלקים: הבנה וסימולציות, פורמליזם מתמטי ופסאודו-קוד, ותרגילים וחידות פתורות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1025,6 +998,7 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ea580c'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h2a3 3 0 0 1 3 3v1h1a2 2 0 1 1 0 4h-1v1a3 3 0 0 1-3 3h-2v1.28c.6.34 1 .98 1 1.72a2 2 0 1 1-4 0c0-.74.4-1.38 1-1.72V19H9a3 3 0 0 1-3-3v-1H5a2 2 0 1 1 0-4h1v-1a3 3 0 0 1 3-3h2V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-1 7H9a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2V9zm4 0h-2v6h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z'/%3E%3C/svg%3E">
 </head>
 <body class="study-mode-deep text-stone-800 h-screen flex flex-col lg:flex-row overflow-hidden selection:bg-amber-500 selection:text-white">
 <header class="lg:hidden flex flex-col gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-100 border-b border-amber-300/80 shadow-sm z-40 shrink-0">
@@ -7459,5 +7433,12 @@ try { window.initSim3_3('sim-3-3-container'); } catch (e) { console.error(e); }
 }
 });
 </script>
+    <!-- AI Assistant Widget -->
+    <script src="ai_widget.js"></script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "65aa7c8dfd824101a0a02f3218f0d98b"}'></script>
+    <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

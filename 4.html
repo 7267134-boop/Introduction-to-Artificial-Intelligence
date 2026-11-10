@@ -1,29 +1,11 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <script src="theme-manager.js">
-
-// Unified navigation helper
-function navigateToLocalFile(url, newTab) {
-  try {
-    if (newTab) {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      window.location.href = url;
-    }
-  } catch (e) {
-    window.location.href = url;
-  }
-}
-window.navigateToLocalFile = navigateToLocalFile;
-window.navigateExternal = function(url, label) { navigateToLocalFile(url, url.indexOf('.pdf') !== -1); };
-window.navigateCourseFile = function(url, newTab) { navigateToLocalFile(url, newTab); };
-
-</script>
-    <script src="ai_widget.js"></script>
+    <script src="theme-manager.js"></script>
+    
     <meta charset="UTF-8">
     <meta name="ai-document-summary" content="פרק 4: חיפוש בתנאי יריבות ומשחקים (Adversarial Search) – סביבות מרובות סוכנים, משחקי סכום-אפס עם אינפורמציה מלאה, ניסוח רברסי/אותלו, עץ משחק ואסטרטגיה, אלגוריתם מינימקס (Minimax), דוגמת משחק Nim עם 7 גפרורים, משחקים רבי-משתתפים, וקטורי Max^n, כריתת בריתות ומינימקס פרנואידי, גיזום אלפא-ביתא (Alpha-Beta Pruning), סידור מהלכים וטבלת טרנספוזיציות, החלטות זמן-אמת לא מושלמות, מבחן חיתוך (Cutoff), פונקציות הערכה יוריסטיות (EVAL) ונרמול דינמי, יוריסטיקת איקס-עיגול ו-Pattern Database, חיפוש שקט (Quiescence Search), אפקט האופק, גיזום קדימה (Beam Search ו-PROBCUT), משחקי מזל וצמתי סיכוי (Expectiminimax), חיפוש עץ מונטה-קרלו (MCTS) ומאגר 16 תרגילי בחינות וממ״נים פתורים.">
-    <title>מבוא לבינה מלאכותית - פרק 4: חיפוש בתנאי יריבות (Adversarial Search)</title>
+    <title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 4: חיפוש בתנאי יריבות (Adversarial Search)</title>
     <meta name="description" content="חיפוש בתנאי יריבות ותורת המשחקים בקורס מבוא לבינה מלאכותית (20551) – חלוניות לימוד מסודרות, תרשימים גרפיים מוסברים, פורמליזם מתמטי, מעבדות סימולציה ו-16 תרגילי בחינות וממ״נים פתורים שלב-אחר-שלב.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -890,6 +872,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
         }
         window.setStudyMode = setStudyMode;
     </script>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ea580c'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h2a3 3 0 0 1 3 3v1h1a2 2 0 1 1 0 4h-1v1a3 3 0 0 1-3 3h-2v1.28c.6.34 1 .98 1 1.72a2 2 0 1 1-4 0c0-.74.4-1.38 1-1.72V19H9a3 3 0 0 1-3-3v-1H5a2 2 0 1 1 0-4h1v-1a3 3 0 0 1 3-3h2V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-1 7H9a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2V9zm4 0h-2v6h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z'/%3E%3C/svg%3E">
 </head>
 <body class="text-stone-800 h-[100dvh] flex overflow-hidden study-mode-deep">
     <div id="mode-switch-toast" class="fixed bottom-5 left-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-stone-900/95 text-amber-50 px-4 py-2.5 rounded-2xl shadow-xl border border-amber-400/60 text-xs font-bold flex items-center gap-2"></div>
@@ -5303,5 +5286,12 @@ function MAX-VALUE-BOUNDED(state, &alpha;, &beta;)
             try { window.ch4RenderNim(); } catch (e) {}
         });
     </script>
+    <!-- AI Assistant Widget -->
+    <script src="ai_widget.js"></script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "65aa7c8dfd824101a0a02f3218f0d98b"}'></script>
+    <!-- End Cloudflare Web Analytics -->
 </body>
 </html>

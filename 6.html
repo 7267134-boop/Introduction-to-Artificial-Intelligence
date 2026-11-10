@@ -1,31 +1,4 @@
-<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"/><script>
-// Unified navigation helper
-function navigateToLocalFile(url, newTab) {
-try {
-if (newTab) {
-window.open(url, '_blank', 'noopener,noreferrer');
-} else {
-window.location.href = url;
-}
-} catch (e) {
-window.location.href = url;
-}
-}
-window.navigateToLocalFile = navigateToLocalFile;
-window.navigateExternal = function(url, label) { navigateToLocalFile(url, url.indexOf('.pdf') !== -1); };
-window.navigateCourseFile = function(url, newTab) { navigateToLocalFile(url, newTab); };
-(function() {
-if (window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-['theme-manager.js', 'ai_widget.js'].forEach(function(src) {
-var s = document.createElement('script');
-s.src = src;
-s.async = true;
-s.onerror = function() {};
-document.head.appendChild(s);
-});
-}
-})();
-</script><meta content="פרק 6: סוכנים לוגיים, לוגיקה מסדר ראשון (FOL) והיסק בלוגיקה מסדר ראשון: בסיס ידע KB, TELL ו-ASK, עולם המפלצת (Wumpus World), תחשיב הפסוקים, בדיקת מודלים TT-ENTAILS, הוכחת משפטים, משפט הדדוקציה, מונוטוניות, רזולוציה ו-CNF, פסוקיות הורן ושרשור קדימה ואחורה (FC/BC), DPLL ו-WalkSAT, אקסיומות מצב עוקב, סוכן היברידי, 1-CNF Belief State, SATPLAN, כמתים, סמנטיקת בסיס נתונים (UNA, CWA, Domain Closure), תחום הקירבה המשפחתית, כללי UI ו-EI, משפט הרברנד, האחדה (MGU) ושגרת עצי הביטויים, שרשור ב-FOL, סקולמיזציה ואסטרטגיות רזולוציה." name="ai-document-summary"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>מבוא לבינה מלאכותית - פרק 6: לוגיקה, סוכנים לוגיים והיסק ב-FOL</title><meta content="פרק 6 מקיף, מרווח ואינטראקטיבי בקורס 20551 מבוא לבינה מלאכותית - מחולק לשלושה חלקים פדגוגיים עם דיאגרמות וקטוריות וסימולציות חיות בחלון צף." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script>
+<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8"/><script src="theme-manager.js"></script><meta content="פרק 6: סוכנים לוגיים, לוגיקה מסדר ראשון (FOL) והיסק בלוגיקה מסדר ראשון: בסיס ידע KB, TELL ו-ASK, עולם המפלצת (Wumpus World), תחשיב הפסוקים, בדיקת מודלים TT-ENTAILS, הוכחת משפטים, משפט הדדוקציה, מונוטוניות, רזולוציה ו-CNF, פסוקיות הורן ושרשור קדימה ואחורה (FC/BC), DPLL ו-WalkSAT, אקסיומות מצב עוקב, סוכן היברידי, 1-CNF Belief State, SATPLAN, כמתים, סמנטיקת בסיס נתונים (UNA, CWA, Domain Closure), תחום הקירבה המשפחתית, כללי UI ו-EI, משפט הרברנד, האחדה (MGU) ושגרת עצי הביטויים, שרשור ב-FOL, סקולמיזציה ואסטרטגיות רזולוציה." name="ai-document-summary"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 6: לוגיקה, סוכנים לוגיים והיסק ב-FOL</title><meta content="פרק 6 מקיף, מרווח ואינטראקטיבי בקורס 20551 מבוא לבינה מלאכותית - מחולק לשלושה חלקים פדגוגיים עם דיאגרמות וקטוריות וסימולציות חיות בחלון צף." name="description"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script>
 tailwind.config = {
 theme: {
 extend: {
@@ -858,7 +831,8 @@ try { MathJax.typesetPromise([activeSec]).catch(function(){}); } catch (e) {}
 }
 }
 window.setStudyMode = setStudyMode;
-</script></head><body class="text-stone-800 h-screen flex overflow-hidden study-mode-deep">
+</script>    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ea580c'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h2a3 3 0 0 1 3 3v1h1a2 2 0 1 1 0 4h-1v1a3 3 0 0 1-3 3h-2v1.28c.6.34 1 .98 1 1.72a2 2 0 1 1-4 0c0-.74.4-1.38 1-1.72V19H9a3 3 0 0 1-3-3v-1H5a2 2 0 1 1 0-4h1v-1a3 3 0 0 1 3-3h2V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-1 7H9a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2V9zm4 0h-2v6h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z'/%3E%3C/svg%3E">
+</head><body class="text-stone-800 h-screen flex overflow-hidden study-mode-deep">
 
 <!-- Modal: מיקוד סילבוס ובחינה (פרק 6) -->
 <div id="syllabus-focus-modal" class="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity duration-200">
@@ -3818,4 +3792,11 @@ console.error("MathJax initial error:", err);
 });
 }
 });
-</script><div class="fixed bottom-5 left-5 z-50 px-4 py-2.5 rounded-xl bg-stone-900/95 text-amber-100 text-xs font-bold shadow-xl border border-amber-500/40 opacity-0 translate-y-3 pointer-events-none transition-all duration-300" id="mode-switch-toast"></div></body></html>
+</script><div class="fixed bottom-5 left-5 z-50 px-4 py-2.5 rounded-xl bg-stone-900/95 text-amber-100 text-xs font-bold shadow-xl border border-amber-500/40 opacity-0 translate-y-3 pointer-events-none transition-all duration-300" id="mode-switch-toast"></div>    <!-- AI Assistant Widget -->
+    <script src="ai_widget.js"></script>
+
+    <!-- Cloudflare Web Analytics -->
+    <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'
+        data-cf-beacon='{"token": "65aa7c8dfd824101a0a02f3218f0d98b"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+</body></html>

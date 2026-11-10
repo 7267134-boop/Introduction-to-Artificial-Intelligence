@@ -85,6 +85,15 @@
     window.navigateCourseFile = navigateToLocalFile;
 
     // Apply initially upon load
+    
+    // 6. Cross-tab storage listener to sync theme changes from index.html in real-time
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'site-theme') {
+            currentTheme = e.newValue || 'normal';
+            applyTheme();
+        }
+    });
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', applyTheme);
     } else {
