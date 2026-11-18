@@ -18,7 +18,7 @@
                     html {
                         filter: invert(0.9) hue-rotate(180deg);
                     }
-                    img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert, #questions-modal, #ai-widget-container, #ai-quick-tooltip, #ai-quick-modal, #ai-panel {
+                    img, video, iframe, aside, pre, .bg-slate-900, .bg-slate-800, .bg-darker, .bg-dark, .no-invert, #questions-modal, #ai-widget-container, #ai-quick-tooltip, #ai-quick-modal, #ai-panel, #ai-welcome-modal, #ai-share-modal {
                         filter: invert(1) hue-rotate(180deg);
                     }
                 `;
@@ -98,5 +98,13 @@
         document.addEventListener('DOMContentLoaded', applyTheme);
     } else {
         applyTheme();
+    }
+
+    // Auto-load course-modals.js across all course pages
+    if (!document.querySelector('script[src*="course-modals.js"]')) {
+        const modalScript = document.createElement('script');
+        modalScript.src = 'course-modals.js';
+        modalScript.async = true;
+        document.head.appendChild(modalScript);
     }
 })();
