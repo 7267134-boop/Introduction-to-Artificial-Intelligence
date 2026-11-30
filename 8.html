@@ -52,20 +52,18 @@
     <!-- MathJax for high-fidelity formulas -->
     <script>
         window.MathJax = {
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                renderActions: {
+                    addMenu: []
+                }
+            },
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true
             },
-            svg: { fontCache: 'global' },
-            options: {
-                renderActions: {
-                    addMenu: []
-                }
-            }
+            svg: { fontCache: 'global' }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -5698,7 +5696,7 @@
                         ${subMode === 'slicer' ? `
                             <!-- SLICER SUB-MODE -->
                             <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs md:text-sm leading-relaxed">
-                                <strong>איך עובדת הסימולציה?</strong> בחרו תצפית (ראיה) של המטופל וצעדו בין 3 השלבים (ידנית או בהרצה אוטומטית) כדי לראות איך 8 תאי הטבלה נחתכים לעולם הראיה, נסכמים על המשתנה החבוי ומתנרמלים ב-$\alpha$!
+                                <strong>איך עובדת הסימולציה?</strong> בחרו תצפית (ראיה) של המטופל וצעדו בין 3 השלבים (ידנית או בהרצה אוטומטית) כדי לראות איך 8 תאי הטבלה נחתכים לעולם הראיה, נסכמים על המשתנה החבוי ומתנרמלים ב-$\\alpha$!
                             </div>
 
                             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -5746,7 +5744,7 @@
 
                             <div class="p-5 rounded-2xl bg-white border-2 border-amber-300 space-y-2 text-xs md:text-sm">
                                 ${slicerStep === 1 ? `
-                                    <div class="font-black text-amber-950">שלב 1: מרחב המדגם המלא לפני התצפית ($\sum_{\\omega} P(\\omega) = 1.000$)</div>
+                                    <div class="font-black text-amber-950">שלב 1: מרחב המדגם המלא לפני התצפית ($\\sum_{\\omega} P(\\omega) = 1.000$)</div>
                                     <p class="text-stone-700">לפני הגעת הראיה, כל 8 העולמות האטומיים בטבלה אפשריים. ההסתברות הא-פריורית לחור בשן היא סכום 4 התאים העליונים: $0.108+0.012+0.072+0.008 = \\mathbf{0.20}$.</p>
                                 ` : slicerStep === 2 ? `
                                     <div class="font-black text-blue-950">שלב 2: חיתוך לעולם הראיה וסכימת המשתנה החבוי החוצה</div>

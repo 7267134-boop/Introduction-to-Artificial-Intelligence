@@ -41,15 +41,15 @@ mono: ['JetBrains Mono', 'monospace']
 <script>
 window.MathJax = {
   options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    renderActions: { addMenu: [] }
   },
 tex: {
 inlineMath: [['$', '$'], ['\\(', '\\)']],
 displayMath: [['$$', '$$'], ['\\[', '\\]']],
 processEscapes: true
 },
-svg: { fontCache: 'global' },
-options: { renderActions: { addMenu: [] } }
+svg: { fontCache: 'global' }
 };
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
@@ -1249,7 +1249,7 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
             <span>👨‍🏫</span><span>בואו נבין: מתי מסלול ההגעה מפסיק לעניין אותנו?</span>
         </h3>
         <p class="text-stone-700 leading-relaxed text-sm sm:text-base">
-            בפרקים הקודמים למדנו אלגוריתמי חיפוש שסורקים את מרחב המצבים באופן שיטתי (כמו $	ext{BFS}$, $	ext{DFS}$ ו-$A^*$). אלגוריתמים אלו שומרים בזיכרון מסלולים שלמים של צמתים מתוך הנחה שכאשר נמצא מצב מטרה – <strong>המסלול שמוביל אליו הוא עצמו הפתרון לבעיה</strong> (למשל, רצף הכבישים מנקודת המוצא אל היעד ברומניה). אולם בבעיות רבות בעולם האמיתי, <strong>המסלול למצב המטרה אינו מעניין כלל!</strong> בבעיית 8 המלכות, למשל, אין שום חשיבות לשאלה אילו מהלכי ביניים ביצענו בדרך – מה שחשוב לנו הוא רק <strong>המצב הסופי עצמו</strong>. כאשר המסלול אינו חלק מהפתרון, אנו עוברים למשפחה חסכונית ומהירה של אלגוריתמים המחזיקים בזיכרון מצב נוכחי יחיד ומשפרים אותו מקומית: <strong>אלגוריתמי חיפוש מקומי (Local Search)</strong>.
+            בפרקים הקודמים למדנו אלגוריתמי חיפוש שסורקים את מרחב המצבים באופן שיטתי (כמו $\text{BFS}$, $\text{DFS}$ ו-$A^*$). אלגוריתמים אלו שומרים בזיכרון מסלולים שלמים של צמתים מתוך הנחה שכאשר נמצא מצב מטרה – <strong>המסלול שמוביל אליו הוא עצמו הפתרון לבעיה</strong> (למשל, רצף הכבישים מנקודת המוצא אל היעד ברומניה). אולם בבעיות רבות בעולם האמיתי, <strong>המסלול למצב המטרה אינו מעניין כלל!</strong> בבעיית 8 המלכות, למשל, אין שום חשיבות לשאלה אילו מהלכי ביניים ביצענו בדרך – מה שחשוב לנו הוא רק <strong>המצב הסופי עצמו</strong>. כאשר המסלול אינו חלק מהפתרון, אנו עוברים למשפחה חסכונית ומהירה של אלגוריתמים המחזיקים בזיכרון מצב נוכחי יחיד ומשפרים אותו מקומית: <strong>אלגוריתמי חיפוש מקומי (Local Search)</strong>.
         </p>
     </div>
 
@@ -1548,16 +1548,16 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
             <div class="bg-white p-4 rounded-2xl border border-amber-200 space-y-1.5">
                 <strong class="text-amber-950 block">📐 נוסחאות מידול מהירות בניסוח מצב מלא (Complete-State):</strong>
                 <ul class="list-disc list-inside space-y-1">
-                    <li><strong>גודל מרחב המצבים ($|S|$):</strong> ב-$n$ מלכות בעמודות נפרדות: $n^n$; בסידור (תמורה) של $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$; בחלוקת $2k$ מספרים לשתי קבוצות בגודל $k$: $inom{2k}{k}$; בהצבת $k$ פריטים זהים ב-$n$ תאים: $inom{n}{k}$.</li>
-                    <li><strong>בניית פונקציית מטרה $f(s)$ מאוזנת למינימיזציה:</strong> סכום סטיות בערך מוחלט $|\cdot|$ מערכי היעד (כך שבפתרון $f(s)=0$). כשמשלבים שני אילוצים מסדרי גודל שונים (מכפלה במאות מול סכום בעשרות), כופלים את שגיאת הסכום במקדם משקל $w pprox rac{P_{	ext{target}}}{S_{	ext{target}}}$.</li>
-                    <li><strong>גודל מרחב הפעולות ($|A|$):</strong> בהזזת מלכה בעמודה: $n(n-1)$; בהחלפת זוג איברים ($	ext{Swap}$): $inom{n}{2}$; בהחלפה בין שתי קבוצות בגודל $k$: $k^2$; בהעברת פריט מ-$k$ תאים תפוסים ל-$n-k$ ריקים: $k(n-k)$.</li>
+                    <li><strong>גודל מרחב המצבים ($|S|$):</strong> ב-$n$ מלכות בעמודות נפרדות: $n^n$; בסידור (תמורה) של $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$; בחלוקת $2k$ מספרים לשתי קבוצות בגודל $k$: $\binom{2k}{k}$; בהצבת $k$ פריטים זהים ב-$n$ תאים: $\binom{n}{k}$.</li>
+                    <li><strong>בניית פונקציית מטרה $f(s)$ מאוזנת למינימיזציה:</strong> סכום סטיות בערך מוחלט $|\cdot|$ מערכי היעד (כך שבפתרון $f(s)=0$). כשמשלבים שני אילוצים מסדרי גודל שונים (מכפלה במאות מול סכום בעשרות), כופלים את שגיאת הסכום במקדם משקל $w \approx \frac{P_{\text{target}}}{S_{\text{target}}}$.</li>
+                    <li><strong>גודל מרחב הפעולות ($|A|$):</strong> בהזזת מלכה בעמודה: $n(n-1)$; בהחלפת זוג איברים ($\text{Swap}$): $\binom{n}{2}$; בהחלפה בין שתי קבוצות בגודל $k$: $k^2$; בהעברת פריט מ-$k$ תאים תפוסים ל-$n-k$ ריקים: $k(n-k)$.</li>
                 </ul>
             </div>
             <div class="bg-white p-4 rounded-2xl border border-amber-200 space-y-1.5">
                 <strong class="text-amber-950 block">🧭 מתי בוחרים בחיפוש מקומי לעומת CSP או חיפוש במרחב מצבים ($A^*$)?</strong>
                 <ul class="list-disc list-inside space-y-1">
-                    <li><strong>חיפוש מקומי (Local Search):</strong> כל הפריטים כבר משובצים מראש במבנה (מצב מלא) ומבצעים החלפות מקומיות ($	ext{Swap}$) להקטנת $f(s)$, ללא עניין במסלול ההגעה.</li>
-                    <li><strong>בעיית סיפוק אילוצים (CSP):</strong> מתחילים מ<strong>לוח ריק</strong> ומשבצים משתנים בזה אחר זה תוך צמצום תחומים ו-Backtracking (למשל הרכבת חלקים על לוח ריק שבה מרחב הפעולות להנחת חלק הוא $(	ext{מספר משבצות הלוח}) 	imes 8$ אוריינטציות).</li>
+                    <li><strong>חיפוש מקומי (Local Search):</strong> כל הפריטים כבר משובצים מראש במבנה (מצב מלא) ומבצעים החלפות מקומיות ($\text{Swap}$) להקטנת $f(s)$, ללא עניין במסלול ההגעה.</li>
+                    <li><strong>בעיית סיפוק אילוצים (CSP):</strong> מתחילים מ<strong>לוח ריק</strong> ומשבצים משתנים בזה אחר זה תוך צמצום תחומים ו-Backtracking (למשל הרכבת חלקים על לוח ריק שבה מרחב הפעולות להנחת חלק הוא $(\text{מספר משבצות הלוח}) \times 8$ אוריינטציות).</li>
                     <li><strong>חיפוש במרחב מצבים ($A^*$ / BFS):</strong> מחפשים <strong>רצף פעולות חוקיות (מסלול)</strong> ממצב התחלתי למטרה (כגון ניווט במבוך עם מרחק מנהטן או חילוץ מכונית בלוח חסום).</li>
                 </ul>
             </div>
@@ -1599,7 +1599,7 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
 <div class="basic-subbox text-xs sm:text-sm text-stone-700 space-y-1.5">
 <div><strong>ניסוח מצב מלא (Complete-State Formulation) ושיפור איטרטיבי:</strong> כל מצב במרחב כבר מהווה תצורה שלמה של הבעיה. האלגוריתם שומר בזיכרון <strong>מצב נוכחי יחיד</strong> ומשפר אותו איטרטיבית על-ידי מעבר למצבים שכנים בלבד:</div>
 <ul class="list-disc list-inside space-y-1">
-<li><strong>בעיית 4 / 8 המלכות:</strong> מלכה אחת בכל עמודה; בכל מהלך מזיזים מלכה בעמודה שלה להקטנת מספר זוגות המלכות המאיימות ($h=5 	o h=2 	o h=0$).</li>
+<li><strong>בעיית 4 / 8 המלכות:</strong> מלכה אחת בכל עמודה; בכל מהלך מזיזים מלכה בעמודה שלה להקטנת מספר זוגות המלכות המאיימות ($h=5 \to h=2 \to h=0$).</li>
 <li><strong>בעיית הסוכן הנוסע (TSP):</strong> מתחילים ממעגל המילטוני שלם העובר בכל עיר פעם אחת, ובכל צעד מחליפים זוג צמתים (התרת הצטלבויות – 2-Opt) לקיצור המסלול.</li>
 </ul>
 </div>
@@ -1620,8 +1620,8 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
 <div class="basic-subbox text-xs sm:text-sm text-stone-700 space-y-1">
 <strong class="text-amber-950 block">📌 נוסחאות מידול בניסוח מצב מלא והבחנה בין גישות:</strong>
 <ul class="list-disc list-inside space-y-1">
-<li><strong>גודל מרחב המצבים ($|S|$):</strong> $n$ מלכות: $n^n$; תמורת $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$; חלוקת $2k$ מספרים לשתי קבוצות בגודל $k$: $inom{2k}{k}$; הצבת $k$ פריטים זהים ב-$n$ תאים: $inom{n}{k}$.</li>
-<li><strong>פונקציית מטרה $f(s)$ ומרחב פעולות ($|A|$):</strong> ממזערים את סכום הסטיות בערך מוחלט $|\cdot|$ מערכי היעד (ועם מקדם משקל $w$ לאיזון סדרי גודל בין מכפלה לסכום). גודל מרחב הפעולות: $n(n-1)$ להזזת מלכה בעמודה, $inom{n}{2}$ להחלפת זוג איברים ($	ext{Swap}$), ו-$k^2$ להחלפה בין שתי קבוצות בגודל $k$.</li>
+<li><strong>גודל מרחב המצבים ($|S|$):</strong> $n$ מלכות: $n^n$; תמורת $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$; חלוקת $2k$ מספרים לשתי קבוצות בגודל $k$: $\binom{2k}{k}$; הצבת $k$ פריטים זהים ב-$n$ תאים: $\binom{n}{k}$.</li>
+<li><strong>פונקציית מטרה $f(s)$ ומרחב פעולות ($|A|$):</strong> ממזערים את סכום הסטיות בערך מוחלט $|\cdot|$ מערכי היעד (ועם מקדם משקל $w$ לאיזון סדרי גודל בין מכפלה לסכום). גודל מרחב הפעולות: $n(n-1)$ להזזת מלכה בעמודה, $\binom{n}{2}$ להחלפת זוג איברים ($\text{Swap}$), ו-$k^2$ להחלפה בין שתי קבוצות בגודל $k$.</li>
 </ul>
 </div>
 </div>
@@ -1712,8 +1712,8 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
 </div>
 <div class="fast-grid-item text-xs">
 <strong class="text-amber-950 block mb-0.5">📐 נוסחאות מידול מהירות (Complete-State) והבחנה בין גישות:</strong>
-• <strong>גודל מרחב מצבים $|S|$:</strong> $n$ מלכות: $n^n$ | תמורת $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$ | חלוקת $2k$ ל-2 קבוצות: $inom{2k}{k}$ | $k$ פריטים זהים ב-$n$ תאים: $inom{n}{k}$.<br>
-• <strong>פונקציית מטרה $f(s)$ ופעולות $|A|$:</strong> סכום סטיות בערך מוחלט $|\cdot|$ (עם מקדם משקל $w$ לאיזון סדרי גודל בין מכפלה לסכום). פעולות: $n(n-1)$ ב-$n$ מלכות, $inom{n}{2}$ בהחלפת זוגות ($	ext{Swap}$), $k^2$ בהחלפה בין קבוצות.<br>
+• <strong>גודל מרחב מצבים $|S|$:</strong> $n$ מלכות: $n^n$ | תמורת $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון): $n!$ | חלוקת $2k$ ל-2 קבוצות: $\binom{2k}{k}$ | $k$ פריטים זהים ב-$n$ תאים: $\binom{n}{k}$.<br>
+• <strong>פונקציית מטרה $f(s)$ ופעולות $|A|$:</strong> סכום סטיות בערך מוחלט $|\cdot|$ (עם מקדם משקל $w$ לאיזון סדרי גודל בין מכפלה לסכום). פעולות: $n(n-1)$ ב-$n$ מלכות, $\binom{n}{2}$ בהחלפת זוגות ($\text{Swap}$), $k^2$ בהחלפה בין קבוצות.<br>
 • <strong>זיהוי גישה:</strong> פריטים משובצים מראש + החלפות $\implies$ <strong>חיפוש מקומי</strong> | שיבוץ מלוח ריק $\implies$ <strong>CSP</strong> | חיפוש רצף צעדים/מסלול $\implies$ <strong>חיפוש במרחב מצבים ($A^*$/BFS)</strong>.
 </div>
 </div>
@@ -1771,16 +1771,16 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
         <div class="p-4 sm:p-5 rounded-2xl bg-[#fffdf8] border border-amber-200 shadow-xs space-y-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
                 <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
-                    <strong class="text-amber-950 block mb-0.5">👑 ייצוג מצב מלא ($8^8 pprox 1.7	imes 10^7$):</strong>
+                    <strong class="text-amber-950 block mb-0.5">👑 ייצוג מצב מלא ($8^8 \approx 1.7\times 10^7$):</strong>
                     שמיניית מספרים $(c_1,\dots,c_8) \in \{1..8\}^8$ המציינת את שורת המלכה בכל עמודה (למשל $(5,6,7,4,5,6,7,6)$ בלוח א' למטה).
                 </div>
                 <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
                     <strong class="text-amber-950 block mb-0.5">🔄 אופרטור $(i,j)$ ו-$56$ שכנים:</strong>
-                    העברת המלכה שבעמודה $i$ לשורה אחרת $j$ באותה עמודה. מאחר שיש 8 עמודות ו-7 משבצות פנויות בכל עמודה, לכל מצב יש $8 	imes 7 = \mathbf{56	ext{ שכנים}}$.
+                    העברת המלכה שבעמודה $i$ לשורה אחרת $j$ באותה עמודה. מאחר שיש 8 עמודות ו-7 משבצות פנויות בכל עמודה, לכל מצב יש $8 \times 7 = \mathbf{56\text{ שכנים}}$.
                 </div>
                 <div class="p-3 rounded-xl bg-amber-50/80 border border-amber-200">
                     <strong class="text-amber-950 block mb-0.5">🎯 פונקציית העלות היוריסטית $h$:</strong>
-                    מספר זוגות המלכות התוקפות זו את זו (באופן ישיר או עקיף, כלומר גם אם יש מלכה שלישית ביניהן). המטרה: מינימום גלובלי $h=0$ ($	ext{VALUE}=-h$).
+                    מספר זוגות המלכות התוקפות זו את זו (באופן ישיר או עקיף, כלומר גם אם יש מלכה שלישית ביניהן). המטרה: מינימום גלובלי $h=0$ ($\text{VALUE}=-h$).
                 </div>
             </div>
 
@@ -1790,8 +1790,7 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
                     <div class="px-4 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-500 font-mono font-bold text-xs sm:text-sm text-amber-950 shadow-2xs" dir="ltr">
                         (5, 6, 7, 4, 5, 6, 7, 6) &nbsp; [h = 17]
                     </div>
-                    <div class="text-[11px] text-amber-800 font-bold my-1">↓ הפעלת אחד מ-56 האופרטורים $(i,j)$ עבור $i \in \{1..8\},\; j 
-eq c_i$ ↓</div>
+                    <div class="text-[11px] text-amber-800 font-bold my-1">↓ הפעלת אחד מ-56 האופרטורים $(i,j)$ עבור $i \in \{1..8\},\; j \neq c_i$ ↓</div>
                     <div class="grid grid-cols-5 gap-2 w-full text-[11px] font-mono" dir="ltr">
                         <div class="p-2 rounded-lg bg-stone-50 border border-stone-300 text-center">
                             <div class="font-bold text-amber-800 mb-0.5">Op (1,1)</div>
@@ -1914,10 +1913,10 @@ eq c_i$ ↓</div>
             <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 flex flex-col justify-between space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
                 <div class="font-black text-amber-950">📊 נתוני הביצועים בבעיית 8 המלכות (מתוך מדריך הלמידה):</div>
                 <p>
-                    ממצב התחלתי אקראי בבעיית 8 המלכות ($8^8 pprox 1.7	imes 10^7$ מצבים), טיפוס גבעה בסיסי <strong>נתקע ב-$86\%$ מהמקרים</strong> ומצליח לפתור רק ב-<strong>$14\%$ מהמקרים</strong>!
+                    ממצב התחלתי אקראי בבעיית 8 המלכות ($8^8 \approx 1.7\times 10^7$ מצבים), טיפוס גבעה בסיסי <strong>נתקע ב-$86\%$ מהמקרים</strong> ומצליח לפתור רק ב-<strong>$14\%$ מהמקרים</strong>!
                 </p>
                 <p>
-                    עם זאת, הוא <strong>מהיר להפליא</strong>: הוא מוצא פתרון בממוצע תוך <strong>$4$ צעדים בלבד</strong>, וכאשר הוא נתקע הוא נעצר בממוצע תוך <strong>$3$ צעדים</strong>. בבעיות קומבינטוריות $	ext{NP}$-קשות תמונת הנוף כוללת ריבוי מעריכי של שיאים מקומיים ("משפחה של קיפודים קירחים על רצפה שטוחה"), ולשם כך נדרשים 4 השדרוגים הבאים:
+                    עם זאת, הוא <strong>מהיר להפליא</strong>: הוא מוצא פתרון בממוצע תוך <strong>$4$ צעדים בלבד</strong>, וכאשר הוא נתקע הוא נעצר בממוצע תוך <strong>$3$ צעדים</strong>. בבעיות קומבינטוריות $\text{NP}$-קשות תמונת הנוף כוללת ריבוי מעריכי של שיאים מקומיים ("משפחה של קיפודים קירחים על רצפה שטוחה"), ולשם כך נדרשים 4 השדרוגים הבאים:
                 </p>
             </div>
         </div>
@@ -1978,7 +1977,7 @@ eq c_i$ ↓</div>
                     <em>"אם אינך מצליח בניסיון הראשון, נסה ונסה שוב!"</em> האלגוריתם מריץ סדרת חיפושי טיפוס גבעה ממצבים התחלתיים המוגרלים באקראי עד למציאת מצב מטרה.
                 </p>
                 <div class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-white p-3 rounded-xl border border-emerald-200">
-                    🏆 <strong>שלם בהסתברות השואפת ל-$1$:</strong> אם הסתברות ההצלחה של הרצה בודדת היא $p$, תוחלת מספר האיטרציות היא <strong>$rac{1}{p}$</strong> (ב-8 המלכות ללא מהלכי צד: $p pprox 0.14 \implies 7$ איטרציות [6 כישלונות + 1 הצלחה] ו-$4 + 6	imes 3 = \mathbf{22}$ צעדים בממוצע!).
+                    🏆 <strong>שלם בהסתברות השואפת ל-$1$:</strong> אם הסתברות ההצלחה של הרצה בודדת היא $p$, תוחלת מספר האיטרציות היא <strong>$\frac{1}{p}$</strong> (ב-8 המלכות ללא מהלכי צד: $p \approx 0.14 \implies 7$ איטרציות [6 כישלונות + 1 הצלחה] ו-$4 + 6\times 3 = \mathbf{22}$ צעדים בממוצע!).
                 </div>
             </div>
         </div>
@@ -2026,7 +2025,7 @@ eq c_i$ ↓</div>
 <div class="space-y-1">
 <h3 class="text-base sm:text-lg font-extrabold text-amber-950">1. טיפוס גבעה הבסיסי ודוגמת 8 המלכות (56 שכנים)</h3>
 <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-<strong>טיפוס גבעה (Hill-Climbing / חיפוש מקומי חמדני):</strong> מתחיל במצב ההתחלתי, מפתח בכל שלב את כל השכנים ובוחר את השכן הטוב ביותר ($	ext{VALUE} = -h$). כשיש מספר שכנים טובים ביותר – בוחר ביניהם באקראי. האלגוריתם מחזיק בזיכרון רק את המצב הנוכחי ($O(1)$ מקום) ועוצר כשאין שכן שמשפר ממש את המצב הנוכחי ($	ext{neighbor.VALUE} \le 	ext{current.VALUE}$).
+<strong>טיפוס גבעה (Hill-Climbing / חיפוש מקומי חמדני):</strong> מתחיל במצב ההתחלתי, מפתח בכל שלב את כל השכנים ובוחר את השכן הטוב ביותר ($\text{VALUE} = -h$). כשיש מספר שכנים טובים ביותר – בוחר ביניהם באקראי. האלגוריתם מחזיק בזיכרון רק את המצב הנוכחי ($O(1)$ מקום) ועוצר כשאין שכן שמשפר ממש את המצב הנוכחי ($\text{neighbor.VALUE} \le \text{current.VALUE}$).
 </p>
 </div>
 <button onclick="openSimModal('sim-8queens', 'מעבדה 3.2: סימולטור 8 המלכות החי – 56 השכנים, טיפוס גבעה, מהלכי צד ואתחול אקראי', 'הזיזו מלכות על הלוח או הריצו את אלגוריתם טיפוס הגבעה וראו את ערכי h של כל 56 השכנים בזמן אמת!', event)" class="sim-circle-btn" title="פתח מעבדת 8 המלכות">
@@ -2038,8 +2037,8 @@ eq c_i$ ↓</div>
 <div class="basic-subbox text-xs sm:text-sm text-stone-700 space-y-1.5">
 <div class="font-bold text-amber-950">ניסוח בעיית 8 המלכות בטיפוס גבעה:</div>
 <ul class="list-disc list-inside space-y-1">
-<li><strong>ייצוג מצב וגודל המרחב:</strong> שמיניית מספרים $(c_1, \dots, c_8) \in \{1..8\}^8$ המציינת את השורה של המלכה בכל עמודה. גודל המרחב הוא $8^8 pprox 1.7 	imes 10^7$ מצבים.</li>
-<li><strong>אופרטור $(i,j)$ ו-56 שכנים:</strong> הזזת המלכה בעמודה $i$ לשורה אחרת $j$ באותה עמודה – לכל מצב יש $8 	imes 7 = \mathbf{56	ext{ מצבים עוקבים (שכנים)}}$.</li>
+<li><strong>ייצוג מצב וגודל המרחב:</strong> שמיניית מספרים $(c_1, \dots, c_8) \in \{1..8\}^8$ המציינת את השורה של המלכה בכל עמודה. גודל המרחב הוא $8^8 \approx 1.7 \times 10^7$ מצבים.</li>
+<li><strong>אופרטור $(i,j)$ ו-56 שכנים:</strong> הזזת המלכה בעמודה $i$ לשורה אחרת $j$ באותה עמודה – לכל מצב יש $8 \times 7 = \mathbf{56\text{ מצבים עוקבים (שכנים)}}$.</li>
 <li><strong>פונקציה יוריסטית $h(n)$:</strong> מספר זוגות המלכות המאיימות זו על זו ישירות או בעקיפין (מינימום גלובלי $h=0$).</li>
 <li><strong>ביצועים ב-8 המלכות (ללא מהלכי צד):</strong> פותר רק ב-<strong>$14\%$ מהמקרים</strong> ונתקע ב-$86\%$, אך מהיר מאוד: בממוצע <strong>$4$ צעדים לפתרון</strong> ו-<strong>$3$ צעדים להיתקעות</strong>.</li>
 </ul>
@@ -2074,8 +2073,8 @@ eq c_i$ ↓</div>
 <div class="basic-subbox space-y-1">
 <strong class="text-amber-950 block">4. התחלה אקראית (Random-Restart HC):</strong>
 מבצע סדרת חיפושי טיפוס גבעה ממצבים התחלתיים אקראיים עד למציאת מטרה. <strong>שלם בהסתברות השואפת ל-$1$</strong>. בהסתברות הצלחה $p$: תוחלת מספר האיטרציות היא $\mathbf{1/p}$, ותוחלת הצעדים הכוללת היא:
-$$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	ext{fail}}$$
-(ב-8 המלכות: $p pprox 0.14 \implies 7$ איטרציות ו-$\mathbf{22}$ צעדים ללא מהלכי צד, או $pprox \mathbf{25}$ צעדים עם מהלכי צד).
+$$E[\text{Steps}] = \text{Steps}_{\text{succ}} + \frac{1-p}{p} \cdot \text{Steps}_{\text{fail}}$$
+(ב-8 המלכות: $p \approx 0.14 \implies 7$ איטרציות ו-$\mathbf{22}$ צעדים ללא מהלכי צד, או $\approx \mathbf{25}$ צעדים עם מהלכי צד).
 </div>
 </div>
 </div>
@@ -2100,12 +2099,12 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
 </div>
 </div>
 <p class="text-xs text-stone-700 leading-relaxed">
-<strong>טיפוס גבעה בסיסי (חיפוש מקומי חמדני):</strong> בוחר בכל צעד את השכן הטוב ביותר (באקראי ביניהם אם יש שוויון) ועוצר כשלא ניתן לשפר עוד ($	ext{neighbor.VALUE} \le 	ext{current.VALUE}$). זיכרון $O(1)$, לא שלם ולא אופטימלי.
+<strong>טיפוס גבעה בסיסי (חיפוש מקומי חמדני):</strong> בוחר בכל צעד את השכן הטוב ביותר (באקראי ביניהם אם יש שוויון) ועוצר כשלא ניתן לשפר עוד ($\text{neighbor.VALUE} \le \text{current.VALUE}$). זיכרון $O(1)$, לא שלם ולא אופטימלי.
 </p>
 <div class="fast-strip">
-<span>8 המלכות: וקטור באורך 8 ($8^8 pprox 1.7	imes 10^7$ מצבים)</span>
+<span>8 המלכות: וקטור באורך 8 ($8^8 \approx 1.7\times 10^7$ מצבים)</span>
 <span>•</span>
-<span>אופרטור $(i,j)$: $8	imes 7 = \mathbf{56}$ שכנים</span>
+<span>אופרטור $(i,j)$: $8\times 7 = \mathbf{56}$ שכנים</span>
 <span>•</span>
 <span>$h$: זוגות מלכות מאיימות (ישירות או בעקיפין)</span>
 <span>•</span>
@@ -2126,7 +2125,7 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
 </div>
 <div class="fast-grid-item">
 <strong class="text-stone-900 block mb-0.5">4️⃣ התחלה אקראית (Random-Restart HC)</strong>
-מריץ טיפוס גבעה ממצבים התחלתיים אקראיים עד למטרה – <strong>שלם בהסתברות $	o 1$</strong>. תוחלת איטרציות: $\mathbf{1/p}$ (ב-8 מלכות: $7$). תוחלת צעדים: $	ext{Steps}_{	ext{succ}} + rac{1-p}{p}	ext{Steps}_{	ext{fail}}$ ($22$ ללא צעדי צד, $25$ עם צעדי צד).
+מריץ טיפוס גבעה ממצבים התחלתיים אקראיים עד למטרה – <strong>שלם בהסתברות $\to 1$</strong>. תוחלת איטרציות: $\mathbf{1/p}$ (ב-8 מלכות: $7$). תוחלת צעדים: $\text{Steps}_{\text{succ}} + \frac{1-p}{p}\text{Steps}_{\text{fail}}$ ($22$ ללא צעדי צד, $25$ עם צעדי צד).
 </div>
 </div>
 </div>
@@ -2184,7 +2183,7 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
         <!-- תרשים מאוחד של משל הפינג-פונג + גרפי השילוב -->
         <div class="bg-[#fffdf8] p-4 sm:p-5 rounded-2xl border border-amber-200 shadow-xs space-y-3 overflow-x-auto">
             <div class="text-xs sm:text-sm text-stone-700 leading-relaxed bg-amber-50/70 p-3.5 rounded-xl border border-amber-200">
-                🏓 <strong>משל כדור הפינג-פונג והמקור במטלורגיה:</strong> כדי להביא כדור פינג-פונג לנקודה העמוקה ביותר (מינימום גלובלי) על משטח גבשושי מבלי שייעצר בגומה מקומית, <strong>מתחילים בטלטול חזק של המשטח ("טמפרטורה גבוהה" $T$) ומנמיכים בהדרגה את עוצמת הטלטול ("קירור איטי" $T 	o 0$)</strong> – בדומה לחישול מתכת או זכוכית בטמפרטורה יורדת המאפשרת לאטומים להתגבש במינימום אנרגיה גלובלי:
+                🏓 <strong>משל כדור הפינג-פונג והמקור במטלורגיה:</strong> כדי להביא כדור פינג-פונג לנקודה העמוקה ביותר (מינימום גלובלי) על משטח גבשושי מבלי שייעצר בגומה מקומית, <strong>מתחילים בטלטול חזק של המשטח ("טמפרטורה גבוהה" $T$) ומנמיכים בהדרגה את עוצמת הטלטול ("קירור איטי" $T \to 0$)</strong> – בדומה לחישול מתכת או זכוכית בטמפרטורה יורדת המאפשרת לאטומים להתגבש במינימום אנרגיה גלובלי:
             </div>
             <div class="text-xs font-bold text-amber-900 text-center">תרשים 3.3א': השילוב הגרפי בין טיפוס גבעה לאקראיות מבוקרת ליצירת הדמיית חישול</div>
             <svg viewBox="0 0 820 185" class="w-full min-w-[600px] h-auto ltr-svg" dir="ltr">
@@ -2222,17 +2221,17 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
         <div class="p-4 sm:p-5 rounded-2xl bg-amber-50/60 border border-amber-200 space-y-3 text-xs sm:text-sm">
             <div class="font-black text-amber-950 text-sm sm:text-base">⚙️ חוק המעבר ונוסחת בולצמן בכל איטרציה $t$:</div>
             <p class="text-stone-700 leading-relaxed">
-                לוח הזמנים $	ext{schedule}(t)$ קובע את הטמפרטורה הנוכחית $T$. האלגוריתם בוחר <strong>שכן אקראי</strong> $	ext{next}$ של המצב הנוכחי $	ext{current}$, ומחשב את הפרש האיכות $\Delta E = 	ext{VALUE}(	ext{next}) - 	ext{VALUE}(	ext{current})$:
+                לוח הזמנים $\text{schedule}(t)$ קובע את הטמפרטורה הנוכחית $T$. האלגוריתם בוחר <strong>שכן אקראי</strong> $\text{next}$ של המצב הנוכחי $\text{current}$, ומחשב את הפרש האיכות $\Delta E = \text{VALUE}(\text{next}) - \text{VALUE}(\text{current})$:
             </p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="p-3.5 bg-white rounded-xl border border-emerald-200">
                     <strong class="text-emerald-900 block mb-1">1. אם הצעד משפר את המצב ($\Delta E \gt 0$):</strong>
-                    האלגוריתם מקבל את המהלך ועובר אל $	ext{next}$ <strong>בוודאות מלאה (בהסתברות $1$)</strong>.
+                    האלגוריתם מקבל את המהלך ועובר אל $\text{next}$ <strong>בוודאות מלאה (בהסתברות $1$)</strong>.
                 </div>
                 <div class="p-3.5 bg-white rounded-xl border border-amber-200">
                     <strong class="text-amber-900 block mb-1">2. אם הצעד מרע את המצב ($\Delta E \lt 0$):</strong>
                     האלגוריתם מקבל אותו בהסתברות בולצמן הקטנה מ-$1$:
-                    $$P(	ext{accept}) = e^{\Delta E / T}$$
+                    $$P(\text{accept}) = e^{\Delta E / T}$$
                 </div>
             </div>
             <ul class="list-disc list-inside space-y-1 text-stone-700 leading-relaxed">
@@ -2344,8 +2343,8 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
             <div class="bg-white p-3.5 rounded-2xl border border-amber-200">
                 <strong class="text-amber-950 block mb-0.5">🌡️ מקרי קצה של הטמפרטורה בהדמיית חישול:</strong>
-                • כאשר $T_0 pprox 0$ מן ההתחלה: $e^{\Delta E / T_0} pprox 0$ לכל צעד מרע $\implies$ מתלכד עם <strong>First-Choice Hill Climbing</strong> ונתקע במינימום/מקסימום המקומי הראשון (פתרון חלקי: אתחול מחדש).<br>
-                • כאשר $T 	o \infty$ קבוע: $e^{\Delta E / T} 	o 1$ תמיד $\implies$ מתלכד עם <strong>הילוך אקראי (Random Walk)</strong>.
+                • כאשר $T_0 \approx 0$ מן ההתחלה: $e^{\Delta E / T_0} \approx 0$ לכל צעד מרע $\implies$ מתלכד עם <strong>First-Choice Hill Climbing</strong> ונתקע במינימום/מקסימום המקומי הראשון (פתרון חלקי: אתחול מחדש).<br>
+                • כאשר $T \to \infty$ קבוע: $e^{\Delta E / T} \to 1$ תמיד $\implies$ מתלכד עם <strong>הילוך אקראי (Random Walk)</strong>.
             </div>
             <div class="bg-white p-3.5 rounded-2xl border border-amber-200">
                 <strong class="text-amber-950 block mb-0.5">🔦 מקרי קצה של $k$ בחיפוש קרן מקומי:</strong>
@@ -2383,7 +2382,7 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
 <div class="space-y-1">
 <h3 class="text-base sm:text-lg font-extrabold text-amber-950">1. הדמיית חישול (Simulated Annealing) והסתברות בולצמן</h3>
 <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-טיפוס גבעה אינו מבצע לעולם צעדים מרעים ולכן אינו שלם, בעוד שהילוך אקראי (Random Walk) הוא שלם אך לא יעיל. <strong>הדמיית חישול</strong> משלבת בין השניים: מתחילים בניעורים חזקים ("טמפרטורה גבוהה" $T$) ומנמיכים בהדרגה את הטמפרטורה לפי לוח זמנים $	ext{schedule}(t)$.
+טיפוס גבעה אינו מבצע לעולם צעדים מרעים ולכן אינו שלם, בעוד שהילוך אקראי (Random Walk) הוא שלם אך לא יעיל. <strong>הדמיית חישול</strong> משלבת בין השניים: מתחילים בניעורים חזקים ("טמפרטורה גבוהה" $T$) ומנמיכים בהדרגה את הטמפרטורה לפי לוח זמנים $\text{schedule}(t)$.
 </p>
 </div>
 <button onclick="openSimModal('sim-sa', 'מעבדה 3.3א': סימולטור הדמיית חישול חי ומשל כדור הפינג-פונג', 'שנו את הטמפרטורה T או הריצו תהליך חישול אוטומטי מלא וצפו בהסתברות בולצמן P = e^(ΔE/T) בזמן אמת', event)" class="sim-circle-btn" title="פתח מעבדת הדמיית חישול">
@@ -2394,13 +2393,13 @@ $$E[	ext{Steps}] = 	ext{Steps}_{	ext{succ}} + rac{1-p}{p} \cdot 	ext{Steps}_{	e
 
 <div class="basic-subbox text-xs sm:text-sm text-stone-700 space-y-1.5">
 <div class="font-bold text-amber-950">אופן פעולת הלולאה הפנימית בהדמיית חישול:</div>
-<p>בכל צעד $t$ נקבעת הטמפרטורה $T = 	ext{schedule}(t)$ (אם $T=0$ מחזירים את המצב הנוכחי). בוחרים <strong>שכן אקראי</strong> $	ext{next}$ ומחשבים $\Delta E = 	ext{VALUE}(	ext{next}) - 	ext{VALUE}(	ext{current})$:</p>
+<p>בכל צעד $t$ נקבעת הטמפרטורה $T = \text{schedule}(t)$ (אם $T=0$ מחזירים את המצב הנוכחי). בוחרים <strong>שכן אקראי</strong> $\text{next}$ ומחשבים $\Delta E = \text{VALUE}(\text{next}) - \text{VALUE}(\text{current})$:</p>
 <ul class="list-disc list-inside space-y-1">
 <li><strong>אם הצעד משפר את המצב ($\Delta E \gt 0$):</strong> הוא נבחר תמיד (בהסתברות $1$).</li>
 <li><strong>אם הצעד מרע את המצב ($\Delta E \lt 0$):</strong> האלגוריתם מבצע אותו בהסתברות בולצמן הקטנה מ-$1$:
-$$P(	ext{accept}) = e^{\Delta E / T}$$
+$$P(\text{accept}) = e^{\Delta E / T}$$
 ההסתברות <strong>יורדת אקספוננציאלית עם הגריעות $|\Delta E|$</strong> של הצעד, ו<strong>יורדת ככל שהטמפרטורה $T$ יורדת</strong>.</li>
-<li><strong>אופטימליות ומקרי קצה:</strong> אם קצב הנמכת $T$ איטי מספיק, האלגוריתם ימצא אופטימום גלובלי בהסתברות השואפת ל-$1$. אם $T$ ההתחלתי קרוב מאוד ל-$0$, מתלכד עם First-Choice Hill Climbing ונתקע במינימום/מקסימום המקומי הראשון. עבור $T 	o \infty$ מתקבל הילוך אקראי.</li>
+<li><strong>אופטימליות ומקרי קצה:</strong> אם קצב הנמכת $T$ איטי מספיק, האלגוריתם ימצא אופטימום גלובלי בהסתברות השואפת ל-$1$. אם $T$ ההתחלתי קרוב מאוד ל-$0$, מתלכד עם First-Choice Hill Climbing ונתקע במינימום/מקסימום המקומי הראשון. עבור $T \to \infty$ מתקבל הילוך אקראי.</li>
 </ul>
 </div>
 </div>
@@ -2454,10 +2453,10 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
 <div class="fast-grid-item space-y-1">
 <strong class="text-stone-900 block">🔥 הדמיית חישול (Simulated Annealing)</strong>
 • משלב טיפוס גבעה (יעילות) עם הילוך אקראי (שלמות) בהשראת ניעור כדור פינג-פונג וקירור מתכות.<br>
-• בכל צעד בוחרים <strong>עוקב אקראי</strong> $	ext{next}$ ומחשבים $\Delta E = 	ext{VALUE}(	ext{next}) - 	ext{VALUE}(	ext{current})$:<br>
+• בכל צעד בוחרים <strong>עוקב אקראי</strong> $\text{next}$ ומחשבים $\Delta E = \text{VALUE}(\text{next}) - \text{VALUE}(\text{current})$:<br>
 &nbsp;&nbsp;– אם $\Delta E \gt 0$ (משפר): מתקבל תמיד ($P=1$).<br>
 &nbsp;&nbsp;– אם $\Delta E \lt 0$ (מרע): מתקבל בהסתברות $\mathbf{P = e^{\Delta E / T}}$ היורדת מעריכית עם $|\Delta E|$ ועם ירידת $T$.<br>
-• <strong>אופטימליות וקצה:</strong> אם $T$ יורד לאט מספיק $\implies$ אופטימלי בהסתברות $	o 1$. כש-$T_0 pprox 0$ מתלכד עם First-Choice HC; כש-$T 	o \infty$ מתנהג כהילוך אקראי.
+• <strong>אופטימליות וקצה:</strong> אם $T$ יורד לאט מספיק $\implies$ אופטימלי בהסתברות $\to 1$. כש-$T_0 \approx 0$ מתלכד עם First-Choice HC; כש-$T \to \infty$ מתנהג כהילוך אקראי.
 </div>
 <div class="fast-grid-item space-y-1">
 <strong class="text-stone-900 block">🔦 חיפוש קרן מקומי וסטוכסטי (Local &amp; Stochastic Beam)</strong>
@@ -2528,9 +2527,9 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
                 <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 flex flex-col justify-between space-y-2 shadow-2xs">
                     <div>
                         <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white font-black text-[10px]">שלב 1 • Evaluation</span>
-                        <div class="font-black text-amber-950 text-sm mt-1">אתחול והערכת התאמה ($	ext{Fitness}$)</div>
+                        <div class="font-black text-amber-950 text-sm mt-1">אתחול והערכת התאמה ($\text{Fitness}$)</div>
                         <p class="text-stone-700 leading-relaxed mt-1">
-                            מתחילים באוכלוסייה של $k$ מצבים אקראיים ($s_1,\dots,s_k$) המיוצגים כמחרוזות סמלים. לכל פרט מחשבים <strong>פונקציית התאמה ($	ext{Fitness}$)</strong> המחזירה ערך גבוה יותר למצבים טובים יותר.
+                            מתחילים באוכלוסייה של $k$ מצבים אקראיים ($s_1,\dots,s_k$) המיוצגים כמחרוזות סמלים. לכל פרט מחשבים <strong>פונקציית התאמה ($\text{Fitness}$)</strong> המחזירה ערך גבוה יותר למצבים טובים יותר.
                         </p>
                     </div>
                     <div class="p-2 rounded-lg bg-white border border-amber-200 text-center font-bold text-amber-900 text-[11px]">
@@ -2587,18 +2586,18 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
                 <span>👑</span><span>2. אלגוריתמים גנטיים בבעיית 8 המלכות – ייצוג, פונקציית התאמה ומעקב דור</span>
             </h3>
             <p class="text-xs sm:text-sm text-stone-600 mt-1">
-                כיצד מקודדים לוח שחמט ככרומוזום, מחשבים התאמה מקסימלית $inom{8}{2}=28$, ומבצעים דור שלם משלב (a) עד (e).
+                כיצד מקודדים לוח שחמט ככרומוזום, מחשבים התאמה מקסימלית $\binom{8}{2}=28$, ומבצעים דור שלם משלב (a) עד (e).
             </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
             <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
                 <strong class="text-amber-950 block">🔢 ייצוג המצבים (24 ביטים מול 8 ספרות עשרוניות):</strong>
-                בייצוג בינארי דרושים $8 	imes \log_2 8 = \mathbf{24	ext{ ביטים}}$ (3 ביטים לעמודה), אך נקודת הצלבה אקראית עלולה לחתוך עמודה באמצע. לכן עדיף לייצג כל מצב כמחרוזת בת <strong>$8$ ספרות בתחום $1..8$</strong> (כגון <span dir="ltr" class="font-mono font-bold">24748552</span>), שבה כל חיתוך מפריד תמיד בין עמודות שלמות!
+                בייצוג בינארי דרושים $8 \times \log_2 8 = \mathbf{24\text{ ביטים}}$ (3 ביטים לעמודה), אך נקודת הצלבה אקראית עלולה לחתוך עמודה באמצע. לכן עדיף לייצג כל מצב כמחרוזת בת <strong>$8$ ספרות בתחום $1..8$</strong> (כגון <span dir="ltr" class="font-mono font-bold">24748552</span>), שבה כל חיתוך מפריד תמיד בין עמודות שלמות!
             </div>
             <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1">
-                <strong class="text-emerald-950 block">🏆 פונקציית ההתאמה ($	ext{Fitness}$) ב-8 המלכות:</strong>
-                מוגדרת כ<strong>מספר זוגות המלכות שאינן תוקפות זו את זו</strong> (ישירות או בעקיפין). מתוך 8 מלכות ישנם $inom{8}{2} = rac{8 	imes 7}{2} = \mathbf{28}$ זוגות בסך הכל, ולכן $	ext{Fitness}(s) = 28 - h(s) \in [0, 28]$ ובפתרון מושלם <strong>$	ext{Fitness} = 28$</strong>!
+                <strong class="text-emerald-950 block">🏆 פונקציית ההתאמה ($\text{Fitness}$) ב-8 המלכות:</strong>
+                מוגדרת כ<strong>מספר זוגות המלכות שאינן תוקפות זו את זו</strong> (ישירות או בעקיפין). מתוך 8 מלכות ישנם $\binom{8}{2} = \frac{8 \times 7}{2} = \mathbf{28}$ זוגות בסך הכל, ולכן $\text{Fitness}(s) = 28 - h(s) \in [0, 28]$ ובפתרון מושלם <strong>$\text{Fitness} = 28$</strong>!
             </div>
         </div>
 
@@ -2626,7 +2625,7 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
                         <div class="py-1 px-2 bg-white rounded border border-amber-300 text-amber-900">20 &rarr; 26%</div>
                         <div class="py-1 px-2 bg-stone-100 rounded border border-rose-200 text-rose-700">11 &rarr; 14%</div>
                     </div>
-                    <div class="text-[11px] text-stone-600" dir="rtl">סכום התאמות $= 78$ ($P_1 = 24/78 pprox 31\%$)</div>
+                    <div class="text-[11px] text-stone-600" dir="rtl">סכום התאמות $= 78$ ($P_1 = 24/78 \approx 31\%$)</div>
                 </div>
                 <div class="p-3 rounded-xl bg-orange-50/80 border-2 border-orange-300 space-y-2 flex flex-col justify-between">
                     <div class="text-xs font-black text-orange-950 border-b border-orange-200 pb-1" dir="rtl">(c) זוגות ונקודת הצלבה</div>
@@ -2685,7 +2684,7 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
                 <strong>📌 סכמה (Schema) ומופעים (Instances):</strong> תת-מחרוזת שבה מציינים במפורש רק חלק מרכיביה והשאר מסומנים ב-$*$ ("לא אכפת" / Don't care) נקראת <strong>סכמה</strong> (למשל <span dir="ltr" class="font-mono font-bold bg-white px-2 py-0.5 rounded border border-amber-300">246*****</span> המתארת את כל מצבי 8 המלכות שבהם 3 המלכות הראשונות בשורות $2,4,6$). מחרוזות המתאימות לסכמה (כמו <span dir="ltr" class="font-mono font-bold">24613578</span>) נקראות <strong>מופעים</strong> של הסכמה.
             </div>
             <div>
-                <strong>📈 חוק התרבות הסכמות:</strong> אם ממוצע ה-$	ext{Fitness}$ של מופעי סכמה גבוה מממוצע האוכלוסייה כולה, מספר המופעים שלה באוכלוסייה <strong>יגדל עם הזמן</strong> – בתנאי שפעולת ההצלבה לא תהרוס את הסכמה:
+                <strong>📈 חוק התרבות הסכמות:</strong> אם ממוצע ה-$\text{Fitness}$ של מופעי סכמה גבוה מממוצע האוכלוסייה כולה, מספר המופעים שלה באוכלוסייה <strong>יגדל עם הזמן</strong> – בתנאי שפעולת ההצלבה לא תהרוס את הסכמה:
             </div>
         </div>
 
@@ -2790,12 +2789,12 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
 <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-stone-700">
 <div class="basic-subbox space-y-1">
 <strong class="text-amber-950 block">ייצוג ופונקציית התאמה ב-8 המלכות:</strong>
-• <strong>ייצוג:</strong> בייצוג בינארי דרושים $8 	imes \log_2 8 = \mathbf{24	ext{ ביטים}}$, או מחרוזת של <strong>$8$ ספרות עשרוניות</strong> בתחום $1..8$ (שבה נקודת הצלבה מפרידה תמיד בין עמודות שלמות).<br>
-• <strong>פונקציית התאמה (Fitness):</strong> נותנת ערכים גבוהים יותר למצבים טובים יותר – ב-8 המלכות: מספר זוגות המלכות <strong>שלא מאיימות</strong> זו על זו. המינימום הוא $0$ והמקסימום (עבור פתרון) הוא $inom{8}{2} = \mathbf{28}$.
+• <strong>ייצוג:</strong> בייצוג בינארי דרושים $8 \times \log_2 8 = \mathbf{24\text{ ביטים}}$, או מחרוזת של <strong>$8$ ספרות עשרוניות</strong> בתחום $1..8$ (שבה נקודת הצלבה מפרידה תמיד בין עמודות שלמות).<br>
+• <strong>פונקציית התאמה (Fitness):</strong> נותנת ערכים גבוהים יותר למצבים טובים יותר – ב-8 המלכות: מספר זוגות המלכות <strong>שלא מאיימות</strong> זו על זו. המינימום הוא $0$ והמקסימום (עבור פתרון) הוא $\binom{8}{2} = \mathbf{28}$.
 </div>
 <div class="basic-subbox space-y-1">
 <strong class="text-amber-950 block">בחירה, הצלבה ומוטציה:</strong>
-• <strong>הסתברות בחירה:</strong> פרופורציונלית לערך ההתאמה: $P(s_i) = rac{	ext{Fitness}(s_i)}{\sum_j 	ext{Fitness}(s_j)}$.<br>
+• <strong>הסתברות בחירה:</strong> פרופורציונלית לערך ההתאמה: $P(s_i) = \frac{\text{Fitness}(s_i)}{\sum_j \text{Fitness}(s_j)}$.<br>
 • <strong>הצלבה ומוטציה:</strong> בתחילת הריצה הפרטים שונים וההצלבה מבצעת צעדים גדולים; בהמשך הפרטים דומים והצעדים קטנים. <strong>מוטציה</strong> מונעת היתקעות במקסימום מקומי ע"י הכנסת אקראיות (עבור $k=1$, אלגוריתם גנטי מתלכד עם הילוך אקראי).
 </div>
 </div>
@@ -2843,9 +2842,9 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
 </div>
 </div>
 <div class="fast-strip">
-<span>1. אוכלוסייה ($k$ פרטים) והערכת $	ext{Fitness}$</span>
+<span>1. אוכלוסייה ($k$ פרטים) והערכת $\text{Fitness}$</span>
 <span>──►</span>
-<span>2. בחירה פרופורציונלית $P(s_i) = rac{	ext{Fitness}(s_i)}{\sum_j 	ext{Fitness}(s_j)}$</span>
+<span>2. בחירה פרופורציונלית $P(s_i) = \frac{\text{Fitness}(s_i)}{\sum_j \text{Fitness}(s_j)}$</span>
 <span>──►</span>
 <span>3. הצלבה (Crossover) בנקודה $c$</span>
 <span>──►</span>
@@ -2855,8 +2854,8 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
 <div class="fast-grid-item space-y-1">
 <strong class="text-stone-900 block">🧬 עקרונות אלגוריתם גנטי ו-8 המלכות</strong>
 • וריאנט של חיפוש קרן סטוכסטי שבו עוקב נוצר מ<strong>חיבור שני מצבי הורים</strong>.<br>
-• <strong>ב-8 המלכות:</strong> קידוד ב-$8	imes\log_2 8 = \mathbf{24}$ ביטים או ב-<strong>$8$ ספרות</strong> ($1..8$, שבו הצלבה מפרידה תמיד בין עמודות שלמות).<br>
-• <strong>פונקציית התאמה (Fitness):</strong> זוגות מלכות <strong>שאינן מאיימות</strong> זו על זו – מינימום $0$, מקסימום בפתרון $inom{8}{2} = \mathbf{28}$.<br>
+• <strong>ב-8 המלכות:</strong> קידוד ב-$8\times\log_2 8 = \mathbf{24}$ ביטים או ב-<strong>$8$ ספרות</strong> ($1..8$, שבו הצלבה מפרידה תמיד בין עמודות שלמות).<br>
+• <strong>פונקציית התאמה (Fitness):</strong> זוגות מלכות <strong>שאינן מאיימות</strong> זו על זו – מינימום $0$, מקסימום בפתרון $\binom{8}{2} = \mathbf{28}$.<br>
 • <strong>מוטציה:</strong> מכניסה אקראיות למניעת היתקעות במקסימום מקומי (עבור $k=1 \equiv$ הילוך אקראי).
 </div>
 <div class="fast-grid-item space-y-1">
@@ -2918,10 +2917,9 @@ $$P(	ext{accept}) = e^{\Delta E / T}$$
         <div class="bg-white/95 p-4 rounded-2xl border border-amber-300 space-y-3 text-xs sm:text-sm text-stone-700 leading-relaxed">
             <div class="font-black text-amber-950">הגדרה פורמלית של בעיית $n$ המלכות ($n=8$) וטבלת מידול כללית לבעיות חיפוש מקומי:</div>
             <ul class="list-disc list-inside space-y-1">
-                <li><strong>ייצוג מצב וגודל המרחב ב-8 המלכות:</strong> וקטור $s = (c_1, \dots, c_8) \in \{1..8\}^8$, שבו $c_i$ מציין את שורת המלכה בעמודה $i$. גודל המרחב: $|\mathcal{S}| = 8^8 = 16{,}777{,}216 pprox 1.7 	imes 10^7$.</li>
-                <li><strong>אופרטור $(i,j)$ ומספר השכנים:</strong> העברת המלכה בעמודה $i$ לשורה $j 
-eq c_i$, ולכן לכל מצב יש $|N(s)| = 8 	imes 7 = \mathbf{56}$ שכנים.</li>
-                <li><strong>פונקציית העלות היוריסטית $h(s)$:</strong> $h(s) = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \mathbb{I}(c_i = c_j \lor |c_i - c_j| = |i - j|)$, ופונקציית הערך למקסימיזציה היא $	ext{VALUE}(s) = -h(s)$.</li>
+                <li><strong>ייצוג מצב וגודל המרחב ב-8 המלכות:</strong> וקטור $s = (c_1, \dots, c_8) \in \{1..8\}^8$, שבו $c_i$ מציין את שורת המלכה בעמודה $i$. גודל המרחב: $|\mathcal{S}| = 8^8 = 16{,}777{,}216 \approx 1.7 \times 10^7$.</li>
+                <li><strong>אופרטור $(i,j)$ ומספר השכנים:</strong> העברת המלכה בעמודה $i$ לשורה $j \neq c_i$, ולכן לכל מצב יש $|N(s)| = 8 \times 7 = \mathbf{56}$ שכנים.</li>
+                <li><strong>פונקציית העלות היוריסטית $h(s)$:</strong> $h(s) = \sum_{i=1}^{n-1} \sum_{j=i+1}^{n} \mathbb{I}(c_i = c_j \lor |c_i - c_j| = |i - j|)$, ופונקציית הערך למקסימיזציה היא $\text{VALUE}(s) = -h(s)$.</li>
             </ul>
 
             <div class="overflow-x-auto rounded-xl border border-amber-300 bg-white mt-2">
@@ -2944,22 +2942,20 @@ eq c_i$, ולכן לכל מצב יש $|N(s)| = 8 	imes 7 = \mathbf{56}$ שכני
                         <tr>
                             <td class="p-2.5 font-bold text-stone-900">תמורת $n$ איברים שונים (TSP, ריבוע/משולש קסם, תזמון)</td>
                             <td class="p-2.5 font-mono" dir="ltr">$n!$</td>
-                            <td class="p-2.5 font-mono" dir="ltr">$inom{n}{2} = rac{n(n-1)}{2}$</td>
-                            <td class="p-2.5">סכום עלויות המעבר $\sum T(X_i,X_{i+1})$ או סכום סטיות $\sum |	ext{Sum}_i - 	ext{Target}|$</td>
+                            <td class="p-2.5 font-mono" dir="ltr">$\binom{n}{2} = \frac{n(n-1)}{2}$</td>
+                            <td class="p-2.5">סכום עלויות המעבר $\sum T(X_i,X_{i+1})$ או סכום סטיות $\sum |\text{Sum}_i - \text{Target}|$</td>
                         </tr>
                         <tr>
                             <td class="p-2.5 font-bold text-stone-900">חלוקת $2k$ מספרים לשתי קבוצות $X,Y$ בגודל $k$</td>
-                            <td class="p-2.5 font-mono" dir="ltr">$inom{2k}{k}$</td>
-                            <td class="p-2.5 font-mono" dir="ltr">$k 	imes k = k^2$</td>
-                            <td class="p-2.5">$\left|\prod_{x\in X} x - P_{	ext{target}}
-ight| + w\left|\sum_{y\in Y} y - S_{	ext{target}}
-ight|$ (עם מקדם משקל $w$)</td>
+                            <td class="p-2.5 font-mono" dir="ltr">$\binom{2k}{k}$</td>
+                            <td class="p-2.5 font-mono" dir="ltr">$k \times k = k^2$</td>
+                            <td class="p-2.5">$\left|\prod_{x\in X} x - P_{\text{target}}\right| + w\left|\sum_{y\in Y} y - S_{\text{target}}\right|$ (עם מקדם משקל $w$)</td>
                         </tr>
                         <tr>
                             <td class="p-2.5 font-bold text-stone-900">הצבת $k$ פריטים זהים ב-$n$ תאים במטריצה</td>
-                            <td class="p-2.5 font-mono" dir="ltr">$inom{n}{k}$</td>
+                            <td class="p-2.5 font-mono" dir="ltr">$\binom{n}{k}$</td>
                             <td class="p-2.5 font-mono" dir="ltr">$k(n-k)$</td>
-                            <td class="p-2.5">$\sum_r |	ext{RowCount}_r - c_{	ext{row}}| + \sum_c |	ext{ColCount}_c - c_{	ext{col}}|$</td>
+                            <td class="p-2.5">$\sum_r |\text{RowCount}_r - c_{\text{row}}| + \sum_c |\text{ColCount}_c - c_{\text{col}}|$</td>
                         </tr>
                     </tbody>
                 </table>
@@ -2995,14 +2991,14 @@ ight|$ (עם מקדם משקל $w$)</td>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200">
                     <div class="font-bold text-amber-950 mb-1">1. תוחלת מספר האיטרציות (האתחולים):</div>
-                    $$E[	ext{Iterations}] = rac{1}{p}$$
+                    $$E[\text{Iterations}] = \frac{1}{p}$$
                     <p class="text-xs text-stone-600 mt-1">
-                        מתוך $rac{1}{p}$ איטרציות בממוצע, האחרונה היא <strong>איטרציה מוצלחת אחת ($1$)</strong>, וקדמו לה בממוצע <strong>$rac{1}{p} - 1 = rac{1-p}{p}$ איטרציות כושלות</strong>.
+                        מתוך $\frac{1}{p}$ איטרציות בממוצע, האחרונה היא <strong>איטרציה מוצלחת אחת ($1$)</strong>, וקדמו לה בממוצע <strong>$\frac{1}{p} - 1 = \frac{1-p}{p}$ איטרציות כושלות</strong>.
                     </p>
                 </div>
                 <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200">
                     <div class="font-bold text-amber-950 mb-1">2. תוחלת מספר הצעדים הכולל למציאת מטרה:</div>
-                    $$E[	ext{Steps}] = (	ext{Steps}_{	ext{success}}) + rac{1-p}{p} 	imes (	ext{Steps}_{	ext{failure}})$$
+                    $$E[\text{Steps}] = (\text{Steps}_{\text{success}}) + \frac{1-p}{p} \times (\text{Steps}_{\text{failure}})$$
                     <p class="text-xs text-stone-600 mt-1">
                         מחיר איטרציה מוצלחת אחת ועוד מספר הכישלונות הצפוי כפול מחיר איטרציה כושלת.
                     </p>
@@ -3021,13 +3017,13 @@ ight|$ (עם מקדם משקל $w$)</td>
                     <tbody class="divide-y divide-amber-100 text-stone-700">
                         <tr>
                             <td class="p-3 font-bold text-stone-900">הסתברות הצלחה באיטרציה בודדת ($p$)</td>
-                            <td class="p-3 font-mono" dir="ltr">$p pprox 0.14$ (14%)</td>
-                            <td class="p-3 font-mono font-bold text-emerald-800" dir="ltr">$p pprox 0.94$ (94%)</td>
+                            <td class="p-3 font-mono" dir="ltr">$p \approx 0.14$ (14%)</td>
+                            <td class="p-3 font-mono font-bold text-emerald-800" dir="ltr">$p \approx 0.94$ (94%)</td>
                         </tr>
                         <tr>
-                            <td class="p-3 font-bold text-stone-900">מספר איטרציות צפוי ($rac{1}{p}$)</td>
-                            <td class="p-3">$rac{1}{0.14} pprox \mathbf{7	ext{ איטרציות}}$ (6 כישלונות + 1 הצלחה)</td>
-                            <td class="p-3">$rac{1}{0.94} pprox \mathbf{1.06	ext{ איטרציות}}$ ($0.064$ כישלונות + 1 הצלחה)</td>
+                            <td class="p-3 font-bold text-stone-900">מספר איטרציות צפוי ($\frac{1}{p}$)</td>
+                            <td class="p-3">$\frac{1}{0.14} \approx \mathbf{7\text{ איטרציות}}$ (6 כישלונות + 1 הצלחה)</td>
+                            <td class="p-3">$\frac{1}{0.94} \approx \mathbf{1.06\text{ איטרציות}}$ ($0.064$ כישלונות + 1 הצלחה)</td>
                         </tr>
                         <tr>
                             <td class="p-3 font-bold text-stone-900">ממוצע צעדים בהצלחה / בכישלון</td>
@@ -3036,8 +3032,8 @@ ight|$ (עם מקדם משקל $w$)</td>
                         </tr>
                         <tr class="bg-emerald-50/70 font-bold">
                             <td class="p-3 text-emerald-950">תוחלת מספר הצעדים הכולל</td>
-                            <td class="p-3 text-emerald-950">$4 + 6 	imes 3 = \mathbf{22	ext{ צעדים}}$</td>
-                            <td class="p-3 text-emerald-950">$21 + 0.064 	imes 64 pprox \mathbf{25	ext{ צעדים}}$</td>
+                            <td class="p-3 text-emerald-950">$4 + 6 \times 3 = \mathbf{22\text{ צעדים}}$</td>
+                            <td class="p-3 text-emerald-950">$21 + 0.064 \times 64 \approx \mathbf{25\text{ צעדים}}$</td>
                         </tr>
                     </tbody>
                 </table>
@@ -3068,7 +3064,7 @@ ight|$ (עם מקדם משקל $w$)</td>
         </div>
 
         <div class="bg-white/95 p-4 rounded-2xl border border-amber-300 space-y-3">
-            <div class="text-xs font-bold text-amber-950 text-center">תרשים 3.5א': עקומות ההסתברות $P(	ext{accept}) = e^{\Delta E / T}$ כפונקציה של גודל ההרעה $|\Delta E|$ עבור טמפרטורות שונות</div>
+            <div class="text-xs font-bold text-amber-950 text-center">תרשים 3.5א': עקומות ההסתברות $P(\text{accept}) = e^{\Delta E / T}$ כפונקציה של גודל ההרעה $|\Delta E|$ עבור טמפרטורות שונות</div>
             <svg viewBox="0 0 640 195" class="w-full h-auto ltr-svg" dir="ltr">
                 <line x1="65" y1="20" x2="65" y2="160" stroke="#44403c" stroke-width="2"/>
                 <line x1="65" y1="160" x2="590" y2="160" stroke="#44403c" stroke-width="2"/>
@@ -3130,9 +3126,9 @@ ight|$ (עם מקדם משקל $w$)</td>
         <div class="bg-white/95 p-4 rounded-2xl border border-amber-300 space-y-2.5 text-xs sm:text-sm text-stone-700 leading-relaxed">
             <div class="font-black text-amber-950">ארבעת השלבים הפורמליים של אלגוריתם גנטי בסיסי (עם הפרמטרים $k, P_c, P_m$):</div>
             <ol class="list-decimal list-inside space-y-1.5">
-                <li><strong>בחירת אוכלוסייה והערכה:</strong> בחר $k$ מצבים התחלתיים באקראי $s_1, \dots, s_k$. חשב עבור כל מצב את <strong>פונקציית ההתאמה ($	ext{Fitness}$)</strong> שלו. אם אחד המצבים הוא מצב מטרה – עצור והחזר אותו.</li>
+                <li><strong>בחירת אוכלוסייה והערכה:</strong> בחר $k$ מצבים התחלתיים באקראי $s_1, \dots, s_k$. חשב עבור כל מצב את <strong>פונקציית ההתאמה ($\text{Fitness}$)</strong> שלו. אם אחד המצבים הוא מצב מטרה – עצור והחזר אותו.</li>
                 <li><strong>דגימה פרופורציונלית להתאמה:</strong> בחר באקראי $k$ פעמים (עם החזרה) מצב מתוך $s_1, \dots, s_k$, כאשר ההסתברות לבחירת $s_i$ בכל דגימה היא:
-                $$P(s_i) = rac{	ext{Fitness}(s_i)}{\sum_{j=1}^{k} 	ext{Fitness}(s_j)}$$
+                $$P(s_i) = \frac{\text{Fitness}(s_i)}{\sum_{j=1}^{k} \text{Fitness}(s_j)}$$
                 </li>
                 <li><strong>זיווג והצלבה (Crossover):</strong> חלק את $k$ המצבים שנבחרו לזוגות באקראי. לכל זוג הפעל <strong>הצלבה בהסתברות $P_c$</strong>: הגרל נקודת חיתוך $c \in \{1, \dots, L\}$ והחלף את הזנבות סביב $c$.</li>
                 <li><strong>מוטציה (Mutation):</strong> לכל מצב שהתקבל מן ההצלבה, הפעל <strong>מוטציה על כל גן בהסתברות קטנה ובלתי-תלויה $P_m$</strong>. חזור לשלב 1 עם האוכלוסייה החדשה.</li>
@@ -3176,12 +3172,12 @@ ight|$ (עם מקדם משקל $w$)</td>
                 <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
                     <div class="font-black text-amber-950">א. אורך הכרומוזום הבינארי לעומת העשרוני:</div>
                     <p>בבעיית $8$ המלכות יש לציין לכל אחת מ-$8$ העמודות שורה מתוך $8$ אפשריות ($\log_2 8 = 3$ ביטים לעמודה):</p>
-                    $$L_{	ext{binary}} = 8 	imes \log_2 8 = \mathbf{24	ext{ ביטים}} \quad 	ext{מול} \quad L_{	ext{decimal}} = \mathbf{8	ext{ ספרות}}$$
+                    $$L_{\text{binary}} = 8 \times \log_2 8 = \mathbf{24\text{ ביטים}} \quad \text{מול} \quad L_{\text{decimal}} = \mathbf{8\text{ ספרות}}$$
                 </div>
                 <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1">
-                    <div class="font-black text-emerald-950">ב. פונקציית ההתאמה ($	ext{Fitness}$) ב-$n$ המלכות:</div>
-                    <p>מספר זוגות המלכות <strong>שאינן תוקפות זו את זו</strong> מתוך $inom{n}{2}$ זוגות בסך הכל:</p>
-                    $$	ext{MaxFitness} = inom{8}{2} = rac{8 	imes 7}{2} = \mathbf{28}, \quad 	ext{Fitness}(s) = 28 - h(s)$$
+                    <div class="font-black text-emerald-950">ב. פונקציית ההתאמה ($\text{Fitness}$) ב-$n$ המלכות:</div>
+                    <p>מספר זוגות המלכות <strong>שאינן תוקפות זו את זו</strong> מתוך $\binom{n}{2}$ זוגות בסך הכל:</p>
+                    $$\text{MaxFitness} = \binom{8}{2} = \frac{8 \times 7}{2} = \mathbf{28}, \quad \text{Fitness}(s) = 28 - h(s)$$
                 </div>
             </div>
 
@@ -3214,7 +3210,7 @@ ight|$ (עם מקדם משקל $w$)</td>
         <div class="bg-white/95 p-4 rounded-2xl border border-amber-300 space-y-2 text-xs sm:text-sm text-stone-700 leading-relaxed">
             <ul class="list-disc list-inside space-y-1.5">
                 <li><strong>סכמה (Schema) ומופעים (Instances):</strong> תת-מחרוזת מעל $\Sigma \cup \{*\}$ שבה $*$ מציין "לא אכפת". מחרוזת $s \in \Sigma^L$ המתאימה לתבנית $H$ בכל המיקומים הקבועים נקראת <strong>מופע</strong> של $H$.</li>
-                <li><strong>התרבות בדגימה פרופורציונלית:</strong> אם ממוצע ההתאמה של מופעי הסכמה $H$ באוכלוסייה גבוה מממוצע ההתאמה של כלל האוכלוסייה ($ar{f}(H) \gt ar{f}$), אזי תוחלת מספר המופעים של $H$ שנבחרים בשלב ה-Selection גדלה.</li>
+                <li><strong>התרבות בדגימה פרופורציונלית:</strong> אם ממוצע ההתאמה של מופעי הסכמה $H$ באוכלוסייה גבוה מממוצע ההתאמה של כלל האוכלוסייה ($\bar{f}(H) \gt \bar{f}$), אזי תוחלת מספר המופעים של $H$ שנבחרים בשלב ה-Selection גדלה.</li>
                 <li><strong>הסתברות שרידות בהצלבה חד-נקודתית:</strong> אם המרחק (Defining Length) בין התו הקבוע הראשון לתו הקבוע האחרון בסכמה באורך $L$ הוא $\delta(H)$, אזי מתוך $L-1$ נקודות החיתוך האפשריות, רק $\delta(H)$ נקודות חיתוך קוטעות את הסכמה, ולכן הסתברות השבירה קטנה ככל שהתווים הקבועים סמוכים זה לזה ($\delta(H)$ קטן)!</li>
             </ul>
         </div>
@@ -3284,7 +3280,7 @@ ight|$ (עם מקדם משקל $w$)</td>
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
             <p>
                 נתונים 10 קלפים הממוספרים מ-$1$ עד $10$. יש לחלק אותם לשתי תתי-קבוצות (קבוצה 0 וקבוצה 1) כך ש<strong>סכום מספרי הקלפים בתת-קבוצה אחת יהיה $36$</strong>, ו<strong>מכפלת מספרי הקלפים בתת-קבוצה השנייה תהיה $360$</strong>.
-                הציעו אלגוריתם גנטי לפתרון הבעיה. הגדירו במדויק: (1) ייצוג כרומוזום (מצב), (2) פונקציית התאמה ($	ext{Fitness}$), ו-(3) אופרטורים של הצלבה ומוטציה (כולל גרסה המשמרת חלוקה שווה של 5 קלפים בכל קבוצה).
+                הציעו אלגוריתם גנטי לפתרון הבעיה. הגדירו במדויק: (1) ייצוג כרומוזום (מצב), (2) פונקציית התאמה ($\text{Fitness}$), ו-(3) אופרטורים של הצלבה ומוטציה (כולל גרסה המשמרת חלוקה שווה של 5 קלפים בכל קבוצה).
             </p>
         </div>
 
@@ -3295,7 +3291,7 @@ ight|$ (עם מקדם משקל $w$)</td>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed">
                 <p>
-                    מאחר שכל קלף $i \in \{1..10\}$ שייך או לקבוצת הסכום או לקבוצת המכפלה, הייצוג הטבעי ביותר הוא <strong>וקטור בינארי באורך 10 ביטים</strong>. את פונקציית ההתאמה נבנה מתוך סכום מרחקי השגיאה מן היעדים ($|S(C) - 36| + |P(C) - 360|$), ונהפוך אותה לפונקציה שגדלה ככל שהשגיאה קטנה: $	ext{Fitness}(C) = rac{1}{1+E(C)}$ או $\max(0, M - E(C))$.
+                    מאחר שכל קלף $i \in \{1..10\}$ שייך או לקבוצת הסכום או לקבוצת המכפלה, הייצוג הטבעי ביותר הוא <strong>וקטור בינארי באורך 10 ביטים</strong>. את פונקציית ההתאמה נבנה מתוך סכום מרחקי השגיאה מן היעדים ($|S(C) - 36| + |P(C) - 360|$), ונהפוך אותה לפונקציה שגדלה ככל שהשגיאה קטנה: $\text{Fitness}(C) = \frac{1}{1+E(C)}$ או $\max(0, M - E(C))$.
                 </p>
                 <p>
                     כדי לשמר בדיוק 5 קלפים בכל תת-קבוצה גם אחרי הצלבה ומוטציה, נגדיר <strong>הצלבה משמרת-גודל</strong> (שבה ביטים זהים נשמרים וביטים שונים מתפצלים לסירוגין בין שני הילדים) ו<strong>מוטציית החלפה (Swap)</strong> המחליפה ביט $0$ עם ביט $1$.
@@ -3314,15 +3310,15 @@ ight|$ (עם מקדם משקל $w$)</td>
                     מערך בינארי של 10 ביטים $C = (b_1, b_2, \dots, b_{10}) \in \{0,1\}^{10}$, כאשר $b_i = 0$ מציין שהקלף $i$ שייך לקבוצת הסכום (קבוצה 0), ו-$b_i = 1$ מציין שהקלף $i$ שייך לקבוצת המכפלה (קבוצה 1).
                 </div>
                 <div>
-                    <strong class="text-orange-950 block mb-1">2. פונקציית ההתאמה ($	ext{Fitness}$):</strong>
+                    <strong class="text-orange-950 block mb-1">2. פונקציית ההתאמה ($\text{Fitness}$):</strong>
                     נסמן ב-$S(C) = \sum_{b_i = 0} i$ את סכום הקלפים בקבוצה 0, וב-$P(C) = \prod_{b_i = 1} i$ את מכפלת הקלפים בקבוצה 1. פונקציית השגיאה היא $E(C) = |S(C) - 36| + |P(C) - 360|$, ופונקציית ההתאמה למקסימיזציה היא:
-                    $$	ext{Fitness}(C) = rac{1}{1 + E(C)} \quad 	ext{או} \quad 	ext{Fitness}(C) = \max(0,\; M - E(C))$$
+                    $$\text{Fitness}(C) = \frac{1}{1 + E(C)} \quad \text{או} \quad \text{Fitness}(C) = \max(0,\; M - E(C))$$
                 </div>
                 <div>
                     <strong class="text-orange-950 block mb-1">3. אופרטורי הצלבה ומוטציה (רגילים ומשמרי-גודל של 5 קלפים בכל קבוצה):</strong>
                     <ul class="list-disc list-inside space-y-1">
                         <li><strong>ללא אילוץ גודל קבוע:</strong> הצלבה חד-נקודתית בנקודה אקראית $c \in \{1..9\}$, ומוטציית היפוך ביט ($0 \leftrightarrow 1$) בהסתברות קטנה $P_m$.</li>
-                        <li><strong>הצלבה ומוטציה משמרות-גודל (5 קלפים בכל קבוצה):</strong> בהצלבה עוברים על $i=1\dots 10$: במיקומים שבהם ההורים מסכימים ($P_1[i]=P_2[i]$) מעתיקים את הביט, ובמיקומים שבהם ההורים חלוקים מחלקים את ה-$1$-ים לסירוגין בין שני הצאצאים. במוטציה בוחרים באקראי אינדקס עם $0$ ואינדקס עם $1$ ומחליפים ביניהם ($	ext{Swap}$).</li>
+                        <li><strong>הצלבה ומוטציה משמרות-גודל (5 קלפים בכל קבוצה):</strong> בהצלבה עוברים על $i=1\dots 10$: במיקומים שבהם ההורים מסכימים ($P_1[i]=P_2[i]$) מעתיקים את הביט, ובמיקומים שבהם ההורים חלוקים מחלקים את ה-$1$-ים לסירוגין בין שני הצאצאים. במוטציה בוחרים באקראי אינדקס עם $0$ ואינדקס עם $1$ ומחליפים ביניהם ($\text{Swap}$).</li>
                     </ul>
                 </div>
                 <div class="bg-[#fffdf8] p-3.5 rounded-xl border border-amber-200 space-y-2">
@@ -3358,7 +3354,7 @@ ight|$ (עם מקדם משקל $w$)</td>
                 </div>
                 <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
                     <strong class="text-emerald-950 block mb-0.5">4. הפתרון האופטימלי של החידה:</strong>
-                    קבוצה 0 (סכום 36): $\{2, 7, 8, 9, 10\} \implies 2+7+8+9+10 = \mathbf{36}$. קבוצה 1 (מכפלה 360): $\{1, 3, 4, 5, 6\} \implies 1	imes 3	imes 4	imes 5	imes 6 = \mathbf{360}$. כרומוזום אופטימלי: <span dir="ltr" class="font-mono font-bold">(1, 0, 1, 1, 1, 1, 0, 0, 0, 0)</span>.
+                    קבוצה 0 (סכום 36): $\{2, 7, 8, 9, 10\} \implies 2+7+8+9+10 = \mathbf{36}$. קבוצה 1 (מכפלה 360): $\{1, 3, 4, 5, 6\} \implies 1\times 3\times 4\times 5\times 6 = \mathbf{360}$. כרומוזום אופטימלי: <span dir="ltr" class="font-mono font-bold">(1, 0, 1, 1, 1, 1, 0, 0, 0, 0)</span>.
                 </div>
             </div>
         </details>
@@ -3393,15 +3389,15 @@ ight|$ (עם מקדם משקל $w$)</td>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed">
                 <p>
-                    <strong>1. גודל מרחב המצבים ומרחב הפעולות:</strong> בוחרים אילו $5$ מספרים מתוך $10$ נמצאים ב-$X$ (היתר אוטומטית ב-$Y$), ולכן $|S| = inom{10}{5} = 252$. פעולה מחליפה איבר מ-$X$ עם איבר מ-$Y$, ולכן $|A| = 5 	imes 5 = 25$.
+                    <strong>1. גודל מרחב המצבים ומרחב הפעולות:</strong> בוחרים אילו $5$ מספרים מתוך $10$ נמצאים ב-$X$ (היתר אוטומטית ב-$Y$), ולכן $|S| = \binom{10}{5} = 252$. פעולה מחליפה איבר מ-$X$ עם איבר מ-$Y$, ולכן $|A| = 5 \times 5 = 25$.
                 </p>
                 <p>
-                    <strong>2. מדוע צריך מקדם משקל $w$ בפונקציית המטרה?</strong> המכפלה היא בסדר גודל של מאות ($448$ או $840$) ואילו הסכום הוא בסדר גודל של עשרות ($33$ או $30$). כדי שהמכפלה לא תאפיל לחלוטין על הסכום, כופלים את שגיאת הסכום במקדם $w pprox rac{P_{	ext{target}}}{S_{	ext{target}}}$ (למשל $w=15$ בווריאנט א' ו-$w=28$ בווריאנט ב').
+                    <strong>2. מדוע צריך מקדם משקל $w$ בפונקציית המטרה?</strong> המכפלה היא בסדר גודל של מאות ($448$ או $840$) ואילו הסכום הוא בסדר גודל של עשרות ($33$ או $30$). כדי שהמכפלה לא תאפיל לחלוטין על הסכום, כופלים את שגיאת הסכום במקדם $w \approx \frac{P_{\text{target}}}{S_{\text{target}}}$ (למשל $w=15$ בווריאנט א' ו-$w=28$ בווריאנט ב').
                 </p>
                 <p>
                     <strong>3. טריק הפירוק לגורמים ראשוניים למציאת 2 ההחלפות בשנייה:</strong> במקום לבדוק ידנית 25 החלפות, נפרק את מכפלת היעד לגורמים ראשוניים!
-                    בווריאנט א': $448 = 7 	imes 64 = 1 	imes 2 	imes 4 	imes 7 	imes 8$. בהשוואה ל-$X_0 = \{1,2,3,4,5\}$, עלינו להחליף את $\{3,5\}$ ב-$\{7,8\}$!
-                    בווריאנט ב': $840 = 7 	imes 120 = 2 	imes 3 	imes 4 	imes 5 	imes 7$. בהשוואה ל-$X_0 = \{1,2,3,4,5\}$, עלינו להחליף את $1$ ב-$7$ (או ב-2 צעדים דרך החלפת ביניים)!
+                    בווריאנט א': $448 = 7 \times 64 = 1 \times 2 \times 4 \times 7 \times 8$. בהשוואה ל-$X_0 = \{1,2,3,4,5\}$, עלינו להחליף את $\{3,5\}$ ב-$\{7,8\}$!
+                    בווריאנט ב': $840 = 7 \times 120 = 2 \times 3 \times 4 \times 5 \times 7$. בהשוואה ל-$X_0 = \{1,2,3,4,5\}$, עלינו להחליף את $1$ ב-$7$ (או ב-2 צעדים דרך החלפת ביניים)!
                 </p>
             </div>
         </details>
@@ -3416,38 +3412,32 @@ ight|$ (עם מקדם משקל $w$)</td>
                     <strong class="text-amber-950 block">סעיפים א' + ב' + ג' (משותפים לשני הווריאנטים):</strong>
                     <ul class="list-disc list-inside space-y-1">
                         <li><strong>ייצוג מצב שלם וגודל המרחב $|S|$:</strong> כל מצב הוא חלוקה $(X,Y)$ של $\{1,\dots,10\}$ עם $|X|=|Y|=5$. גודל המרחב נקבע לפי בחירת 5 איברי $X$:
-                        $$|S| = inom{10}{5} = rac{10!}{5!\cdot 5!} = \mathbf{252}$$
+                        $$|S| = \binom{10}{5} = \frac{10!}{5!\cdot 5!} = \mathbf{252}$$
                         </li>
-                        <li><strong>מרחב הפעולות $|A|$:</strong> כל פעולה $	ext{Swap}(x,y)$ מחליפה איבר $x \in X$ עם איבר $y \in Y$. מספר הפעולות מכל מצב הוא $|A| = 5 	imes 5 = \mathbf{25}$.</li>
+                        <li><strong>מרחב הפעולות $|A|$:</strong> כל פעולה $\text{Swap}(x,y)$ מחליפה איבר $x \in X$ עם איבר $y \in Y$. מספר הפעולות מכל מצב הוא $|A| = 5 \times 5 = \mathbf{25}$.</li>
                         <li><strong>פונקציית המטרה המאוזנת $f(s)$ (למינימיזציה, $f(s^*) = 0$):</strong>
-                        $$f(s) = \left|\prod_{x \in X} x - P_{	ext{target}}
-ight| + w \cdot \left|\sum_{y \in Y} y - S_{	ext{target}}
-ight|$$
-                        כאשר $w pprox rac{P_{	ext{target}}}{S_{	ext{target}}}$ מאזן בין סדר הגודל של המכפלה לסדר הגודל של הסכום.</li>
+                        $$f(s) = \left|\prod_{x \in X} x - P_{\text{target}}\right| + w \cdot \left|\sum_{y \in Y} y - S_{\text{target}}\right|$$
+                        כאשר $w \approx \frac{P_{\text{target}}}{S_{\text{target}}}$ מאזן בין סדר הגודל של המכפלה לסדר הגודל של הסכום.</li>
                     </ul>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="p-4 rounded-xl bg-white border-2 border-amber-300 space-y-2">
                         <div class="font-black text-amber-950 border-b border-amber-200 pb-1">ווריאנט א': מכפלה $448$, סכום $33$ (מקדם $w = 15$)</div>
-                        <p>פונקציית המטרה: $f(s) = \left|\prod_{x\in X} x - 448
-ight| + 15\left|\sum_{y\in Y} y - 33
-ight|$.</p>
+                        <p>פונקציית המטרה: $f(s) = \left|\prod_{x\in X} x - 448\right| + 15\left|\sum_{y\in Y} y - 33\right|$.</p>
                         <ul class="list-disc list-inside space-y-1 text-xs">
                             <li><strong>מצב התחלתי $s_0$:</strong> $X=\{1,2,3,4,5\}$ (מכפלה $120$), $Y=\{6,7,8,9,10\}$ (סכום $40$):
                             $$f(s_0) = |120 - 448| + 15\cdot|40 - 33| = 328 + 105 = \mathbf{433}$$</li>
                             <li><strong>צעד 1 – החלפת $3 \in X$ עם $8 \in Y$:</strong> נקבל $s_1$: $X=\{1,2,8,4,5\}$ (מכפלה $320$), $Y=\{6,7,3,9,10\}$ (סכום $35$):
                             $$f(s_1) = |320 - 448| + 15\cdot|35 - 33| = 128 + 30 = \mathbf{158}$$</li>
                             <li><strong>צעד 2 – החלפת $5 \in X$ עם $7 \in Y$:</strong> נקבל $s_2$: $X=\{1,2,8,4,7\}$ (מכפלה $448$), $Y=\{6,5,3,9,10\}$ (סכום $33$):
-                            $$f(s_2) = |448 - 448| + 15\cdot|33 - 33| = \mathbf{0} \quad (	ext{פתרון אופטימלי!})$$</li>
+                            $$f(s_2) = |448 - 448| + 15\cdot|33 - 33| = \mathbf{0} \quad (\text{פתרון אופטימלי!})$$</li>
                         </ul>
                     </div>
 
                     <div class="p-4 rounded-xl bg-white border-2 border-emerald-300 space-y-2">
                         <div class="font-black text-emerald-950 border-b border-emerald-200 pb-1">ווריאנט ב': מכפלה $840$, סכום $30$ (מקדם $w = 28$)</div>
-                        <p>פונקציית המטרה: $f(s) = \left|\prod_{x\in X} x - 840
-ight| + 28\left|\sum_{y\in Y} y - 30
-ight|$.</p>
+                        <p>פונקציית המטרה: $f(s) = \left|\prod_{x\in X} x - 840\right| + 28\left|\sum_{y\in Y} y - 30\right|$.</p>
                         <ul class="list-disc list-inside space-y-1 text-xs">
                             <li><strong>מצב התחלתי $s_0$:</strong> $X=\{1,2,3,4,5\}$ (מכפלה $120$), $Y=\{6,7,8,9,10\}$ (סכום $40$):
                             $$f(s_0) = |120 - 840| + 28\cdot|40 - 30| = 720 + 280 = \mathbf{1000}$$</li>
@@ -3491,13 +3481,13 @@ ight|$.</p>
                 פונקציית ההתאמה (Fitness) של פרט $x$ מוגדרת כך:
                 $$f(x) = (a + b) - (c + d) + (e + f) - (g + h)$$
                 נתונה אוכלוסייה התחלתית בת $n = 4$ פרטים:
-                $$x_1 = 	exttt{65413532}, \quad x_2 = 	exttt{87126601}, \quad x_3 = 	exttt{23921285}, \quad x_4 = 	exttt{41852094}$$
+                $$x_1 = \texttt{65413532}, \quad x_2 = \texttt{87126601}, \quad x_3 = \texttt{23921285}, \quad x_4 = \texttt{41852094}$$
             </p>
             <ol class="list-decimal list-inside space-y-1">
                 <li>חשבו את ערך ההתאמה $f(x_i)$ של כל אחד מ-4 הפרטים וסדרו אותם מהמותאם ביותר להכי פחות מותאם.</li>
                 <li>בצעו: <strong>(א)</strong> הצלבה חד-נקודתית באמצע ($c=4$) בין שני הפרטים המותאמים ביותר; <strong>(ב)</strong> הצלבה דו-נקודתית אחרי הספרה ה-2 וה-6 בין הפרט השני והשלישי בטיבם; <strong>(ג)</strong> הצלבה אחידה (Uniform Crossover – בחירת ספרות לסירוגין אינדקס-אינדקס) בין שני הפרטים המותאמים ביותר.</li>
-                <li>מהו הפרט האופטימלי $x_{	ext{optimal}}$ במרחב כולו ומהו ערך ה-$	ext{Fitness}$ שלו?</li>
-                <li>האם ניתן להגיע אל $x_{	ext{optimal}}$ מתוך האוכלוסייה ההתחלתית הנתונה <strong>ללא אופרטור המוטציה</strong> (באמצעות בחירה והצלבות בלבד)? הוכיחו את תשובתכם!</li>
+                <li>מהו הפרט האופטימלי $x_{\text{optimal}}$ במרחב כולו ומהו ערך ה-$\text{Fitness}$ שלו?</li>
+                <li>האם ניתן להגיע אל $x_{\text{optimal}}$ מתוך האוכלוסייה ההתחלתית הנתונה <strong>ללא אופרטור המוטציה</strong> (באמצעות בחירה והצלבות בלבד)? הוכיחו את תשובתכם!</li>
             </ol>
         </div>
 
@@ -3508,7 +3498,7 @@ ight|$.</p>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 space-y-1.5 leading-relaxed">
                 <p>
-                    כדי למקסם את $f(x) = (a+b) - (c+d) + (e+f) - (g+h)$, נרצה שהספרות המחוברות ($a,b,e,f$) יהיו מקסימליות ($9$) והספרות המוחסרות ($c,d,g,h$) יהיו מינימליות ($0$), כלומר $x_{	ext{optimal}} = 	exttt{99009900}$.
+                    כדי למקסם את $f(x) = (a+b) - (c+d) + (e+f) - (g+h)$, נרצה שהספרות המחוברות ($a,b,e,f$) יהיו מקסימליות ($9$) והספרות המוחסרות ($c,d,g,h$) יהיו מינימליות ($0$), כלומר $x_{\text{optimal}} = \texttt{99009900}$.
                     כעת בדקו: האם פעולת הצלבה כלשהי יכולה לייצר את הספרה $9$ במיקום $a$ אם לאף אחד מ-4 ההורים באוכלוסייה ההתחלתית אין את הספרה $9$ במיקום $a$?
                 </p>
             </div>
@@ -3533,19 +3523,19 @@ ight|$.</p>
                 <div>
                     <strong class="text-orange-950 block mb-1">2. ביצוע שלושת אופרטורי ההצלבה:</strong>
                     <ul class="list-disc list-inside space-y-1.5">
-                        <li><strong>(א) הצלבה חד-נקודתית באמצע ($c=4$) בין $x_2=	exttt{8712|6601}$ ל-$x_1=	exttt{6541|3532}$:</strong>
-                        הצאצאים הם $O_1 = 	exttt{87123532}$ ($f = 15 - 3 + 8 - 5 = \mathbf{15}$) ו-$O_2 = 	exttt{65416601}$ ($f = 11 - 5 + 12 - 1 = \mathbf{17}$).</li>
-                        <li><strong>(ב) הצלבה דו-נקודתית (אחרי ספרות 2 ו-6) בין $x_1=	exttt{65|4135|32}$ ל-$x_3=	exttt{23|9212|85}$:</strong>
-                        הצאצאים הם $O_3 = 	exttt{65921232}$ ($f = 11 - 11 + 3 - 5 = \mathbf{-2}$) ו-$O_4 = 	exttt{23413585}$ ($f = 5 - 5 + 8 - 13 = \mathbf{-5}$).</li>
-                        <li><strong>(ג) הצלבה אחידה (לסירוגין) בין $x_2=	exttt{87126601}$ ל-$x_1=	exttt{65413532}$:</strong>
-                        הצאצאים הם $O_5 = 	exttt{85116502}$ ($f = 13 - 2 + 11 - 2 = \mathbf{20}$) ו-$O_6 = 	exttt{67423631}$ ($f = 13 - 6 + 9 - 4 = \mathbf{12}$).</li>
+                        <li><strong>(א) הצלבה חד-נקודתית באמצע ($c=4$) בין $x_2=\texttt{8712|6601}$ ל-$x_1=\texttt{6541|3532}$:</strong>
+                        הצאצאים הם $O_1 = \texttt{87123532}$ ($f = 15 - 3 + 8 - 5 = \mathbf{15}$) ו-$O_2 = \texttt{65416601}$ ($f = 11 - 5 + 12 - 1 = \mathbf{17}$).</li>
+                        <li><strong>(ב) הצלבה דו-נקודתית (אחרי ספרות 2 ו-6) בין $x_1=\texttt{65|4135|32}$ ל-$x_3=\texttt{23|9212|85}$:</strong>
+                        הצאצאים הם $O_3 = \texttt{65921232}$ ($f = 11 - 11 + 3 - 5 = \mathbf{-2}$) ו-$O_4 = \texttt{23413585}$ ($f = 5 - 5 + 8 - 13 = \mathbf{-5}$).</li>
+                        <li><strong>(ג) הצלבה אחידה (לסירוגין) בין $x_2=\texttt{87126601}$ ל-$x_1=\texttt{65413532}$:</strong>
+                        הצאצאים הם $O_5 = \texttt{85116502}$ ($f = 13 - 2 + 11 - 2 = \mathbf{20}$) ו-$O_6 = \texttt{67423631}$ ($f = 13 - 6 + 9 - 4 = \mathbf{12}$).</li>
                     </ul>
                 </div>
                 <div>
                     <strong class="text-emerald-950 block mb-1">3 + 4. הפרט האופטימלי והוכחה שלא ניתן להגיע אליו ללא מוטציה:</strong>
                     <p>
-                        הפרט האופטימלי הוא $x_{	ext{optimal}} = \mathbf{	exttt{99009900}}$, שערך ההתאמה שלו הוא $f(x_{	ext{optimal}}) = (9+9) - (0+0) + (9+9) - (0+0) = \mathbf{36}$.
-                        <br><strong>הוכחה שלא ניתן להגיע ל-$x_{	ext{optimal}}$ ללא מוטציה:</strong> פעולת הצלבה מעתיקה בכל מיקום $k \in \{1..8\}$ ספרה מתוך הספרות הקיימות באותו מיקום $k$ אצל ההורים באוכלוסייה. באוכלוסייה ההתחלתית הנתונה, במיקומים $a, b, e, f$ מופיעות רק הספרות $\{1, 2, 3, 4, 5, 6, 7, 8\}$ והספרה $9$ <strong>אינה מופיעה כלל</strong> (וגם במיקומים $c, d, h$ הספרה $0$ אינה מופיעה כלל). לכן שום רצף של הצלבות לא יוכל לייצר את הספרה $9$ במיקומים $a,b,e,f$ או את $0$ במיקומים $c,d,h$ ללא אופרטור ה<strong>מוטציה</strong>!
+                        הפרט האופטימלי הוא $x_{\text{optimal}} = \mathbf{\texttt{99009900}}$, שערך ההתאמה שלו הוא $f(x_{\text{optimal}}) = (9+9) - (0+0) + (9+9) - (0+0) = \mathbf{36}$.
+                        <br><strong>הוכחה שלא ניתן להגיע ל-$x_{\text{optimal}}$ ללא מוטציה:</strong> פעולת הצלבה מעתיקה בכל מיקום $k \in \{1..8\}$ ספרה מתוך הספרות הקיימות באותו מיקום $k$ אצל ההורים באוכלוסייה. באוכלוסייה ההתחלתית הנתונה, במיקומים $a, b, e, f$ מופיעות רק הספרות $\{1, 2, 3, 4, 5, 6, 7, 8\}$ והספרה $9$ <strong>אינה מופיעה כלל</strong> (וגם במיקומים $c, d, h$ הספרה $0$ אינה מופיעה כלל). לכן שום רצף של הצלבות לא יוכל לייצר את הספרה $9$ במיקומים $a,b,e,f$ או את $0$ במיקומים $c,d,h$ ללא אופרטור ה<strong>מוטציה</strong>!
                     </p>
                 </div>
             </div>
@@ -3562,14 +3552,14 @@ ight|$.</p>
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
             <p>
                 נתונה אוכלוסייה בת 4 פרטים בבעיית 8 המלכות:
-                $s_1 = 	exttt{24748552}$ ($	ext{Fitness}=24$),
-                $s_2 = 	exttt{24652411}$ ($	ext{Fitness}=26$),
-                $s_3 = 	exttt{24613578}$ ($	ext{Fitness}=28$),
-                $s_4 = 	exttt{32543213}$ ($	ext{Fitness}=12$).
+                $s_1 = \texttt{24748552}$ ($\text{Fitness}=24$),
+                $s_2 = \texttt{24652411}$ ($\text{Fitness}=26$),
+                $s_3 = \texttt{24613578}$ ($\text{Fitness}=28$),
+                $s_4 = \texttt{32543213}$ ($\text{Fitness}=12$).
             </p>
             <ol class="list-decimal list-inside space-y-1">
-                <li>אילו פרטים באוכלוסייה הם <strong>מופעים (Instances)</strong> של הסכמה $H_1 = 	exttt{246*****}$? חשבו את ההתאמה הממוצעת של מופעי $H_1$ לעומת ממוצע האוכלוסייה, והסבירו מה יקרה לתפוצת $H_1$ בדור הבא.</li>
-                <li>השוו בין הסכמה $H_1 = 	exttt{246*****}$ לבין הסכמה $H_2 = 	exttt{2***8**2}$ (שגם לה 3 ספרות קבועות). איזו משתי הסכמות תשרוד טוב יותר הצלבה חד-נקודתית אקראית, ומדוע?</li>
+                <li>אילו פרטים באוכלוסייה הם <strong>מופעים (Instances)</strong> של הסכמה $H_1 = \texttt{246*****}$? חשבו את ההתאמה הממוצעת של מופעי $H_1$ לעומת ממוצע האוכלוסייה, והסבירו מה יקרה לתפוצת $H_1$ בדור הבא.</li>
+                <li>השוו בין הסכמה $H_1 = \texttt{246*****}$ לבין הסכמה $H_2 = \texttt{2***8**2}$ (שגם לה 3 ספרות קבועות). איזו משתי הסכמות תשרוד טוב יותר הצלבה חד-נקודתית אקראית, ומדוע?</li>
             </ol>
         </div>
 
@@ -3579,7 +3569,7 @@ ight|$.</p>
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                בסעיף 1 בודקים אילו מחרוזות מתחילות ב-<code>246</code>, ומחשבים את ממוצע ה-$	ext{Fitness}$ שלהן לעומת ממוצע כלל 4 הפרטים. בסעיף 2 בוחנים כמה מתוך 7 נקודות החיתוך האפשריות ($c \in \{1..7\}$) נופלות <strong>בין הספרות הקבועות</strong> של כל סכמה ומפרקות אותה.
+                בסעיף 1 בודקים אילו מחרוזות מתחילות ב-<code>246</code>, ומחשבים את ממוצע ה-$\text{Fitness}$ שלהן לעומת ממוצע כלל 4 הפרטים. בסעיף 2 בוחנים כמה מתוך 7 נקודות החיתוך האפשריות ($c \in \{1..7\}$) נופלות <strong>בין הספרות הקבועות</strong> של כל סכמה ומפרקות אותה.
             </div>
         </details>
 
@@ -3592,15 +3582,15 @@ ight|$.</p>
                 <div>
                     <strong>פתרון סעיף 1 – זיהוי מופעים והשוואת ממוצעים:</strong>
                     <ul class="list-disc list-inside space-y-1 mt-1">
-                        <li>המופעים של $H_1 = 	exttt{246*****}$ באוכלוסייה הם <strong>$s_2 = 	exttt{24652411}$</strong> ו-<strong>$s_3 = 	exttt{24613578}$</strong>.</li>
-                        <li>ממוצע ההתאמה של האוכלוסייה כולה הוא $ar{f} = rac{24 + 26 + 28 + 12}{4} = \mathbf{22.5}$, ואילו ממוצע ההתאמה של מופעי $H_1$ הוא $f(H_1) = rac{26 + 28}{2} = \mathbf{27} \gt 22.5$. לכן מופעי $H_1$ ייבחרו להורות בתדירות גבוהה ($rac{54}{90} = 60\%$), ומספר המופעים של $H_1$ <strong>יגדל בדור הבא</strong>.</li>
+                        <li>המופעים של $H_1 = \texttt{246*****}$ באוכלוסייה הם <strong>$s_2 = \texttt{24652411}$</strong> ו-<strong>$s_3 = \texttt{24613578}$</strong>.</li>
+                        <li>ממוצע ההתאמה של האוכלוסייה כולה הוא $\bar{f} = \frac{24 + 26 + 28 + 12}{4} = \mathbf{22.5}$, ואילו ממוצע ההתאמה של מופעי $H_1$ הוא $f(H_1) = \frac{26 + 28}{2} = \mathbf{27} \gt 22.5$. לכן מופעי $H_1$ ייבחרו להורות בתדירות גבוהה ($\frac{54}{90} = 60\%$), ומספר המופעים של $H_1$ <strong>יגדל בדור הבא</strong>.</li>
                     </ul>
                 </div>
                 <div>
                     <strong>פתרון סעיף 2 – חשיבות סמיכות הביטים הקבועים:</strong>
                     <ul class="list-disc list-inside space-y-1 mt-1">
-                        <li>במחרוזת בת 8 ספרות יש 7 נקודות חיתוך אפשריות ($c \in \{1..7\}$). בסכמה הקומפקטית $H_1 = 	exttt{246*****}$, רק חיתוך ב-$c=1,2$ מפריד בין הספרות הקבועות, ואילו בכל 5 נקודות החיתוך $c \in \{3..7\}$ הגוש $	exttt{246}$ עובר בשלמותו (שרידות של $rac{5}{7} pprox 71.4\%$).</li>
-                        <li>בסכמה המפוזרת $H_2 = 	exttt{2***8**2}$, הספרות הקבועות נמצאות בקצוות המחרוזת (אינדקסים $1, 5, 8$), ולכן <strong>כל</strong> נקודת חיתוך $c \in \{1..7\}$ תפריד ביניהן ותהרוס את הסכמה בהצלבה עם הורה זר!</li>
+                        <li>במחרוזת בת 8 ספרות יש 7 נקודות חיתוך אפשריות ($c \in \{1..7\}$). בסכמה הקומפקטית $H_1 = \texttt{246*****}$, רק חיתוך ב-$c=1,2$ מפריד בין הספרות הקבועות, ואילו בכל 5 נקודות החיתוך $c \in \{3..7\}$ הגוש $\texttt{246}$ עובר בשלמותו (שרידות של $\frac{5}{7} \approx 71.4\%$).</li>
+                        <li>בסכמה המפוזרת $H_2 = \texttt{2***8**2}$, הספרות הקבועות נמצאות בקצוות המחרוזת (אינדקסים $1, 5, 8$), ולכן <strong>כל</strong> נקודת חיתוך $c \in \{1..7\}$ תפריד ביניהן ותהרוס את הסכמה בהצלבה עם הורה זר!</li>
                     </ul>
                 </div>
             </div>
@@ -3617,12 +3607,11 @@ ight|$.</p>
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
             <p>
                 נתון גרף לא מכוון $G = (V, E)$ שמספר צמתיו $|V| = 2k$ הוא זוגי. אנו מעוניינים לחלק את קבוצת הצמתים $V$ לשתי תתי-קבוצות זרות $V_1, V_2$ ($V_1 \cup V_2 = V$, $V_1 \cap V_2 = \emptyset$) המקיימות $|V_1| = |V_2| = k$, כך ש<strong>מספר הקשתות החוצות בין $V_1$ ל-$V_2$ יהיה מינימלי</strong>:
-                $$	ext{cut}(V_1, V_2) = |\{(u, v) \in E \mid u \in V_1,\; v \in V_2\}|$$
+                $$\text{cut}(V_1, V_2) = |\{(u, v) \in E \mid u \in V_1,\; v \in V_2\}|$$
             </p>
             <ol class="list-decimal list-inside space-y-1">
-                <li><strong>סעיף א' (טיפוס גבעה):</strong> הציעו שני ייצוגים שונים לפתרון הבעיה באמצעות טיפוס גבעה – האחד שבו כל חלוקה של $V$ היא מצב חוקי (גם אם $|V_1| 
-eq |V_2|$), והשני שבו רק חלוקות שוות-גודל ($|V_1|=|V_2|$) הן מצבים במרחב. לכל ייצוג הגדירו מצב התחלתי, אופרטור מעבר ופונקציית הערכה יוריסטית.</li>
-                <li><strong>סעיף ב' (אלגוריתם גנטי):</strong> הציעו אלגוריתם גנטי לפתרון הבעיה (ייצוג כרומוזום, פונקציית התאמה $	ext{Fitness}$, ואופרטורי הצלבה ומוטציה).</li>
+                <li><strong>סעיף א' (טיפוס גבעה):</strong> הציעו שני ייצוגים שונים לפתרון הבעיה באמצעות טיפוס גבעה – האחד שבו כל חלוקה של $V$ היא מצב חוקי (גם אם $|V_1| \neq |V_2|$), והשני שבו רק חלוקות שוות-גודל ($|V_1|=|V_2|$) הן מצבים במרחב. לכל ייצוג הגדירו מצב התחלתי, אופרטור מעבר ופונקציית הערכה יוריסטית.</li>
+                <li><strong>סעיף ב' (אלגוריתם גנטי):</strong> הציעו אלגוריתם גנטי לפתרון הבעיה (ייצוג כרומוזום, פונקציית התאמה $\text{Fitness}$, ואופרטורי הצלבה ומוטציה).</li>
             </ol>
         </div>
 
@@ -3632,8 +3621,7 @@ eq |V_2|$), והשני שבו רק חלוקות שוות-גודל ($|V_1|=|V_2|$
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                כאשר מרחב המצבים מתיר גם חלוקות לא מאוזנות ($|V_1| 
-eq |V_2|$), אופרטור המעבר הפשוט הוא העברת צומת יחיד מקבוצה לקבוצה, אך עלינו להוסיף לפונקציית העלות קנס על חוסר איזון: $h = W\cdot ||V_1|-|V_2|| + 	ext{cut}(V_1,V_2)$ (ובנוסף למנוע מ-$V_1$ או $V_2$ להתרוקן!). לעומת זאת, אם מאלצים $|V_1|=|V_2|=k$ בכל מצב, אופרטור המעבר חייב להחליף זוג צמתים ($u \in V_1 \leftrightarrow v \in V_2$), ואז פונקציית העלות היא פשוט $	ext{cut}(V_1,V_2)$!
+                כאשר מרחב המצבים מתיר גם חלוקות לא מאוזנות ($|V_1| \neq |V_2|$), אופרטור המעבר הפשוט הוא העברת צומת יחיד מקבוצה לקבוצה, אך עלינו להוסיף לפונקציית העלות קנס על חוסר איזון: $h = W\cdot ||V_1|-|V_2|| + \text{cut}(V_1,V_2)$ (ובנוסף למנוע מ-$V_1$ או $V_2$ להתרוקן!). לעומת זאת, אם מאלצים $|V_1|=|V_2|=k$ בכל מצב, אופרטור המעבר חייב להחליף זוג צמתים ($u \in V_1 \leftrightarrow v \in V_2$), ואז פונקציית העלות היא פשוט $\text{cut}(V_1,V_2)$!
             </div>
         </details>
 
@@ -3650,17 +3638,17 @@ eq |V_2|$), אופרטור המעבר הפשוט הוא העברת צומת יח
                             <li><strong>מרחב המצבים:</strong> כל חלוקה של $V$ לשתי קבוצות זרות $(V_1, V_2)$ ($|S| = 2^{|V|}$).</li>
                             <li><strong>אופרטור מעבר:</strong> העברת צומת בודד מ-$V_1$ ל-$V_2$ או מ-$V_2$ ל-$V_1$ ($|A| = |V|$ שכנים).</li>
                             <li><strong>פונקציית הערכה למינימיזציה:</strong> משלבת את הפרש הגדלים ואת גודל החתך:
-                            $$h(V_1, V_2) = W \cdot ig||V_1| - |V_2|ig| + 	ext{cut}(V_1, V_2)$$
+                            $$h(V_1, V_2) = W \cdot \big||V_1| - |V_2|\big| + \text{cut}(V_1, V_2)$$
                             (כאשר $W \gt |E|$ קנס המבטיח עדיפות לאיזון הקבוצות).</li>
                         </ul>
                     </div>
                     <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
                         <strong class="text-emerald-950 block">סעיף א' (גישה 2): חלוקות מאוזנות בלבד ($|V_1|=|V_2|=k$)</strong>
                         <ul class="list-disc list-inside space-y-1 text-xs">
-                            <li><strong>מרחב המצבים:</strong> כל החלוקות שבהן $|V_1| = |V_2| = k$ ($|S| = inom{2k}{k}$).</li>
-                            <li><strong>אופרטור מעבר:</strong> החלפת צומת $u \in V_1$ עם צומת $v \in V_2$ ($	ext{Swap}(u,v)$, $|A| = k^2$ שכנים).</li>
+                            <li><strong>מרחב המצבים:</strong> כל החלוקות שבהן $|V_1| = |V_2| = k$ ($|S| = \binom{2k}{k}$).</li>
+                            <li><strong>אופרטור מעבר:</strong> החלפת צומת $u \in V_1$ עם צומת $v \in V_2$ ($\text{Swap}(u,v)$, $|A| = k^2$ שכנים).</li>
                             <li><strong>פונקציית הערכה למינימיזציה:</strong> מספר הקשתות החוצות בלבד:
-                            $$h(V_1, V_2) = 	ext{cut}(V_1, V_2)$$</li>
+                            $$h(V_1, V_2) = \text{cut}(V_1, V_2)$$</li>
                         </ul>
                     </div>
                 </div>
@@ -3668,8 +3656,8 @@ eq |V_2|$), אופרטור המעבר הפשוט הוא העברת צומת יח
                     <strong class="text-stone-900 block">סעיף ב' (אלגוריתם גנטי לחתך מינימלי בגרף):</strong>
                     <ul class="list-disc list-inside space-y-1 text-xs">
                         <li><strong>ייצוג כרומוזום:</strong> וקטור בינארי באורך $|V|$ ביטים $C = (b_1, \dots, b_{|V|}) \in \{0,1\}^{|V|}$, שבו $b_i = 0$ אם צומת $i \in V_1$ ו-$b_i = 1$ אם צומת $i \in V_2$.</li>
-                        <li><strong>פונקציית התאמה ($	ext{Fitness}$ למקסימיזציה):</strong> אם האופרטורים משמרים $|V_1|=|V_2|$, נגדיר $	ext{Fitness}(C) = |E| - 	ext{cut}(V_1, V_2)$ (מספר הקשתות הפנימיות שאינן חוצות!). אם האופרטורים אינם משמרים גודל, נגדיר $	ext{Fitness}(C) = rac{1}{1 + W\cdot ||V_1|-|V_2|| + 	ext{cut}(V_1,V_2)}$.</li>
-                        <li><strong>הצלבה ומוטציה:</strong> הצלבה חד-נקודתית ומוטציית היפוך ביט (או הצלבה משמרת-גודל ומוטציית $	ext{Swap}$ בין ביט $0$ לביט $1$ כפי שהגדרנו בתרגיל 1).</li>
+                        <li><strong>פונקציית התאמה ($\text{Fitness}$ למקסימיזציה):</strong> אם האופרטורים משמרים $|V_1|=|V_2|$, נגדיר $\text{Fitness}(C) = |E| - \text{cut}(V_1, V_2)$ (מספר הקשתות הפנימיות שאינן חוצות!). אם האופרטורים אינם משמרים גודל, נגדיר $\text{Fitness}(C) = \frac{1}{1 + W\cdot ||V_1|-|V_2|| + \text{cut}(V_1,V_2)}$.</li>
+                        <li><strong>הצלבה ומוטציה:</strong> הצלבה חד-נקודתית ומוטציית היפוך ביט (או הצלבה משמרת-גודל ומוטציית $\text{Swap}$ בין ביט $0$ לביט $1$ כפי שהגדרנו בתרגיל 1).</li>
                     </ul>
                 </div>
             </div>
@@ -3756,18 +3744,17 @@ eq |V_2|$), אופרטור המעבר הפשוט הוא העברת צומת יח
                     </div>
                     <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
                         <div class="font-black text-amber-950">2. פונקציה $f_2(s)$ עבור טיפוס גבעה עם מהלכי צד:</div>
-                        $$f_2(s) = egin{cases} N-2 & 	ext{if } |s \oplus G| = 1 \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
+                        $$f_2(s) = \begin{cases} N-2 & \text{if } |s \oplus G| = 1 \\ N - |s \oplus G| & \text{otherwise} \end{cases}$$
                         <p class="text-xs text-stone-700">יוצרת כתף שטוחה בגובה $N-2$ בין $d=2$ ל-$d=1$; מהלכי צד חוצים אותה ומזנקים ל-$G$.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-1">
                         <div class="font-black text-amber-950">3. פונקציה $f_3(s)$ עבור טיפוס גבעה עם התחלה אקראית:</div>
-                        $$f_3(s) = egin{cases} |s \oplus G| & 	ext{if } s_1 = 0,\; s 
-eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
-                        <p class="text-xs text-stone-700">מחצית המרחב ($s_1=1$) מובילה ישירות ל-$G$ ($p=0.5$), ולכן Random-Restart מצליח תוך $pprox 2$ אתחולים.</p>
+                        $$f_3(s) = \begin{cases} |s \oplus G| & \text{if } s_1 = 0,\; s \neq G \\ N - |s \oplus G| & \text{otherwise} \end{cases}$$
+                        <p class="text-xs text-stone-700">מחצית המרחב ($s_1=1$) מובילה ישירות ל-$G$ ($p=0.5$), ולכן Random-Restart מצליח תוך $\approx 2$ אתחולים.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1">
                         <div class="font-black text-emerald-950">4. פונקציה $f_4(s)$ עבור הדמיית חישול:</div>
-                        $$f_4(s) = egin{cases} N - |s \oplus G| & 	ext{if } |s \oplus G| 	ext{ is even} \ N - |s \oplus G| - 2 & 	ext{if } |s \oplus G| 	ext{ is odd} \end{cases}$$
+                        $$f_4(s) = \begin{cases} N - |s \oplus G| & \text{if } |s \oplus G| \text{ is even} \\ N - |s \oplus G| - 2 & \text{if } |s \oplus G| \text{ is odd} \end{cases}$$
                         <p class="text-xs text-stone-700">כל מרחק זוגי הוא מקסימום מקומי חד, אך יש מגמת עלייה גלובלית ברורה לעבר $G$ שהדמיית חישול מנצלת בקלות.</p>
                     </div>
                 </div>
@@ -3806,7 +3793,7 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-1.5 leading-relaxed">
             <p>הסבירו לאיזה אלגוריתם מוכר מתלכד כל אחד מן האלגוריתמים הבאים במקרה הקצה הנתון:</p>
             <ol class="list-decimal list-inside space-y-1">
-                <li><strong>הדמיית חישול</strong> כאשר $T_0 pprox 0$ לאורך כל הריצה, וכאשר $T 	o \infty$ לאורך כל הריצה.</li>
+                <li><strong>הדמיית חישול</strong> כאשר $T_0 \approx 0$ לאורך כל הריצה, וכאשר $T \to \infty$ לאורך כל הריצה.</li>
                 <li><strong>חיפוש קרן מקומי (Local Beam Search)</strong> עם $k = 1$, וחיפוש קרן מקומי עם מצב התחלתי יחיד ו-$k = \infty$.</li>
                 <li><strong>אלגוריתם גנטי</strong> עם גודל אוכלוסייה $k = 1$.</li>
             </ol>
@@ -3818,8 +3805,8 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
             </summary>
             <div class="p-4 sm:p-5 border-t border-emerald-200 bg-white text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed">
                 <ul class="list-disc list-inside space-y-1.5">
-                    <li><strong>1א. הדמיית חישול עם $T_0 pprox 0$:</strong> לכל $\Delta E \lt 0$ מתקיים $e^{\Delta E / T_0} pprox 0$, ולכן מתקבלים רק שכנים משפרים ($\Delta E \gt 0$) שנבחרו באקראי $\implies$ <strong>טיפוס גבעה בבחירה ראשונה (First-Choice Hill Climbing)</strong>.</li>
-                    <li><strong>1ב. הדמיית חישול עם $T 	o \infty$:</strong> לכל $\Delta E \lt 0$ מתקיים $e^{\Delta E / T} 	o 1$, כלומר כל שכן אקראי מתקבל תמיד $\implies$ <strong>הילוך אקראי טהור (Random Walk)</strong>.</li>
+                    <li><strong>1א. הדמיית חישול עם $T_0 \approx 0$:</strong> לכל $\Delta E \lt 0$ מתקיים $e^{\Delta E / T_0} \approx 0$, ולכן מתקבלים רק שכנים משפרים ($\Delta E \gt 0$) שנבחרו באקראי $\implies$ <strong>טיפוס גבעה בבחירה ראשונה (First-Choice Hill Climbing)</strong>.</li>
+                    <li><strong>1ב. הדמיית חישול עם $T \to \infty$:</strong> לכל $\Delta E \lt 0$ מתקיים $e^{\Delta E / T} \to 1$, כלומר כל שכן אקראי מתקבל תמיד $\implies$ <strong>הילוך אקראי טהור (Random Walk)</strong>.</li>
                     <li><strong>2א. חיפוש קרן מקומי עם $k = 1$:</strong> שומר מצב יחיד ובוחר בכל צעד את השכן הטוב ביותר $\implies$ <strong>טיפוס גבעה רגיל (Steepest-Ascent Hill Climbing)</strong>.</li>
                     <li><strong>2ב. חיפוש קרן מקומי עם מצב התחלתי יחיד ו-$k = \infty$:</strong> מפתח ושומר את כל השכנים ברמה הנוכחית ללא הגבלה $\implies$ <strong>חיפוש לרוחב (BFS)</strong>.</li>
                     <li><strong>3. אלגוריתם גנטי עם $k = 1$:</strong> פרט יחיד מבצע הצלבה עם עצמו (ללא שינוי) ועובר מוטציה אקראית $\implies$ <strong>הילוך אקראי מבוסס מוטציות</strong>.</li>
@@ -3837,7 +3824,7 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-1.5 leading-relaxed">
             <ol class="list-decimal list-inside space-y-1">
                 <li>הרצה בודדת של טיפוס גבעה מצליחה בהסתברות $p = 0.25$. הרצה מוצלחת אורכת בממוצע $8$ צעדים, והרצה כושלת אורכת בממוצע $5$ צעדים. חשבו את תוחלת מספר האיטרציות ואת תוחלת מספר הצעדים הכולל של Random-Restart.</li>
-                <li>אלגוריתם הדמיית חישול נמצא במצב $	ext{VALUE}(	ext{current}) = 50$ ובוחר באקראי שכן $	ext{VALUE}(	ext{next}) = 40$. מהי ההסתברות שהאלגוריתם יעבור אל $	ext{next}$ עבור $T = 20$ ועבור $T = 2$?</li>
+                <li>אלגוריתם הדמיית חישול נמצא במצב $\text{VALUE}(\text{current}) = 50$ ובוחר באקראי שכן $\text{VALUE}(\text{next}) = 40$. מהי ההסתברות שהאלגוריתם יעבור אל $\text{next}$ עבור $T = 20$ ועבור $T = 2$?</li>
             </ol>
         </div>
         <details class="solution-accordion rounded-xl border border-emerald-300 bg-emerald-50/40 overflow-hidden">
@@ -3846,8 +3833,8 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
                 <span class="text-emerald-700">▼</span>
             </summary>
             <div class="p-4 sm:p-5 border-t border-emerald-200 bg-white text-xs sm:text-sm text-stone-700 space-y-2 leading-relaxed">
-                <div><strong>פתרון סעיף 1:</strong> תוחלת האיטרציות היא $rac{1}{0.25} = \mathbf{4}$ ($3$ כישלונות + $1$ הצלחה), ותוחלת מספר הצעדים הכולל היא $8 + 3 	imes 5 = \mathbf{23	ext{ צעדים}}$.</div>
-                <div><strong>פתרון סעיף 2:</strong> $\Delta E = 40 - 50 = -10$. עבור $T=20$: $P = e^{-10/20} = e^{-0.5} pprox \mathbf{0.6065}$ ($60.65\%$). עבור $T=2$: $P = e^{-10/2} = e^{-5} pprox \mathbf{0.0067}$ ($0.67\%$).</div>
+                <div><strong>פתרון סעיף 1:</strong> תוחלת האיטרציות היא $\frac{1}{0.25} = \mathbf{4}$ ($3$ כישלונות + $1$ הצלחה), ותוחלת מספר הצעדים הכולל היא $8 + 3 \times 5 = \mathbf{23\text{ צעדים}}$.</div>
+                <div><strong>פתרון סעיף 2:</strong> $\Delta E = 40 - 50 = -10$. עבור $T=20$: $P = e^{-10/20} = e^{-0.5} \approx \mathbf{0.6065}$ ($60.65\%$). עבור $T=2$: $P = e^{-10/2} = e^{-5} \approx \mathbf{0.0067}$ ($0.67\%$).</div>
             </div>
         </details>
     </div>
@@ -3855,21 +3842,21 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
     <!-- תרגיל 4 (חדש! מתוך מבחנים 2025ב מועד 91 ומועד 85): ריבוע קסם 3x3 מול 6 דיסקיות זהות ב-3x3 -->
     <div class="exercise-frame mb-8 space-y-4">
         <div class="space-y-1">
-            <span class="text-xs font-extrabold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full border border-orange-300">תרגיל 4 • שאלות מבחן חוזרות: מטריצות $3	imes 3$ בחיפוש מקומי (איברים שונים מול פריטים זהים)</span>
-            <h3 class="text-lg sm:text-xl font-black text-stone-900">ריבוע קסם $3	imes 3$ (ספרות $1..9$) לעומת הצבת $6$ דיסקיות זהות במטריצה $3	imes 3$</h3>
+            <span class="text-xs font-extrabold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full border border-orange-300">תרגיל 4 • שאלות מבחן חוזרות: מטריצות $3\times 3$ בחיפוש מקומי (איברים שונים מול פריטים זהים)</span>
+            <h3 class="text-lg sm:text-xl font-black text-stone-900">ריבוע קסם $3\times 3$ (ספרות $1..9$) לעומת הצבת $6$ דיסקיות זהות במטריצה $3\times 3$</h3>
         </div>
 
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
-            <p>השוו ופתרו את שתי בעיות המטריצה $3	imes 3$ הבאות באמצעות אלגוריתם טיפוס גבעה בניסוח מצב מלא (Complete-State Formulation):</p>
+            <p>השוו ופתרו את שתי בעיות המטריצה $3\times 3$ הבאות באמצעות אלגוריתם טיפוס גבעה בניסוח מצב מלא (Complete-State Formulation):</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
                     <strong class="text-amber-950 block mb-1">בעיה א' (ריבוע קסם – 9 ספרות שונות $1..9$):</strong>
-                    במטריצה $M_{3	imes 3}$ יש לסדר את הספרות $1..9$ כך שסכום כל שורה וכל עמודה יהיה קרוב ככל האפשר ל-$\mathbf{15}$. מצב התחלתי: שורה 0 היא $[1,2,3]$, שורה 1 היא $[4,5,6]$, שורה 2 היא $[7,8,9]$.
+                    במטריצה $M_{3\times 3}$ יש לסדר את הספרות $1..9$ כך שסכום כל שורה וכל עמודה יהיה קרוב ככל האפשר ל-$\mathbf{15}$. מצב התחלתי: שורה 0 היא $[1,2,3]$, שורה 1 היא $[4,5,6]$, שורה 2 היא $[7,8,9]$.
                     הגדירו את $|S|$, $f(s)$, $|A|$, ובצעו 2 מעברים שיטתיים החל מן התא $(0,0)$.
                 </div>
                 <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200">
-                    <strong class="text-sky-950 block mb-1">בעיה ב' ($6$ דיסקיות זהות במטריצה $3	imes 3$):</strong>
-                    מציבים $6$ דיסקיות <strong>זהות</strong> ב-$9$ תאי מטריצה $3	imes 3$ כך שבכל שורה ובכל עמודה יהיו בדיוק $\mathbf{2}$ דיסקיות. מצב התחלתי: $6$ הדיסקיות ממוקמות בשתי השורות הראשונות ($[1,1,1], [1,1,1], [0,0,0]$).
+                    <strong class="text-sky-950 block mb-1">בעיה ב' ($6$ דיסקיות זהות במטריצה $3\times 3$):</strong>
+                    מציבים $6$ דיסקיות <strong>זהות</strong> ב-$9$ תאי מטריצה $3\times 3$ כך שבכל שורה ובכל עמודה יהיו בדיוק $\mathbf{2}$ דיסקיות. מצב התחלתי: $6$ הדיסקיות ממוקמות בשתי השורות הראשונות ($[1,1,1], [1,1,1], [0,0,0]$).
                     הגדירו את $|S|$, $f(s)$, $|A|$, והציגו 2 מעברים המובילים לפתרון $f=0$.
                 </div>
             </div>
@@ -3877,12 +3864,12 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
 
         <details class="strategy-accordion ex-mental-guide deep-only">
             <summary>
-                <span>💡 הכוונה ודרך גישה מתקפלת: ההבדל בין $9!$ ל-$inom{9}{6}$ וחשיבות הסריקה השיטתית מ-$(0,0)$</span>
+                <span>💡 הכוונה ודרך גישה מתקפלת: ההבדל בין $9!$ ל-$\binom{9}{6}$ וחשיבות הסריקה השיטתית מ-$(0,0)$</span>
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 space-y-1.5 leading-relaxed">
                 <p>
-                    <strong>1. הבחנה קומבינטורית קריטית:</strong> בבעיה א' כל 9 הספרות $1..9$ <strong>שונות</strong> זו מזו, ולכן כל תמורה היא מצב שונה: $|S| = 9! = 362{,}880$, ופעולה מחליפה בין שני תאים ($|A|=inom{9}{2}=36$). לעומת זאת, בבעיה ב' $6$ הדיסקיות <strong>זהות</strong> ו-$3$ התאים הריקים זהים, ולכן מצב נקבע רק לפי בחירת $6$ התאים התפוסים מתוך $9$: $|S| = inom{9}{6} = 84$, ופעולה מעבירה דיסקית מתא תפוס לתא ריק ($|A| = 6 	imes 3 = 18$).
+                    <strong>1. הבחנה קומבינטורית קריטית:</strong> בבעיה א' כל 9 הספרות $1..9$ <strong>שונות</strong> זו מזו, ולכן כל תמורה היא מצב שונה: $|S| = 9! = 362{,}880$, ופעולה מחליפה בין שני תאים ($|A|=\binom{9}{2}=36$). לעומת זאת, בבעיה ב' $6$ הדיסקיות <strong>זהות</strong> ו-$3$ התאים הריקים זהים, ולכן מצב נקבע רק לפי בחירת $6$ התאים התפוסים מתוך $9$: $|S| = \binom{9}{6} = 84$, ופעולה מעבירה דיסקית מתא תפוס לתא ריק ($|A| = 6 \times 3 = 18$).
                 </p>
                 <p>
                     <strong>2. סריקה שיטתית בבעיה א':</strong> במצב ההתחלתי $[1,2,3 / 4,5,6 / 7,8,9]$ אנו מתחילים לבדוק החלפות מן התא הראשון $(0,0)=1$. החלפת הקצוות $(0,0)=1 \leftrightarrow (2,2)=9$ מתקנת במכה אחת את כל העמודות ל-$15$ ומקטינה דרמטית את שגיאת השורות מ-$f=24$ ל-$f=12$!
@@ -3898,16 +3885,14 @@ eq G \ N - |s \oplus G| & 	ext{otherwise} \end{cases}$$
             <div class="p-4 sm:p-5 border-t border-emerald-200 bg-white text-xs sm:text-sm text-stone-700 space-y-4 leading-relaxed">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-300 space-y-2">
-                        <div class="font-black text-amber-950 border-b border-amber-200 pb-1">פתרון מלא לבעיה א' (ריבוע קסם $3	imes 3$):</div>
+                        <div class="font-black text-amber-950 border-b border-amber-200 pb-1">פתרון מלא לבעיה א' (ריבוע קסם $3\times 3$):</div>
                         <ul class="list-disc list-inside space-y-1.5 text-xs">
                             <li><strong>גודל מרחב המצבים:</strong> מספר התמורות של $9$ ספרות שונות ב-$9$ תאי המטריצה:
                             $$|S| = 9! = \mathbf{362{,}880}$$</li>
                             <li><strong>פונקציית המטרה למינימיזציה $f(s)$:</strong> סכום הסטיות בערך מוחלט מ-$15$ של כל השורות וכל העמודות:
-                            $$f(s) = \sum_{i=0}^{2}\left|15 - \sum_{j=0}^{2} M[i][j]
-ight| + \sum_{j=0}^{2}\left|15 - \sum_{i=0}^{2} M[i][j]
-ight|$$
+                            $$f(s) = \sum_{i=0}^{2}\left|15 - \sum_{j=0}^{2} M[i][j]\right| + \sum_{j=0}^{2}\left|15 - \sum_{i=0}^{2} M[i][j]\right|$$
                             במצב ההתחלתי $s_0$: סכומי השורות הם $6, 15, 24$ (סטיות $9+0+9=18$) וסכומי העמודות הם $12, 15, 18$ (סטיות $3+0+3=6$), ולכן $f(s_0) = 18 + 6 = \mathbf{24}$.</li>
-                            <li><strong>מרחב הפעולות וגודלו:</strong> החלפת שני תאים $	ext{Swap}((x_1,y_1),(x_2,y_2))$: $|A| = inom{9}{2} = \mathbf{36}$.</li>
+                            <li><strong>מרחב הפעולות וגודלו:</strong> החלפת שני תאים $\text{Swap}((x_1,y_1),(x_2,y_2))$: $|A| = \binom{9}{2} = \mathbf{36}$.</li>
                             <li><strong>שני מעברים שיטתיים (החל מאינדקס $(0,0)$):</strong>
                             <br>• <strong>מעבר 1 – החלפת $(0,0)=1 \leftrightarrow (2,2)=9$:</strong>
                             המטריצה הופכת ל-$[9,2,3 / 4,5,6 / 7,8,1]$. סכומי השורות כעת הם $14, 15, 16$ (סטיות $1+0+1=2$) וסכומי העמודות הם $20, 15, 10$ (סטיות $5+0+5=10$), ולכן:
@@ -3919,18 +3904,14 @@ ight|$$
                     </div>
 
                     <div class="p-4 rounded-xl bg-sky-50/60 border border-sky-300 space-y-2">
-                        <div class="font-black text-sky-950 border-b border-sky-200 pb-1">פתרון מלא לבעיה ב' ($6$ דיסקיות זהות ב-$3	imes 3$):</div>
+                        <div class="font-black text-sky-950 border-b border-sky-200 pb-1">פתרון מלא לבעיה ב' ($6$ דיסקיות זהות ב-$3\times 3$):</div>
                         <ul class="list-disc list-inside space-y-1.5 text-xs">
                             <li><strong>גודל מרחב המצבים:</strong> בחירת $6$ משבצות מתוך $9$ עבור הדיסקיות הזהות ($M[i][j] \in \{0,1\}$):
-                            $$|S| = inom{9}{6} = inom{9}{3} = rac{9 	imes 8 	imes 7}{3 	imes 2 	imes 1} = \mathbf{84}$$</li>
+                            $$|S| = \binom{9}{6} = \binom{9}{3} = \frac{9 \times 8 \times 7}{3 \times 2 \times 1} = \mathbf{84}$$</li>
                             <li><strong>פונקציית המטרה למינימיזציה $f(s)$:</strong>
-                            $$f(s) = \sum_{i=0}^{2}\left|\left(\sum_{j=0}^{2} M[i][j]
-ight) - 2
-ight| + \sum_{j=0}^{2}\left|\left(\sum_{i=0}^{2} M[i][j]
-ight) - 2
-ight|$$
+                            $$f(s) = \sum_{i=0}^{2}\left|\left(\sum_{j=0}^{2} M[i][j]\right) - 2\right| + \sum_{j=0}^{2}\left|\left(\sum_{i=0}^{2} M[i][j]\right) - 2\right|$$
                             במצב ההתחלתי $s_0$ ($[1,1,1 / 1,1,1 / 0,0,0]$): סכומי השורות הם $3, 3, 0$ (סטיות $1+1+2=4$) וסכומי העמודות הם $2, 2, 2$ (סטיות $0$), ולכן $f(s_0) = \mathbf{4}$.</li>
-                            <li><strong>מרחב הפעולות וגודלו:</strong> העברת דיסקית מאחד מ-$6$ התאים התפוסים לאחד מ-$3$ התאים הריקים: $|A| = 6 	imes 3 = \mathbf{18}$.</li>
+                            <li><strong>מרחב הפעולות וגודלו:</strong> העברת דיסקית מאחד מ-$6$ התאים התפוסים לאחד מ-$3$ התאים הריקים: $|A| = 6 \times 3 = \mathbf{18}$.</li>
                             <li><strong>שני מעברים באותה עמודה עד לפתרון מושלם $f(s_2) = 0$:</strong>
                             מאחר שסכומי העמודות כבר תקינים ($2,2,2$), נוריד דיסקיות לשורה 2 <strong>באותה עמודה</strong> כדי לא לשנות את סכומי העמודות:
                             <br>• <strong>מעבר 1 – העברת דיסקית מ-$(0,0)$ אל $(2,0)$:</strong>
@@ -3969,7 +3950,7 @@ ight|$$
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                בניגוד ל-CSP (שבו מתחילים ממשולש ריק ומשבצים מספר אחר מספר בעץ חיפוש), בחיפוש מקומי כל $6$ המספרים כבר מונחים על המשולש מההתחלה ($|S|=6!=720$), וכל פעולה היא $	ext{Swap}(u,v)$ המחליפה בין שני עיגולים ($|A|=inom{6}{2}=15$). שימו לב שהקודקודים $A, C, E$ משתתפים בשתי צלעות כל אחד, בעוד שאמצעי הצלעות $B, D, F$ משתתפים בצלע אחת בלבד.
+                בניגוד ל-CSP (שבו מתחילים ממשולש ריק ומשבצים מספר אחר מספר בעץ חיפוש), בחיפוש מקומי כל $6$ המספרים כבר מונחים על המשולש מההתחלה ($|S|=6!=720$), וכל פעולה היא $\text{Swap}(u,v)$ המחליפה בין שני עיגולים ($|A|=\binom{6}{2}=15$). שימו לב שהקודקודים $A, C, E$ משתתפים בשתי צלעות כל אחד, בעוד שאמצעי הצלעות $B, D, F$ משתתפים בצלע אחת בלבד.
             </div>
         </details>
 
@@ -3986,14 +3967,13 @@ ight|$$
                     $$f(s) = \sum_{i=0}^{2} |x_{1+2i} + x_{2+2i} + x_{3+2i} - 15| = |A+B+C - 15| + |C+D+E - 15| + |E+F+A - 15|$$
                     במצב ההתחלתי $s_0 = (A=0, B=2, C=3, D=10, E=8, F=5)$:
                     $$f(s_0) = |0+2+3 - 15| + |3+10+8 - 15| + |8+5+0 - 15| = 10 + 6 + 2 = \mathbf{18}$$</li>
-                    <li><strong>3. מרחב הפעולות וגודלו:</strong> החלפת שני מיקומים $	ext{Swap}(u,v)$ עבור $u,v \in \{A,B,C,D,E,F\},\; u 
-eq v$:
-                    $$|A| = inom{6}{2} = rac{6 	imes 5}{2} = \mathbf{15}$$</li>
+                    <li><strong>3. מרחב הפעולות וגודלו:</strong> החלפת שני מיקומים $\text{Swap}(u,v)$ עבור $u,v \in \{A,B,C,D,E,F\},\; u \neq v$:
+                    $$|A| = \binom{6}{2} = \frac{6 \times 5}{2} = \mathbf{15}$$</li>
                     <li><strong>4. שני מעברים בזה אחר זה המקטינים את $f(s)$ (ומציאת המינימום הגלובלי $f=0$):</strong>
-                    <br>• <strong>מעבר 1 – $	ext{Swap}(E, F)$ (החלפת $8 \leftrightarrow 5$):</strong>
+                    <br>• <strong>מעבר 1 – $\text{Swap}(E, F)$ (החלפת $8 \leftrightarrow 5$):</strong>
                     נקבל $s_1 = (A=0, B=2, C=3, D=10, E=5, F=8)$, שבו:
                     $$f(s_1) = |0+2+3-15| + |3+10+5-15| + |5+8+0-15| = 10 + 3 + 2 = \mathbf{15}$$
-                    <br>• <strong>מעבר 2 – $	ext{Swap}(A, C)$ (החלפת $0 \leftrightarrow 3$):</strong>
+                    <br>• <strong>מעבר 2 – $\text{Swap}(A, C)$ (החלפת $0 \leftrightarrow 3$):</strong>
                     נקבל $s_2 = (A=3, B=2, C=0, D=10, E=5, F=8)$, שבו:
                     $$f(s_2) = |3+2+0-15| + |0+10+5-15| + |5+8+3-15| = 10 + 0 + 1 = \mathbf{11}$$
                     <br>• <strong>הפתרון האופטימלי הגלובלי ($f(s^*) = 0$):</strong> כשמציבים בקודקודים את $(A=2, C=10, E=5)$ ובאמצעי הצלעות את $(B=3, D=0, F=8)$, שלוש הצלעות מסתכמות ל-$2+3+10=15$, $10+0+5=15$, ו-$5+8+2=15$, כלומר $f(s^*) = 0$!</li>
@@ -4043,7 +4023,7 @@ eq v$:
     </div>
 
     <h2 class="text-2xl sm:text-3xl md:text-4xl font-black text-stone-900 mb-6 tracking-tight">
-        תרגילים מעמיקים ג': חידת הפרשים ב-$5	imes 5$, מעקב 4 המלכות, תזמון רכבות ו-TSP
+        תרגילים מעמיקים ג': חידת הפרשים ב-$5\times 5$, מעקב 4 המלכות, תזמון רכבות ו-TSP
     </h2>
 
     <!-- תרגיל 1: חידת הפרשים -->
@@ -4051,7 +4031,7 @@ eq v$:
         <div class="flex items-start justify-between gap-4">
             <div class="space-y-1">
                 <span class="text-xs font-extrabold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full border border-orange-300">תרגיל 1 • מידול בעיית חיפוש מקומי והוכחת אי-שלמות (עם מעבדה חיה)</span>
-                <h3 class="text-lg sm:text-xl font-black text-stone-900">הצבת מספר מקסימלי של פרשים לא-תוקפים על לוח $n 	imes n$ ומלכודת לוח $5 	imes 5$</h3>
+                <h3 class="text-lg sm:text-xl font-black text-stone-900">הצבת מספר מקסימלי של פרשים לא-תוקפים על לוח $n \times n$ ומלכודת לוח $5 \times 5$</h3>
             </div>
             <button onclick="openSimModal('sim-3-3', 'מעבדה 3.9: סימולטור הצבת הפרשים, הוכחת הצביעה הדו-צבעונית ומלכודות 5×5', 'הציבו פרשים על הלוח, הפעילו את הוכחת הצביעה הדו-צבעונית וטענו את מלכודות המקסימום המקומי בלוח 5×5!', event)"
                 class="sim-circle-btn" title="פתח מעבדת הפרשים החיה">
@@ -4062,23 +4042,22 @@ eq v$:
 
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
             <p>
-                במשחק השחמט, פרש מאיים על כל משבצת המרוחקת ממנו שתי שורות ועמודה אחת, או שתי עמודות ושורה אחת (צורת האות ר'). אנו מעוניינים להציב <strong>מספר גדול ככל האפשר של פרשים</strong> על לוח בגודל $n 	imes n$, כך ש<strong>אף פרש אינו מאיים על פרש אחר</strong>.
+                במשחק השחמט, פרש מאיים על כל משבצת המרוחקת ממנו שתי שורות ועמודה אחת, או שתי עמודות ושורה אחת (צורת האות ר'). אנו מעוניינים להציב <strong>מספר גדול ככל האפשר של פרשים</strong> על לוח בגודל $n \times n$, כך ש<strong>אף פרש אינו מאיים על פרש אחר</strong>.
             </p>
             <ol class="list-decimal list-inside space-y-1">
                 <li><strong>סעיף א':</strong> הציעו ייצוג למרחב המצבים, מצב התחלתי ופונקציית מעבר (אופרטורים) המתאימים לפתרון הבעיה באמצעות חיפוש מקומי.</li>
                 <li><strong>סעיף ב':</strong> הגדירו פונקציית הערכה (תועלת / עלות) שתנחה את האלגוריתם לעבר הפתרון האופטימלי.</li>
-                <li><strong>סעיף ג':</strong> האם עבור הניסוחים שהגדרתם בסעיפים א'–ב' אלגוריתם <strong>טיפוס גבעה הוא שלם</strong> עבור לוח בגודל $5 	imes 5$? הוכיחו או הפריכו בעזרת דוגמה נגדית מפורשת על לוח $5 	imes 5$!</li>
+                <li><strong>סעיף ג':</strong> האם עבור הניסוחים שהגדרתם בסעיפים א'–ב' אלגוריתם <strong>טיפוס גבעה הוא שלם</strong> עבור לוח בגודל $5 \times 5$? הוכיחו או הפריכו בעזרת דוגמה נגדית מפורשת על לוח $5 \times 5$!</li>
             </ol>
         </div>
 
         <details class="strategy-accordion ex-mental-guide deep-only">
             <summary>
-                <span>💡 הכוונה ודרך גישה מתקפלת: הוכחת הצביעה הדו-צבעונית ($\lceil n^2/2 
-ceil = 13$) ומלכודות מקומיות</span>
+                <span>💡 הכוונה ודרך גישה מתקפלת: הוכחת הצביעה הדו-צבעונית ($\lceil n^2/2 \rceil = 13$) ומלכודות מקומיות</span>
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                נצבע את לוח $5	imes 5$ כמו לוח שחמט: ישנן $13$ משבצות כהות ו-$12$ משבצות בהירות. מאחר שפרש תמיד קופץ למשבצת בצבע ההפוך, הצבת $13$ פרשים על כל המשבצות הכהות נותנת $0$ איומים (המקסימום הגלובלי). כדי להפריך שלמות של טיפוס גבעה, נציג תצורה עם פחות מ-$13$ פרשים שבה אף פעולה מקומית אינה משפרת את ערך המצב!
+                נצבע את לוח $5\times 5$ כמו לוח שחמט: ישנן $13$ משבצות כהות ו-$12$ משבצות בהירות. מאחר שפרש תמיד קופץ למשבצת בצבע ההפוך, הצבת $13$ פרשים על כל המשבצות הכהות נותנת $0$ איומים (המקסימום הגלובלי). כדי להפריך שלמות של טיפוס גבעה, נציג תצורה עם פחות מ-$13$ פרשים שבה אף פעולה מקומית אינה משפרת את ערך המצב!
             </div>
         </details>
 
@@ -4091,11 +4070,11 @@ ceil = 13$) ומלכודות מקומיות</span>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">
                         <div class="font-black text-amber-950">מודל 1 (כל תצורת פרשים + הזזה למשבצת סמוכה):</div>
-                        <p><strong>מרחב המצבים:</strong> כל הצבה של $k$ פרשים על הלוח. <strong>אופרטור:</strong> העברת פרש למשבצת סמוכה פנויה (או הוספה/הסרה). <strong>פונקציית הערכה:</strong> $	ext{Eval}(s) = (	ext{מספר הפרשים}) - W 	imes (	ext{מספר האיומים})$.</p>
+                        <p><strong>מרחב המצבים:</strong> כל הצבה של $k$ פרשים על הלוח. <strong>אופרטור:</strong> העברת פרש למשבצת סמוכה פנויה (או הוספה/הסרה). <strong>פונקציית הערכה:</strong> $\text{Eval}(s) = (\text{מספר הפרשים}) - W \times (\text{מספר האיומים})$.</p>
                     </div>
                     <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 space-y-1">
                         <div class="font-black text-amber-950">מודל 2 (מצבים חוקיים בלבד ללא איומים):</div>
-                        <p><strong>מרחב המצבים:</strong> כל הצבה חוקית שבה $h=0$. <strong>מצב התחלתי:</strong> לוח ריק. <strong>אופרטור:</strong> הוספת פרש למשבצת פנויה שאינה מאוימת. <strong>פונקציית הערכה:</strong> $	ext{Value}(s) = 	ext{מספר הפרשים}$.</p>
+                        <p><strong>מרחב המצבים:</strong> כל הצבה חוקית שבה $h=0$. <strong>מצב התחלתי:</strong> לוח ריק. <strong>אופרטור:</strong> הוספת פרש למשבצת פנויה שאינה מאוימת. <strong>פונקציית הערכה:</strong> $\text{Value}(s) = \text{מספר הפרשים}$.</p>
                     </div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -4162,13 +4141,13 @@ ceil = 13$) ומלכודות מקומיות</span>
     <div class="exercise-frame mb-8 space-y-4">
         <div class="space-y-1">
             <span class="text-xs font-extrabold text-orange-800 bg-orange-100 px-2.5 py-0.5 rounded-full border border-orange-300">תרגיל 2 • שאלת מבחן: מעקב שיטתי בבעיית 4 המלכות ומעבר כתף (Shoulder)</span>
-            <h3 class="text-lg sm:text-xl font-black text-stone-900">הרצת 3 מעברים של טיפוס גבעה מן האלכסון הראשי $[1,2,3,4]$ בלוח $4	imes 4$</h3>
+            <h3 class="text-lg sm:text-xl font-black text-stone-900">הרצת 3 מעברים של טיפוס גבעה מן האלכסון הראשי $[1,2,3,4]$ בלוח $4\times 4$</h3>
         </div>
 
         <div class="p-4 rounded-2xl bg-white/95 border border-orange-200 text-xs sm:text-sm text-stone-800 space-y-2 leading-relaxed">
             <p>
-                בבעיית $4$ המלכות על לוח $4	imes 4$ (מלכה אחת בכל עמודה, הזזת מלכה באותה עמודה, ומספר האיומים ההדדיים $f(s)$), נתון המצב ההתחלתי שבו 4 המלכות מוצבות על <strong>האלכסון הראשי</strong>:
-                $$s_0 = [1, 2, 3, 4] \quad (	ext{כלומר } (1,1), (2,2), (3,3), (4,4))$$
+                בבעיית $4$ המלכות על לוח $4\times 4$ (מלכה אחת בכל עמודה, הזזת מלכה באותה עמודה, ומספר האיומים ההדדיים $f(s)$), נתון המצב ההתחלתי שבו 4 המלכות מוצבות על <strong>האלכסון הראשי</strong>:
+                $$s_0 = [1, 2, 3, 4] \quad (\text{כלומר } (1,1), (2,2), (3,3), (4,4))$$
             </p>
             <ol class="list-decimal list-inside space-y-1">
                 <li>הגדירו מתמטית את פונקציית המטרה $f(s)$ למינימיזציה, מצאו את $f(s_0)$, והגדירו את מרחב הפעולות וגודלו.</li>
@@ -4182,7 +4161,7 @@ ceil = 13$) ומלכודות מקומיות</span>
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                במצב ההתחלתי $s_0=[1,2,3,4]$ כל 4 המלכות נמצאות על אותו אלכסון ראשי, ולכן כל זוג מלכות מאיים זה על זה: $f(s_0) = inom{4}{2} = 6$. במעבר הראשון יורדים מ-$6$ ל-$4$ ($[2,2,3,4]$), במעבר השני יורדים מ-$4$ ל-$2$ ($[2,1,3,4]$), ובמעבר השלישי <strong>הערך הנמוך ביותר האפשרי בין השכנים הוא עדיין $f=2$</strong> ($[3,1,3,4]$) – זהו מעבר אופקי על פני <strong>כתף (Shoulder)</strong> שממנו ניתן להמשיך ולרדת ל-$f=1$ ול-$f=0$!
+                במצב ההתחלתי $s_0=[1,2,3,4]$ כל 4 המלכות נמצאות על אותו אלכסון ראשי, ולכן כל זוג מלכות מאיים זה על זה: $f(s_0) = \binom{4}{2} = 6$. במעבר הראשון יורדים מ-$6$ ל-$4$ ($[2,2,3,4]$), במעבר השני יורדים מ-$4$ ל-$2$ ($[2,1,3,4]$), ובמעבר השלישי <strong>הערך הנמוך ביותר האפשרי בין השכנים הוא עדיין $f=2$</strong> ($[3,1,3,4]$) – זהו מעבר אופקי על פני <strong>כתף (Shoulder)</strong> שממנו ניתן להמשיך ולרדת ל-$f=1$ ול-$f=0$!
             </div>
         </details>
 
@@ -4195,19 +4174,19 @@ ceil = 13$) ומלכודות מקומיות</span>
                 <div>
                     <strong>1. פונקציית המטרה, ערך התחלתי ומרחב הפעולות:</strong>
                     נסמן ב-$q_i \in \{1,2,3,4\}$ את שורת המלכה בעמודה $i$. פונקציית המטרה היא מספר זוגות המלכות המאיימות זו על זו:
-                    $$f(s) = \sum_{i=1}^{3} \sum_{j=i+1}^{4} \mathbb{I}ig(q_i = q_j \;\lor\; |q_i - q_j| = |i - j|ig)$$
+                    $$f(s) = \sum_{i=1}^{3} \sum_{j=i+1}^{4} \mathbb{I}\big(q_i = q_j \;\lor\; |q_i - q_j| = |i - j|\big)$$
                     במצב ההתחלתי $s_0 = [1,2,3,4]$ כל 4 המלכות על האלכסון הראשי ולכן $f(s_0) = 3+2+1 = \mathbf{6}$.
-                    גודל מרחב המצבים הוא $|S| = 4^4 = \mathbf{256}$, ומרחב הפעולות $a = (	ext{col}, 	ext{row})$ הוא בגודל $4 	imes 3 = \mathbf{12}$ פעולות המשנות מצב (או $4	imes 4 = 16$).
+                    גודל מרחב המצבים הוא $|S| = 4^4 = \mathbf{256}$, ומרחב הפעולות $a = (\text{col}, \text{row})$ הוא בגודל $4 \times 3 = \mathbf{12}$ פעולות המשנות מצב (או $4\times 4 = 16$).
                 </div>
                 <div>
                     <strong>2. מעקב מפורט אחר שלושת המעברים השיטתיים:</strong>
                     <ul class="list-disc list-inside space-y-1.5 mt-1">
-                        <li><strong>מעבר 1 ($s_0 	o s_1$):</strong> הזזת מלכה מהאלכסון מורידה מ-$f=6$ ל-$f=4$. לפי עדיפות לעמודה השמאלית ביותר (עמודה 1) ולשורה העליונה ביותר הפנויה בה (שורה 2), נזיז את מלכה 1 לשורה 2:
+                        <li><strong>מעבר 1 ($s_0 \to s_1$):</strong> הזזת מלכה מהאלכסון מורידה מ-$f=6$ ל-$f=4$. לפי עדיפות לעמודה השמאלית ביותר (עמודה 1) ולשורה העליונה ביותר הפנויה בה (שורה 2), נזיז את מלכה 1 לשורה 2:
                         $$s_1 = [2, 2, 3, 4], \quad f(s_1) = \mathbf{4}$$</li>
-                        <li><strong>מעבר 2 ($s_1 	o s_2$):</strong> אין להזיז שוב את מלכה 1. בעמודה 2, העברת המלכה לשורה העליונה 1 נותנת את המצב $[2, 1, 3, 4]$ שבו האיומים הם רק $(1,2)-(2,1)$ באלכסון ו-$(3,3)-(4,4)$ באלכסון, כלומר:
+                        <li><strong>מעבר 2 ($s_1 \to s_2$):</strong> אין להזיז שוב את מלכה 1. בעמודה 2, העברת המלכה לשורה העליונה 1 נותנת את המצב $[2, 1, 3, 4]$ שבו האיומים הם רק $(1,2)-(2,1)$ באלכסון ו-$(3,3)-(4,4)$ באלכסון, כלומר:
                         $$s_2 = [2, 1, 3, 4], \quad f(s_2) = \mathbf{2}$$</li>
-                        <li><strong>מעבר 3 ($s_2 	o s_3$ – מעבר כתף / Shoulder!):</strong> במצב $s_2 = [2,1,3,4]$ (ללא הזזת מלכה 2), הערך המינימלי האפשרי בין השכנים הוא <strong>$f = 2$</strong>. לפי עדיפות לעמודה השמאלית ביותר (עמודה 1) ולשורה העליונה ביותר שנותנת $f=2$ (שורה 3), נזיז את מלכה 1 לשורה 3:
-                        $$s_3 = [3, 1, 3, 4], \quad f(s_3) = \mathbf{2} \quad (	ext{תנועה אופקית על כתף!})$$
+                        <li><strong>מעבר 3 ($s_2 \to s_3$ – מעבר כתף / Shoulder!):</strong> במצב $s_2 = [2,1,3,4]$ (ללא הזזת מלכה 2), הערך המינימלי האפשרי בין השכנים הוא <strong>$f = 2$</strong>. לפי עדיפות לעמודה השמאלית ביותר (עמודה 1) ולשורה העליונה ביותר שנותנת $f=2$ (שורה 3), נזיז את מלכה 1 לשורה 3:
+                        $$s_3 = [3, 1, 3, 4], \quad f(s_3) = \mathbf{2} \quad (\text{תנועה אופקית על כתף!})$$
                         <em>(הערה: מתוך הכתף $s_3=[3,1,3,4]$, הזזת מלכה 3 לשורה 4 נותנת $[3,1,4,4]$ עם $f=1$, והזזת מלכה 4 לשורה 2 נותנת $[3,1,4,2]$ עם $f=0$!)</em></li>
                     </ul>
                 </div>
@@ -4285,7 +4264,7 @@ ceil = 13$) ומלכודות מקומיות</span>
             <div class="p-4 sm:p-5 border-t border-emerald-200 bg-white text-xs sm:text-sm text-stone-700 space-y-3 leading-relaxed">
                 <p>
                     <strong>1. ניסוח מרחב המצבים, הפעולות ופונקציית ההערכה $h(s)$:</strong>
-                    כל מצב הוא תמורה $s = (t_A, t_B, t_C)$ של $\{8, 9, 10\}$ ($|S| = 3! = \mathbf{6}$ מצבים). אופרטור המעבר מחליף את שעות היציאה של שתי רכבות ($|A| = inom{3}{2} = \mathbf{3}$ שכנים לכל מצב). פונקציית העלות היוריסטית $h(s)$ מוגדרת כ<strong>מספר ההתנגשויות הכולל בצמתים $X, Y, Z$</strong>:
+                    כל מצב הוא תמורה $s = (t_A, t_B, t_C)$ של $\{8, 9, 10\}$ ($|S| = 3! = \mathbf{6}$ מצבים). אופרטור המעבר מחליף את שעות היציאה של שתי רכבות ($|A| = \binom{3}{2} = \mathbf{3}$ שכנים לכל מצב). פונקציית העלות היוריסטית $h(s)$ מוגדרת כ<strong>מספר ההתנגשויות הכולל בצמתים $X, Y, Z$</strong>:
                 </p>
                 <div class="overflow-x-auto rounded-xl border border-amber-300 bg-white">
                     <table class="w-full text-right text-xs border-collapse">
@@ -4369,7 +4348,7 @@ ceil = 13$) ומלכודות מקומיות</span>
                 <li><strong>חלק א' (מתוך בחינה – מעקב שיטתי על 4 ערים):</strong> סוכן נוסע צריך לעבור בכל אחת מ-$n=4$ הערים $A, B, C, D$ בדיוק פעם אחת (ללא חזרה לעיר המוצא). זמני המעבר הסימטריים בין הערים הם:
                 $$T(A,B)=5,\; T(B,C)=2,\; T(C,D)=2,\; T(A,D)=3,\; T(A,C)=1,\; T(B,D)=4$$
                 הגדירו את הבעיה כחיפוש שלם ($|S|$, פונקציית מטרה $f(s)$, ומרחב פעולות $|A|$ של החלפת שתי ערים $a=(i,j)$ עם $1 \le i \lt j \le 4$), ובצעו <strong>שני מעברים שיטתיים של אלגוריתם טיפוס גבעה</strong> החל מן המצב ההתחלתי $S_0 = ABCD$ לפי סדר לקסיקוגרפי של הפעולות $(1,2),(1,3),(1,4),(2,3),(2,4),(3,4)$.</li>
-                <li><strong>חלק ב' (גיאומטריה של 2-Opt):</strong> במעגל המילטוני סגור על 4 ערים בפינות מלבן $4	imes 3$ ($A=(0,3), B=(4,3), C=(4,0), D=(0,0)$), הראו כיצד החלפת סדר הביקור בין $C$ ל-$B$ במסלול המצטלב $A 	o C 	o B 	o D 	o A$ מתירה את ההצטלבות ומקצרת את המסלול למינימום הגלובלי.</li>
+                <li><strong>חלק ב' (גיאומטריה של 2-Opt):</strong> במעגל המילטוני סגור על 4 ערים בפינות מלבן $4\times 3$ ($A=(0,3), B=(4,3), C=(4,0), D=(0,0)$), הראו כיצד החלפת סדר הביקור בין $C$ ל-$B$ במסלול המצטלב $A \to C \to B \to D \to A$ מתירה את ההצטלבות ומקצרת את המסלול למינימום הגלובלי.</li>
             </ol>
         </div>
 
@@ -4379,7 +4358,7 @@ ceil = 13$) ומלכודות מקומיות</span>
                 <span class="text-xs text-amber-700">לחצו לפתיחה ▾</span>
             </summary>
             <div class="p-4 bg-white/95 text-xs sm:text-sm text-stone-700 leading-relaxed">
-                עבור $n=4$ ערים בגרף שלם, כל תמורה היא מסלול חוקי ולכן $|S| = 4! = 24$, ומספר זוגות האינדקסים להחלפה הוא $|A| = inom{4}{2} = 6$. חשוב מאוד לרשום ולבדוק את 6 הפעולות בסדר לקסיקוגרפי מדויק: $(1,2), (1,3), (1,4), (2,3), (2,4), (3,4)$ ולבחור את הפעולה המביאה ל-$f(s)$ המינימלי!
+                עבור $n=4$ ערים בגרף שלם, כל תמורה היא מסלול חוקי ולכן $|S| = 4! = 24$, ומספר זוגות האינדקסים להחלפה הוא $|A| = \binom{4}{2} = 6$. חשוב מאוד לרשום ולבדוק את 6 הפעולות בסדר לקסיקוגרפי מדויק: $(1,2), (1,3), (1,4), (2,3), (2,4), (3,4)$ ולבחור את הפעולה המביאה ל-$f(s)$ המינימלי!
             </div>
         </details>
 
@@ -4395,7 +4374,7 @@ ceil = 13$) ומלכודות מקומיות</span>
                         <li><strong>ייצוג מצב וגודל המרחב (עבור $n$ ערים):</strong> כל מצב הוא וקטור $s=(X_1,\dots,X_n)$ המהווה תמורה של $n$ הערים. גודל מרחב המצבים הוא $|S| = \mathbf{n!}$ (עבור $n=4$: $|S| = 4! = \mathbf{24}$).</li>
                         <li><strong>פונקציית המטרה למינימיזציה:</strong> $f(s) = \sum_{i=1}^{n-1} T(X_i, X_{i+1})$. במצב ההתחלתי $S_0 = ABCD$:
                         $$f(ABCD) = T(A,B) + T(B,C) + T(C,D) = 5 + 2 + 2 = \mathbf{9}$$</li>
-                        <li><strong>מרחב הפעולות:</strong> כל פעולה $a=(i,j)$ ($1 \le i \lt j \le n$) מחליפה בין הערים במיקומים $i$ ו-$j$. גודל מרחב הפעולות: $|A| = inom{n}{2} = rac{n(n-1)}{2}$ (עבור $n=4$: $\mathbf{6}$ פעולות).</li>
+                        <li><strong>מרחב הפעולות:</strong> כל פעולה $a=(i,j)$ ($1 \le i \lt j \le n$) מחליפה בין הערים במיקומים $i$ ו-$j$. גודל מרחב הפעולות: $|A| = \binom{n}{2} = \frac{n(n-1)}{2}$ (עבור $n=4$: $\mathbf{6}$ פעולות).</li>
                     </ul>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
@@ -4412,12 +4391,12 @@ ceil = 13$) ומלכודות מקומיות</span>
                             </div>
                             <div class="pt-1"><strong>מעבר 2 מתוך $S_1 = ADCB$ ($f=7$) אל הפתרון האופטימלי:</strong></div>
                             <div class="text-emerald-950 font-bold">הפעלת $(1,2)$ על $ADCB$ מחליפה בין $A$ ל-$D$ ונותנת $S_2 = DACB$, שבו:
-                            $$f(DACB) = T(D,A) + T(A,C) + T(C,B) = 3 + 1 + 2 = \mathbf{6\;(	ext{מינימום גלובלי!})}$$</div>
+                            $$f(DACB) = T(D,A) + T(A,C) + T(C,B) = 3 + 1 + 2 = \mathbf{6\;(\text{מינימום גלובלי!})}$$</div>
                         </div>
                         <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs space-y-1.5">
-                            <div class="font-black text-emerald-950">פתרון חלק ב' (התרת הצטלבות 2-Opt במלבן $4	imes 3$):</div>
-                            <p>במעגל המצטלב $A 	o C 	o B 	o D 	o A$, המסלול כולל שני אלכסונים באורך $\sqrt{4^2+3^2}=5$ ושתי צלעות אנכיות באורך $3$, ולכן אורכו $5+3+5+3 = \mathbf{16}$.</p>
-                            <p>החלפת סדר הביקור בין $C$ ל-$B$ נותנת את המעגל ההיקפי $A 	o B 	o C 	o D 	o A$, שבו שני האלכסונים הוחלפו בשתי הצלעות האופקיות באורך $4$, ואורך המסלול צונח ל-$4+3+4+3 = \mathbf{14}$ (מינימום גלובלי!). במעגל עם $n$ ערים יש $rac{n(n-3)}{2} = \Theta(n^2)$ שכנים תחת 2-Opt.</p>
+                            <div class="font-black text-emerald-950">פתרון חלק ב' (התרת הצטלבות 2-Opt במלבן $4\times 3$):</div>
+                            <p>במעגל המצטלב $A \to C \to B \to D \to A$, המסלול כולל שני אלכסונים באורך $\sqrt{4^2+3^2}=5$ ושתי צלעות אנכיות באורך $3$, ולכן אורכו $5+3+5+3 = \mathbf{16}$.</p>
+                            <p>החלפת סדר הביקור בין $C$ ל-$B$ נותנת את המעגל ההיקפי $A \to B \to C \to D \to A$, שבו שני האלכסונים הוחלפו בשתי הצלעות האופקיות באורך $4$, ואורך המסלול צונח ל-$4+3+4+3 = \mathbf{14}$ (מינימום גלובלי!). במעגל עם $n$ ערים יש $\frac{n(n-3)}{2} = \Theta(n^2)$ שכנים תחת 2-Opt.</p>
                         </div>
                     </div>
                 </div>
@@ -4454,7 +4433,7 @@ ceil = 13$) ומלכודות מקומיות</span>
             <li><strong>שיטות חיפוש מקומיות כגון טיפוס גבעה</strong> פועלות על ניסוח של מצב מלא (Complete-State Formulation), שומרות בזיכרון רק מספר קטן של מצבים נוכחיים ($O(1)$ מקום), ומתעלמות מן המסלול שהוביל אליהם.</li>
             <li><strong>אלגוריתם טיפוס גבעה הבסיסי</strong> בוחר בכל צעד את השכן הטוב ביותר, אך הוא אינו שלם משום שהוא עלול להיתקע במקסימום מקומי, ברכס או במישור. מהלכי צד, בחירה סטוכסטית, בחירה ראשונה והתחלה אקראית ($1/p$ איטרציות) משפרים דרמטית את סיכויי ההצלחה שלו.</li>
             <li><strong>אלגוריתמים סטוכסטיים דוגמת הדמיית חישול</strong> מתירים מהלכים מרעים בהסתברות בולצמן $e^{\Delta E / T}$ התלויה בגודל ההרעה $|\Delta E|$ ובטמפרטורה $T$, ובכך מאפשרים להיחלץ ממקסימום מקומי (צעדים גדולים בהתחלה וצעדים קטנים בהמשך).</li>
-            <li><strong>חיפוש קרן מקומי ואלגוריתמים גנטיים</strong> מפעילים חיפוש על קבוצה של $k$ מצבים במקביל תוך שיתוף מידע: חיפוש קרן בוחר את $k$ השכנים המובילים מבין כלל השכנים המאוחדים, ואילו אלגוריתמים גנטיים יוצרים מצבים חדשים על-ידי שילוב (הצלבה) של שני מצבי הורים הנבחרים בהסתברות פרופורציונלית להתאמתם ($	ext{Fitness}$), בתוספת מוטציה אקראית.</li>
+            <li><strong>חיפוש קרן מקומי ואלגוריתמים גנטיים</strong> מפעילים חיפוש על קבוצה של $k$ מצבים במקביל תוך שיתוף מידע: חיפוש קרן בוחר את $k$ השכנים המובילים מבין כלל השכנים המאוחדים, ואילו אלגוריתמים גנטיים יוצרים מצבים חדשים על-ידי שילוב (הצלבה) של שני מצבי הורים הנבחרים בהסתברות פרופורציונלית להתאמתם ($\text{Fitness}$), בתוספת מוטציה אקראית.</li>
         </ul>
 
         <div class="overflow-x-auto rounded-2xl border border-amber-200 shadow-xs">
@@ -4488,20 +4467,20 @@ ceil = 13$) ומלכודות מקומיות</span>
                         <td class="p-3 font-mono">1 מצב</td>
                         <td class="p-3">מגריל שכנים בזה אחר זה ועובר לראשון שמשפר ($\Delta \gt 0$)</td>
                         <td class="p-3 text-rose-700 font-semibold">לא שלם (מתאים כשמספר השכנים עצום)</td>
-                        <td class="p-3">זהה להדמיית חישול כאשר $T_0 pprox 0$</td>
+                        <td class="p-3">זהה להדמיית חישול כאשר $T_0 \approx 0$</td>
                     </tr>
                     <tr class="hover:bg-amber-50/40">
                         <td class="p-3 font-bold text-stone-900">טיפוס גבעה עם התחלה אקראית (Random-Restart)</td>
                         <td class="p-3 font-mono">1 מצב</td>
                         <td class="p-3">מאתחל ממצב אקראי חדש בכל היתקעות (תוחלת $1/p$ איטרציות)</td>
                         <td class="p-3 text-emerald-700 font-bold">כמעט שלם (שלם בהסתברות 1)</td>
-                        <td class="p-3">איטי אם $p$ זעיר מאוד (למשל $p pprox 2^{-N}$)</td>
+                        <td class="p-3">איטי אם $p$ זעיר מאוד (למשל $p \approx 2^{-N}$)</td>
                     </tr>
                     <tr class="hover:bg-amber-50/40">
                         <td class="p-3 font-bold text-stone-900">הדמיית חישול (Simulated Annealing)</td>
                         <td class="p-3 font-mono">1 מצב</td>
                         <td class="p-3">שכן אקראי; אם $\Delta E \gt 0$ מתקבל, אחרת בהסתברות $e^{\Delta E / T}$</td>
-                        <td class="p-3 text-emerald-700 font-bold">אופטימלי בהסתברות $	o 1$ אם $T$ יורד לאט מספיק</td>
+                        <td class="p-3 text-emerald-700 font-bold">אופטימלי בהסתברות $\to 1$ אם $T$ יורד לאט מספיק</td>
                         <td class="p-3">דורש לוח זמני קירור (Schedule) מכויל היטב</td>
                     </tr>
                     <tr class="hover:bg-amber-50/40">
@@ -4514,7 +4493,7 @@ ceil = 13$) ומלכודות מקומיות</span>
                     <tr class="hover:bg-amber-50/40">
                         <td class="p-3 font-bold text-stone-900">אלגוריתם גנטי (Genetic Algorithm)</td>
                         <td class="p-3 font-mono">$k$ פרטים</td>
-                        <td class="p-3">בחירה פרופורציונלית ל-$	ext{Fitness}$, הצלבה ($P_c$) ומוטציה ($P_m$)</td>
+                        <td class="p-3">בחירה פרופורציונלית ל-$\text{Fitness}$, הצלבה ($P_c$) ומוטציה ($P_m$)</td>
                         <td class="p-3 text-amber-800 font-semibold">היוריסטי רב-עוצמה (תלוי בייצוג ובמוטציה)</td>
                         <td class="p-3">דורש שביטים של סכמות טובות יהיו סמוכים במחרוזת</td>
                     </tr>
@@ -4547,7 +4526,7 @@ ceil = 13$) ומלכודות מקומיות</span>
         <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-400/40 inline-block">היעד הבא בקורס • פרק 4</span>
         <h3 class="text-xl md:text-2xl font-black text-white">חיפוש בתנאי יריבות ותורת המשחקים (Adversarial Search)</h3>
         <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
-            בפרק הבא נעבור מסביבות של סוכן יחיד לסביבות מרובות סוכנים תחרותיות: נגדיר משחק באופן פורמלי, נסווג משחקים (אינפורמציה מלאה/חלקית, דטרמיניסטי/מזל), נלמד את אלגוריתם <strong>Minimax</strong>, משחקים רבי-משתתפים ובריתות, <strong>גיזום אלפא-בטא ($lpha	ext{-}eta$ Pruning)</strong>, החלטות בזמן אמת (Cutoff, EVAL, Quiescence, אפקט האופק, PROBCUT וגיבוב Zobrist), משחקי מזל (<strong>Expectimax</strong> וגיזום Star1/2) וחיפוש עץ מונטה-קרלו (<strong>MCTS</strong>)!
+            בפרק הבא נעבור מסביבות של סוכן יחיד לסביבות מרובות סוכנים תחרותיות: נגדיר משחק באופן פורמלי, נסווג משחקים (אינפורמציה מלאה/חלקית, דטרמיניסטי/מזל), נלמד את אלגוריתם <strong>Minimax</strong>, משחקים רבי-משתתפים ובריתות, <strong>גיזום אלפא-בטא ($\alpha\text{-}\beta$ Pruning)</strong>, החלטות בזמן אמת (Cutoff, EVAL, Quiescence, אפקט האופק, PROBCUT וגיבוב Zobrist), משחקי מזל (<strong>Expectimax</strong> וגיזום Star1/2) וחיפוש עץ מונטה-קרלו (<strong>MCTS</strong>)!
         </p>
         <div class="pt-2">
             <button onclick="navigateExternal('4.html', 'פרק 4: חיפוש בתנאי יריבות ותורת המשחקים')"
@@ -4977,7 +4956,7 @@ exp: 'טיפוס גבעה בבחירה ראשונה מגריל שכנים בזה
 open: [
 {
 q: 'הסבירו את משל כדור הפינג-פונג בהדמיית חישול, ונתחו כיצד תלויה ההסתברות e^(ΔE/T) בגודל ההרעה |ΔE| ובטמפרטורה T.',
-a: 'כדי להביא כדור פינג-פונג למקום העמוק ביותר על משטח גבשושי מבלי שייתקע בגומה מקומית, מטלטלים את המשטח בעוצמה (טמפרטורה $T$ גבוהה) ומפחיתים בהדרגה את עוצמת הטלטול ($T \\to 0$). עבור מהלך גרוע ($\Delta E < 0$), המעריך $\\Delta E / T$ הוא שלילי: ככל שההרעה $|\\Delta E|$ גדולה יותר, $e^{\\Delta E/T}$ קטן מעריכית; בתחילת הריצה ($T$ גבוה) $e^{\\Delta E/T} \\approx 1$ (צעדים גדולים ובריחה ממלכודות), ובהמשך ($T$ נמוך) $e^{\\Delta E/T} \\to 0$ (צעדים קטנים והתכנסות).'
+a: 'כדי להביא כדור פינג-פונג למקום העמוק ביותר על משטח גבשושי מבלי שייתקע בגומה מקומית, מטלטלים את המשטח בעוצמה (טמפרטורה $T$ גבוהה) ומפחיתים בהדרגה את עוצמת הטלטול ($T \\to 0$). עבור מהלך גרוע ($\\Delta E < 0$), המעריך $\\Delta E / T$ הוא שלילי: ככל שההרעה $|\\Delta E|$ גדולה יותר, $e^{\\Delta E/T}$ קטן מעריכית; בתחילת הריצה ($T$ גבוה) $e^{\\Delta E/T} \\approx 1$ (צעדים גדולים ובריחה ממלכודות), ובהמשך ($T$ נמוך) $e^{\\Delta E/T} \\to 0$ (צעדים קטנים והתכנסות).'
 },
 {
 q: 'במה שונה חיפוש קרן מקומי (Local Beam Search) מביצוע k אתחולים אקראיים (Random-Restart) במקביל?',

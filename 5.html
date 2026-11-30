@@ -41,20 +41,18 @@
     <!-- MathJax for mathematical formulas -->
     <script>
         window.MathJax = {
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                renderActions: {
+                    addMenu: []
+                }
+            },
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true
             },
-            svg: { fontCache: 'global' },
-            options: {
-                renderActions: {
-                    addMenu: []
-                }
-            }
+            svg: { fontCache: 'global' }
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -1807,8 +1805,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             </div>
                             <div class="basic-subcard">
                                 <div class="font-bold text-stone-900 mb-1">3. קבוצת אילוצים (<span dir="ltr">$C$</span>)</div>
-                                <p class="text-stone-700 leading-relaxed"><span dir="ltr">$C = \{C_1, C_2, \dots, C_m\}$</span> — כל אילוץ מתייחס לתת-קבוצה של המשתנים ומציין את צירופי הערכים המורשים עבורה או תנאי שעליהם לקיים (למשל <span dir="ltr">$X_i 
-e X_j$</span>).</p>
+                                <p class="text-stone-700 leading-relaxed"><span dir="ltr">$C = \{C_1, C_2, \dots, C_m\}$</span> — כל אילוץ מתייחס לתת-קבוצה של המשתנים ומציין את צירופי הערכים המורשים עבורה או תנאי שעליהם לקיים (למשל <span dir="ltr">$X_i \ne X_j$</span>).</p>
                             </div>
                         </div>
                         <div class="basic-subcard text-xs md:text-sm space-y-1">
@@ -1839,10 +1836,7 @@ e X_j$</span>).</p>
                             </div>
                             <div class="basic-subcard space-y-1">
                                 <div class="font-bold text-stone-900">2. בעיית 8 המלכות</div>
-                                <p class="text-stone-700 leading-relaxed">מיקום 8 מלכות על לוח <span dir="ltr">$8 \times 8$</span> ללא איומים הדדיים:<br>• <b>משתנים:</b> <span dir="ltr">$X = \{Q_1, Q_2, \dots, Q_8\}$</span>, כאשר $Q_i$ הוא מספר השורה שבה נמצאת המלכה שבעמודה $i$.<br>• <b>תחומים:</b> <span dir="ltr">$D_i = \{1, 2, 3, 4, 5, 6, 7, 8\}$</span>.<br>• <b>אילוצים (לכל <span dir="ltr">$i 
-e j$</span> ):</b> <br/> <span dir="ltr"> $Q_i 
-e Q_j$</span>  (מלכות $i,j$ לא באותה שורה)<br/> <span dir="ltr"> $|Q_i - Q_j| 
-e |i - j|$</span> (לא באותו אלכסון).</p>
+                                <p class="text-stone-700 leading-relaxed">מיקום 8 מלכות על לוח <span dir="ltr">$8 \times 8$</span> ללא איומים הדדיים:<br>• <b>משתנים:</b> <span dir="ltr">$X = \{Q_1, Q_2, \dots, Q_8\}$</span>, כאשר $Q_i$ הוא מספר השורה שבה נמצאת המלכה שבעמודה $i$.<br>• <b>תחומים:</b> <span dir="ltr">$D_i = \{1, 2, 3, 4, 5, 6, 7, 8\}$</span>.<br>• <b>אילוצים (לכל <span dir="ltr">$i \ne j$</span> ):</b> <br/> <span dir="ltr"> $Q_i \ne Q_j$</span>  (מלכות $i,j$ לא באותה שורה)<br/> <span dir="ltr"> $|Q_i - Q_j| \ne |i - j|$</span> (לא באותו אלכסון).</p>
                             </div>
                             <div class="basic-subcard space-y-1">
                                 <div class="font-bold text-stone-900">3. תזמון הרכבת מכונית (15 משימות)</div>
@@ -1872,11 +1866,8 @@ e |i - j|$</span> (לא באותו אלכסון).</p>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                             <div class="basic-subcard">
-                                <b>1. אילוץ אונרי (Unary):</b> מגביל ערך של משתנה יחיד (למשל <span dir="ltr">$SA 
-e \text{green}$</span> , או משימה שאורכה 2 שעות וחייבת להסתיים עד שעה 4 ולכן <span dir="ltr"> $T_i 
-e 3$</span>).<br>
-                                <b>2. אילוץ בינרי (Binary):</b> מתייחס לשני משתנים (למשל <span dir="ltr">$SA 
-e NSW$</span>). <span dir="ltr">CSP</span> בינרית כוללת רק אילוצים בינריים ומיוצגת כ<b>גרף אילוצים</b> (צמתים = משתנים, קשתות = אילוצים).
+                                <b>1. אילוץ אונרי (Unary):</b> מגביל ערך של משתנה יחיד (למשל <span dir="ltr">$SA \ne \text{green}$</span> , או משימה שאורכה 2 שעות וחייבת להסתיים עד שעה 4 ולכן <span dir="ltr"> $T_i \ne 3$</span>).<br>
+                                <b>2. אילוץ בינרי (Binary):</b> מתייחס לשני משתנים (למשל <span dir="ltr">$SA \ne NSW$</span>). <span dir="ltr">CSP</span> בינרית כוללת רק אילוצים בינריים ומיוצגת כ<b>גרף אילוצים</b> (צמתים = משתנים, קשתות = אילוצים).
                             </div>
                             <div class="basic-subcard">
                                 <b>3. אילוץ גלובלי (<span dir="ltr">$n$-ary</span>):</b> מעורבים בו כלשהו מספר של משתנים ($\ge 3$, לאו דווקא כולם). למשל בסודוקו (<code>Alldiff</code> בשורה/עמודה/קופסה) או בפאזל הצפנת ספרות (<span dir="ltr">$TWO+TWO=FOUR$</span>) עם <b>משתני עזר לערכי הנשא</b> (<span dir="ltr">$C_1,C_2,C_3$</span>). כל אילוץ מסדר גבוה עם תחומים סופיים ניתן להמרה לאילוצים בינריים ע"י הוספת מספיק משתני עזר.<br>
@@ -1909,9 +1900,7 @@ e NSW$</span>). <span dir="ltr">CSP</span> בינרית כוללת רק אילו
                         <div class="fast-strip-node"><b>השלשה <span dir="ltr">$\{X,D,C\}$</span>:</b> משתנים <span dir="ltr">$X_1..X_n$</span> • תחומים לא-ריקים <span dir="ltr">$D_1..D_n$</span> • אילוצים <span dir="ltr">$C_1..C_m$</span> על תתי-קבוצות משתנים.</div>
                         <div class="fast-strip-node"><b>5 מושגי ההשמה:</b> מצב = השמה • <b>עקבית</b> (ללא הפרת אילוץ) • <b>חלקית</b> • <b>שלמה</b> (לכל $X_i$) • <b>פתרון</b> = שלמה ועקבית.</div>
                         <div class="fast-strip-node"><b>מפת אוסטרליה (-87%):</b> <span dir="ltr">$SA=\text{blue}$</span> מצמצם 5 שכנות מ-<span dir="ltr">$3^5=243$</span> ל-<span dir="ltr">$2^5=32$</span> השמות אפשריות!</div>
-                        <div class="fast-strip-node fast-strip-highlight"><b>8 המלכות ותזמון:</b> מלכות: <span dir="ltr">$Q_i 
-e Q_j, |Q_i-Q_j| 
-e |i-j|$</span>  • תזמון: קדימות <span dir="ltr"> $T_1+d_1 \le T_2$</span> ודיסיונקטיבי.</div>
+                        <div class="fast-strip-node fast-strip-highlight"><b>8 המלכות ותזמון:</b> מלכות: <span dir="ltr">$Q_i \ne Q_j, |Q_i-Q_j| \ne |i-j|$</span>  • תזמון: קדימות <span dir="ltr"> $T_1+d_1 \le T_2$</span> ודיסיונקטיבי.</div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         <div class="fast-card">
@@ -1920,9 +1909,7 @@ e |i-j|$</span>  • תזמון: קדימות <span dir="ltr"> $T_1+d_1 \le T_2$
                         </div>
                         <div class="fast-card">
                             <div class="fast-card-title">🧬 4 סוגי האילוצים ב-<span dir="ltr">CSP</span></div>
-                            <p class="text-stone-700 leading-relaxed">• <b>1. אונרי:</b> על משתנה יחיד (<span dir="ltr">$SA 
-e \text{green}$</span> ). • <b> 2. בינרי:</b>  בין 2 משתנים (<span dir="ltr"> $SA 
-e NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלובלי (<span dir="ltr"> $n$-ary</span> ):</b>  על $\ge 3$ משתנים (<code> Alldiff</code>  בסודוקו, או <span dir="ltr"> $TWO+TWO=FOUR$</span>  עם משתני עזר לנשא <span dir="ltr"> $C_1,C_2,C_3$</span>; כל אילוץ סופי מסדר גבוה ניתן להמרה לבינריים עם משתני עזר). • <b>4. אילוצי קדימות (העדפה):</b> פתרונות עדיפים באמצעות קביעת מחיר להשמה (אופטימיזציה).</p>
+                            <p class="text-stone-700 leading-relaxed">• <b>1. אונרי:</b> על משתנה יחיד (<span dir="ltr">$SA \ne \text{green}$</span> ). • <b> 2. בינרי:</b>  בין 2 משתנים (<span dir="ltr"> $SA \ne NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלובלי (<span dir="ltr"> $n$-ary</span> ):</b>  על $\ge 3$ משתנים (<code> Alldiff</code>  בסודוקו, או <span dir="ltr"> $TWO+TWO=FOUR$</span>  עם משתני עזר לנשא <span dir="ltr"> $C_1,C_2,C_3$</span>; כל אילוץ סופי מסדר גבוה ניתן להמרה לבינריים עם משתני עזר). • <b>4. אילוצי קדימות (העדפה):</b> פתרונות עדיפים באמצעות קביעת מחיר להשמה (אופטימיזציה).</p>
                         </div>
                         <div class="fast-card md:col-span-2 border-amber-500/60 bg-[#fefaf2]">
                             <div class="fast-card-title">📌 זיהוי בעיות <span dir="ltr">CSP</span> וחישוב מרחבי פעולות והשמות</div>
@@ -2399,7 +2386,7 @@ e NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלו�
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
                             <div class="basic-subcard space-y-1.5">
                                 <div class="font-bold text-stone-900">הגדרות עקביות צומת ועקביות קשת:</div>
-                                <p class="text-stone-700 leading-relaxed">• <b>עקביות צומת (<span dir="ltr">Node Consistency</span>):</b> משתנה יחיד הוא עקבי-צומת אם כל הערכים בתחום שלו מספקים את האילוצים האונריים עליו.<br>• <b>עקביות קשת (<span dir="ltr">Arc Consistency – AC</span>):</b> קשת מכוונת <span dir="ltr">$X 	o Y$</span> היא עקבית-קשת אם ורק אם (אם"ם) <b>לכל ערך $x$ בתחום של $X$ יש ערך $y$ בתחום של $Y$ המקיים את האילוץ הבינרי על הקשת <span dir="ltr">$X 	o Y$</span></b>. אם הבדיקה נכשלת, מוחקים מתחום $X$ את ערכי $x$ שאין להם ערך עקבי ב-$Y$.</p>
+                                <p class="text-stone-700 leading-relaxed">• <b>עקביות צומת (<span dir="ltr">Node Consistency</span>):</b> משתנה יחיד הוא עקבי-צומת אם כל הערכים בתחום שלו מספקים את האילוצים האונריים עליו.<br>• <b>עקביות קשת (<span dir="ltr">Arc Consistency – AC</span>):</b> קשת מכוונת <span dir="ltr">$X \to Y$</span> היא עקבית-קשת אם ורק אם (אם"ם) <b>לכל ערך $x$ בתחום של $X$ יש ערך $y$ בתחום של $Y$ המקיים את האילוץ הבינרי על הקשת <span dir="ltr">$X \to Y$</span></b>. אם הבדיקה נכשלת, מוחקים מתחום $X$ את ערכי $x$ שאין להם ערך עקבי ב-$Y$.</p>
                             </div>
                             <div class="basic-subcard space-y-1.5">
                                 <div class="font-bold text-stone-900">אופן פעולת אלגוריתם <span dir="ltr">AC-3</span> וסיבוכיותו:</div>
@@ -2422,7 +2409,7 @@ e NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלו�
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                             <div class="basic-subcard space-y-1">
                                 <div class="font-bold text-stone-900">א. דוגמת צביעת מפת אוסטרליה (<span dir="ltr">$WA=\text{red}, Q=\text{green}$</span>):</div>
-                                <p class="text-stone-700 leading-relaxed">לאחר הצבת אדום ב-$WA$ וירוק ב-$Q$, מוחקים אדום וירוק מ-$NT, SA$ (נותר להן רק <span dir="ltr">$\{\text{כחול}\}$</span>) ומוחקים ירוק מ-$NSW$ (נותר <span dir="ltr">$\{\text{אדום, כחול}\}$</span>):<br>• הקשת <span dir="ltr">$SA 	o NSW$</span> <b>עקבית</b> (לכחול ב-$SA$ יש תומך אדום ב-$NSW$).<br>• הקשת <span dir="ltr">$NSW 	o SA$</span>: אם $NSW$ תיצבע בכחול לא תהיה אפשרות לצבוע את $SA$ $\implies$ <b>מוחקים כחול מ-$NSW$</b> (נותר לה רק אדום).<br>• בעקבות אובדן ערך ב-$NSW$, בודקים את שכנתה <span dir="ltr">$V 	o NSW$</span> ו<b>מוחקים אדום מ-$V$</b>.<br>• בקשת <span dir="ltr">$SA 	o NT$</span>: לשתיהן נותר רק כחול $\implies$ <b>מוחקים כחול מ-$SA$</b>, תחומה מתרוקן ומתגלה כישלון בלתי נמנע!</p>
+                                <p class="text-stone-700 leading-relaxed">לאחר הצבת אדום ב-$WA$ וירוק ב-$Q$, מוחקים אדום וירוק מ-$NT, SA$ (נותר להן רק <span dir="ltr">$\{\text{כחול}\}$</span>) ומוחקים ירוק מ-$NSW$ (נותר <span dir="ltr">$\{\text{אדום, כחול}\}$</span>):<br>• הקשת <span dir="ltr">$SA \to NSW$</span> <b>עקבית</b> (לכחול ב-$SA$ יש תומך אדום ב-$NSW$).<br>• הקשת <span dir="ltr">$NSW \to SA$</span>: אם $NSW$ תיצבע בכחול לא תהיה אפשרות לצבוע את $SA$ $\implies$ <b>מוחקים כחול מ-$NSW$</b> (נותר לה רק אדום).<br>• בעקבות אובדן ערך ב-$NSW$, בודקים את שכנתה <span dir="ltr">$V \to NSW$</span> ו<b>מוחקים אדום מ-$V$</b>.<br>• בקשת <span dir="ltr">$SA \to NT$</span>: לשתיהן נותר רק כחול $\implies$ <b>מוחקים כחול מ-$SA$</b>, תחומה מתרוקן ומתגלה כישלון בלתי נמנע!</p>
                             </div>
                             <div class="basic-subcard space-y-1">
                                 <div class="font-bold text-stone-900">ב. דוגמת 4 המלכות — 6 הבדיקות מיד לאחר בדיקה קדימה מ-<span dir="ltr">$x_1=1$</span>:</div>
@@ -2457,7 +2444,7 @@ e NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלו�
                             </div>
                         </div>
                         <div class="basic-callout">
-                            <b>📌 דגשי מעקב:</b> (1) בצעו תמיד <b>צמצום אונרי (עקביות צומת)</b> לפני הרצת <span dir="ltr">AC-3</span>. (2) בגרף אילוצים הקשתות דו-כיווניות, ובתור ה-<span dir="ltr">AC-3</span> בודקים כל קשת בשני הכיוונים (<span dir="ltr">$X 	o Y$</span> ו-<span dir="ltr">$Y 	o X$</span>) ומחזירים לתור קשתות <span dir="ltr">$Z 	o X$</span> בכל מחיקה מ-$D(X)$ עד להתרוקנות התור.
+                            <b>📌 דגשי מעקב:</b> (1) בצעו תמיד <b>צמצום אונרי (עקביות צומת)</b> לפני הרצת <span dir="ltr">AC-3</span>. (2) בגרף אילוצים הקשתות דו-כיווניות, ובתור ה-<span dir="ltr">AC-3</span> בודקים כל קשת בשני הכיוונים (<span dir="ltr">$X \to Y$</span> ו-<span dir="ltr">$Y \to X$</span>) ומחזירים לתור קשתות <span dir="ltr">$Z \to X$</span> בכל מחיקה מ-$D(X)$ עד להתרוקנות התור.
                         </div>
                     </div>
                     <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
@@ -2481,19 +2468,18 @@ e NSW$</span> , מיוצג כ<b> גרף אילוצים</b> ). • <b> 3. גלו�
                     </div>
                     <div class="fast-visual-strip">
                         <div class="fast-strip-node"><b>1-עקביות (צומת):</b> כל הערכים בתחום $D(X)$ מקיימים את האילוצים האונריים על $X$ (מתבצע תמיד ראשון!).</div>
-                        <div class="fast-strip-node fast-strip-highlight"><b>2-עקביות (קשת, AC-3 ★):</b> <span dir="ltr">$X 	o Y$</span> עקבית אם"ם לכל <span dir="ltr">$x \in D(X)$</span> קיים תומך <span dir="ltr">$y \in D(Y)$</span> • זמן <span dir="ltr">$O(cd^3) = O(n^2 d^3)$</span>.</div>
+                        <div class="fast-strip-node fast-strip-highlight"><b>2-עקביות (קשת, AC-3 ★):</b> <span dir="ltr">$X \to Y$</span> עקבית אם"ם לכל <span dir="ltr">$x \in D(X)$</span> קיים תומך <span dir="ltr">$y \in D(Y)$</span> • זמן <span dir="ltr">$O(cd^3) = O(n^2 d^3)$</span>.</div>
                         <div class="fast-strip-node"><b>3-עקביות (מסלול):</b> לכל <span dir="ltr">$\{X_i=a, X_j=b\}$</span> עקבית קיים תומך ב-$X_m$ (פותר משולש ב-2 צבעים).</div>
                         <div class="fast-strip-node"><b><span dir="ltr">$n$</span>-עקביות חזקה:</b> עקבי מ-$1$ עד $n$ $\implies$ פתרון ללא נסיגות ב-<span dir="ltr">$O(n^2 d)$</span> (אך אכיפתה אקספוננציאלית).</div>
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         <div class="fast-card">
                             <div class="fast-card-title">⚙️ אלגוריתם <span dir="ltr">AC-3</span> ושתי דוגמאות המדריך</div>
-                            <p class="text-stone-700 leading-relaxed">• <b>מנגנון <span dir="ltr">AC-3</span>:</b> מכניס לתור את כל הקשתות המכוונות. שולף <span dir="ltr">$(X_i, X_j)$</span> ומוחק מ-$D_i$ ערכים ללא תומך ב-$D_j$. <b>אם $D_i$ הצטמצם</b> — מוסיף לתור את כל הקשתות הנכנסות <span dir="ltr">$(X_k, X_i)$</span> מהשכנים <span dir="ltr">$X_k 
-e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כישלון. סיבוכיות: עד $d$ כניסות לקשת $\times$ <span dir="ltr"> $O(d^2)$</span>  לבדיקת קשת $= \mathbf{O(cd^3)}$ (או <span dir="ltr"> $\mathbf{O(n^2 d^3)}$</span> ).<br/> • <b> באוסטרליה (<span dir="ltr"> $WA=\text{red}, Q=\text{green}$</span> ):</b>  <span dir="ltr"> $NSW 	o SA$</span>  מוחקת כחול מ-$NSW$ $	o$ <span dir="ltr"> $V 	o NSW$</span>  מוחקת אדום מ-$V$ $	o$ <span dir="ltr"> $SA 	o NT$</span>  מרוקנת את $SA$ (כישלון!).<br/> • <b> ב-4 המלכות (אחרי <span dir="ltr"> $x_1=1$</span>  ו-FC):</b>  <span dir="ltr"> $x_2=3$</span>  חוסם את $x_3$, <span dir="ltr"> $x_3=2$</span>  חוסם את $x_4$, <span dir="ltr"> $x_3=4$</span>  חוסם את $x_2$, ו-<span dir="ltr"> $x_4=3$</span>  חוסם את $x_3$ — הכישלון מתגלה מיד ללא פיצול!</p>
+                            <p class="text-stone-700 leading-relaxed">• <b>מנגנון <span dir="ltr">AC-3</span>:</b> מכניס לתור את כל הקשתות המכוונות. שולף <span dir="ltr">$(X_i, X_j)$</span> ומוחק מ-$D_i$ ערכים ללא תומך ב-$D_j$. <b>אם $D_i$ הצטמצם</b> — מוסיף לתור את כל הקשתות הנכנסות <span dir="ltr">$(X_k, X_i)$</span> מהשכנים <span dir="ltr">$X_k \ne X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כישלון. סיבוכיות: עד $d$ כניסות לקשת $\times$ <span dir="ltr"> $O(d^2)$</span>  לבדיקת קשת $= \mathbf{O(cd^3)}$ (או <span dir="ltr"> $\mathbf{O(n^2 d^3)}$</span> ).<br/> • <b> באוסטרליה (<span dir="ltr"> $WA=\text{red}, Q=\text{green}$</span> ):</b>  <span dir="ltr"> $NSW \to SA$</span>  מוחקת כחול מ-$NSW$ $\to$ <span dir="ltr"> $V \to NSW$</span>  מוחקת אדום מ-$V$ $\to$ <span dir="ltr"> $SA \to NT$</span>  מרוקנת את $SA$ (כישלון!).<br/> • <b> ב-4 המלכות (אחרי <span dir="ltr"> $x_1=1$</span>  ו-FC):</b>  <span dir="ltr"> $x_2=3$</span>  חוסם את $x_3$, <span dir="ltr"> $x_3=2$</span>  חוסם את $x_4$, <span dir="ltr"> $x_3=4$</span>  חוסם את $x_2$, ו-<span dir="ltr"> $x_4=3$</span>  חוסם את $x_3$ — הכישלון מתגלה מיד ללא פיצול!</p>
                         </div>
                         <div class="fast-card">
                             <div class="fast-card-title">🌍 אילוצים גלובליים (<code>Alldiff</code>, משאבים, חסמים) וסודוקו</div>
-                            <p class="text-stone-700 leading-relaxed">• <b>אילוץ "כולם שונים" (<code>Alldiff</code>):</b> אם ב-$m$ משתנים יש $n$ ערכים אפשריים ו-<b><span dir="ltr">$m \gt  n$</span></b> $\implies$ חוסר עקביות מיידי! אלגוריתם: מחק משתנה עם ערך יחיד ומחק את ערכו משאר המשתנים.<br>• <b>אילוץ המשאבים וכיווץ חסמים:</b> אם סכום המינימומים בתחומים גדול מהדרישה $\implies$ חוסר עקביות. בבעיות גדולות מצמצמים מרווח בין <b>חסם תחתון ועליון</b>.<br>• <b>סודוקו כ-<span dir="ltr">CSP</span>:</b> 81 משתנים, תחומים <span dir="ltr">$\{1..9\}$</span> ו-27 אילוצי <code>Alldiff</code>. <span dir="ltr">AC-3</span> פותר לבדו פאזלים קלים (כגון שרשרת <span dir="ltr">$E6=4 	o I6=7 	o A6=1$</span> בעמודה 6), ובפאזלים קשים משולב בתוך <code>Backtracking-Search</code>.</p>
+                            <p class="text-stone-700 leading-relaxed">• <b>אילוץ "כולם שונים" (<code>Alldiff</code>):</b> אם ב-$m$ משתנים יש $n$ ערכים אפשריים ו-<b><span dir="ltr">$m \gt  n$</span></b> $\implies$ חוסר עקביות מיידי! אלגוריתם: מחק משתנה עם ערך יחיד ומחק את ערכו משאר המשתנים.<br>• <b>אילוץ המשאבים וכיווץ חסמים:</b> אם סכום המינימומים בתחומים גדול מהדרישה $\implies$ חוסר עקביות. בבעיות גדולות מצמצמים מרווח בין <b>חסם תחתון ועליון</b>.<br>• <b>סודוקו כ-<span dir="ltr">CSP</span>:</b> 81 משתנים, תחומים <span dir="ltr">$\{1..9\}$</span> ו-27 אילוצי <code>Alldiff</code>. <span dir="ltr">AC-3</span> פותר לבדו פאזלים קלים (כגון שרשרת <span dir="ltr">$E6=4 \to I6=7 \to A6=1$</span> בעמודה 6), ובפאזלים קשים משולב בתוך <code>Backtracking-Search</code>.</p>
                         </div>
                     </div>
                     <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
@@ -2818,12 +2804,12 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
                             <div class="basic-subcard space-y-1">
-                                <div class="font-bold text-stone-900">ניסוח החיפוש וקומוטטיביות (<span dir="ltr">$n! \cdot d^n 	o d^n$</span>):</div>
+                                <div class="font-bold text-stone-900">ניסוח החיפוש וקומוטטיביות (<span dir="ltr">$n! \cdot d^n \to d^n$</span>):</div>
                                 <p class="text-stone-700 leading-relaxed">• <b>מצב התחלתי:</b> השמה ריקה. <b>מצב:</b> השמה חלקית <span dir="ltr">$\{V_1..V_k\}$</span>. <b>פעולה:</b> השמת ערך למשתנה שטרם הוצב בו ערך ללא סתירה עם ההשמה הנוכחית. <b>מצב מטרה:</b> השמה שלמה ועקבית (בעומק $n$).<br>• בעומק $k$ יש <span dir="ltr">$n-k$</span> משתנים פנויים, ולכן דרגת ההסתעפות הנאיבית היא <span dir="ltr">$(n-k) \cdot d$</span> ומספר העלים הוא <span dir="ltr">$\prod_{i=1}^n (n-i+1)d = \mathbf{n! \cdot d^n}$</span> למרות שיש רק $d^n$ השמות שלמות!<br>• <b>תכונת הקומוטטיביות (חילופיות):</b> לסדר השמת המשתנים אין השפעה על התוצאה (<span dir="ltr">$WA=\text{red}, NT=\text{green}$</span> זהה ל-<span dir="ltr">$NT=\text{green}, WA=\text{red}$</span>). לכן בוחנים בכל צומת השמות ל<b>משתנה אחד בלבד</b>: דרגת הסיעוף יורדת ל-$d$, מספר העלים ל-<b><span dir="ltr">$d^n$</span></b>, וסיבוכיות הזיכרון לינארית <span dir="ltr">$O(n)$</span> (פותר $n$-מלכות בסיסי עד <span dir="ltr">$n \approx 25$</span>).</p>
                             </div>
                             <div class="basic-subcard space-y-1">
                                 <div class="font-bold text-stone-900">מעקב 4 המלכות בשימוש ב-<span dir="ltr">DFS (Backtracking)</span>:</div>
-                                <p class="text-stone-700 leading-relaxed">1. מציבים <span dir="ltr">$X_1=1$</span>: מנסים <span dir="ltr">$X_2=1,2$</span> (מגלים איום מ-$X_1$ ועוצרים מיד בלי להמשיך ל-$X_3, X_4$).<br>2. מציבים <span dir="ltr">$X_2=3$</span>: מנסים ב-$X_3$ את <span dir="ltr">$1,2,3,4$</span> — בכולם איום! נסוגים ומציבים <span dir="ltr">$X_2=4$</span>.<br>3. תחת <span dir="ltr">$X_2=4$</span>: <span dir="ltr">$X_3=1$</span> מאוים; מציבים <span dir="ltr">$X_3=2$</span> ומנסים ב-$X_4$ את <span dir="ltr">$1,2,3,4$</span> (איום בכולם); נסוגים ומנסים <span dir="ltr">$X_3=3,4$</span> (איום בשניהם) $\implies$ <b>נסוגים פעמיים לאחור אל $X_1$</b>!<br>4. מציבים <span dir="ltr">$X_1=2$</span>: <span dir="ltr">$X_2=1,2,3$</span> מאוימים $	o$ מציבים <span dir="ltr">$X_2=4$</span> $	o$ מציבים <span dir="ltr">$X_3=1$</span> $	o$ ב-$X_4$ הערכים $1,2$ מאוימים, מציבים <b><span dir="ltr">$X_4=3$</span></b> ומצאנו פתרון: <b><span dir="ltr">$(2, 4, 1, 3)$</span></b>!</p>
+                                <p class="text-stone-700 leading-relaxed">1. מציבים <span dir="ltr">$X_1=1$</span>: מנסים <span dir="ltr">$X_2=1,2$</span> (מגלים איום מ-$X_1$ ועוצרים מיד בלי להמשיך ל-$X_3, X_4$).<br>2. מציבים <span dir="ltr">$X_2=3$</span>: מנסים ב-$X_3$ את <span dir="ltr">$1,2,3,4$</span> — בכולם איום! נסוגים ומציבים <span dir="ltr">$X_2=4$</span>.<br>3. תחת <span dir="ltr">$X_2=4$</span>: <span dir="ltr">$X_3=1$</span> מאוים; מציבים <span dir="ltr">$X_3=2$</span> ומנסים ב-$X_4$ את <span dir="ltr">$1,2,3,4$</span> (איום בכולם); נסוגים ומנסים <span dir="ltr">$X_3=3,4$</span> (איום בשניהם) $\implies$ <b>נסוגים פעמיים לאחור אל $X_1$</b>!<br>4. מציבים <span dir="ltr">$X_1=2$</span>: <span dir="ltr">$X_2=1,2,3$</span> מאוימים $\to$ מציבים <span dir="ltr">$X_2=4$</span> $\to$ מציבים <span dir="ltr">$X_3=1$</span> $\to$ ב-$X_4$ הערכים $1,2$ מאוימים, מציבים <b><span dir="ltr">$X_4=3$</span></b> ומצאנו פתרון: <b><span dir="ltr">$(2, 4, 1, 3)$</span></b>!</p>
                             </div>
                         </div>
                     </div>
@@ -2917,7 +2903,7 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
                         <div class="fast-card">
                             <div class="fast-card-title">🔄 מעקב 4 המלכות ב-<span dir="ltr">DFS</span> מול בדיקה קדימה (<span dir="ltr">FC</span>)</div>
-                            <p class="text-stone-700 leading-relaxed">• <b>ב-<span dir="ltr">DFS</span> בסיסי:</b> <span dir="ltr">$X_1=1 	o X_2=3 	o X_3=1..4$</span> (איום) $	o$ נסוג ל-<span dir="ltr">$X_2=4 	o X_3=2 	o X_4=1..4$</span> (איום) $	o$ נסוג פעמיים ל-<span dir="ltr">$X_1=2 	o X_2=4 	o X_3=1 	o X_4=3$</span> (פתרון!).<br>• <b>ב-<span dir="ltr">Forward Checking</span>:</b> הצבת <span dir="ltr">$X_1=1$</span> משאירה <span dir="ltr">$D_2=\{3,4\}, D_3=\{2,4\}, D_4=\{2,3\}$</span>; הצבת <span dir="ltr">$X_2=3$</span> מרוקנת מיד את $D_3=\emptyset$, והצבת <span dir="ltr">$X_2=4, X_3=2$</span> מרוקנת את $D_4=\emptyset$. במעבר ל-<span dir="ltr">$X_1=2$</span> מתקבל מסלול יחיד <span dir="ltr">$(2,4,1,3)$</span>.</p>
+                            <p class="text-stone-700 leading-relaxed">• <b>ב-<span dir="ltr">DFS</span> בסיסי:</b> <span dir="ltr">$X_1=1 \to X_2=3 \to X_3=1..4$</span> (איום) $\to$ נסוג ל-<span dir="ltr">$X_2=4 \to X_3=2 \to X_4=1..4$</span> (איום) $\to$ נסוג פעמיים ל-<span dir="ltr">$X_1=2 \to X_2=4 \to X_3=1 \to X_4=3$</span> (פתרון!).<br>• <b>ב-<span dir="ltr">Forward Checking</span>:</b> הצבת <span dir="ltr">$X_1=1$</span> משאירה <span dir="ltr">$D_2=\{3,4\}, D_3=\{2,4\}, D_4=\{2,3\}$</span>; הצבת <span dir="ltr">$X_2=3$</span> מרוקנת מיד את $D_3=\emptyset$, והצבת <span dir="ltr">$X_2=4, X_3=2$</span> מרוקנת את $D_4=\emptyset$. במעבר ל-<span dir="ltr">$X_1=2$</span> מתקבל מסלול יחיד <span dir="ltr">$(2,4,1,3)$</span>.</p>
                         </div>
                         <div class="fast-card">
                             <div class="fast-card-title">📌 דגשים על עץ החיפוש, <span dir="ltr">FC</span> ו-<span dir="ltr">MRV</span></div>
@@ -3160,7 +3146,7 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs md:text-sm">
                             <div class="basic-subcard space-y-1.5">
                                 <div class="font-bold text-stone-900">א. הפעולות באלגוריתם ודוגמת 4 המלכות:</div>
-                                <p class="text-stone-700 leading-relaxed">1. <b>בחר משתנה:</b> בחר אקראית איזשהו משתנה הגורם לסתירה.<br>2. <b>בחר ערך חדש לפי יוריסטיקת מינימום סתירות (<span dir="ltr">Min-Conflicts</span>):</b> בחר עבור המשתנה בערך שיגרום ל<b>הכי מעט סתירות באילוצים</b> (הכי פחות התנגשויות עם משתנים אחרים).<br>• <b>דוגמת 4 המלכות:</b> מצבים = 4 מלכות ב-4 עמודות; פעולות = הזזת מלכה בעמודה שלה; פונקציית הערכה <span dir="ltr">$h(n)$ (מספר המלכות המאוימות / הסתירות)</span>; מבחן מטרה = אין מלכות מאוימות (<span dir="ltr">$h(n)=0$</span>). החל ממצב <span dir="ltr">$(3,2,3,2)$</span> עם <span dir="ltr">$h=5$</span> $	o$ הזזת עמודה 2 לשורה 1 נותנת <span dir="ltr">$(3,1,3,2)$</span> עם <span dir="ltr">$h=2$</span> $	o$ הזזת עמודה 3 לשורה 4 נותנת <span dir="ltr">$(3,1,4,2)$</span> עם <span dir="ltr">$h=0$</span> (פתרון ב-2 צעדים!).</p>
+                                <p class="text-stone-700 leading-relaxed">1. <b>בחר משתנה:</b> בחר אקראית איזשהו משתנה הגורם לסתירה.<br>2. <b>בחר ערך חדש לפי יוריסטיקת מינימום סתירות (<span dir="ltr">Min-Conflicts</span>):</b> בחר עבור המשתנה בערך שיגרום ל<b>הכי מעט סתירות באילוצים</b> (הכי פחות התנגשויות עם משתנים אחרים).<br>• <b>דוגמת 4 המלכות:</b> מצבים = 4 מלכות ב-4 עמודות; פעולות = הזזת מלכה בעמודה שלה; פונקציית הערכה <span dir="ltr">$h(n)$ (מספר המלכות המאוימות / הסתירות)</span>; מבחן מטרה = אין מלכות מאוימות (<span dir="ltr">$h(n)=0$</span>). החל ממצב <span dir="ltr">$(3,2,3,2)$</span> עם <span dir="ltr">$h=5$</span> $\to$ הזזת עמודה 2 לשורה 1 נותנת <span dir="ltr">$(3,1,3,2)$</span> עם <span dir="ltr">$h=2$</span> $\to$ הזזת עמודה 3 לשורה 4 נותנת <span dir="ltr">$(3,1,4,2)$</span> עם <span dir="ltr">$h=0$</span> (פתרון ב-2 צעדים!).</p>
                             </div>
                             <div class="basic-subcard space-y-1.5">
                                 <div class="font-bold text-stone-900">ב. ביצועים (<span dir="ltr">$n \sim 1,000,000$</span>), שטחים מישוריים ולוח טיסות:</div>
@@ -3185,7 +3171,7 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                     </div>
                     <div class="fast-visual-strip">
                         <div class="fast-strip-node fast-strip-highlight"><b>כלל <span dir="ltr">Min-Conflicts</span> ★:</b> בחר אקראית משתנה הגורם לסתירה, ובחר עבורו ערך שיגרום ל<b>הכי מעט סתירות</b> (<span dir="ltr">$h(n)$ (מספר הסתירות)</span>).</div>
-                        <div class="fast-strip-node"><b>דוגמת 4 המלכות:</b> 4 מלכות ב-4 עמודות, הזזת מלכה בעמודה שלה עד <span dir="ltr">$h(n)=0$</span> (מ-<span dir="ltr">$h=5 	o h=2 	o h=0$</span> ב-2 צעדים).</div>
+                        <div class="fast-strip-node"><b>דוגמת 4 המלכות:</b> 4 מלכות ב-4 עמודות, הזזת מלכה בעמודה שלה עד <span dir="ltr">$h(n)=0$</span> (מ-<span dir="ltr">$h=5 \to h=2 \to h=0$</span> ב-2 צעדים).</div>
                         <div class="fast-strip-node"><b>ביצועים ומישורים:</b> פותר <b><span dir="ltr">$n \sim 1,000,000$</span> מלכות בזמן כמעט קבוע</b>! ליציאה משטחים מישוריים משתמשים ב<b>הדמיית חישול</b>.</div>
                         <div class="fast-strip-node"><b>יתרון בבעיות דינמיות (לוח טיסות):</b> מתחיל מלוח הטיסות המקורי ומוצא <b>פתרון קרוב למקור</b> במהירות (בניגוד ל-<span dir="ltr">Backtracking</span>).</div>
                     </div>
@@ -5262,7 +5248,7 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                             <span class="text-amber-600 group-open:rotate-180 transition-transform">▼</span>
                         </summary>
                         <div class="open-q-body">
-                            בקשת <span dir="ltr">$S 	o W$</span> נמחק <span dir="ltr">$S=5$</span> (נותר <span dir="ltr">$S=\{1,2\}$</span>); בקשת <span dir="ltr">$W 	o R$</span> נמחק <span dir="ltr">$W=5$</span> (נותר <span dir="ltr">$W=\{2,3,4\}$</span>); ובקשת <span dir="ltr">$R 	o W$</span> נמחקים <span dir="ltr">$R=1,3$</span> (נותר <span dir="ltr">$R=\{5,9\}$</span>). גודל מרחב ההשמות יורד מ-<span dir="ltr">$324 	o 48 	o \mathbf{12}$</span>.
+                            בקשת <span dir="ltr">$S \to W$</span> נמחק <span dir="ltr">$S=5$</span> (נותר <span dir="ltr">$S=\{1,2\}$</span>); בקשת <span dir="ltr">$W \to R$</span> נמחק <span dir="ltr">$W=5$</span> (נותר <span dir="ltr">$W=\{2,3,4\}$</span>); ובקשת <span dir="ltr">$R \to W$</span> נמחקים <span dir="ltr">$R=1,3$</span> (נותר <span dir="ltr">$R=\{5,9\}$</span>). גודל מרחב ההשמות יורד מ-<span dir="ltr">$324 \to 48 \to \mathbf{12}$</span>.
                         </div>
                     </details>
                     <details class="open-q-details group">
@@ -5504,7 +5490,7 @@ e X_j$</span> . אם <span dir="ltr"> $D_i = \emptyset$</span>  מחזיר כי�
                                 <p class="text-xs text-stone-600">מכיוון שהמצב אטום, האלגוריתם ממשיך לפתח את כל <span dir="ltr" class="font-mono font-bold text-rose-700">$d^{n-k} = ${d}^{${n-conflictDepth}} = ${wastedSubtree.toLocaleString()}$</span> העלים בתת-העץ ורק בעומק $n$ מגלה שהם נכשלים!</p>
                             </div>
                             <div class="bg-white p-4 rounded-2xl border-2 border-emerald-300 space-y-2 text-center">
-                                <div class="text-xs font-black text-emerald-900">2. ייצוג מפורק ב-CSP: $\langle X, D, C \rangle$</div>
+                                <div class="text-xs font-black text-emerald-900">2. ייצוג מפורק ב-CSP: $\\langle X, D, C \\rangle$</div>
                                 <svg viewBox="0 0 280 140" class="w-full h-auto max-w-[280px] mx-auto">
                                     <circle cx="140" cy="18" r="9" fill="#059669"/><text x="140" y="21" text-anchor="middle" font-size="8" fill="#fff">{ }</text>
                                     <line x1="140" y1="27" x2="85" y2="55" stroke="#059669" stroke-width="2.2"/>

@@ -40,20 +40,18 @@
 <!-- MathJax 3 Configuration -->
 <script>
         window.MathJax = {
-  options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-  },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+                renderActions: {
+                    addMenu: []
+                }
+            },
             tex: {
                 inlineMath: [['$', '$'], ['\\(', '\\)']],
                 displayMath: [['$$', '$$'], ['\\[', '\\]']],
                 processEscapes: true
             },
-            svg: { fontCache: 'global' },
-            options: {
-                renderActions: {
-                    addMenu: []
-                }
-            }
+            svg: { fontCache: 'global' }
         };
     </script>
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -4882,7 +4880,7 @@ svg.ltr-svg text {
                             { name: 'Blue', p: 1, n: 0, b: '0.000 (טהור!)' },
                             { name: 'Green', p: 0, n: 2, b: '0.000 (טהור!)' }
                         ],
-                        exp: '<strong>🏆 Color ב-6 הצורות:</strong> כחול וירוק הופכים לעלים טהורים ($B=0$), ורק אדום ($[2+,1-]$) משאיר שארית $\\frac{3}{6}(0.918) \approx 0.46 \\implies \\text{Gain} \\approx 0.54$!'
+                        exp: '<strong>🏆 Color ב-6 הצורות:</strong> כחול וירוק הופכים לעלים טהורים ($B=0$), ורק אדום ($[2+,1-]$) משאיר שארית $\\frac{3}{6}(0.918) \\approx 0.46 \\implies \\text{Gain} \\approx 0.54$!'
                     },
                     shapes_size: {
                         h0: 1.000, rem: 0.541, gain: 0.459,
@@ -5078,7 +5076,7 @@ svg.ltr-svg text {
                                 <div id="s5-n-box" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1"></div>
                             </div>
                             <div class="pt-3 border-t border-amber-200 space-y-2">
-                                <span class="text-xs font-black text-stone-900 block">טבלת אמת חיה (לחצו על עמודת הפלט $f(A,B)$ להיפוך $0 \leftrightarrow 1$):</span>
+                                <span class="text-xs font-black text-stone-900 block">טבלת אמת חיה (לחצו על עמודת הפלט $f(A,B)$ להיפוך $0 \\leftrightarrow 1$):</span>
                                 <div id="s5-tt-table"></div>
                             </div>
                         </div>

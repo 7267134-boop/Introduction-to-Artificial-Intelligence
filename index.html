@@ -300,7 +300,7 @@
     <!-- Theme Manager Script -->
     <script src="theme-manager.js"></script>
     <!-- Course Modals (Guide & Share System) -->
-    <script src="course-modals.js?v=20261116"></script>
+    <script src="course-modals.js?v=20261130"></script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ea580c'%3E%3Cpath d='M12 2a2 2 0 0 1 2 2c0 .74-.4 1.38-1 1.72V7h2a3 3 0 0 1 3 3v1h1a2 2 0 1 1 0 4h-1v1a3 3 0 0 1-3 3h-2v1.28c.6.34 1 .98 1 1.72a2 2 0 1 1-4 0c0-.74.4-1.38 1-1.72V19H9a3 3 0 0 1-3-3v-1H5a2 2 0 1 1 0-4h1v-1a3 3 0 0 1 3-3h2V5.72c-.6-.34-1-.98-1-1.72a2 2 0 0 1 2-2zm-1 7H9a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2V9zm4 0h-2v6h2a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1z'/%3E%3C/svg%3E">
 </head>
 
@@ -2144,11 +2144,11 @@
             document.getElementById('modal-content').innerHTML = html;
 
             const actionBtn = document.getElementById('modal-action-btn');
-            actionBtn.href = 'summary.html'; actionBtn.textContent = 'מעבר לסיכום המקיף 📖';
-            actionBtn.textContent = 'התחל חזרה מפרק 1';
+            actionBtn.href = 'summary.html';
+            actionBtn.textContent = 'מעבר לסיכום המקיף 📖';
 
             showModal();
-            if (window.MathJax) { MathJax.typesetPromise([document.getElementById('modal-content')]); }
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([document.getElementById('modal-desc'), document.getElementById('modal-content')]).catch(() => {}); }
         }
 
         // Open Exams Modal
@@ -2186,7 +2186,7 @@
             actionBtn.textContent = 'תרגול שאלות מבחן ב-CSP';
 
             showModal();
-            if (window.MathJax) { MathJax.typesetPromise([document.getElementById('modal-content')]); }
+            if (window.MathJax && typeof MathJax.typesetPromise === 'function') { MathJax.typesetPromise([document.getElementById('modal-desc'), document.getElementById('modal-content')]).catch(() => {}); }
         }
 
         function showModal() {

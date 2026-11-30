@@ -43,19 +43,17 @@ mono: ['JetBrains Mono', 'monospace']
 <script>
 window.MathJax = {
   options: {
-    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'],
+    renderActions: {
+      addMenu: []
+    }
   },
 tex: {
 inlineMath: [['$', '$'], ['\\(', '\\)']],
 displayMath: [['$$', '$$'], ['\\[', '\\]']],
 processEscapes: true
 },
-svg: { fontCache: 'global' },
-options: {
-renderActions: {
-addMenu: []
-}
-}
+svg: { fontCache: 'global' }
 };
 </script>
 <script async="" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
@@ -5949,10 +5947,11 @@ const budget = 12; // C* - g(n)
 const exp1 = h1 < budget;
 const exp2 = h2 < budget;
 card.innerHTML = `
-<div class="font-black text-amber-950">בדיקת תנאי הפיתוח \(h(n) < C^* - g(n) = 12\):</div>
-<div>• תחת \(h_1(n)=${h1}\): ${exp1 ? '<b class="text-rose-700">מפותח! (כי ' + h1 + ' &lt; 12)</b>' : '<b class="text-emerald-700">נגזם! (כי ' + h1 + ' ≥ 12)</b>'}</div>
-<div>• תחת \(h_2(n)=${h2}\): ${exp2 ? '<b class="text-rose-700">מפותח (כי ' + h2 + ' &lt; 12)</b>' : '<b class="text-emerald-700">נגזם ונחסך! (כי ' + h2 + ' ≥ 12) ✓</b>'}</div>
-<div class="pt-1 border-t border-emerald-200 text-[11px] text-stone-600">מכיוון ש-\(h_2(n) >=h_1(n)\), כל צומת שנגזם ב-\(h_1\) נגזם בוודאות גם ב-\(h_2\), אך \(h_2\) גוזמת צמתים נוספים!</div>`;
+<div class="font-black text-amber-950">בדיקת תנאי הפיתוח \\(h(n) < C^* - g(n) = 12\\):</div>
+<div>• תחת \\(h_1(n)=${h1}\\): ${exp1 ? '<b class="text-rose-700">מפותח! (כי ' + h1 + ' &lt; 12)</b>' : '<b class="text-emerald-700">נגזם! (כי ' + h1 + ' ≥ 12)</b>'}</div>
+<div>• תחת \\(h_2(n)=${h2}\\): ${exp2 ? '<b class="text-rose-700">מפותח (כי ' + h2 + ' &lt; 12)</b>' : '<b class="text-emerald-700">נגזם ונחסך! (כי ' + h2 + ' ≥ 12) ✓</b>'}</div>
+<div class="pt-1 border-t border-emerald-200 text-[11px] text-stone-600">מכיוון ש-\\(h_2(n) >=h_1(n)\\), כל צומת שנגזם ב-\\(h_1\\) נגזם בוודאות גם ב-\\(h_2\\), אך \\(h_2\\) גוזמת צמתים נוספים!</div>`;
+if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([card]).catch(() => {});
 }
 function ch2ToggleBStarAuto() {
 const btn = document.getElementById('sim-w-autorun');
@@ -6025,16 +6024,17 @@ if (dLbl) dLbl.textContent = `d = ${d} (אורך מסלול: ${pathNodes} צמת
 if (pathNodes > M) {
 box.className = 'p-5 bg-rose-50/90 rounded-2xl border-2 border-rose-400 space-y-2 text-xs md:text-sm text-rose-950';
 box.innerHTML = `<div class="font-black text-base">❌ המטרה בלתי-ניתנת להשגה! (אורך המסלול ${pathNodes} > קיבולת הזיכרון M=${M})</div>
-<p class="leading-relaxed">מכיוון שהזיכרון הנתון \(M=${M}\) קטן ממספר הצמתים במסלול השלם מן השורש אל המטרה (\(d+1 = ${pathNodes}\)), האלגוריתם אינו יכול להחזיק אפילו מסלול בודד שלם בזיכרון. במצב זה \(SMA^*\) אינו שלם.</p>`;
+<p class="leading-relaxed">מכיוון שהזיכרון הנתון \\(M=${M}\\) קטן ממספר הצמתים במסלול השלם מן השורש אל המטרה (\\(d+1 = ${pathNodes}\\)), האלגוריתם אינו יכול להחזיק אפילו מסלול בודד שלם בזיכרון. במצב זה \\(SMA^*\\) אינו שלם.</p>`;
 } else if (M <= pathNodes + 1) {
 box.className = 'p-5 bg-amber-50/90 rounded-2xl border-2 border-amber-400 space-y-2 text-xs md:text-sm text-amber-950';
-box.innerHTML = `<div class="font-black text-base">⚠️ התשה בזיכרון (Memory Thrashing): \(M=${M}\) מספיק בקושי למסלול (\(${pathNodes}\))!</div>
-<p class="leading-relaxed">המסלול האופטימלי נכנס בזיכרון (\(${pathNodes} <=${M}\)) ולכן \(SMA^*\) ימצא בסופו של דבר את הפתרון האופטימלי, אך מכיוון שכמעט אין צמתים פנויים להחזקת חלופות, האלגוריתם מוחק ומייצר מחדש את אותם תתי-עצים שוב ושוב, וזמן הריצה מתנפח דרמטית!</p>`;
+box.innerHTML = `<div class="font-black text-base">⚠️ התשה בזיכרון (Memory Thrashing): \\(M=${M}\\) מספיק בקושי למסלול (\\(${pathNodes}\\))!</div>
+<p class="leading-relaxed">המסלול האופטימלי נכנס בזיכרון (\\(${pathNodes} <=${M}\\)) ולכן \\(SMA^*\\) ימצא בסופו של דבר את הפתרון האופטימלי, אך מכיוון שכמעט אין צמתים פנויים להחזקת חלופות, האלגוריתם מוחק ומייצר מחדש את אותם תתי-עצים שוב ושוב, וזמן הריצה מתנפח דרמטית!</p>`;
 } else {
 box.className = 'p-5 bg-emerald-50/90 rounded-2xl border-2 border-emerald-400 space-y-2 text-xs md:text-sm text-emerald-950';
-box.innerHTML = `<div class="font-black text-base">✅ פעולה מיטבית וללא התשה: \(M=${M}\) גדול משמעותית מאורך המסלול (\(${pathNodes}\))!</div>
-<p class="leading-relaxed">יש די מקום בזיכרון גם למסלול הנוכחי וגם לצומתי החזית המבטיחים. כאשר הזיכרון מתמלא, \(SMA^*\) מוחק את העלה הגרוע הישן ביותר ומגבה את ערכו באביו, ומוצא את הפתרון האופטימלי במהירות.</p>`;
+box.innerHTML = `<div class="font-black text-base">✅ פעולה מיטבית וללא התשה: \\(M=${M}\\) גדול משמעותית מאורך המסלול (\\(${pathNodes}\\))!</div>
+<p class="leading-relaxed">יש די מקום בזיכרון גם למסלול הנוכחי וגם לצומתי החזית המבטיחים. כאשר הזיכרון מתמלא, \\(SMA^*\\) מוחק את העלה הגרוע הישן ביותר ומגבה את ערכו באביו, ומוצא את הפתרון האופטימלי במהירות.</p>`;
 }
+if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]).catch(() => {});
 }
 window.ch2UpdateSmaLab = ch2UpdateSmaLab;
 // Panel 11: sim-relax-pdb
@@ -6044,14 +6044,15 @@ const blk = document.getElementById('ch2-rel-blank')?.checked;
 const relOut = document.getElementById('ch2-rel-output');
 if (relOut) {
 if (adj && blk) {
-relOut.innerHTML = `<b>הבעיה המקורית המלאה (ללא הרפיה):</b> אריח נע רק למשבצת סמוכה ופנויה. העלות היא \(h^*(n)\) (יקרה לחישוב).`;
+relOut.innerHTML = `<b>הבעיה המקורית המלאה (ללא הרפיה):</b> אריח נע רק למשבצת סמוכה ופנויה. העלות היא \\(h^*(n)\\) (יקרה לחישוב).`;
 } else if (adj && !blk) {
-relOut.innerHTML = `<b>מרחק מנהטן \(h_2(n)\) (השמטת תנאי משבצת פנויה):</b> משבצת יכולה לנוע לכל משבצת סמוכה גם אם יש בה אריח אחר! \(h_2\) שולטת ב-\(h_1\).`;
+relOut.innerHTML = `<b>מרחק מנהטן \\(h_2(n)\\) (השמטת תנאי משבצת פנויה):</b> משבצת יכולה לנוע לכל משבצת סמוכה גם אם יש בה אריח אחר! \\(h_2\\) שולטת ב-\\(h_1\\).`;
 } else if (!adj && blk) {
 relOut.innerHTML = `<b>היוריסטיקת Gaschnig (השמטת תנאי הסמיכות בלבד):</b> כל אריח יכול לקפוץ ישירות למשבצת הריקה מכל מקום בלוח!`;
 } else {
-relOut.innerHTML = `<b>מספר משבצות שגויות \(h_1(n)\) (השמטת שני התנאים):</b> כל אריח קופץ ישירות למקומו בצעד יחיד!`;
+relOut.innerHTML = `<b>מספר משבצות שגויות \\(h_1(n)\\) (השמטת שני התנאים):</b> כל אריח קופץ ישירות למקומו בצעד יחיד!`;
 }
+if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([relOut]).catch(() => {});
 }
 const x1 = parseInt(document.getElementById('ch2-lin-x1')?.value || '6', 10);
 const x2 = parseInt(document.getElementById('ch2-lin-x2')?.value || '4', 10);
@@ -6154,25 +6155,25 @@ const b = document.getElementById('ch2-ex4-btn-' + m);
 if (b) b.className = (m === mode) ? 'px-3 py-1.5 rounded-xl bg-amber-600 text-white text-xs font-bold cursor-pointer' : 'px-3 py-1.5 rounded-xl bg-white text-stone-700 border border-amber-300 text-xs font-bold cursor-pointer';
 });
 if (mode === 'ida') {
-body.innerHTML = `<div class="font-black text-amber-950 text-base">א. מעקב אלגוריתם \(IDA^*\) על עץ התרגיל:</div>
+body.innerHTML = `<div class="font-black text-amber-950 text-base">א. מעקב אלגוריתם \\(IDA^*\\) על עץ התרגיל:</div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><b>איטרציה 1 (סף \(f\text{-limit}=7\)):</b> מפתחים \(S(7)\). שני בניו \(A(8), B(9)\) חורגים מ-7. הסף הבא הוא המינימום שחרג: <b>8</b>.</div>
-<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><b>איטרציה 2 (סף \(f\text{-limit}=8\)):</b> מפתחים \(S(7) \to A(8)\). בניו של \(A\) הם \(C(11), D(9)\) שחורגים מ-8, וגם \(B(9) > 8\). הסף הבא: <b>9</b>.</div>
-<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300"><b>איטרציה 3 (סף \(f\text{-limit}=9\)):</b> מפתחים \(S(7) \to A(8)\), מדלגים על \(C(11)\), יורדים ל-\(D(9)\) אך \(G_1(10) > 9\). ממשיכים ל-\(B(9)\) ומוצאים את <b>\(G_2(9)\)</b>!</div>
+<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><b>איטרציה 1 (סף \\(f\\text{-limit}=7\\)):</b> מפתחים \\(S(7)\\). שני בניו \\(A(8), B(9)\\) חורגים מ-7. הסף הבא הוא המינימום שחרג: <b>8</b>.</div>
+<div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200"><b>איטרציה 2 (סף \\(f\\text{-limit}=8\\)):</b> מפתחים \\(S(7) \\to A(8)\\). בניו של \\(A\\) הם \\(C(11), D(9)\\) שחורגים מ-8, וגם \\(B(9) > 8\\). הסף הבא: <b>9</b>.</div>
+<div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300"><b>איטרציה 3 (סף \\(f\\text{-limit}=9\\)):</b> מפתחים \\(S(7) \\to A(8)\\), מדלגים על \\(C(11)\\), יורדים ל-\\(D(9)\\) אך \\(G_1(10) > 9\\). ממשיכים ל-\\(B(9)\\) ומוצאים את <b>\\(G_2(9)\\)</b>!</div>
 </div>`;
 } else if (mode === 'rbfs') {
-body.innerHTML = `<div class="font-black text-orange-950 text-base">ב. מעקב אלגוריתם \(RBFS\) עם גיבוי ערכי \(f\):</div>
+body.innerHTML = `<div class="font-black text-orange-950 text-base">ב. מעקב אלגוריתם \\(RBFS\\) עם גיבוי ערכי \\(f\\):</div>
 <div class="space-y-2">
-<div class="p-3 rounded-xl bg-orange-50 border border-orange-200">1. מ-\(S\) יורדים לבן הטוב \(A(8)\) עם חסם החלופה השנייה \(f_{\text{limit}} = f(B) = 9\).</div>
-<div class="p-3 rounded-xl bg-orange-50 border border-orange-200">2. מפתחים את \(A\) לבניו \(C(11)\) ו-\(D(9)\). יורדים ל-\(D(9)\) עם \(f_{\text{limit}} = \min(9, 11) = 9\).</div>
-<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">3. הבן של \(D\) הוא \(G_1(10) > 9\), לכן \(RBFS\) נסוג מ-\(D\) ומגבה בו \(F(D)=10\), נסוג מ-\(A\) ומגבה בו \(F(A)=\min(11,10)=10\), עובר ל-\(B(9)\) (עם חסם 10) ומוצא מיד את <b>\(G_2(9)\)</b>!</div>
+<div class="p-3 rounded-xl bg-orange-50 border border-orange-200">1. מ-\\(S\\) יורדים לבן הטוב \\(A(8)\\) עם חסם החלופה השנייה \\(f_{\\text{limit}} = f(B) = 9\\).</div>
+<div class="p-3 rounded-xl bg-orange-50 border border-orange-200">2. מפתחים את \\(A\\) לבניו \\(C(11)\\) ו-\\(D(9)\\). יורדים ל-\\(D(9)\\) עם \\(f_{\\text{limit}} = \\min(9, 11) = 9\\).</div>
+<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">3. הבן של \\(D\\) הוא \\(G_1(10) > 9\\), לכן \\(RBFS\\) נסוג מ-\\(D\\) ומגבה בו \\(F(D)=10\\), נסוג מ-\\(A\\) ומגבה בו \\(F(A)=\\min(11,10)=10\\), עובר ל-\\(B(9)\\) (עם חסם 10) ומוצא מיד את <b>\\(G_2(9)\\)</b>!</div>
 </div>`;
 } else {
-body.innerHTML = `<div class="font-black text-emerald-950 text-base">ג. מעקב אלגוריתם \(SMA^*\) תחת מגבלת זיכרון \(M=3\) צמתים:</div>
+body.innerHTML = `<div class="font-black text-emerald-950 text-base">ג. מעקב אלגוריתם \\(SMA^*\\) תחת מגבלת זיכרון \\(M=3\\) צמתים:</div>
 <div class="space-y-2">
-<div class="p-3 rounded-xl bg-amber-50 border border-amber-200">1. בזיכרון \(\{S(7), A(8), B(9)\}\) (הזיכרון מלא: 3 צמתים!). כדי לפתח את \(A(8)\) ליצירת \(C(11)\), שוכחים את העלה הגרוע \(B(9)\) ומגבים ב-\(S\) את \(\text{forgotten}=9\).</div>
-<div class="p-3 rounded-xl bg-amber-50 border border-amber-200">2. כדי ליצור את הבן השני \(D(9)\), שוכחים את \(C(11)\) ומגבים ב-\(A\) את \(11\). כעת בזיכרון \(\{S, A, D(9)\}\).</div>
-<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">3. בפיתוח \(D(9)\) נוצר \(G_1(10)\), ולכן \(F(A) = \min(11, 10) = 10\). כעת הזיכרון זוכר שב-\(S\) יש בן שנמחק עם \(f=9 < 10\)! לכן שוכחים את תת-העץ של \(A\), משחזרים את \(B(9)\) וממנו מגיעים ל-<b>\(G_2(9)\)</b>!</div>
+<div class="p-3 rounded-xl bg-amber-50 border border-amber-200">1. בזיכרון \\(\\{S(7), A(8), B(9)\\}\\) (הזיכרון מלא: 3 צמתים!). כדי לפתח את \\(A(8)\\) ליצירת \\(C(11)\\), שוכחים את העלה הגרוע \\(B(9)\\) ומגבים ב-\\(S\\) את \\(\\text{forgotten}=9\\).</div>
+<div class="p-3 rounded-xl bg-amber-50 border border-amber-200">2. כדי ליצור את הבן השני \\(D(9)\\), שוכחים את \\(C(11)\\) ומגבים ב-\\(A\\) את \\(11\\). כעת בזיכרון \\(\\{S, A, D(9)\\}\\).</div>
+<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-300">3. בפיתוח \\(D(9)\\) נוצר \\(G_1(10)\\), ולכן \\(F(A) = \\min(11, 10) = 10\\). כעת הזיכרון זוכר שב-\\(S\\) יש בן שנמחק עם \\(f=9 < 10\\)! לכן שוכחים את תת-העץ של \\(A\\), משחזרים את \\(B(9)\\) וממנו מגיעים ל-<b>\\(G_2(9)\\)</b>!</div>
 </div>`;
 }
 if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([body]).catch(() => {});
