@@ -760,7 +760,8 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                     if (!iframe.getAttribute('src')) {
                         iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
                     }
-                } else if (!isHttpOrigin) {
+                } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+                    slot.dataset.ytFallbackReady = '1';
                     slot.innerHTML = `
                         <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
                             class="group absolute inset-0 block w-full h-full overflow-hidden"
@@ -783,7 +784,11 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                 }
             });
         }
-        initYouTubeSummaryPlayers();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+        } else {
+            initYouTubeSummaryPlayers();
+        }
 
         function showTab(tabId) {
             pauseAllSummaryVideos();

@@ -3993,7 +3993,8 @@ $$N_{\text{Graph-BFS}} = 1 + \sum_{k=1}^{d} 4k = 1 + 4 \cdot \frac{d(d+1)}{2} = 
                     if (!iframe.getAttribute('src')) {
                         iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
                     }
-                } else if (!isHttpOrigin) {
+                } else if (!isHttpOrigin && !slot.dataset.ytFallbackReady) {
+                    slot.dataset.ytFallbackReady = '1';
                     slot.innerHTML = `
                         <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
                             class="group absolute inset-0 block w-full h-full overflow-hidden"
@@ -4016,7 +4017,11 @@ $$N_{\text{Graph-BFS}} = 1 + \sum_{k=1}^{d} 4k = 1 + 4 \cdot \frac{d(d+1)}{2} = 
                 }
             });
         }
-        initYouTubeSummaryPlayers();
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initYouTubeSummaryPlayers);
+        } else {
+            initYouTubeSummaryPlayers();
+        }
 
         function showTab(tabId) {
             pauseAllSummaryVideos();
