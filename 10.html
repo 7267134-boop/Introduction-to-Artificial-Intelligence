@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="ai-document-summary" content="פרק 10: קבלת החלטות מורכבות ותהליכי החלטה מרקוביים (Markov Decision Processes - MDP), עולם הרשת 4x3, מודל מעברים P(s'|s,a), פונקציית תגמול R(s), אופק סופי מול אינסופי, קביעות העדפות (Stationarity), הפליית עתיד (gamma), מדיניות נאותה (Proper Policy), מדיניות אופטימלית pi*, נוסחת בלמן (Bellman Equation), איטרציית ערך (Value Iteration - VI), איטרציית מדיניות (Policy Iteration - PI), פורמליזם מתמטי ותרגילי מבחן פתורים מלאים.">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 10: קבלת החלטות מורכבות ותהליכי החלטה מרקוביים (MDP)</title>
     <meta name="description" content="פרק 10 בקורס מבוא לבינה מלאכותית (20551): קבלת החלטות מורכבות ותהליכי החלטה מרקוביים (MDP) – לימוד אינטראקטיבי, פורמליזם מתמטי, סימולציות ותרגילי בחינה פתורים שלב-אחר-שלב.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,6 +108,10 @@
         .nav-group-title { font-size: 0.74rem; font-weight: 900; color: #9a3412 !important; letter-spacing: 0.02em; margin-bottom: 0.15rem; display: flex; align-items: center; gap: 0.35rem; }
         .nav-group-desc { font-size: 0.68rem; color: #78716c; line-height: 1.35; font-weight: 500; }
         .nav-btn { display: flex; align-items: center; width: 100%; text-align: right; padding: 0.55rem 0.75rem 0.55rem 2.5rem; border-radius: 0.75rem; color: #57534e; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.83rem; font-weight: 600; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(8px); border: 1px solid rgba(251, 191, 36, 0.25) !important; position: relative; cursor: pointer; }
+
+        .nav-btn.has-video-btn {
+            padding-left: 4.35rem !important;
+        }
         .nav-btn:hover { background-color: rgba(254, 243, 199, 0.85) !important; color: #9a3412 !important; border-color: #fcd34d !important; padding-right: 0.95rem; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08); }
         .nav-btn.active-nav { background: linear-gradient(135deg, #fed7aa 0%, #fde68a 50%, #fbd38d 100%) !important; color: #7c2d12 !important; font-weight: 800 !important; box-shadow: 0 3px 10px rgba(234, 88, 12, 0.12), 0 1px 3px rgba(245, 158, 11, 0.08) !important; border: 1px solid #f59e0b !important; position: relative; overflow: hidden; }
         .nav-btn.active-nav::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.6) 40%, transparent 60%); background-size: 200% 100%; animation: silver-waves 3.5s linear infinite; pointer-events: none; }
@@ -286,28 +291,55 @@
                     </p>
                 </div>
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav">
+                    <button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav has-video-btn">
                         <span>🎯 10.1 עולם ה-MDP, אי-ודאות ואופק הזמן</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=REOp-un2LAU&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 10.1"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 10.1">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-1', '10.1 עולם ה-MDP, אי-ודאות ואופק הזמן', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול 10.1">❓</button>
                 </div>
-                <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn">
-                        <span>⚖️ 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן</span>
-                    </button>
-                    <button onclick="showQuestions('tab-2', '10.2 מדיניות (π), תועלת (U) ונוסחת בלמן', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
-                        title="שאלות מנחות ותרגול 10.2">❓</button>
                 </div>
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn">
+                    <button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn has-video-btn">
+                        <span>⚖️ 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן</span>
+                    </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=Tdt8gsVgd1I&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 10.2"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 10.2">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button onclick="showQuestions('tab-2', '10.2 מדיניות (π), תועלת (U) ונוסחת בלמן', event)"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
+                        title="שאלות מנחות ותרגול 10.2">❓</button>
+                </div>
+                </div>
+                <div class="relative group/nav mb-1">
+                    <button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn has-video-btn">
                         <span>🔄 10.3 פתרון MDP: אלגוריתמי VI מול PI</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=qO9btdjIvXA&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 10.3"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 10.3">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-3', '10.3 פתרון MDP: אלגוריתמי Value Iteration מול Policy Iteration', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול 10.3">❓</button>
+                </div>
                 </div>
             </div>
             <hr id="sidebar-hr-part-b" class="border-t-2 border-amber-300/90 my-3 rounded-full">
@@ -810,7 +842,54 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 10.1</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    10.1 תהליכי החלטה מרקוביים MDP, מודל מעבר סטוכסטי, תכונת מרקוב, אופק הזמן וגורם ההפליה γ
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=REOp-un2LAU&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="REOp-un2LAU"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="10.1 תהליכי החלטה מרקוביים MDP, מודל מעבר סטוכסטי, תכונת מרקוב, אופק הזמן וגורם ההפליה γ - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="10.1 תהליכי החלטה מרקוביים MDP, מודל מעבר סטוכסטי, תכונת מרקוב, אופק הזמן וגורם ההפליה γ - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <span class="text-xs text-stone-500 font-bold">חלק א' • 10.1 מתוך 10.7</span>
                         <button onclick="showTab('tab-2')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
                             <span>הבא: 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן</span>
@@ -880,7 +959,7 @@
                         </div>
                         <div class="basic-callout"><b>3 פתרונות להשוואת סדרות אינסופיות (דוגמת שכר פרופסור של $200{,}000$ ש"ח לשנה):</b> (1) <b>Discounted rewards ($\gamma < 1$)</b> – חסום ע"י $\pm \frac{R_{\max}}{1-\gamma}$; (2) <b>מדיניות נאותה (Proper policy)</b> – מבטיחה הגעה למצב סופי בהסתברות $1$ (מאפשרת $\gamma = 1$); (3) <b>תגמול ממוצע (Average reward)</b>.<br/><b>💡 מסלול שהתרחש בפועל:</b> הסתברות הרצף היא מכפלת הסתברויות המעבר, ו<b>הרווח שנצבר בפועל</b> הוא סכום התגמולים שהתקבלו במעברים ללא כפל ב-$\gamma$.</div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן</span><span>←</span></button>
                     </div>
                 </div>
@@ -918,7 +997,7 @@
                             <p class="text-stone-700 leading-relaxed">• <b>2 דרכים לחישוב תועלת היסטוריית סביבה $U_h([s_0,s_1,\dots])$:</b> (1) <b>Additive ($\gamma=1$):</b> $\sum R(s_t)$; (2) <b>Discounted ($0<\gamma\le 1$):</b> $\sum_{t=0}^\infty \gamma^t R(s_t)$ ($\gamma\to 0$ מעדיף טווח קצר, $\gamma\to 1$ מעניק משקל גבוה לעתיד; שינוי $\gamma$ יכול להפוך את $\pi^*$).<br/>• <b>3 פתרונות לסדרות אינסופיות (שכר פרופסור):</b> (1) <b>Discounted rewards ($\gamma < 1$)</b> – חסום ע"י $\pm R_{\max}/(1-\gamma)$; (2) <b>Proper policy (מדיניות נאותה)</b> – מבטיחה הגעה למצב סופי בהסתברות $1$ (מאפשרת $\gamma=1$); (3) <b>Average reward</b>.<br/>• <b>מסלול שהתרחש בפועל:</b> הסתברות הרצף = מכפלת הסתברויות המעבר; <b>הרווח שנצבר בפועל</b> = סכום התגמולים שהתקבלו במעברים ללא כפל ב-$\gamma$.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן</span><span>←</span></button>
                     </div>
                 </div>
@@ -1276,7 +1355,54 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 10.2</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    10.2 מדיניות אופטימלית π, פונקציית תועלת U, משוואת בלמן וארבעת משטרי התגמול
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=Tdt8gsVgd1I&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="Tdt8gsVgd1I"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="10.2 מדיניות אופטימלית π, פונקציית תועלת U, משוואת בלמן וארבעת משטרי התגמול - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="10.2 מדיניות אופטימלית π, פונקציית תועלת U, משוואת בלמן וארבעת משטרי התגמול - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <button onclick="showTab('tab-1')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 font-bold text-xs sm:text-sm transition cursor-pointer">
                             → הקודם: 10.1 עולם ה-MDP, אי-ודאות ואופק הזמן
                         </button>
@@ -1337,7 +1463,7 @@
                         </div>
                         <div class="basic-callout"><b>🎯 חילוץ פרמטר סף ($R, p, \gamma$) לאדישות או להיפוך החלטה:</b> משווים בין תוחלות התועלת של שתי הפעולות המתחרות $Q(s,a_1) = Q(s,a_2)$ (כולל התוצאה המשלימה בהסתברות $1-p$). אם לשתי הפעולות יש אותה הסתברות $(1-p)$ להישאר במקום, איבר ההישארות $(1-p)\gamma U(s)$ מצטמצם מיד משני האגפים.</div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
                         <button class="basic-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 10.1 עולם ה-MDP ואופק הזמן</span></button>
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 10.3 פתרון MDP: אלגוריתמי VI מול PI</span><span>←</span></button>
                     </div>
@@ -1372,7 +1498,7 @@
                             <p class="text-stone-700 leading-relaxed">• <b>משטרים בלוח $4\times 3$:</b> (1) <b>$-0.085 < R < -0.022$ (כגון $-0.04$):</b> עיקוף בטוח שמאלה מ-$(3,1)$; (2) <b>$-0.022 < R < 0$:</b> פונה לקיר ב-$(3,2)$ לאפס סיכון; (3) <b>$-0.428 < R < -0.085$:</b> קיצור דרך למעלה מ-$(3,1)$; (4) <b>$R < -1.628$:</b> קופץ ל-$-1$; (5) <b>$R > 0$:</b> בורח מ-$\pm 1$ לנצח.<br/>• <b>חילוץ סף $R, p, \gamma$:</b> משווים $Q(s,a_1)=Q(s,a_2)$ (כולל ההסתברות המשלימה $1-p$) ומצמצמים איבר הישארות משותף $(1-p)\gamma U(s)$.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
                         <button class="fast-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 10.1 עולם ה-MDP ואופק הזמן</span></button>
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 10.3 פתרון MDP: אלגוריתמי VI מול PI</span><span>←</span></button>
                     </div>
@@ -1713,7 +1839,54 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 10.3</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    10.3 פתרון MDP — איטרציית ערך Value Iteration, איטרציית מדיניות Policy Iteration ו Modified PI
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=qO9btdjIvXA&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="qO9btdjIvXA"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="10.3 פתרון MDP — איטרציית ערך Value Iteration, איטרציית מדיניות Policy Iteration ו Modified PI - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="10.3 פתרון MDP — איטרציית ערך Value Iteration, איטרציית מדיניות Policy Iteration ו Modified PI - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <button onclick="showTab('tab-2')" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 font-bold text-xs sm:text-sm transition cursor-pointer">
                             → הקודם: 10.2 מדיניות (π), תועלת (U) ונוסחת בלמן
                         </button>
@@ -1771,7 +1944,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
                         <button class="basic-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 10.2 מדיניות, תועלת ונוסחת בלמן</span></button>
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-5')"><span>מעבר לחלק ג': 10.5 תרגילים ופתרונות 🧩</span><span>←</span></button>
                     </div>
@@ -1803,7 +1976,7 @@
                             <p class="text-stone-700 leading-relaxed">• <b>עלות שלב מול מספר איטרציות:</b> ב-VI כל שלב זול אך דורש איטרציות רבות; ב-PI כל שלב יקר (פתרון מערכת משוואות ליניארית) אך הוא מתכנס במספר מועט מאוד של סיבובים.<br/>• <b>סביבות מרובות סוכנים (17.5–17.6):</b> כשיש מספר סוכנים בסביבה, ההתנהגות האופטימלית תלויה באינטראקציה ביניהם – נלמד במסגרת <b>תורת המשחקים (Game Theory)</b> ובתכנון מערכות מרובות סוכנים להשגת מטרה משותפת.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
                         <button class="fast-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 10.2 מדיניות, תועלת ונוסחת בלמן</span></button>
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-7')"><span>לסיכום הפרק ומילון המושגים (10.7) 📖</span><span>←</span></button>
                     </div>
@@ -4046,7 +4219,72 @@ let currentActiveTabId = 'tab-1';
 function toggleSidebar() {
     document.body.classList.toggle('sidebar-collapsed');
 }
-function showTab(tabId) {
+        function syncSummaryVideoPlacement(mode) {
+            document.querySelectorAll('section.tab-content').forEach(sec => {
+                const card = sec.querySelector('.video-summary-card');
+                const targetFooter = sec.querySelector('[data-nav-footer="' + mode + '"]');
+                if (card && targetFooter && card.nextElementSibling !== targetFooter) {
+                    targetFooter.parentNode.insertBefore(card, targetFooter);
+                }
+            });
+        }
+
+        function pauseAllSummaryVideos() {
+            document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+                try {
+                    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                } catch (e) { }
+            });
+        }
+
+        function initYouTubeSummaryPlayers() {
+            const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                && window.location.origin && window.location.origin !== 'null';
+
+            document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+                const videoId = slot.getAttribute('data-yt-id');
+                const listId = slot.getAttribute('data-yt-list') || '';
+                const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+                const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+                const iframe = slot.querySelector('.yt-summary-iframe');
+
+                if (isHttpOrigin && iframe) {
+                    const params = new URLSearchParams({
+                        rel: '0',
+                        enablejsapi: '1',
+                        origin: window.location.origin
+                    });
+                    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                    if (!iframe.getAttribute('src')) {
+                        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+                    }
+                } else if (!isHttpOrigin) {
+                    slot.innerHTML = `
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                            class="group absolute inset-0 block w-full h-full overflow-hidden"
+                            title="${title}">
+                            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';}"
+                                alt="${title}"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4">
+                                <div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200">
+                                    <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5.14v14l11-7-11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">
+                                    לחצו לצפייה ב-YouTube (בפתיחת קובץ מקומי file:// YouTube חוסם הטמעה — שגיאה 153)
+                                </div>
+                            </div>
+                        </a>`;
+                }
+            });
+        }
+        initYouTubeSummaryPlayers();
+
+        function showTab(tabId) {
+            pauseAllSummaryVideos();
     currentActiveTabId = tabId;
     document.querySelectorAll('.tab-content').forEach(sec => {
         sec.classList.remove('active');
@@ -4183,6 +4421,8 @@ function showModeToast(text) {
 function setStudyMode(mode, silent) {
     if (!['deep', 'basic', 'fast'].includes(mode)) mode = 'deep';
     currentStudyMode = mode;
+            pauseAllSummaryVideos();
+            syncSummaryVideoPlacement(mode);
     document.body.classList.remove('study-mode-deep', 'study-mode-basic', 'study-mode-fast');
     document.body.classList.add('study-mode-' + mode);
     const btnDeep = document.getElementById('sidebar-mode-deep-btn');

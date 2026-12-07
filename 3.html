@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="ai-document-summary" content="פרק 3: חיפוש מקומי ובעיות אופטימיזציה (Local Search and Optimization). ניסוח מצב מלא (Complete-State Formulation), שיפור איטרטיבי (4 ו-8 המלכות, הסוכן הנוסע TSP), תמונת הנוף של מרחב המצבים (מקסימום/מינימום גלובלי ומקומי, רכסים, מישור וכתף), שלמות ואופטימליות בחיפוש מקומי. אלגוריתם טיפוס גבעה (Hill Climbing), מהלכי צד (Sideways Moves), טיפוס גבעה סטוכסטי, בחירה ראשונה (First-Choice) ואתחול אקראי (Random-Restart) כולל נוסחת תוחלת האיטרציות 1/p ותוחלת מספר הצעדים. הדמיית חישול (Simulated Annealing) והסתברות בולצמן e^(ΔE/T), חיפוש קרן מקומי (Local Beam Search) וחיפוש קרן סטוכסטי. אלגוריתמים גנטיים (Genetic Algorithms): אוכלוסייה, כרומוזומים, פונקציית התאמה (Fitness), בחירה, הצלבה (Crossover), מוטציה (Mutation), תרשים זרימה, סכמות (Schemas) ומופעים, ותרגילי עומק (חלוקת 10 הקלפים, הצבת פרשים על לוח n×n ומקסימום מקומי בלוח 5×5, ו-4 פונקציות תועלת ל-4 אלגוריתמי חיפוש מקומי).">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 3: חיפוש מקומי, אופטימיזציה ואלגוריתמים גנטיים</title>
 <meta name="description" content="סיכום אינטראקטיבי, מרווח ומקיף לפרק 3 בקורס מבוא לבינה מלאכותית: חיפוש מקומי, טיפוס גבעה, הדמיית חישול, חיפוש קרן ואלגוריתמים גנטיים – מחולק ל-3 חלקים: הבנה וסימולציות, פורמליזם מתמטי ופסאודו-קוד, ותרגילים וחידות פתורות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,6 +236,10 @@ gap: 0.45rem;
 border: 1px solid transparent;
 position: relative;
 }
+
+        .nav-btn.has-video-btn {
+            padding-left: 4.35rem !important;
+        }
 .nav-btn:hover {
 background: rgba(254, 243, 199, 0.75);
 color: #92400e;
@@ -752,7 +757,72 @@ var tabTitles = {
 'tab-9': '3.9 חידת הפרשים (n×n), מלכודת 5×5 ו-TSP',
 'tab-10': '3.10 מילון מושגים, השוואות וגשר לפרק 4'
 };
-function showTab(tabId) {
+        function syncSummaryVideoPlacement(mode) {
+            document.querySelectorAll('section.tab-content').forEach(sec => {
+                const card = sec.querySelector('.video-summary-card');
+                const targetFooter = sec.querySelector('[data-nav-footer="' + mode + '"]');
+                if (card && targetFooter && card.nextElementSibling !== targetFooter) {
+                    targetFooter.parentNode.insertBefore(card, targetFooter);
+                }
+            });
+        }
+
+        function pauseAllSummaryVideos() {
+            document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+                try {
+                    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                } catch (e) { }
+            });
+        }
+
+        function initYouTubeSummaryPlayers() {
+            const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                && window.location.origin && window.location.origin !== 'null';
+
+            document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+                const videoId = slot.getAttribute('data-yt-id');
+                const listId = slot.getAttribute('data-yt-list') || '';
+                const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+                const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+                const iframe = slot.querySelector('.yt-summary-iframe');
+
+                if (isHttpOrigin && iframe) {
+                    const params = new URLSearchParams({
+                        rel: '0',
+                        enablejsapi: '1',
+                        origin: window.location.origin
+                    });
+                    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                    if (!iframe.getAttribute('src')) {
+                        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+                    }
+                } else if (!isHttpOrigin) {
+                    slot.innerHTML = `
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                            class="group absolute inset-0 block w-full h-full overflow-hidden"
+                            title="${title}">
+                            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';}"
+                                alt="${title}"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4">
+                                <div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200">
+                                    <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5.14v14l11-7-11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">
+                                    לחצו לצפייה ב-YouTube (בפתיחת קובץ מקומי file:// YouTube חוסם הטמעה — שגיאה 153)
+                                </div>
+                            </div>
+                        </a>`;
+                }
+            });
+        }
+        initYouTubeSummaryPlayers();
+
+        function showTab(tabId) {
+            pauseAllSummaryVideos();
 try {
 currentActiveTab = tabId;
 document.querySelectorAll('.tab-content').forEach(function (c) {
@@ -939,6 +1009,8 @@ var currentStudyMode = 'deep';
 function setStudyMode(mode) {
     if (mode !== 'deep' && mode !== 'basic' && mode !== 'fast') mode = 'deep';
     currentStudyMode = mode;
+            pauseAllSummaryVideos();
+            syncSummaryVideoPlacement(mode);
     document.body.classList.remove('study-mode-deep', 'study-mode-basic', 'study-mode-fast');
     document.body.classList.add('study-mode-' + mode);
 
@@ -1075,36 +1147,72 @@ class="sidebar-animated-mesh w-[21rem] text-stone-700 flex flex-col h-full shado
 </p>
 </div>
 <div class="relative group/nav mb-1">
-<button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav">
+<button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav has-video-btn">
 <span>🏔️ 3.1 יסודות החיפוש המקומי ותמונת הנוף</span>
 </button>
-<button onclick="showQuestions('tab-1', '3.1 יסודות החיפוש המקומי ותמונת הנוף', event)"
-class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=GCPp7XE1pr8&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 3.1"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 3.1">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button onclick="showQuestions('tab-1', '3.1 יסודות החיפוש המקומי ותמונת הנוף', event)"
+class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
 title="שאלות מנחות ותרגול יחידה 3.1">❓</button>
+                </div>
 </div>
 <div class="relative group/nav mb-1">
-<button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn">
+<button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn has-video-btn">
 <span>🧗 3.2 אלגוריתם טיפוס גבעה וארבעת שדרוגיו</span>
 </button>
-<button onclick="showQuestions('tab-2', '3.2 אלגוריתם טיפוס גבעה וארבעת שדרוגיו', event)"
-class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=VshLx9S_2UE&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 3.2"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 3.2">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button onclick="showQuestions('tab-2', '3.2 אלגוריתם טיפוס גבעה וארבעת שדרוגיו', event)"
+class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
 title="שאלות מנחות ותרגול יחידה 3.2">❓</button>
+                </div>
 </div>
 <div class="relative group/nav mb-1">
-<button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn">
+<button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn has-video-btn">
 <span>🔥 3.3 הדמיית חישול וחיפוש קרן (Beam)</span>
 </button>
-<button onclick="showQuestions('tab-3', '3.3 הדמיית חישול וחיפוש קרן מקומי וסטוכסטי', event)"
-class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=l9pQHSLGWKk&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 3.3"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 3.3">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button onclick="showQuestions('tab-3', '3.3 הדמיית חישול וחיפוש קרן מקומי וסטוכסטי', event)"
+class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
 title="שאלות מנחות ותרגול יחידה 3.3">❓</button>
+                </div>
 </div>
 <div class="relative group/nav mb-1">
-<button onclick="showTab('tab-4')" id="btn-tab-4" class="nav-btn">
+<button onclick="showTab('tab-4')" id="btn-tab-4" class="nav-btn has-video-btn">
 <span>🧬 3.4 אלגוריתמים גנטיים ורעיון הסכמות</span>
 </button>
-<button onclick="showQuestions('tab-4', '3.4 אלגוריתמים גנטיים, אופרטורים וסכמות', event)"
-class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=H8IuPYxtJGw&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 3.4"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 3.4">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button onclick="showQuestions('tab-4', '3.4 אלגוריתמים גנטיים, אופרטורים וסכמות', event)"
+class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
 title="שאלות מנחות ותרגול יחידה 3.4">❓</button>
+                </div>
 </div>
 <div id="sidebar-part-2" class="deep-only-nav space-y-1.5">
 <hr class="border-t-2 border-amber-300/90 my-3 rounded-full">
@@ -1569,7 +1677,54 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
     </div>
 </div>
 
-<div class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 3.1</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    3.1 חיפוש מקומי, ניסוח מצב מלא, שיפור איטרטיבי ותמונת הנוף
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=GCPp7XE1pr8&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="GCPp7XE1pr8"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="3.1 חיפוש מקומי, ניסוח מצב מלא, שיפור איטרטיבי ותמונת הנוף - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="3.1 חיפוש מקומי, ניסוח מצב מלא, שיפור איטרטיבי ותמונת הנוף - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
     <span class="text-xs text-stone-500 font-bold">חלק א' • יחידה 3.1 מתוך 3.10</span>
     <button class="px-5 py-2.5 rounded-xl bg-amber-600 text-white font-bold hover:bg-amber-700 transition shadow-sm flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
         onclick="showTab('tab-2')">
@@ -1670,7 +1825,7 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
 </div>
 </div>
 
-<div class="w-full flex justify-between items-center pt-2 pb-6">
+<div data-nav-footer="basic" class="w-full flex justify-between items-center pt-2 pb-6">
 <span class="text-xs text-stone-500 font-bold">לימוד בסיסי • יחידה 3.1</span>
 <button class="px-5 py-2 rounded-xl bg-[#b4691e] text-white font-bold hover:bg-[#9a5818] transition text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-2')">הבא: 3.2 אלגוריתם טיפוס גבעה ו-4 שדרוגיו ←</button>
 </div>
@@ -1721,7 +1876,7 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
 • <strong>זיהוי גישה:</strong> פריטים משובצים מראש + החלפות $\implies$ <strong>חיפוש מקומי</strong> | שיבוץ מלוח ריק $\implies$ <strong>CSP</strong> | חיפוש רצף צעדים/מסלול $\implies$ <strong>חיפוש במרחב מצבים ($A^*$/BFS)</strong>.
 </div>
 </div>
-<div class="w-full flex justify-end pt-1 pb-4">
+<div data-nav-footer="fast" class="w-full flex justify-end pt-1 pb-4">
 <button class="px-4 py-2 rounded-xl bg-amber-800 text-white font-bold hover:bg-amber-900 text-xs cursor-pointer" onclick="showTab('tab-2')">הבא: 3.2 טיפוס גבעה ו-4 שדרוגיו ←</button>
 </div>
 </div>
@@ -2002,7 +2157,54 @@ title="פתיחת מצגת סיכום פרק 3 בחלון חדש (PDF)">
     </div>
 </div>
 
-<div class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 3.2</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    3.2 אלגוריתם טיפוס גבעה Hill Climbing, 56 השכנים ב 8 המלכות ו 4 השדרוגים
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=VshLx9S_2UE&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="VshLx9S_2UE"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="3.2 אלגוריתם טיפוס גבעה Hill Climbing, 56 השכנים ב 8 המלכות ו 4 השדרוגים - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="3.2 אלגוריתם טיפוס גבעה Hill Climbing, 56 השכנים ב 8 המלכות ו 4 השדרוגים - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
     <button class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 transition flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
         onclick="showTab('tab-1')">
         <span>→</span><span>הקודם: 3.1 יסודות החיפוש המקומי ותמונת הנוף</span>
@@ -2083,7 +2285,7 @@ $$E[\text{Steps}] = \text{Steps}_{\text{succ}} + \frac{1-p}{p} \cdot \text{Steps
 </div>
 </div>
 
-<div class="w-full flex justify-between items-center pt-2 pb-6">
+<div data-nav-footer="basic" class="w-full flex justify-between items-center pt-2 pb-6">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-1')">→ הקודם: 3.1 יסודות ותמונת הנוף</button>
 <button class="px-5 py-2 rounded-xl bg-[#b4691e] text-white font-bold hover:bg-[#9a5818] text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-3')">הבא: 3.3 הדמיית חישול וחיפוש קרן ←</button>
 </div>
@@ -2133,7 +2335,7 @@ $$E[\text{Steps}] = \text{Steps}_{\text{succ}} + \frac{1-p}{p} \cdot \text{Steps
 </div>
 </div>
 </div>
-<div class="w-full flex justify-between items-center pt-1 pb-4">
+<div data-nav-footer="fast" class="w-full flex justify-between items-center pt-1 pb-4">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs cursor-pointer" onclick="showTab('tab-1')">→ הקודם: 3.1</button>
 <button class="px-4 py-2 rounded-xl bg-amber-800 text-white font-bold hover:bg-amber-900 text-xs cursor-pointer" onclick="showTab('tab-3')">הבא: 3.3 הדמיית חישול וחיפוש קרן ←</button>
 </div>
@@ -2359,7 +2561,54 @@ $$E[\text{Steps}] = \text{Steps}_{\text{succ}} + \frac{1-p}{p} \cdot \text{Steps
     </div>
 </div>
 
-<div class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 3.3</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    3.3 הדמיית חישול Simulated Annealing, הסתברות בולצמן וחיפוש קרן מקומי וסטוכסטי
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=l9pQHSLGWKk&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="l9pQHSLGWKk"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="3.3 הדמיית חישול Simulated Annealing, הסתברות בולצמן וחיפוש קרן מקומי וסטוכסטי - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="3.3 הדמיית חישול Simulated Annealing, הסתברות בולצמן וחיפוש קרן מקומי וסטוכסטי - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
     <button class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 transition flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
         onclick="showTab('tab-2')">
         <span>→</span><span>הקודם: 3.2 אלגוריתם טיפוס גבעה וארבעת שדרוגיו</span>
@@ -2434,7 +2683,7 @@ $$P(\text{accept}) = e^{\Delta E / T}$$
 </div>
 </div>
 
-<div class="w-full flex justify-between items-center pt-2 pb-6">
+<div data-nav-footer="basic" class="w-full flex justify-between items-center pt-2 pb-6">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-2')">→ הקודם: 3.2 טיפוס גבעה</button>
 <button class="px-5 py-2 rounded-xl bg-[#b4691e] text-white font-bold hover:bg-[#9a5818] text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-4')">הבא: 3.4 אלגוריתמים גנטיים וסכמות ←</button>
 </div>
@@ -2471,7 +2720,7 @@ $$P(\text{accept}) = e^{\Delta E / T}$$
 </div>
 </div>
 </div>
-<div class="w-full flex justify-between items-center pt-1 pb-4">
+<div data-nav-footer="fast" class="w-full flex justify-between items-center pt-1 pb-4">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs cursor-pointer" onclick="showTab('tab-2')">→ הקודם: 3.2</button>
 <button class="px-4 py-2 rounded-xl bg-amber-800 text-white font-bold hover:bg-amber-900 text-xs cursor-pointer" onclick="showTab('tab-4')">הבא: 3.4 אלגוריתמים גנטיים וסכמות ←</button>
 </div>
@@ -2744,7 +2993,54 @@ $$P(\text{accept}) = e^{\Delta E / T}$$
     </div>
 </div>
 
-<div class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 3.4</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    3.4 אלגוריתמים גנטיים Genetic Algorithms, גלגל הרולטה, הצלבה, מוטציה ורעיון הסכמות
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=H8IuPYxtJGw&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="H8IuPYxtJGw"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="3.4 אלגוריתמים גנטיים Genetic Algorithms, גלגל הרולטה, הצלבה, מוטציה ורעיון הסכמות - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="3.4 אלגוריתמים גנטיים Genetic Algorithms, גלגל הרולטה, הצלבה, מוטציה ורעיון הסכמות - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="w-full flex justify-between items-center pb-8 flex-wrap gap-3">
     <button class="px-4 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 transition flex items-center gap-2 text-xs sm:text-sm cursor-pointer"
         onclick="showTab('tab-3')">
         <span>→</span><span>הקודם: 3.3 הדמיית חישול וחיפוש קרן מקומי</span>
@@ -2826,7 +3122,7 @@ $$P(\text{accept}) = e^{\Delta E / T}$$
 </div>
 </div>
 
-<div class="w-full flex justify-between items-center pt-2 pb-6">
+<div data-nav-footer="basic" class="w-full flex justify-between items-center pt-2 pb-6">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-3')">→ הקודם: 3.3 הדמיית חישול וחיפוש קרן</button>
 <button class="px-5 py-2 rounded-xl bg-[#b4691e] text-white font-bold hover:bg-[#9a5818] text-xs sm:text-sm cursor-pointer" onclick="showTab('tab-7')">למעבר לתרגילים: 3.7 תרגילים בגנטיים 🧩 ←</button>
 </div>
@@ -2870,7 +3166,7 @@ $$P(\text{accept}) = e^{\Delta E / T}$$
 </div>
 </div>
 </div>
-<div class="w-full flex justify-between items-center pt-1 pb-4">
+<div data-nav-footer="fast" class="w-full flex justify-between items-center pt-1 pb-4">
 <button class="px-4 py-2 rounded-xl bg-stone-200 text-stone-700 font-bold text-xs cursor-pointer" onclick="showTab('tab-3')">→ הקודם: 3.3</button>
 <button class="px-4 py-2 rounded-xl bg-amber-800 text-white font-bold hover:bg-amber-900 text-xs cursor-pointer" onclick="showTab('tab-10')">לסיכום הפרק ומילון מושגים 📖 ←</button>
 </div>

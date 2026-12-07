@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="ai-document-summary" content="פרק 5: בעיות סיפוק אילוצים (CSPs) — ייצוג מפורק, צביעת מפת אוסטרליה, 8 המלכות, תזמון עבודות הרכבת מכונית (Job-Shop Scheduling), סוגי משתנים ואילוצים (אונריים, בינאריים, גלובליים Alldiff/Atmost, צפנים אריתמטיים ואילוצי העדפה), הפצת אילוצים (עקביות צומת, עקביות קשת AC-3, עקביות מסלול, k-עקביות, כיווץ חסמים וסודוקו), חיפוש Backtracking וקומוטטיביות, יוריסטיקות MRV, Degree ו-LCV, בדיקה קדימה (FC) ו-MAC, וחיפוש מקומי (Min-Conflicts).">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>מבוא לבינה מלאכותית (20551) — בינה מלאכותית - פרק 5: בעיות סיפוק אילוצים (CSPs)</title>
     <meta name="description" content="פרק 5 בקורס מבוא לבינה מלאכותית: בעיות סיפוק אילוצים (CSPs) - כולל 3 מצבי לימוד (מעמיק, בסיסי ומהיר), הבנה מושגית וסימולציות אינטראקטיביות, פורמליזם מתמטי ממוקד לפי מדריך הלמידה ותרגילים מודרכים.">
     <!-- Google Fonts Heebo & JetBrains Mono -->
@@ -247,6 +248,10 @@
             backdrop-filter: blur(8px);
             border: 1px solid rgba(251, 191, 36, 0.25);
             position: relative;
+        }
+
+        .nav-btn.has-video-btn {
+            padding-left: 4.35rem !important;
         }
         .nav-btn:hover {
             background-color: rgba(254, 243, 199, 0.9);
@@ -716,7 +721,72 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
             'tab-10': '5.10 סיכום פרק 5, מילון מושגים וגשר לפרק 6'
         };
         var currentActiveTabId = 'tab-1';
+                function syncSummaryVideoPlacement(mode) {
+            document.querySelectorAll('section.tab-content').forEach(sec => {
+                const card = sec.querySelector('.video-summary-card');
+                const targetFooter = sec.querySelector('[data-nav-footer="' + mode + '"]');
+                if (card && targetFooter && card.nextElementSibling !== targetFooter) {
+                    targetFooter.parentNode.insertBefore(card, targetFooter);
+                }
+            });
+        }
+
+        function pauseAllSummaryVideos() {
+            document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+                try {
+                    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                } catch (e) { }
+            });
+        }
+
+        function initYouTubeSummaryPlayers() {
+            const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                && window.location.origin && window.location.origin !== 'null';
+
+            document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+                const videoId = slot.getAttribute('data-yt-id');
+                const listId = slot.getAttribute('data-yt-list') || '';
+                const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+                const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+                const iframe = slot.querySelector('.yt-summary-iframe');
+
+                if (isHttpOrigin && iframe) {
+                    const params = new URLSearchParams({
+                        rel: '0',
+                        enablejsapi: '1',
+                        origin: window.location.origin
+                    });
+                    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                    if (!iframe.getAttribute('src')) {
+                        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+                    }
+                } else if (!isHttpOrigin) {
+                    slot.innerHTML = `
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                            class="group absolute inset-0 block w-full h-full overflow-hidden"
+                            title="${title}">
+                            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';}"
+                                alt="${title}"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4">
+                                <div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200">
+                                    <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5.14v14l11-7-11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">
+                                    לחצו לצפייה ב-YouTube (בפתיחת קובץ מקומי file:// YouTube חוסם הטמעה — שגיאה 153)
+                                </div>
+                            </div>
+                        </a>`;
+                }
+            });
+        }
+        initYouTubeSummaryPlayers();
+
         function showTab(tabId) {
+            pauseAllSummaryVideos();
             try {
                 currentActiveTabId = tabId;
                 var contents = document.querySelectorAll('.tab-content');
@@ -1004,6 +1074,8 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
         function setStudyMode(mode, silent) {
             if (['deep', 'basic', 'fast'].indexOf(mode) === -1) mode = 'deep';
             currentStudyMode = mode;
+            pauseAllSummaryVideos();
+            syncSummaryVideoPlacement(mode);
             document.body.classList.remove('study-mode-deep', 'study-mode-basic', 'study-mode-fast');
             document.body.classList.add('study-mode-' + mode);
             var btnDeep = document.getElementById('sidebar-mode-deep-btn');
@@ -1104,39 +1176,75 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                 </div>
                 <!-- Tab 1 -->
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav">
+                    <button onclick="showTab('tab-1')" id="btn-tab-1" class="nav-btn active-nav has-video-btn">
                         <span>🧩 5.1 הגדרת CSP, תזמון וסוגי אילוצים</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=eOkVUIl6LPU&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 5.1"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 5.1">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-1', '5.1 הגדרת CSP, תזמון וסוגי אילוצים', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול יחידה 5.1">❓</button>
+                </div>
                 </div>
                 <!-- Tab 2 -->
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn">
+                    <button onclick="showTab('tab-2')" id="btn-tab-2" class="nav-btn has-video-btn">
                         <span>⚡ 5.2 הפצת אילוצים: AC-3, מסלול וסודוקו</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=gPtVKt531aU&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 5.2"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 5.2">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-2', '5.2 הפצת אילוצים: AC-3, מסלול וסודוקו', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול יחידה 5.2">❓</button>
+                </div>
                 </div>
                 <!-- Tab 3 -->
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn">
+                    <button onclick="showTab('tab-3')" id="btn-tab-3" class="nav-btn has-video-btn">
                         <span>🌳 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=t0yVnFkahP8&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 5.3"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 5.3">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-3', '5.3 חיפוש Backtracking, יוריסטיקות ו-FC', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול יחידה 5.3">❓</button>
+                </div>
                 </div>
                 <!-- Tab 4 -->
                 <div class="relative group/nav mb-1">
-                    <button onclick="showTab('tab-4')" id="btn-tab-4" class="nav-btn">
+                    <button onclick="showTab('tab-4')" id="btn-tab-4" class="nav-btn has-video-btn">
                         <span>👑 5.4 חיפוש מקומי (Min-Conflicts)</span>
                     </button>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=zq1xvnjN0xM&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 5.4"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 5.4">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
                     <button onclick="showQuestions('tab-4', '5.4 חיפוש מקומי (Min-Conflicts)', event)"
-                        class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10"
+                        class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer"
                         title="שאלות מנחות ותרגול יחידה 5.4">❓</button>
+                </div>
                 </div>
             </div>
             <hr id="sidebar-hr-part-b" class="border-t-2 border-amber-300/90 my-3 rounded-full">
@@ -1749,7 +1857,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                     </div>
 
                     <!-- Footer Navigation (Matching Chapter 4) -->
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 5.1</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    5.1 הגדרת בעיות סיפוק אילוצים CSP, גרף האילוצים, 8 המלכות, תזמון מכונית וסוגי אילוצים
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=eOkVUIl6LPU&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="eOkVUIl6LPU"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="5.1 הגדרת בעיות סיפוק אילוצים CSP, גרף האילוצים, 8 המלכות, תזמון מכונית וסוגי אילוצים - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="5.1 הגדרת בעיות סיפוק אילוצים CSP, גרף האילוצים, 8 המלכות, תזמון מכונית וסוגי אילוצים - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <span class="text-xs text-stone-500 font-bold">חלק א' • יחידה 5.1 מתוך 5.10</span>
                         <button onclick="showTab('tab-2')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-black text-xs sm:text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
                             <span>הבא: 5.2 הפצת אילוצים (AC-3, מסלול וסודוקו)</span><span>←</span>
@@ -1878,7 +2033,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <b>📌 דגשי יישום חשובים:</b> (1) <b>זיהוי בעיית <span dir="ltr">CSP</span>:</b> שיבוץ חלקים/צורות על לוח ריק ללא חפיפות או בניית מערכת שעות (כשלסדר השיבוץ אין משמעות) הם <span dir="ltr">CSP</span>; גם משחק פיצוח קוד קבוע מראש (כגון בול-פגיעה מול מחשב) הוא <span dir="ltr">CSP</span> שבו כל ניחוש הוא <b>השמה שלמה</b> וכל מענה מוסיף <b>אילוץ חדש</b>. (2) <b>מרחב הפעולות מול מרחב ההשמות:</b> מרחב הפעולות להנחת חלק על לוח הוא <span dir="ltr">$|Board| \times 8$ (מספר משבצות הלוח כפול 8 אוריינטציות)</span>, וגודל מרחב ההשמות האפשריות בכל שלב הוא מכפלת גדלי התחומים <span dir="ltr">$\prod_{i=1}^n |D_i|$</span>.
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 5.2 הפצת אילוצים, AC-3 וסודוקו</span><span>←</span></button>
                     </div>
                 </div>
@@ -1916,7 +2071,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <p class="text-stone-700 leading-relaxed">• <b>זיהוי הגישה:</b> שיבוץ צורות על לוח ריק, בניית מערכת שעות, או פיצוח קוד קבוע מראש (כגון בול-פגיעה שבו כל ניחוש הוא <b>השמה שלמה</b> וכל משוב מוסיף <b>אילוץ</b>) הם <span dir="ltr">CSP</span>.<br>• <b>גדלי מרחבים:</b> גודל מרחב הפעולות להנחת צורה על לוח הוא <span dir="ltr">$|Board| \times 8$ (מספר משבצות הלוח כפול 8 אוריינטציות)</span>; גודל מרחב ההשמות האפשריות בכל שלב הוא מכפלת גדלי התחומים <span dir="ltr">$\prod_{i=1}^n |D_i|$</span>.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 5.2 הפצת אילוצים, AC-3 וסודוקו</span><span>←</span></button>
                     </div>
                 </div>
@@ -2332,7 +2487,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                     </div>
 
                     <!-- Footer Navigation -->
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 5.2</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    5.2 הפצת אילוצים Constraint Propagation, עקביות צומת, AC 3, עקביות מסלול, גרפי עץ, אילוצים גלובליי
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=gPtVKt531aU&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="gPtVKt531aU"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="5.2 הפצת אילוצים Constraint Propagation, עקביות צומת, AC 3, עקביות מסלול, גרפי עץ, אילוצים גלובליי - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="5.2 הפצת אילוצים Constraint Propagation, עקביות צומת, AC 3, עקביות מסלול, גרפי עץ, אילוצים גלובליי - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <button onclick="showTab('tab-1')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 flex items-center gap-2 text-xs cursor-pointer transition">
                             <span>→</span><span>הקודם: 5.1 הגדרת CSP, תזמון וסוגי אילוצים</span>
                         </button>
@@ -2447,7 +2649,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <b>📌 דגשי מעקב:</b> (1) בצעו תמיד <b>צמצום אונרי (עקביות צומת)</b> לפני הרצת <span dir="ltr">AC-3</span>. (2) בגרף אילוצים הקשתות דו-כיווניות, ובתור ה-<span dir="ltr">AC-3</span> בודקים כל קשת בשני הכיוונים (<span dir="ltr">$X \to Y$</span> ו-<span dir="ltr">$Y \to X$</span>) ומחזירים לתור קשתות <span dir="ltr">$Z \to X$</span> בכל מחיקה מ-$D(X)$ עד להתרוקנות התור.
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
                         <button class="basic-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 5.1 הגדרת CSP ותזמון</span></button>
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span><span>←</span></button>
                     </div>
@@ -2482,7 +2684,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <p class="text-stone-700 leading-relaxed">• <b>אילוץ "כולם שונים" (<code>Alldiff</code>):</b> אם ב-$m$ משתנים יש $n$ ערכים אפשריים ו-<b><span dir="ltr">$m \gt  n$</span></b> $\implies$ חוסר עקביות מיידי! אלגוריתם: מחק משתנה עם ערך יחיד ומחק את ערכו משאר המשתנים.<br>• <b>אילוץ המשאבים וכיווץ חסמים:</b> אם סכום המינימומים בתחומים גדול מהדרישה $\implies$ חוסר עקביות. בבעיות גדולות מצמצמים מרווח בין <b>חסם תחתון ועליון</b>.<br>• <b>סודוקו כ-<span dir="ltr">CSP</span>:</b> 81 משתנים, תחומים <span dir="ltr">$\{1..9\}$</span> ו-27 אילוצי <code>Alldiff</code>. <span dir="ltr">AC-3</span> פותר לבדו פאזלים קלים (כגון שרשרת <span dir="ltr">$E6=4 \to I6=7 \to A6=1$</span> בעמודה 6), ובפאזלים קשים משולב בתוך <code>Backtracking-Search</code>.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
                         <button class="fast-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 5.1 הגדרת CSP ותזמון</span></button>
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span><span>←</span></button>
                     </div>
@@ -2771,7 +2973,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                     </div>
 
                     <!-- Footer Navigation -->
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 5.3</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    5.3 חיפוש Backtracking ל CSP, קומוטטיביות, MRV, יוריסטיקת הדרגה, LCV, בדיקה קדימה ו MAC
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=t0yVnFkahP8&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="t0yVnFkahP8"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="5.3 חיפוש Backtracking ל CSP, קומוטטיביות, MRV, יוריסטיקת הדרגה, LCV, בדיקה קדימה ו MAC - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="5.3 חיפוש Backtracking ל CSP, קומוטטיביות, MRV, יוריסטיקת הדרגה, LCV, בדיקה קדימה ו MAC - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <button onclick="showTab('tab-2')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 flex items-center gap-2 text-xs cursor-pointer transition">
                             <span>→</span><span>הקודם: 5.2 הפצת אילוצים ו-AC-3</span>
                         </button>
@@ -2876,7 +3125,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <b>📌 דגשים לחיפוש <span dir="ltr">Backtracking</span>:</b> (1) כל צומת בעץ החיפוש מציג את קבוצת ההשמות החלקית שנבחרה עד כה. (2) אם הפצת אילוצים מצמצמת תחום של משתנה לערך יחיד (השמה מאולצת), הדבר <b>מקטין את עומק עץ החיפוש באותו ענף</b>.
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
                         <button class="basic-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 5.2 הפצת אילוצים ו-AC-3</span></button>
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-4')"><span>הבא: 5.4 חיפוש מקומי (Min-Conflicts)</span><span>←</span></button>
                     </div>
@@ -2910,7 +3159,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             <p class="text-stone-700 leading-relaxed">• <b>שילוב <span dir="ltr">FC</span> עם <span dir="ltr">MRV</span>:</b> <span dir="ltr">FC</span> מחשבת בכל צעד את גדלי התחומים ש-<span dir="ltr">MRV</span> צריכה.<br>• <b>מגבלת <span dir="ltr">FC</span> באוסטרליה:</b> אחרי <span dir="ltr">$WA=\text{red}, Q=\text{green}$</span>, לשכנות $NT$ ו-$SA$ נותר רק כחול, אך <span dir="ltr">FC</span> לא מזהה את הסתירה ביניהן עד אחרי <span dir="ltr">$V=\text{blue}$</span>.<br>• <b>עומק העץ:</b> השמה מאולצת של משתנה שנותר לו ערך יחיד בהפצת אילוצים <b>מקטינה את עומק עץ החיפוש באותו ענף</b>.</p>
                         </div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
                         <button class="fast-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 5.2 הפצת אילוצים ו-AC-3</span></button>
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-4')"><span>הבא: 5.4 חיפוש מקומי (Min-Conflicts)</span><span>←</span></button>
                     </div>
@@ -3097,7 +3346,54 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                     </div>
 
                     <!-- Footer Navigation -->
-                    <div class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
+                    
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 5.4</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    5.4 חיפוש מקומי ל CSP, אלגוריתם Min Conflicts, מיליון המלכות, האבל, מישורים ובעיות מקוונות
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=zq1xvnjN0xM&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="zq1xvnjN0xM"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="5.4 חיפוש מקומי ל CSP, אלגוריתם Min Conflicts, מיליון המלכות, האבל, מישורים ובעיות מקוונות - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="5.4 חיפוש מקומי ל CSP, אלגוריתם Min Conflicts, מיליון המלכות, האבל, מישורים ובעיות מקוונות - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="flex items-center justify-between flex-wrap gap-3 pt-4 border-t border-amber-200 mt-8">
                         <button onclick="showTab('tab-3')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-stone-200 text-stone-700 font-bold hover:bg-stone-300 flex items-center gap-2 text-xs cursor-pointer transition">
                             <span>→</span><span>הקודם: 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span>
                         </button>
@@ -3154,7 +3450,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                             </div>
                         </div>
                     </div>
-                    <div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+                    <div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
                         <button class="basic-nav-btn-secondary" onclick="showTab('tab-3')"><span>→</span><span>הקודם: 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span></button>
                         <button class="basic-nav-btn-primary" onclick="showTab('tab-8')"><span>למעבר לחלק התרגילים: 5.8 תרגילים מודרכים 🧩</span><span>←</span></button>
                     </div>
@@ -3175,7 +3471,7 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon {
                         <div class="fast-strip-node"><b>ביצועים ומישורים:</b> פותר <b><span dir="ltr">$n \sim 1,000,000$</span> מלכות בזמן כמעט קבוע</b>! ליציאה משטחים מישוריים משתמשים ב<b>הדמיית חישול</b>.</div>
                         <div class="fast-strip-node"><b>יתרון בבעיות דינמיות (לוח טיסות):</b> מתחיל מלוח הטיסות המקורי ומוצא <b>פתרון קרוב למקור</b> במהירות (בניגוד ל-<span dir="ltr">Backtracking</span>).</div>
                     </div>
-                    <div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+                    <div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
                         <button class="fast-nav-btn-secondary" onclick="showTab('tab-3')"><span>→</span><span>הקודם: 5.3 חיפוש Backtracking, יוריסטיקות ו-FC</span></button>
                         <button class="fast-nav-btn-primary" onclick="showTab('tab-10')"><span>לסיכום הפרק ומילון המושגים: 5.10 סיכום פרק 5 📖</span><span>←</span></button>
                     </div>

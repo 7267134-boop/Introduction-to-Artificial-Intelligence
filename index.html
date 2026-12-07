@@ -2029,21 +2029,29 @@
                 קישורים מהירים
             </h4>
 
-            <!-- Action Quick Pills: Day 1 Guide & 5-Day Share -->
-            <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
+            <!-- Action Quick Pills: Day 1 Guide, 5-Day Share & YouTube Playlist -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6 w-full max-w-2xl">
                 <button onclick="window.showCourseWelcomeModal && window.showCourseWelcomeModal()"
-                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-violet-700 font-bold text-xs sm:text-sm shadow-sm border border-violet-200/80 hover:border-violet-400 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-violet-700 font-bold text-xs sm:text-sm shadow-sm border border-violet-200/80 hover:border-violet-400 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
                     <span>ℹ️</span>
                     <span>מדריך ומפת האתר</span>
                 </button>
                 <button onclick="window.showCourseShareModal && window.showCourseShareModal()"
-                    class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow-sm border border-indigo-200/80 hover:border-indigo-400 hover:shadow-md hover:-translate-y-0.5 transition-all">
+                    class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-indigo-700 font-bold text-xs sm:text-sm shadow-sm border border-indigo-200/80 hover:border-indigo-400 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
                     <span>💙</span>
                     <span>שיתוף האתר ומאגר הקורסים</span>
                 </button>
+                <a href="https://www.youtube.com/playlist?list=PLKz88uTbNgFA" target="_blank" rel="noopener noreferrer"
+                    title="פלייליסט סרטוני העזר המלא ב-YouTube (כל 44 תתי-הפרקים)"
+                    class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/80 hover:bg-white text-red-700 font-bold text-xs sm:text-sm shadow-sm border border-red-200/80 hover:border-red-400 hover:shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 text-red-600 shrink-0" fill="currentColor" aria-hidden="true">
+                        <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/>
+                    </svg>
+                    <span>פלייליסט סרטוני העזר</span>
+                </a>
             </div>
 
-            <!-- Social & Contact Circular Glassmorphism Buttons (LinkedIn, WhatsApp, Course Site) -->
+            <!-- Social & Contact Circular Glassmorphism Buttons (LinkedIn, WhatsApp, Course Site, YouTube) -->
             <div class="flex justify-center items-center gap-5 sm:gap-6 mb-8">
                 <!-- LinkedIn -->
                 <a href="https://linkedin.com/in/yair-kurtzman-382417247" target="_blank" title="LinkedIn"
@@ -2074,6 +2082,15 @@
                         stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
+                    </svg>
+                </a>
+
+                <!-- YouTube Playlist -->
+                <a href="https://www.youtube.com/playlist?list=PLKz88uTbNgFA" target="_blank" rel="noopener noreferrer"
+                    title="YouTube — פלייליסט סרטוני העזר של הקורס"
+                    class="group w-14 h-14 bg-white/60 hover:bg-white rounded-2xl flex items-center justify-center shadow-sm border border-slate-200/70 hover:border-red-400 hover:shadow-lg hover:shadow-red-100/50 hover:-translate-y-1 hover:scale-105 transition-all duration-300 text-slate-700">
+                    <svg class="w-7 h-7 group-hover:text-red-600 transition-colors" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/>
                     </svg>
                 </a>
             </div>

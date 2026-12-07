@@ -5,6 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="פרק 1: מבוא לבינה מלאכותית, סוכנים חכמים וחיפוש חסר ידע. חלק א': 4 הגישות ל-AI, מבחן טיורינג והמבחן הטוטאלי, 8 הדיסציפלינות, היסטוריה והישגים, סוכנים רציונליים, עולם שואב האבק, PEAS, 7 תכונות הסביבה, 5 ארכיטקטורות סוכנים, 3 רמות ייצוג מצבים, ניסוח בעיות חיפוש, הפשטה, עץ חיפוש מול גרף מצבים, ו-6 אלגוריתמי החיפוש העיוור (BFS, UCS, DFS, Backtracking, DLS, IDS ודו-כיווני). חלק ב': ריכוז הנוסחאות ופיתוחי הסיבוכיות. חלק ג': תרגילים מעמיקים, מעקבי הרצה וחידות הבנה." name="ai-document-summary"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>מבוא לבינה מלאכותית (20551) — פרק 1: מבוא לבינה מלאכותית, סוכנים רציונליים וחיפוש עיוור</title>
 <meta content="סיכום מקיף, מרווח ומעמיק של פרק 1 בקורס מבוא לבינה מלאכותית – מחולק ל-3 חלקים: הבנה מושגית וסימולציות, פורמליזם מתמטי והוכחות, ותרגילים וחידות הבנה" name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -95,6 +96,10 @@ body:not(.sidebar-collapsed) #sidebar-toggle-icon { transform: rotate(180deg); }
 .nav-group-title { font-size: 0.74rem; font-weight: 900; color: #9a3412; letter-spacing: 0.03em; margin-bottom: 0.15rem; padding-right: 0.35rem; }
 .nav-group-desc { font-size: 0.68rem; color: #78716c; line-height: 1.35; margin-bottom: 0.45rem; padding-right: 0.35rem; }
 .nav-btn { display: flex; align-items: center; width: 100%; text-align: right; padding: 0.55rem 0.75rem 0.55rem 2.5rem; border-radius: 0.75rem; color: #57534e; transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); font-size: 0.84rem; font-weight: 600; background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(8px); border: 1px solid rgba(251, 191, 36, 0.25); position: relative; }
+
+        .nav-btn.has-video-btn {
+            padding-left: 4.35rem !important;
+        }
 .nav-btn:hover { background-color: rgba(254, 243, 199, 0.85); color: #9a3412; border-color: #fcd34d; padding-right: 0.95rem; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.08); }
 .nav-btn.active-nav { background: linear-gradient(135deg, #fed7aa 0%, #fde68a 50%, #fbd38d 100%); color: #7c2d12; font-weight: 800; box-shadow: 0 3px 10px rgba(234, 88, 12, 0.12), 0 1px 3px rgba(245, 158, 11, 0.08); border: 1px solid #f59e0b; position: relative; overflow: hidden; }
 .nav-btn.active-nav::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.6) 40%, transparent 60%); background-size: 200% 100%; animation: silver-waves 3.5s linear infinite; pointer-events: none; }
@@ -497,25 +502,70 @@ function jumpToExamContent1() {
 <div id="sidebar-part-a-title" class="nav-group-title">חלק א': הבנה מושגית, עזרים גרפיים וסימולציות</div>
 <div id="sidebar-part-a-desc" class="nav-group-desc">הסבר מקיף ובהיר בגובה העיניים מלווה בתרשימים חזותיים ובמעבדות חיות</div>
 <div class="relative group/nav mb-1">
-<button class="nav-btn active-nav" id="btn-tab-1" onclick="showTab('tab-1')">
+<button class="nav-btn active-nav has-video-btn" id="btn-tab-1" onclick="showTab('tab-1')">
 <span>🤔 1.1 מהי בינה מלאכותית?</span></button>
-<button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10" onclick="showQuestions('tab-1', '1.1 מהי בינה מלאכותית?', event)" title="שאלות מנחות ותרגול יחידה 1.1">❓</button></div>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=nNcfeQI__k4&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 1.1"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 1.1">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer" onclick="showQuestions('tab-1', '1.1 מהי בינה מלאכותית?', event)" title="שאלות מנחות ותרגול יחידה 1.1">❓</button>
+                </div></div>
 <div class="relative group/nav mb-1">
-<button class="nav-btn" id="btn-tab-2" onclick="showTab('tab-2')">
+<button class="nav-btn has-video-btn" id="btn-tab-2" onclick="showTab('tab-2')">
 <span>🤖 1.2 סוכנים, PEAS וסביבות</span></button>
-<button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10" onclick="showQuestions('tab-2', '1.2 סוכנים, PEAS וסביבות', event)" title="שאלות מנחות ותרגול יחידה 1.2">❓</button></div>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=MRgo_QpJJ3w&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 1.2"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 1.2">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer" onclick="showQuestions('tab-2', '1.2 סוכנים, PEAS וסביבות', event)" title="שאלות מנחות ותרגול יחידה 1.2">❓</button>
+                </div></div>
 <div class="relative group/nav mb-1">
-<button class="nav-btn" id="btn-tab-3" onclick="showTab('tab-3')">
+<button class="nav-btn has-video-btn" id="btn-tab-3" onclick="showTab('tab-3')">
 <span>🗺️ 1.3 ניסוח בעיות ומרחבי מצבים</span></button>
-<button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10" onclick="showQuestions('tab-3', '1.3 ניסוח בעיות ומרחבי מצבים', event)" title="שאלות מנחות ותרגול יחידה 1.3">❓</button></div>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=dDevSsdYUGg&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 1.3"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 1.3">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer" onclick="showQuestions('tab-3', '1.3 ניסוח בעיות ומרחבי מצבים', event)" title="שאלות מנחות ותרגול יחידה 1.3">❓</button>
+                </div></div>
 <div class="relative group/nav mb-1">
-<button class="nav-btn" id="btn-tab-4" onclick="showTab('tab-4')">
+<button class="nav-btn has-video-btn" id="btn-tab-4" onclick="showTab('tab-4')">
 <span>🌲 1.4 אסטרטגיות חיפוש עיוור</span></button>
-<button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10" onclick="showQuestions('tab-4', '1.4 אסטרטגיות חיפוש עיוור', event)" title="שאלות מנחות ותרגול יחידה 1.4">❓</button></div>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=uEtXUuKirs0&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 1.4"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 1.4">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer" onclick="showQuestions('tab-4', '1.4 אסטרטגיות חיפוש עיוור', event)" title="שאלות מנחות ותרגול יחידה 1.4">❓</button>
+                </div></div>
 <div class="relative group/nav">
-<button class="nav-btn" id="btn-tab-5" onclick="showTab('tab-5')">
+<button class="nav-btn has-video-btn" id="btn-tab-5" onclick="showTab('tab-5')">
 <span>↔️ 1.5 דו-כיווני וסיכום חיפוש עיוור</span></button>
-<button class="q-btn-hint absolute left-2 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer z-10" onclick="showQuestions('tab-5', '1.5 חיפוש דו-כיווני וסיכום החיפוש העיוור', event)" title="שאלות מנחות ותרגול יחידה 1.5">❓</button></div></div>
+                <div class="absolute left-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-20">
+                    <a href="https://www.youtube.com/watch?v=CS4cAZBVcl8&list=PLKz88uTbNgFA"
+                        target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"
+                        class="video-btn-hint w-6 h-6 rounded-lg bg-white/95 hover:bg-red-600 hover:text-white hover:border-red-600 text-red-600 border border-red-200 flex items-center justify-center shadow-xs transition-all cursor-pointer"
+                        title="צפייה בסרטון הסיכום ב-YouTube - פרק 1.5"
+                        aria-label="צפייה בסרטון הסיכום ב-YouTube - פרק 1.5">
+                        <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                    </a>
+                    <button class="q-btn-hint w-6 h-6 rounded-lg bg-white/90 hover:bg-amber-500 hover:text-white text-amber-700 flex items-center justify-center text-xs font-bold transition-all border border-amber-200/80 shadow-xs cursor-pointer" onclick="showQuestions('tab-5', '1.5 חיפוש דו-כיווני וסיכום החיפוש העיוור', event)" title="שאלות מנחות ותרגול יחידה 1.5">❓</button>
+                </div></div></div>
 <hr id="sidebar-hr-part-b" class="border-t-2 border-amber-400/80 my-2.5"/>
 <div id="sidebar-group-part-b" class="p-2 rounded-xl bg-amber-50/90 border border-amber-300/90 mb-1.5">
 <div class="nav-group-title">חלק ב': פורמליזם, נוסחאות וסיבוכיות</div>
@@ -1015,7 +1065,54 @@ function jumpToExamContent1() {
 <td class="p-2.5">שילוב כלל רכיבי ה-AI (תפיסה, ייצוג, הסקה, תכנון ולמידה) בתוך סוכן שלם הפועל בסביבת אמת עתירת נתונים.</td></tr></tbody></table></div>
 </div>
 
-<div class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-end">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 1.1</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    1.1 מהי בינה מלאכותית, ארבע הגישות, מבחן טיורינג, 8 הדיסציפלינות וציר ההיסטוריה
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=nNcfeQI__k4&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="nNcfeQI__k4"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="1.1 מהי בינה מלאכותית, ארבע הגישות, מבחן טיורינג, 8 הדיסציפלינות וציר ההיסטוריה - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="1.1 מהי בינה מלאכותית, ארבע הגישות, מבחן טיורינג, 8 הדיסציפלינות וציר ההיסטוריה - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-end">
 <button class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white font-bold hover:from-amber-600 hover:to-orange-600 transition-all shadow-md flex items-center gap-2 cursor-pointer" onclick="showTab('tab-2')">
 <span>הבא בחלק א': 1.2 סוכנים חכמים, PEAS וסביבות</span>
 <span>←</span></button></div>
@@ -1109,7 +1206,7 @@ function jumpToExamContent1() {
 <div class="p-2 rounded bg-[#faf6ee] border border-[#e5d5b5] text-[11px] text-stone-700">
 <b>ציר ההיסטוריה (9 תקופות):</b> (1) דגירה 1943–1955 (McCulloch &amp; Pitts, Hebb, Turing) ➔ (2) הולדת ה-AI בדרטמות' 1956 (McCarthy, Logic Theorist) ➔ (3) התלהבות 1952–1969 (GPS, דמקה של סמואל, LISP, פרצפטרון, עולמות מיקרו) ➔ (4) מציאות 1966–1973 (כשל התפוצצות קומבינטורית ומגבלת ה-XOR בפרצפטרון) ➔ (5) מערכות מומחה 1969–1979 (DENDRAL, MYCIN) ➔ (6) תעשייה ו"חורף ה-AI" 1980+ (R1) ➔ (7) שובו של החיבוריות 1986+ (Backpropagation) ➔ (8) AI כמדע והסתברות 1987+ (רשתות בייסיאניות של Pearl) ➔ (9) סוכנים חכמים ונתוני עתק 1995+.
 </div></div></div></div>
-<div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
+<div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-end">
 <button class="basic-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 1.2 סוכנים חכמים, PEAS וסביבות</span><span>←</span></button></div></div>
 <div class="fast-mode-view space-y-4">
 <div class="fast-header">
@@ -1136,7 +1233,7 @@ function jumpToExamContent1() {
 <div class="fast-card">
 <div class="fast-card-title">⏳ 9 תקופות ההיסטוריה של ה-AI (בקליפת אגוז)</div>
 <p class="text-stone-700 leading-relaxed"><b>1. דגירה (1943–55):</b> נוירון מלאכותי, Hebb, טיורינג • <b>2. הולדת ה-AI (1956):</b> סדנת דרטמות' (McCarthy), Logic Theorist • <b>3. התלהבות (1952–69):</b> GPS, דמקה (Samuel), LISP, פרצפטרון, עולמות מיקרו • <b>4. מציאות (1966–73):</b> התפוצצות קומבינטורית ומגבלת ה-XOR של פרצפטרון חד-שכבתי • <b>5. מערכות מומחה (1969–79):</b> DENDRAL, MYCIN • <b>6. תעשייה וחורף ה-AI (1980+):</b> R1 ב-DEC • <b>7. חיבוריות (1986+):</b> Backpropagation • <b>8. AI כמדע (1987+):</b> רשתות בייסיאניות (Pearl) • <b>9. סוכנים ו-Big Data (1995+).</b></p></div></div>
-<div class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
+<div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-end">
 <button class="fast-nav-btn-primary" onclick="showTab('tab-2')"><span>הבא: 1.2 סוכנים חכמים, PEAS וסביבות</span><span>←</span></button></div></div></section>
 <section class="tab-content" id="tab-2">
 <div class="deep-mode-view">
@@ -1468,7 +1565,54 @@ function jumpToExamContent1() {
     </div>
 </div>
 </div></div></div>
-<div class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 1.2</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    1.2 סוכנים רציונליים, עולם שואב האבק, PEAS, 7 תכונות הסביבה ו 5 ארכיטקטורות
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=MRgo_QpJJ3w&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="MRgo_QpJJ3w"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="1.2 סוכנים רציונליים, עולם שואב האבק, PEAS, 7 תכונות הסביבה ו 5 ארכיטקטורות - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="1.2 סוכנים רציונליים, עולם שואב האבק, PEAS, 7 תכונות הסביבה ו 5 ארכיטקטורות - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
 <button class="px-6 py-2.5 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 font-bold hover:bg-amber-100 transition-all flex items-center gap-2 cursor-pointer" onclick="showTab('tab-1')">
 <span>→</span>
 <span>הקודם: 1.1 מהי בינה מלאכותית?</span></button>
@@ -1529,7 +1673,7 @@ function jumpToExamContent1() {
 <div class="bg-white p-2.5 rounded-lg border border-stone-200"><b>1. ייצוג אטומי (Atomic):</b> מצב העולם מהווה "קופסה שחורה" ללא מבנה פנימי. משמש באלגוריתמי <b>חיפוש ומשחקים</b> (פרקים 3–5) ו-<b>MDPs</b> (פרק 17).</div>
 <div class="bg-white p-2.5 rounded-lg border border-stone-200"><b>2. ייצוג מחולק לגורמים (Factored):</b> מצב מורכב מקבוצה קבועה של תכונות/משתנים וערכיהם. משמש ב<b>סיפוק אילוצים (CSP)</b>, תחשיב הפסוקים, תכנון, רשתות בייסיאניות ולמידה.</div>
 <div class="bg-white p-2.5 rounded-lg border border-stone-200"><b>3. ייצוג מובנה (Structured):</b> מצב כולל עצמים (לכל אחד תכונות) ו<b>יחסים מפורשים</b> ביניהם. מהווה יסוד ל<b>לוגיקה מסדר ראשון</b> (פרקים 8–9) ולשפה טבעית.</div></div></div></div>
-<div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+<div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
 <button class="basic-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 1.1 מהי בינה מלאכותית?</span></button>
 <button class="basic-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 1.3 ניסוח בעיות ומרחבי מצבים</span><span>←</span></button></div></div>
 <div class="fast-mode-view space-y-4">
@@ -1555,7 +1699,7 @@ function jumpToExamContent1() {
 <div class="fast-card md:col-span-2">
 <div class="fast-card-title">🏗️ כשלי תגובה פשוטה ו-3 רמות ייצוג מצבים (Atomic, Factored, Structured)</div>
 <p class="text-stone-700 leading-relaxed">• <b>כשלי סוכן תגובה פשוטה בראות חלקית:</b> ברכב ישן ללא פנס בלימה מרכזי לא ניתן לדעת מתמונה בודדת אם הוא בולם (דורש סוכן מבוסס-מודל השומר את התמונה הקודמת); שואב אבק ללא חיישן מיקום ייתקע בלולאה אינסופית בתגובה ל-"נקי" (אקראיות יכולה לחלצו).<br/>• <b>3 רמות ייצוג מצבים:</b> (1) <b>אטומי (Atomic):</b> מצב כ"קופסה שחורה" ללא מבנה פנימי (חיפוש, משחקים, MDP); (2) <b>מחולק לגורמים (Factored):</b> קבוצה קבועה של תכונות/משתנים וערכיהם (CSP, תחשיב פסוקים, תכנון, רשתות בייסיאניות, למידה); (3) <b>מובנה (Structured):</b> עצמים והיחסים ביניהם (לוגיקה מסדר ראשון, שפה טבעית).</p></div></div>
-<div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+<div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
 <button class="fast-nav-btn-secondary" onclick="showTab('tab-1')"><span>→</span><span>הקודם: 1.1 מהי בינה מלאכותית?</span></button>
 <button class="fast-nav-btn-primary" onclick="showTab('tab-3')"><span>הבא: 1.3 ניסוח בעיות ומרחבי מצבים</span><span>←</span></button></div></div></section>
 <section class="tab-content" id="tab-3">
@@ -1708,7 +1852,54 @@ function jumpToExamContent1() {
 <div class="p-3.5 rounded-xl bg-white border border-amber-200 space-y-1.5">
 <div class="font-black text-amber-950">4. גודל מרחב הפעולות (מקדם ההסתעפות $b$ – מכפלה מול חזקה):</div>
 <p class="text-stone-700 leading-relaxed">• <b>תזוזת אובייקט יחיד בכל תור (מכפלה):</b> כאשר בכל צעד בוחרים מכונית אחת מתוך $n$ מכוניות ומזיזים אותה לאחד מ-$m$ מיקומים פנויים בשורה/עמודה שלה (בלוח $6\times 6$ למכונית באורך $\ge 2$ יש עד $m=6-2=4$ תזוזות), גודל מרחב הפעולות הוא <b>מכפלה $4 \cdot n$</b> (ולא חזקה $4^n$!).<br/>• <b>תנועה סימולטנית של $k$ סוכנים (חזקה):</b> כאשר $k$ סוכנים נעים <b>בו-זמנית</b> ובכל צעד לכל סוכן 5 אפשרויות (צפון, דרום, מזרח, מערב, או <b>הישארות במקום</b>), מקדם ההסתעפות הוא <b>$5^k$</b> (למשל $5^2=25$ לשני אנשים במבוך, או $5^n$ ל-$n$ מכוניות הנעות יחד), וגודל מרחב המצבים הוא $N^4$ לשני אנשים בלוח $N\times N$ (או $\frac{(n^2)!}{(n^2-n)!}$ ל-$n$ מכוניות שונות בתאים שונים). "מפגש" דורש הימצאות באותו תא באותה יחידת זמן $(x_1=x_2)\land(y_1=y_2)$ (חילוף מיקומים בצעד מנוגד אינו מפגש).</p></div></div></div>
-<div class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 1.3</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    1.3 ניסוח בעיות, הפשטה, עץ חיפוש מול גרף, בעיות קלאסיות ומידול למבחנים
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=dDevSsdYUGg&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="dDevSsdYUGg"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="1.3 ניסוח בעיות, הפשטה, עץ חיפוש מול גרף, בעיות קלאסיות ומידול למבחנים - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="1.3 ניסוח בעיות, הפשטה, עץ חיפוש מול גרף, בעיות קלאסיות ומידול למבחנים - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
 <button class="px-6 py-2.5 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 font-bold hover:bg-amber-100 transition-all flex items-center gap-2 cursor-pointer" onclick="showTab('tab-2')">
 <span>→</span>
 <span>הקודם: 1.2 סוכנים, PEAS וסביבות</span></button>
@@ -1774,7 +1965,7 @@ function jumpToExamContent1() {
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>ייצוג מצב חסכני:</b> שומרים רק מידע משתנה והכרחי. בלוח $N\times M$ שבו יש לטעום לפחות סוכרייה אחת מכל צבע (אדום וכחול, מבין $K$ מכל צבע) שומרים רק מיקום $(x,y)$ וזוג ביטים $(hasR, hasB) \in \{0,1\}^2 \implies \mathbf{4NM}$ מצבים (במקום $NM\cdot 2^{2K}$). בחציית מנהרה (4 אנשים ופנס) מורידים מ-$2^5=32$ את 2 המצבים שבהם הפנס לבדו ללא אדם ($\mathbf{30}$ מצבים).</div>
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>ניסוח מתמטי של פעולות ומעברים ($s,a \to s'$):</b> בלוח/מטריצה (כמו 8-Puzzle עם רווח $0$ במיקום $(i_0,j_0)$) מגדירים גנרית 4 וקטורי כיוון $A=\{(-1,0),(1,0),(0,-1),(0,1)\}$, מציינים תנאי גבולות ($0 \le i_0+\Delta i, j_0+\Delta j \le 2$), ומגדירים את $s'$ ע"י החלפת התא הריק עם התא השכן. בחציית נהר/מנהרה הפעולה מוגדרת לפי מיקום האדם/הלפיד הנוכחי (ללא כפילות כיוונים), ומחיר צעד זוגי הוא זמן האיטי.</div>
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>גודל מרחב הפעולות (מכפלה מול חזקה):</b> אם בכל תור בוחרים מכונית <b>אחת</b> מתוך $n$ ומזיזים לעד $m=4$ משבצות פנויות (Rush Hour בלוח $6\times 6$) $\implies$ <b>מכפלה $4 \cdot n$</b>. אם $k$ סוכנים נעים <b>בו-זמנית</b> ולכל אחד 5 פעולות (4 כיוונים או במקום) $\implies$ <b>חזקה $5^k$</b> (למשל $5^2=25$ לשני אנשים במבוך עם $|S|=N^4$, או $5^n$ ל-$n$ מכוניות). מפגש סימולטני דורש $(x_1=x_2)\land(y_1=y_2)$ באותו צעד זמן.</div></div></div>
-<div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+<div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
 <button class="basic-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 1.2 סוכנים, PEAS וסביבות</span></button>
 <button class="basic-nav-btn-primary" onclick="showTab('tab-4')"><span>הבא: 1.4 אסטרטגיות חיפוש עיוור</span><span>←</span></button></div></div>
 <div class="fast-mode-view space-y-4">
@@ -1798,7 +1989,7 @@ function jumpToExamContent1() {
 <div class="fast-card md:col-span-2 border-amber-500/60 bg-[#fefaf2]">
 <div class="fast-card-title">🎯 דגשי מידול מהירים: סיווג גישה, ייצוג חסכני וגודל מרחב הפעולות</div>
 <p class="text-stone-700 leading-relaxed">• <b>מתי חיפוש במרחב מצבים?</b> כשמחפשים <b>סדרת צעדים (מסלול)</b> ממצב התחלתי תחת תנועה מקומית דטרמיניסטית (מבוך, קובייה הונגרית עם 12/18 סיבובים, "שעת שיא" / Rush Hour). שיבוץ חלקים מלוח ריק ללא חשיבות לסדר (Katamino, IQ-Fit/Blox, מערכת שעות, בול-פגיעה) = <b>CSP</b>; החלפות במצב מלא = <b>חיפוש מקומי</b>; מעברים הסתברותיים = <b>MDP</b>; שני צדדים מנוגדים = <b>MiniMax</b>.<br/>• <b>ייצוג מצב חסכני וניסוח גנרי:</b> שומרים רק מידע משתנה והכרחי (למשל לשתי סוכריות מצבעים שונים בלוח $N\times M$: מיקום + 2 ביטים $\implies 4NM$ מצבים; למנהרה עם 4 אנשים ופנס: $2^5-2=30$ מצבים). ב-8-Puzzle הפעולות הן 4 וקטורי כיוון של הרווח $\{(\pm 1,0),(0,\pm 1)\}$ עם תנאי גבולות והחלפה (Swap). בחציית נהר/מנהרה הפעולה מוגדרת לפי מיקום האדם/הפנס (ללא כפילות כיוונים).<br/>• <b>מרחב הפעולות (מכפלה מול חזקה):</b> הזזת מכונית <b>אחת</b> מבין $n$ לעד 4 מיקומים (Rush Hour) $\implies$ <b>מכפלה $4 \cdot n$</b>; תנועה <b>סימולטנית</b> של $k$ סוכנים (5 אפשרויות לסוכן כולל הישארות במקום) $\implies$ <b>חזקה $5^k$</b> (למשל $5^2=25$ לשני אנשים במבוך עם $|S|=N^4$). מפגש סימולטני דורש $(x_1=x_2)\land(y_1=y_2)$ באותו צעד.</p></div></div>
-<div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+<div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
 <button class="fast-nav-btn-secondary" onclick="showTab('tab-2')"><span>→</span><span>הקודם: 1.2 סוכנים, PEAS וסביבות</span></button>
 <button class="fast-nav-btn-primary" onclick="showTab('tab-4')"><span>הבא: 1.4 אסטרטגיות חיפוש עיוור</span><span>←</span></button></div></div></section>
 <section class="tab-content" id="tab-4">
@@ -1918,7 +2109,54 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <tr class="bg-rose-50/30"><td class="p-1.5 font-bold">12</td><td class="p-1.5">10¹²</td><td class="p-1.5 font-sans">13 ימים</td><td class="p-1.5 font-bold text-rose-900">1 Petabyte</td></tr>
 <tr><td class="p-1.5 font-bold">14</td><td class="p-1.5">10¹⁴</td><td class="p-1.5 font-sans">3.5 שנים</td><td class="p-1.5 font-bold text-rose-950">99 Petabytes</td></tr>
 <tr class="bg-rose-100/70"><td class="p-1.5 font-bold">16</td><td class="p-1.5">10¹⁶</td><td class="p-1.5 font-sans">350 שנים</td><td class="p-1.5 font-bold text-rose-950">10 Exabytes</td></tr></tbody></table></div></div></div></div>
-<div class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 1.4</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    1.4 אסטרטגיות חיפוש חסר ידע BFS, UCS, DFS, Backtracking, DLS ו IDS
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=uEtXUuKirs0&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="uEtXUuKirs0"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="1.4 אסטרטגיות חיפוש חסר ידע BFS, UCS, DFS, Backtracking, DLS ו IDS - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="1.4 אסטרטגיות חיפוש חסר ידע BFS, UCS, DFS, Backtracking, DLS ו IDS - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
 <button class="px-6 py-2.5 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 font-bold hover:bg-amber-100 transition-all flex items-center gap-2 cursor-pointer" onclick="showTab('tab-3')">
 <span>→</span>
 <span>הקודם: 1.3 ניסוח בעיות ומרחבי מצבים</span></button>
@@ -1954,7 +2192,7 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <div class="basic-subcard md:col-span-2 border-amber-500/70 bg-[#fefaf2]">
 <div class="font-bold text-amber-950 mb-1">5. חיפוש לעומק הולך וגדל – Iterative Deepening Search (IDS ★ השיטה המועדפת)</div>
 <p class="text-stone-700 leading-relaxed">• <b>מנגנון:</b> מפעיל DFS עם הגבלת עומק עולה בהדרגה: $\ell = 0$, אח"כ מהתחלה עם $\ell = 1$, $\ell = 2, \dots$ עד למציאת מטרה ב-$\ell = d$ (אינו זוכר דבר בין האיטרציות מלבד $\ell$).<br/>• <b>משלב את יתרונות BFS ו-DFS:</b> שלם (כש-$b$ סופי) ואופטימלי (כשמחיר המסלול הוא פונקציה לא-יורדת של העומק) כמו BFS, בעוד שסיבוכיות המקום שלו לינארית $\mathbf{O(bd)}$ כמו DFS! סיבוכיות הזמן היא $(d)b + (d-1)b^2 + \dots + 2b^{d-1} + b^d = \mathbf{O(b^d)}$ (אינה יקרה כי רוב הצמתים נמצאים ברמה התחתונה ומיוצרים פעם אחת בלבד).<br/>• <b>כלל הכרעה ותשובות המדריך:</b> IDS היא השיטה המועדפת כשמרחב החיפוש גדול ועומק הפתרון אינו ידוע! (1א) <b>מתי IDS טוב מ-DFS?</b> כשעץ החיפוש עמוק בהרבה מעומק הפתרון (DFS ירד בענף העמוק עד למטה ואילו IDS לא). (1ב) <b>מתי IDS טוב מ-BFS?</b> כשל-BFS ייגמר הזיכרון ($O(bd)$ לעומת $O(b^d)$). (2) <b>האם IDS ימצא תמיד אותו פתרון כמו BFS (באותו סדר פיתוח בנים)?</b> <b>כן!</b> בכל איטרציה של IDS מפותחים צמתים חדשים באותו סדר כמו ב-BFS (מדמה את BFS רמה אחר רמה).</p></div></div></div>
-<div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+<div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
 <button class="basic-nav-btn-secondary" onclick="showTab('tab-3')"><span>→</span><span>הקודם: 1.3 ניסוח בעיות ומרחבי מצבים</span></button>
 <button class="basic-nav-btn-primary" onclick="showTab('tab-5')"><span>הבא: 1.5 דו-כיווני וסיכום חיפוש עיוור</span><span>←</span></button></div></div>
 <div class="fast-mode-view space-y-4">
@@ -1979,7 +2217,7 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <div class="fast-card md:col-span-2 border-amber-500/60 bg-[#fefaf2]">
 <div class="fast-card-title">4. חיפוש לעומק הולך וגדל (IDS ★ השיטה המועדפת לחיפוש עיוור במרחב גדול כשעומק הפתרון לא ידוע)</div>
 <p class="text-stone-700 leading-relaxed">מריץ DLS באיטרציות $\ell = 0, 1, 2, \dots, d$. משלב את השלמות והאופטימליות של BFS (במחיר לא-יורד עם העומק) עם הזיכרון הלינארי של DFS: <b>מקום $\mathbf{O(bd)}$</b> ו<b>זמן $(d)b + (d-1)b^2 + \dots + b^d = \mathbf{O(b^d)}$</b> (כי רוב הצמתים ברמה התחתונה $d$ ומיוצרים פעם אחת בלבד).<br/>• <b>IDS עדיף על DFS:</b> כשעץ החיפוש עמוק בהרבה מעומק הפתרון ($m \gg d$). • <b>IDS עדיף על BFS:</b> כשל-BFS אוזל הזיכרון. • <b>אותו פתרון כמו BFS:</b> אם סדר פיתוח הבנים זהה, IDS מדמה את BFS רמה אחר רמה ומוצא בדיוק את אותו הפתרון.</p></div></div>
-<div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+<div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
 <button class="fast-nav-btn-secondary" onclick="showTab('tab-3')"><span>→</span><span>הקודם: 1.3 ניסוח בעיות ומרחבי מצבים</span></button>
 <button class="fast-nav-btn-primary" onclick="showTab('tab-5')"><span>הבא: 1.5 דו-כיווני וסיכום חיפוש עיוור</span><span>←</span></button></div></div></section>
 <section class="tab-content" id="tab-5">
@@ -2155,7 +2393,54 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <div class="p-3.5 rounded-xl bg-white border border-amber-200 space-y-1.5">
 <div class="font-black text-amber-950">3. כללי הכרעה לבחירת אלגוריתם וגרסה:</div>
 <p class="text-stone-700 leading-relaxed">• <b>מספר קשתות מזערי + סיבוכיות מקום כפונקציה של אורך המסלול $d$:</b> בוחרים ב-<b>IDDFS (IDS) בגרסת חיפוש-עץ</b> (שומר בזיכרון רק $O(bd)$ במקום $O(b^d)$ או $O(|V|)$ של חיפוש-גרף). במרחב גדול ומסועף עם מעגלים ללא הגבלה זו – IDDFS עם בדיקת מעגלים/גרף.<br/>• <b>סך משקלים מזערי (ללא יוריסטיקה) + זמן ריצה כפונקציה של מספר הצמתים $|V|$:</b> בוחרים ב-<b>UCS בגרסת חיפוש-גרף</b> (כל קודקוד מפותח לכל היותר פעם אחת).<br/>• <b>עץ שעומקו ידוע וכל העלים הם מצבי מטרה ($\text{Leaves} \subseteq \text{Goals}$):</b> להשגת מטרה מהר ככל האפשר בוחרים ב-<b>DFS בגרסת חיפוש-עץ</b> (צולל לעלה תוך $d$ צעדים בלבד ללא צורך בזיכרון `explored` או ביוריסטיקה!).</p></div></div></div>
-<div class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
+
+                <!-- Sub-Chapter Summary Video Card (Embedded YouTube) -->
+                <div class="video-summary-card bg-white rounded-3xl border border-amber-200/90 shadow-sm overflow-hidden mt-6 mb-5">
+                    <div class="px-5 py-4 md:px-6 md:py-4 bg-gradient-to-l from-amber-50/90 via-white to-orange-50/60 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                                <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            </div>
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200 text-[11px] font-black">
+                                        <span>🎬</span>
+                                        <span>סרטון סיכום • פרק 1.5</span>
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-500">צפייה ישירה בתוך האתר</span>
+                                </div>
+                                <h3 class="text-base md:text-lg font-black text-slate-900 leading-snug mt-0.5">
+                                    1.5 חיפוש דו כיווני, חיפוש עץ מול גרף, השוואת 6 האלגוריתמים וכללי הכרעה למבחנים
+                                </h3>
+                            </div>
+                        </div>
+                        <a href="https://www.youtube.com/watch?v=CS4cAZBVcl8&list=PLKz88uTbNgFA"
+                            target="_blank" rel="noopener noreferrer"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-red-600 text-red-600 hover:text-white border border-red-200 hover:border-red-600 text-xs font-extrabold shadow-2xs transition-all shrink-0 cursor-pointer">
+                            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81ZM10 15.25v-6.5L15.45 12 10 15.25Z"/></svg>
+                            <span>פתיחה ב-YouTube</span>
+                            <span class="text-[11px]">↗</span>
+                        </a>
+                    </div>
+                    <div class="p-4 md:p-5 bg-stone-50/70">
+                        <div class="yt-player-slot relative w-full overflow-hidden rounded-2xl border border-amber-200/80 shadow-md"
+                            style="padding-top: 56.25%; background-color: #020617;"
+                            data-yt-id="CS4cAZBVcl8"
+                            data-yt-list="PLKz88uTbNgFA"
+                            data-yt-title="1.5 חיפוש דו כיווני, חיפוש עץ מול גרף, השוואת 6 האלגוריתמים וכללי הכרעה למבחנים - סרטון סיכום">
+                            <iframe
+                                class="yt-summary-iframe absolute inset-0 w-full h-full border-0"
+                                title="1.5 חיפוש דו כיווני, חיפוש עץ מול גרף, השוואת 6 האלגוריתמים וכללי הכרעה למבחנים - סרטון סיכום"
+                                loading="lazy"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <div data-nav-footer="deep" class="mt-8 pt-5 border-t-2 border-amber-200 flex justify-between">
 <button class="px-6 py-2.5 rounded-xl bg-amber-50 text-amber-950 border border-amber-300 font-bold hover:bg-amber-100 transition-all flex items-center gap-2 cursor-pointer" onclick="showTab('tab-4')">
 <span>→</span>
 <span>הקודם: 1.4 אסטרטגיות חיפוש עיוור</span></button>
@@ -2235,7 +2520,7 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>גריד דו-ממדי אינסופי מ-$(0,0)$:</b> אורך מסלול קצר ביותר ל-$(x,y)$ הוא מרחק מנהטן בערך מוחלט $\mathbf{d = |x| + |y|}$. ב-BFS <b>חיפוש-עץ</b> הסיבוכיות מעריכית $\mathbf{O(4^d)}$; ב-BFS <b>חיפוש-גרף</b> כל תא במרחק $k \le d$ מפותח פעם אחת בלבד: $\sum_{k=1}^d 4k = 2d(d+1) = \mathbf{O(d^2)}$.</div>
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>מתי נכנסים ללולאה אינסופית ($c \ge \epsilon \gt  0$)?</b><br/>• <b>גרף סופי עם מעגלים ללא פתרון:</b> בחיפוש-עץ כולם (DFS, BFS, UCS) בלולאה אינסופית; בחיפוש-גרף כולם עוצרים.<br/>• <b>גרף סופי עם מעגלים כשיש פתרון:</b> בחיפוש-עץ רק DFS עלול להיתקע בלולאה; BFS ו-UCS תמיד יעצרו וימצאו פתרון אופטימלי (כי $g(n)$ גדל בכל סיבוב).</div>
 <div class="bg-white p-3 rounded-lg border border-[#e5d5b5]"><b>כללי בחירת אלגוריתם וגרסה:</b><br/>• <b>מספר קשתות מזערי + מקום כפונקציה של $d$:</b> <b>IDDFS בחיפוש-עץ</b> ($O(bd)$ מקום).<br/>• <b>משקל מזערי + זמן כפונקציה של מספר הצמתים $|V|$:</b> <b>UCS בחיפוש-גרף</b>.<br/>• <b>עץ שכל העלים בו הם מצבי מטרה ($\text{Leaves} \subseteq \text{Goals}$):</b> <b>DFS בחיפוש-עץ</b> (צולל לעלה ב-$d$ צעדים!).</div></div></div>
-<div class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
+<div data-nav-footer="basic" class="mt-6 pt-4 border-t border-[#e5d5b5] flex justify-between">
 <button class="basic-nav-btn-secondary" onclick="showTab('tab-4')"><span>→</span><span>הקודם: 1.4 אסטרטגיות חיפוש עיוור</span></button>
 <button class="basic-nav-btn-primary" onclick="showTab('tab-ex-1')"><span>מעבר לחלק ג': 3.1 תרגילים וחידות 🧩</span><span>←</span></button></div></div>
 <div class="fast-mode-view space-y-4">
@@ -2267,7 +2552,7 @@ $$N(\text{IDS}) = (d)b + (d-1)b^2 + \dots + (1)b^d = O(b^d)$$
 <div class="fast-card border-amber-500/60 bg-[#fefaf2] text-xs">
 <div class="fast-card-title">🧭 כללי הכרעה מהירים: חיפוש-עץ מול חיפוש-גרף, לולאות וגריד אינסופי</div>
 <p class="text-stone-700 leading-relaxed">• <b>גריד דו-ממדי אינסופי מ-$(0,0)$ ל-$(x,y)$:</b> מרחק קצר ביותר $d = |x|+|y|$. ב-BFS <b>חיפוש-עץ</b>: $O(4^d)$; ב-BFS <b>חיפוש-גרף</b>: $\sum_{k=1}^d 4k = 2d(d+1) = \mathbf{O(d^2)}$.<br/>• <b>לולאות אינסופיות בגרף סופי עם מעגלים ($c \ge \epsilon \gt  0$):</b> אם <b>אין פתרון</b> – בחיפוש-עץ כולם (DFS, BFS, UCS) בלולאה אינסופית, ובחיפוש-גרף כולם עוצרים. אם <b>יש פתרון</b> – בחיפוש-עץ רק DFS עלול להיתקע בלולאה, ואילו BFS ו-UCS תמיד יעצרו וימצאו פתרון אופטימלי!<br/>• <b>בחירת אלגוריתם וגרסה:</b> (1) מינימום קשתות + מקום כפונקציה של $d \implies$ <b>IDDFS בחיפוש-עץ</b> ($O(bd)$); (2) מינימום משקלים + זמן כפונקציה של $|V| \implies$ <b>UCS בחיפוש-גרף</b>; (3) עץ שכל העלים בו הם מטרות ($\text{Leaves} \subseteq \text{Goals}$) $\implies$ <b>DFS בחיפוש-עץ</b> (צולל לעלה ב-$d$ צעדים!). בשרשרת לינארית ($b=1$) DFS לוקח $O(d)$ ו-IDS לוקח $\frac{d(d+1)}{2} = O(d^2)$.</p></div>
-<div class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
+<div data-nav-footer="fast" class="mt-4 pt-3 border-t border-stone-200 flex justify-between">
 <button class="fast-nav-btn-secondary" onclick="showTab('tab-4')"><span>→</span><span>הקודם: 1.4 אסטרטגיות חיפוש עיוור</span></button>
 <button class="fast-nav-btn-primary" onclick="showTab('tab-6')"><span>לסיכום הפרק ומילון המושגים 📖</span><span>←</span></button></div></div></section>
 <section class="tab-content" id="tab-math-1">
@@ -3669,7 +3954,72 @@ $$N_{\text{Graph-BFS}} = 1 + \sum_{k=1}^{d} 4k = 1 + 4 \cdot \frac{d(d+1)}{2} = 
   'tab-6': 'tab-1'
   };
   let activeTabId = 'tab-1';
-  function showTab(tabId) {
+          function syncSummaryVideoPlacement(mode) {
+            document.querySelectorAll('section.tab-content').forEach(sec => {
+                const card = sec.querySelector('.video-summary-card');
+                const targetFooter = sec.querySelector('[data-nav-footer="' + mode + '"]');
+                if (card && targetFooter && card.nextElementSibling !== targetFooter) {
+                    targetFooter.parentNode.insertBefore(card, targetFooter);
+                }
+            });
+        }
+
+        function pauseAllSummaryVideos() {
+            document.querySelectorAll('.yt-summary-iframe').forEach(frame => {
+                try {
+                    frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+                } catch (e) { }
+            });
+        }
+
+        function initYouTubeSummaryPlayers() {
+            const isHttpOrigin = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+                && window.location.origin && window.location.origin !== 'null';
+
+            document.querySelectorAll('.yt-player-slot[data-yt-id]').forEach(slot => {
+                const videoId = slot.getAttribute('data-yt-id');
+                const listId = slot.getAttribute('data-yt-list') || '';
+                const title = slot.getAttribute('data-yt-title') || 'סרטון סיכום';
+                const watchUrl = 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (listId ? '&list=' + encodeURIComponent(listId) : '');
+                const iframe = slot.querySelector('.yt-summary-iframe');
+
+                if (isHttpOrigin && iframe) {
+                    const params = new URLSearchParams({
+                        rel: '0',
+                        enablejsapi: '1',
+                        origin: window.location.origin
+                    });
+                    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                    if (!iframe.getAttribute('src')) {
+                        iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(videoId) + '?' + params.toString();
+                    }
+                } else if (!isHttpOrigin) {
+                    slot.innerHTML = `
+                        <a href="${watchUrl}" target="_blank" rel="noopener noreferrer"
+                            class="group absolute inset-0 block w-full h-full overflow-hidden"
+                            title="${title}">
+                            <img src="https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg"
+                                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://i.ytimg.com/vi/${videoId}/hqdefault.jpg';}"
+                                alt="${title}"
+                                class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-300" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-black/10 flex flex-col items-center justify-center p-4">
+                                <div class="w-16 h-12 md:w-20 md:h-14 rounded-2xl bg-red-600/95 group-hover:bg-red-600 group-hover:scale-110 text-white flex items-center justify-center shadow-2xl transition-all duration-200">
+                                    <svg viewBox="0 0 24 24" class="w-8 h-8 md:w-10 md:h-10" fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5.14v14l11-7-11-7z"/>
+                                    </svg>
+                                </div>
+                                <div class="mt-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-xs text-white text-xs font-bold border border-white/20 text-center">
+                                    לחצו לצפייה ב-YouTube (בפתיחת קובץ מקומי file:// YouTube חוסם הטמעה — שגיאה 153)
+                                </div>
+                            </div>
+                        </a>`;
+                }
+            });
+        }
+        initYouTubeSummaryPlayers();
+
+        function showTab(tabId) {
+            pauseAllSummaryVideos();
   activeTabId = tabId;
   document.querySelectorAll('.tab-content').forEach(tab => {
   tab.classList.remove('active');
@@ -3829,6 +4179,8 @@ $$N_{\text{Graph-BFS}} = 1 + \sum_{k=1}^{d} 4k = 1 + 4 \cdot \frac{d(d+1)}{2} = 
   function setStudyMode(mode, silent) {
     if (!['deep', 'basic', 'fast'].includes(mode)) mode = 'deep';
     currentStudyMode = mode;
+            pauseAllSummaryVideos();
+            syncSummaryVideoPlacement(mode);
     document.body.classList.remove('study-mode-deep', 'study-mode-basic', 'study-mode-fast');
     document.body.classList.add('study-mode-' + mode);
 
