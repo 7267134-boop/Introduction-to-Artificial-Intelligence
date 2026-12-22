@@ -2695,6 +2695,8 @@ window.__cpTrackExamVisit = function(examId, title) {
 <style id="cp-full-row-hover-css">
   pre.cp-row-host {
     position: relative !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
   }
   pre.cp-row-host.cp-has-row-hover {
     cursor: pointer !important;
@@ -2708,7 +2710,7 @@ window.__cpTrackExamVisit = function(examId, title) {
     box-shadow: inset 3px 0 0 #38bdf8;
     border-radius: 3px;
     opacity: 0;
-    transition: top 0.08s ease, height 0.08s ease, opacity 0.12s ease;
+    transition: top 0.06s ease, height 0.06s ease, opacity 0.1s ease;
     z-index: 0;
   }
   .cp-ide-row-bar.visible {
@@ -2722,7 +2724,55 @@ window.__cpTrackExamVisit = function(examId, title) {
     background: transparent !important;
     background-color: transparent !important;
     box-shadow: none !important;
+    border-bottom: none !important;
     color: #ffffff !important;
+  }
+
+  /* NON-BLOCKING SMART HOVER HUD (never covers the code block or blocks mouse sweeping!) */
+  #explanationModal.cp-hud-mode:not(.hidden),
+  #explanation-modal.cp-hud-mode:not(.hidden) {
+    position: fixed !important;
+    inset: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    pointer-events: none !important;
+    display: flex !important;
+    justify-content: center !important;
+    padding: 16px !important;
+    z-index: 1000 !important;
+    opacity: 1 !important;
+  }
+  #explanationModal.cp-hud-mode.cp-hud-top:not(.hidden),
+  #explanation-modal.cp-hud-mode.cp-hud-top:not(.hidden) {
+    align-items: flex-start !important;
+  }
+  #explanationModal.cp-hud-mode.cp-hud-bottom:not(.hidden),
+  #explanation-modal.cp-hud-mode.cp-hud-bottom:not(.hidden) {
+    align-items: flex-end !important;
+  }
+  #explanationModal.cp-hud-mode #modal-card,
+  #explanation-modal.cp-hud-mode #modal-card {
+    pointer-events: auto !important;
+    max-width: min(680px, 92vw) !important;
+    max-height: 36vh !important;
+    box-shadow: 0 18px 46px -10px rgba(15, 23, 42, 0.36), 0 0 0 1.5px rgba(148, 163, 184, 0.45) !important;
+    border-radius: 18px !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  #explanationModal.cp-hud-mode #modalCode,
+  #explanation-modal.cp-hud-mode #modalCode,
+  #explanationModal.cp-hud-mode #modal-code,
+  #explanation-modal.cp-hud-mode #modal-code {
+    padding: 9px 14px !important;
+    font-size: 13px !important;
+  }
+  #explanationModal.cp-hud-mode #modalExplanation,
+  #explanation-modal.cp-hud-mode #modalExplanation,
+  #explanationModal.cp-hud-mode #modal-explanation,
+  #explanation-modal.cp-hud-mode #modal-explanation {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
   }
 </style>
 <script id="cp-full-row-hover-js">
@@ -2732,7 +2782,11 @@ window.__cpTrackExamVisit = function(examId, title) {
 
   var activePre = null;
   var activeMark = null;
-  var hoverOpenTimer = null;
+  var hudCloseTimer = null;
+
+  function getModalEl() {
+    return document.getElementById('explanationModal') || document.getElementById('explanation-modal');
+  }
 
   function getExplanation(mark) {
     if (!mark) return '';
@@ -2752,8 +2806,37 @@ window.__cpTrackExamVisit = function(examId, title) {
     return bar;
   }
 
+  function clearHudClasses() {
+    var modal = getModalEl();
+    if (modal) modal.classList.remove('cp-hud-mode', 'cp-hud-top', 'cp-hud-bottom');
+  }
+
+  function applyHudDock(clientY) {
+    var modal = getModalEl();
+    if (!modal) return;
+    modal.classList.add('cp-hud-mode');
+    if (clientY < window.innerHeight * 0.5) {
+      modal.classList.remove('cp-hud-top');
+      modal.classList.add('cp-hud-bottom');
+    } else {
+      modal.classList.remove('cp-hud-bottom');
+      modal.classList.add('cp-hud-top');
+    }
+  }
+
+  function scheduleHudClose() {
+    if (hudCloseTimer) clearTimeout(hudCloseTimer);
+    hudCloseTimer = setTimeout(function() {
+      var modal = getModalEl();
+      if (modal && modal.classList.contains('cp-hud-mode')) {
+        if (typeof closeModal === 'function') closeModal(null, true);
+        else { modal.classList.add('hidden'); modal.classList.remove('flex'); }
+        clearHudClasses();
+      }
+    }, 260);
+  }
+
   function clearRowHighlight(pre) {
-    if (hoverOpenTimer) { clearTimeout(hoverOpenTimer); hoverOpenTimer = null; }
     if (activeMark) { activeMark.classList.remove('cp-row-active'); activeMark = null; }
     if (pre) {
       pre.classList.remove('cp-has-row-hover');
@@ -2765,7 +2848,7 @@ window.__cpTrackExamVisit = function(examId, title) {
   function findMarkAtY(pre, clientY) {
     var marks = pre.querySelectorAll('.interactive-tooltip');
     var best = null;
-    var bestDist = 4; // +/- 4px slack so gaps between wrapped lines feel seamless
+    var bestDist = 5;
     for (var i = 0; i < marks.length; i++) {
       var m = marks[i];
       if (!getExplanation(m)) continue;
@@ -2800,15 +2883,30 @@ window.__cpTrackExamVisit = function(examId, title) {
     return (typeof tooltipState !== 'undefined') ? tooltipState : 3;
   }
 
-  function isModalOpen() {
-    var modal = document.getElementById('explanationModal');
-    return modal && !modal.classList.contains('hidden');
+  function openNonBlocking(mark, clientY) {
+    var exp = getExplanation(mark);
+    if (!exp || typeof openModal !== 'function') return;
+    if (hudCloseTimer) { clearTimeout(hudCloseTimer); hudCloseTimer = null; }
+    if (typeof clearCloseTimer === 'function') clearCloseTimer();
+    openModal((mark.textContent || mark.innerText || '').trim(), exp);
+    applyHudDock(clientY);
   }
 
   document.addEventListener('mousemove', function(ev) {
+    // Keep HUD alive if mouse moves onto #modal-card itself
+    if (ev.target && ev.target.closest && ev.target.closest('#modal-card')) {
+      if (hudCloseTimer) { clearTimeout(hudCloseTimer); hudCloseTimer = null; }
+      if (typeof clearCloseTimer === 'function') clearCloseTimer();
+      return;
+    }
+
     var pre = ev.target && ev.target.closest ? ev.target.closest('pre') : null;
     if (!pre || !pre.querySelector('.interactive-tooltip')) {
-      if (activePre) { clearRowHighlight(activePre); activePre = null; }
+      if (activePre) {
+        clearRowHighlight(activePre);
+        activePre = null;
+        if (getTooltipMode() === 3) scheduleHudClose();
+      }
       return;
     }
     if (getTooltipMode() === 1) {
@@ -2834,39 +2932,52 @@ window.__cpTrackExamVisit = function(examId, title) {
       if (activeMark) activeMark.classList.remove('cp-row-active');
       activeMark = hit.mark;
       activeMark.classList.add('cp-row-active');
-
-      if (getTooltipMode() === 3 && typeof openModal === 'function') {
-        if (typeof clearCloseTimer === 'function') clearCloseTimer();
-        if (hoverOpenTimer) clearTimeout(hoverOpenTimer);
-        var mRef = hit.mark;
-        // Wait gently only when switching lines so sweeping feels calm; open fast if already on line
-        hoverOpenTimer = setTimeout(function() {
-          if (activeMark !== mRef || getTooltipMode() !== 3) return;
-          var exp = getExplanation(mRef);
-          if (exp) openModal((mRef.textContent || mRef.innerText || '').trim(), exp);
-        }, isModalOpen() ? 140 : 180);
-      }
-    } else if (getTooltipMode() === 3 && typeof clearCloseTimer === 'function') {
-      clearCloseTimer();
+      if (getTooltipMode() === 3) openNonBlocking(hit.mark, ev.clientY);
+    } else if (getTooltipMode() === 3) {
+      if (hudCloseTimer) { clearTimeout(hudCloseTimer); hudCloseTimer = null; }
+      if (typeof clearCloseTimer === 'function') clearCloseTimer();
+      applyHudDock(ev.clientY);
     }
   }, true);
 
   document.addEventListener('mouseleave', function() {
-    if (activePre) { clearRowHighlight(activePre); activePre = null; }
+    if (activePre) {
+      clearRowHighlight(activePre);
+      activePre = null;
+      if (getTooltipMode() === 3) scheduleHudClose();
+    }
   });
+
+  // Intercept direct mark mouseenter so it ALSO uses the non-blocking smart HUD instead of blocking centered modal!
+  document.addEventListener('mouseenter', function(ev) {
+    if (getTooltipMode() !== 3) return;
+    var m = ev.target && ev.target.closest ? ev.target.closest('.interactive-tooltip') : null;
+    if (!m) return;
+    var r = m.getBoundingClientRect();
+    setTimeout(function() {
+      if (activeMark === m || m.matches(':hover')) {
+        applyHudDock(r.top + r.height / 2);
+      }
+    }, 0);
+  }, true);
 
   document.addEventListener('click', function(ev) {
     if (getTooltipMode() === 1) return;
     var pre = ev.target && ev.target.closest ? ev.target.closest('pre') : null;
     if (!pre || !pre.querySelector('.interactive-tooltip')) return;
-    // Let native mark click run if user clicked directly on the mark itself
-    if (ev.target.closest('.interactive-tooltip')) return;
+    if (ev.target.closest('.interactive-tooltip')) {
+      // Native click locks centered modal (remove HUD mode)
+      clearHudClasses();
+      return;
+    }
     var hit = findMarkAtY(pre, ev.clientY);
     if (!hit) return;
     var exp = getExplanation(hit.mark);
     if (exp && typeof openModal === 'function') {
       ev.stopPropagation();
+      if (hudCloseTimer) { clearTimeout(hudCloseTimer); hudCloseTimer = null; }
       if (typeof clearCloseTimer === 'function') clearCloseTimer();
+      clearHudClasses();
       openModal((hit.mark.textContent || hit.mark.innerText || '').trim(), exp);
     }
   }, true);
