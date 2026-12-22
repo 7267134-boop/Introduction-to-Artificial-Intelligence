@@ -2691,5 +2691,187 @@ window.__cpTrackExamVisit = function(examId, title) {
 })();
 </script>
 
+
+<style id="cp-full-row-hover-css">
+  pre.cp-row-host {
+    position: relative !important;
+  }
+  pre.cp-row-host.cp-has-row-hover {
+    cursor: pointer !important;
+  }
+  .cp-ide-row-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    background: rgba(56, 189, 248, 0.16);
+    box-shadow: inset 3px 0 0 #38bdf8;
+    border-radius: 3px;
+    opacity: 0;
+    transition: top 0.08s ease, height 0.08s ease, opacity 0.12s ease;
+    z-index: 0;
+  }
+  .cp-ide-row-bar.visible {
+    opacity: 1;
+  }
+  pre.cp-row-host > code {
+    position: relative;
+    z-index: 1;
+  }
+  mark.interactive-tooltip.cp-row-active {
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    color: #ffffff !important;
+  }
+</style>
+<script id="cp-full-row-hover-js">
+(function() {
+  if (window.__cpFullRowHoverInit) return;
+  window.__cpFullRowHoverInit = true;
+
+  var activePre = null;
+  var activeMark = null;
+  var hoverOpenTimer = null;
+
+  function getExplanation(mark) {
+    if (!mark) return '';
+    var key = mark.getAttribute('data-key');
+    var dict = (typeof explanationsDict !== 'undefined' && explanationsDict) ? explanationsDict : (window.explanationsDict || {});
+    return (key && dict[key]) || mark.getAttribute('data-explanation') || '';
+  }
+
+  function ensureRowBar(pre) {
+    if (!pre.classList.contains('cp-row-host')) pre.classList.add('cp-row-host');
+    var bar = pre.querySelector(':scope > .cp-ide-row-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.className = 'cp-ide-row-bar';
+      pre.insertBefore(bar, pre.firstChild);
+    }
+    return bar;
+  }
+
+  function clearRowHighlight(pre) {
+    if (hoverOpenTimer) { clearTimeout(hoverOpenTimer); hoverOpenTimer = null; }
+    if (activeMark) { activeMark.classList.remove('cp-row-active'); activeMark = null; }
+    if (pre) {
+      pre.classList.remove('cp-has-row-hover');
+      var bar = pre.querySelector(':scope > .cp-ide-row-bar');
+      if (bar) bar.classList.remove('visible');
+    }
+  }
+
+  function findMarkAtY(pre, clientY) {
+    var marks = pre.querySelectorAll('.interactive-tooltip');
+    var best = null;
+    var bestDist = 4; // +/- 4px slack so gaps between wrapped lines feel seamless
+    for (var i = 0; i < marks.length; i++) {
+      var m = marks[i];
+      if (!getExplanation(m)) continue;
+      var rects = m.getClientRects();
+      for (var j = 0; j < rects.length; j++) {
+        var r = rects[j];
+        if (r.height < 2) continue;
+        if (clientY >= r.top - 1 && clientY <= r.bottom + 1) {
+          return { mark: m, rect: r };
+        }
+        var d = clientY < r.top ? (r.top - clientY) : (clientY - r.bottom);
+        if (d < bestDist) {
+          bestDist = d;
+          best = { mark: m, rect: r };
+        }
+      }
+    }
+    return best;
+  }
+
+  function positionBar(pre, bar, lineRect) {
+    var pr = pre.getBoundingClientRect();
+    var top = (lineRect.top - pr.top) + pre.scrollTop - 1;
+    var h = Math.max(18, lineRect.height + 2);
+    bar.style.top = top + 'px';
+    bar.style.height = h + 'px';
+    bar.style.width = Math.max(pre.clientWidth, pre.scrollWidth) + 'px';
+    bar.classList.add('visible');
+  }
+
+  function getTooltipMode() {
+    return (typeof tooltipState !== 'undefined') ? tooltipState : 3;
+  }
+
+  function isModalOpen() {
+    var modal = document.getElementById('explanationModal');
+    return modal && !modal.classList.contains('hidden');
+  }
+
+  document.addEventListener('mousemove', function(ev) {
+    var pre = ev.target && ev.target.closest ? ev.target.closest('pre') : null;
+    if (!pre || !pre.querySelector('.interactive-tooltip')) {
+      if (activePre) { clearRowHighlight(activePre); activePre = null; }
+      return;
+    }
+    if (getTooltipMode() === 1) {
+      clearRowHighlight(pre);
+      return;
+    }
+    if (activePre && activePre !== pre) {
+      clearRowHighlight(activePre);
+    }
+    activePre = pre;
+
+    var hit = findMarkAtY(pre, ev.clientY);
+    if (!hit) {
+      clearRowHighlight(pre);
+      return;
+    }
+
+    var bar = ensureRowBar(pre);
+    pre.classList.add('cp-has-row-hover');
+    positionBar(pre, bar, hit.rect);
+
+    if (activeMark !== hit.mark) {
+      if (activeMark) activeMark.classList.remove('cp-row-active');
+      activeMark = hit.mark;
+      activeMark.classList.add('cp-row-active');
+
+      if (getTooltipMode() === 3 && typeof openModal === 'function') {
+        if (typeof clearCloseTimer === 'function') clearCloseTimer();
+        if (hoverOpenTimer) clearTimeout(hoverOpenTimer);
+        var mRef = hit.mark;
+        // Wait gently only when switching lines so sweeping feels calm; open fast if already on line
+        hoverOpenTimer = setTimeout(function() {
+          if (activeMark !== mRef || getTooltipMode() !== 3) return;
+          var exp = getExplanation(mRef);
+          if (exp) openModal((mRef.textContent || mRef.innerText || '').trim(), exp);
+        }, isModalOpen() ? 140 : 180);
+      }
+    } else if (getTooltipMode() === 3 && typeof clearCloseTimer === 'function') {
+      clearCloseTimer();
+    }
+  }, true);
+
+  document.addEventListener('mouseleave', function() {
+    if (activePre) { clearRowHighlight(activePre); activePre = null; }
+  });
+
+  document.addEventListener('click', function(ev) {
+    if (getTooltipMode() === 1) return;
+    var pre = ev.target && ev.target.closest ? ev.target.closest('pre') : null;
+    if (!pre || !pre.querySelector('.interactive-tooltip')) return;
+    // Let native mark click run if user clicked directly on the mark itself
+    if (ev.target.closest('.interactive-tooltip')) return;
+    var hit = findMarkAtY(pre, ev.clientY);
+    if (!hit) return;
+    var exp = getExplanation(hit.mark);
+    if (exp && typeof openModal === 'function') {
+      ev.stopPropagation();
+      if (typeof clearCloseTimer === 'function') clearCloseTimer();
+      openModal((hit.mark.textContent || hit.mark.innerText || '').trim(), exp);
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
