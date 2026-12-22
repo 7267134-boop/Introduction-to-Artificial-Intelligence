@@ -233,12 +233,12 @@
         }
     };
 
+    let injected = false;
     window.addEventListener('DOMContentLoaded', injectWidget);
     if (document.readyState === 'complete' || document.readyState === 'interactive') {
         injectWidget();
     }
 
-    let injected = false;
     function injectWidget() {
         if (injected) return;
         injected = true;
@@ -255,7 +255,7 @@
         }
 
         const widgetHTML = `
-            <div id="ai-widget-container" style="position: fixed; top: 4.5rem; left: 1rem; z-index: 9000;" dir="rtl">
+            <div id="ai-widget-container" style="position: fixed; top: 4.5rem; left: 1rem; z-index: 45;" dir="rtl">
                 
                 <button id="ai-fab-btn" class="ai-fab-btn group" title="גרור או פתח את העוזר החכם">
                     <div class="ai-rainbow-spin-bg"></div>
@@ -438,7 +438,7 @@
                             <button onclick="document.getElementById('ai-welcome-screen').remove()" class="absolute top-2 left-2 text-slate-400 hover:text-slate-600">
                                 <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                             </button>
-                            <strong class="block text-sky-800 text-sm mb-1">היי, אני יאיר, העוזר החכם שלכם 👋</strong>
+                            <strong class="block text-sky-800 text-sm mb-1">היי, ברוכים הבאים לעוזר החכם של קורס מבוא לבינה מלאכותית (20551) 👋</strong>
                             ניתן לגרור את הכפתור לכל מקום במסך ב<strong>לחיצה ארוכה</strong>. לחיצה קצרה תפתח ותסגור את החלונית.
                             <br/>
                             ניתן <strong>לשנות את גודל החלונית מכל הכיוונים</strong> על ידי גרירת השוליים או הפינות שלה. כדי לסגור - לחצו בכל מקום מחוץ לה.
@@ -1011,9 +1011,11 @@
 
     window.toggleAIPanel = function () {
         const panel = document.getElementById('ai-panel');
+        const container = document.getElementById('ai-widget-container');
         if (panel.classList.contains('hidden')) {
             panel.classList.remove('hidden');
             panel.classList.add('flex');
+            if (container) container.style.zIndex = '9990';
             if (isFirstTime) {
                 localStorage.setItem('ai_widget_visited', 'true');
                 isFirstTime = false;
@@ -1022,6 +1024,7 @@
         } else {
             panel.classList.add('hidden');
             panel.classList.remove('flex');
+            if (container) container.style.zIndex = '45';
         }
     };
 
@@ -1218,7 +1221,12 @@
         const activeStep = document.querySelector('.step-container.active');
         const activeTab = document.querySelector('.tab-content.active, .tab-content:not(.hidden), section[id^="tab-"]:not(.hidden)');
 
-        if (activeStep) {
+        const activeExamArea = document.getElementById('examMainQuestionArea') || document.getElementById('exam-reader-view');
+        if (activeExamArea && activeExamArea.offsetParent !== null && activeExamArea.innerText.trim().length > 40) {
+            const exTitleEl = document.querySelector('#examsWorkspace h2, #examPureModeBar, #exam-reader-title, .exam-title, h1');
+            const exTitle = exTitleEl ? (exTitleEl.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 160) : '';
+            viewContext = (exTitle ? 'מבחן פעיל: ' + exTitle + '\n\n' : '') + activeExamArea.innerText.trim();
+        } else         if (activeStep) {
             viewContext = activeStep.innerText.trim();
         } else if (activeTab) {
             viewContext = activeTab.innerText.trim();
